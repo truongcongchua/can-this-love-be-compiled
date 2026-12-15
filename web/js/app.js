@@ -115,7 +115,18 @@
             h('p', { class: 'lead' }, 'Tổng hợp kiến thức theo bài, quiz từ dễ đến vận dụng cao, có đáp án và giải thích cho từng lựa chọn.'),
             h('div', { class: 'searchpill' }, input, searchBtn),
             h('div', { class: 'ticks' }, tick('6 loại câu hỏi'), tick('4 mức độ'), tick('Giải thích đáp án'))),
-          h('div', { class: 'art' }, h('img', { src: 'images/mahila.png', alt: 'Minh hoạ sinh viên ôn thi' }))),
+          h('div', { class: 'art' },
+            h('img', { src: 'images/mahila.png', alt: 'Minh hoạ sinh viên ôn thi' }),
+            h('div', { class: 'fcard fc-top' },
+              h('span', null, '4 mức độ'),
+              h('div', { class: 'bars' },
+                ...['lv1', 'lv2', 'lv3', 'lv4'].map((k, i) => {
+                  const n = allQs.filter(q => q.level === i + 1).length;
+                  return h('i', { style: 'background:var(--' + k + ');height:' + Math.max(18, Math.round(n / Math.max(1, allQs.length) * 260)) + '%' });
+                }))),
+            h('div', { class: 'fcard fc-left' },
+              h('div', { class: 'ic' }, h('img', { src: 'images/check-circle.svg', alt: '' })),
+              h('div', null, h('b', null, 'Làm quiz'), h('span', null, 'Có giải thích'))))),
         h('div', { class: 'statwrap' }, h('div', { class: 'stats' },
           stat('book', chapters.length, 'Chương có dữ liệu'),
           stat('list', allQs.length, 'Câu hỏi'),
