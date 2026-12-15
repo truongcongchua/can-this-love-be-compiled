@@ -1,28 +1,5 @@
 /* Bộ câu hỏi mẫu giai đoạn A: đủ 6 loại câu để kiểm thử engine.
-   Sẽ được thay bằng ch01.js … ch13.js ở giai đoạn B/C. */
-
-DATA.add({
-  id: 3, title: 'Văn phạm sản sinh',
-  summary: 'Văn phạm, dẫn xuất, phân loại Chomsky.',
-  notes: [{
-    title: 'Văn phạm phi ngữ cảnh (CFG)',
-    body: 'Văn phạm G = (N, T, P, S). Với văn phạm **phi ngữ cảnh**, mọi sản xuất có dạng `A → α` với `A` là **một** ký hiệu không kết thúc, `α` là xâu bất kỳ các ký hiệu.\n\nCFG là lớp văn phạm dùng để mô tả cú pháp của hầu hết ngôn ngữ lập trình.',
-    pitfalls: ['Văn phạm chính quy (loại 3) là trường hợp riêng của CFG, không phải ngược lại.']
-  }],
-  questions: [{
-    id: 'ch3-q01', type: 'single', level: 1,
-    stem: 'Sản xuất của văn phạm **phi ngữ cảnh** có dạng nào?',
-    options: [
-      { id: 'a', text: '`A → α` với `A` là một ký hiệu không kết thúc', why: 'Đúng định nghĩa văn phạm loại 2: vế trái chỉ có một ký hiệu không kết thúc.' },
-      { id: 'b', text: '`αAβ → αγβ` với `γ` khác rỗng', why: 'Đây là dạng văn phạm cảm ngữ cảnh (loại 1): sản xuất phụ thuộc ngữ cảnh α, β.' },
-      { id: 'c', text: '`A → aB` hoặc `A → a`', why: 'Đây là văn phạm chính quy (loại 3), hẹp hơn phi ngữ cảnh.' },
-      { id: 'd', text: '`α → β` với α, β là xâu bất kỳ', why: 'Đây là văn phạm tổng quát (loại 0).' }
-    ],
-    answer: ['a'],
-    explanation: 'Phân cấp Chomsky: loại 0 (tổng quát) ⊃ loại 1 (cảm ngữ cảnh) ⊃ loại 2 (phi ngữ cảnh) ⊃ loại 3 (chính quy).',
-    ref: 'Bài 3'
-  }]
-});
+   Sẽ được thay bằng ch01.js … ch13.js ở giai đoạn B/C. Bài 3 đã chuyển sang ch03.js. */
 
 DATA.add({
   id: 5, title: 'Bộ phân tích từ vựng',

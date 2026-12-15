@@ -1,0 +1,697 @@
+/* Bài 3 – Văn phạm sản sinh (Slides/unit3.pdf, 25 trang).
+   Thiết kế: design/ch03.md (đã duyệt 15/12/2026), độ phủ: design/ch03-coverage.md.
+   Quy ước: "→" luật sinh, "⇒" một bước suy dẫn, "⇒*" nhiều bước, "ε" xâu rỗng,
+   A' là ký hiệu mới khi khử đệ quy trái (slide viết K_A), "id" = "ident" của slide.
+   Câu essay: true là bài tự luận từng bước (lời giải đầy đủ ở explanation). */
+
+DATA.add({
+  id: 3, title: "Văn phạm sản sinh",
+  summary: "Bảng chữ, xâu, ngôn ngữ; phân cấp Chomsky; văn phạm phi ngữ cảnh; suy dẫn và cây suy dẫn; nhập nhằng; đệ quy và khử đệ quy trái.",
+  notes: [{
+    title: "K1. Bảng chữ, xâu, ngôn ngữ",
+    body: "- **Ký hiệu**: đối tượng cơ bản nhất, không được định nghĩa hình thức.\n- **Bảng chữ Σ**: tập **hữu hạn, không rỗng** các ký hiệu. Ví dụ: {0, 1}; {a, …, z}; các từ tố của C.\n- **Xâu**: dãy **hữu hạn** ký hiệu trên một bảng chữ. **Xâu rỗng** ε không có ký hiệu nào (độ dài 0).\n- **Ngôn ngữ**: một **tập các xâu** trên Σ. Ngôn ngữ có thể vô hạn, ví dụ { aⁿ | n là số nguyên tố }, hoặc ngôn ngữ C = tập mọi chương trình C đúng cú pháp.\n\nPhân tích cú pháp chính là kiểm tra một xâu có được sinh ra từ văn phạm hay không.",
+    pitfalls: ["ε là một **xâu**, không phải ký hiệu của Σ.", "∅ (ngôn ngữ không có xâu nào) khác {ε} (ngôn ngữ có đúng một xâu là xâu rỗng)."],
+    ref: "Bài 3 tr.2–6"
+  }, {
+    title: "K2. Phân cấp Chomsky, công cụ sản sinh và đoán nhận",
+    body: "Bốn lớp lồng nhau: chính quy ⊂ phi ngữ cảnh ⊂ cảm ngữ cảnh ⊂ đệ quy kể được.\n\n```\nLớp ngôn ngữ        Sản sinh                     Đoán nhận\nLoại 0 đệ quy kể được  văn phạm loại 0 (ngữ cấu)  máy Turing\nLoại 1 cảm ngữ cảnh    văn phạm cảm ngữ cảnh      ôtômat tuyến tính giới nội\nLoại 2 phi ngữ cảnh    văn phạm phi ngữ cảnh      ôtômat đẩy xuống\nLoại 3 chính quy       văn phạm chính quy, biểu thức chính quy  ôtômat hữu hạn\n```\nỨng dụng: cú pháp ngôn ngữ lập trình là **phi ngữ cảnh**; từ tố là **chính quy**.\n\nNgôn ngữ thường vô hạn nên phải biểu diễn bằng một mô tả **hữu hạn**: **văn phạm** là công cụ **sản sinh**, **ôtômat** là công cụ **đoán nhận**.",
+    pitfalls: ["Chiều bao hàm: mọi ngôn ngữ chính quy đều là phi ngữ cảnh, không phải ngược lại.", "Phi ngữ cảnh đi với ôtômat **đẩy xuống**; ôtômat **hữu hạn** là của chính quy."],
+    ref: "Bài 3 tr.7–9"
+  }, {
+    title: "K3. Định nghĩa văn phạm, văn phạm phi ngữ cảnh",
+    body: "Văn phạm là bộ bốn **G = (Σ, Δ, P, S)**:\n- Σ: tập hữu hạn ký hiệu **kết thúc**;\n- Δ: tập hữu hạn ký hiệu **không kết thúc**;\n- S ∈ Δ: **ký hiệu đầu**;\n- P: tập hữu hạn **sản xuất (luật sinh)** α → β, trong đó α chứa ít nhất 1 ký hiệu không kết thúc, β có thể rỗng.\n\nG là **phi ngữ cảnh** nếu mọi luật có dạng **A → β** với A là **một** ký hiệu không kết thúc.\n\nQuy ước viết: chữ in hoa là ký hiệu không kết thúc; chữ thường, chữ số, dấu là ký hiệu kết thúc; `A → β` và `A → γ` viết gộp `A → β | γ`.\n```\nS → -A | A\nA → B.B | B\nB → CB | C\nC → 0 | 1 | … | 9\n```\n(văn phạm số thực, tr.13; viết dạng BNF ở tr.11)",
+    pitfalls: ["S thuộc Δ, không thuộc Σ.", "Luật A → ε hợp lệ (β có thể rỗng).", "Vế trái có từ 2 ký hiệu trở lên (vd `AB → c`) thì không còn là phi ngữ cảnh."],
+    ref: "Bài 3 tr.10–13"
+  }, {
+    title: "K4. Suy dẫn, suy dẫn trái và suy dẫn phải",
+    body: "Thuật toán sinh xâu (tr.14):\n```\nX = S\nwhile còn ký hiệu không kết thúc A trong X do\n    áp dụng một luật A → β (thay A bằng β)\n```\nKhi X chỉ còn ký hiệu kết thúc, X là một xâu do văn phạm sinh ra. Tập các xâu đó là **L(G)**.\n\n- Mỗi lần thay thế là **một bước suy dẫn**, viết `⇒`. Nhiều bước viết `⇒*`.\n- Được thay **bất kỳ** ký hiệu không kết thúc nào.\n- Luôn thay ký hiệu không kết thúc **cực trái** → **suy dẫn trái**; luôn thay **cực phải** → **suy dẫn phải**.\n```\nTrái : S ⇒ -A ⇒ -B.B ⇒ -C.B ⇒ -3.B ⇒ -3.CB ⇒ -3.1B ⇒ -3.1C ⇒ -3.14\nPhải : S ⇒ -A ⇒ -B.B ⇒ -B.CB ⇒ -B.CC ⇒ -B.C4 ⇒ -B.14 ⇒ -C.14 ⇒ -3.14\n```",
+    pitfalls: ["**Slide trang 17 viết `-3.B ⇒ -3.BC` và `-B.B ⇒ -B.BC`**, tức là dùng luật B → BC, nhưng văn phạm chỉ có B → CB. Ví dụ ở trên đã được sửa theo đúng luật B → CB (giống trang 15).","Suy dẫn trái là chọn ký hiệu không kết thúc **cực trái** để thay, không phải \"đọc xâu từ trái\".", "Một suy dẫn có thể không phải trái cũng không phải phải nếu lúc thay bên trái, lúc thay bên phải.", "Khi dạng câu chỉ còn 1 ký hiệu không kết thúc, bước đó vừa là trái vừa là phải."],
+    ref: "Bài 3 tr.14–17"
+  }, {
+    title: "K5. Cây suy dẫn (cây phân tích cú pháp)",
+    body: "1. Mỗi nút có nhãn là ký hiệu kết thúc, không kết thúc hoặc ε.\n2. Gốc có nhãn S.\n3. Nút trong mang ký hiệu không kết thúc; lá mang ký hiệu kết thúc hoặc ε.\n4. Nút A có các con X₁ … Xₖ (trái sang phải) thì có luật A → X₁ … Xₖ.\n5. Lá ε chỉ có khi có luật A → ε, và lá đó là **con duy nhất** của nút cha.\n\nĐọc các lá từ trái sang phải (bỏ ε) được xâu sinh ra. Ví dụ S → SS | (S) | ε, w = `(()())`:\n```\nS\n├─ (\n├─ S\n│  ├─ S\n│  │  ├─ (\n│  │  ├─ S\n│  │  │  └─ ε\n│  │  └─ )\n│  └─ S\n│     ├─ (\n│     ├─ S\n│     │  └─ ε\n│     └─ )\n└─ )\n```",
+    pitfalls: ["Một cây ứng với **đúng một** suy dẫn trái (và một suy dẫn phải); suy dẫn trái và phải của cùng một cây là khác nhau nhưng không làm văn phạm nhập nhằng."],
+    ref: "Bài 3 tr.18–19"
+  }, {
+    title: "K6. Nhập nhằng và khử nhập nhằng",
+    body: "Văn phạm **nhập nhằng** nếu có một xâu có **ít nhất hai cây suy dẫn khác nhau** (tương đương: hai suy dẫn **trái** khác nhau).\n\nVí dụ: `E → E + E | E * E | ( E ) | id` với `id + id * id` có hai cây: một cây tính `+` trước, một cây tính `*` trước.\n\n**Khử nhập nhằng**: thay bằng văn phạm không nhập nhằng, thêm ký hiệu không kết thúc và luật để bảo đảm thứ tự ưu tiên:\n```\nE → E + T | T        (Expression)\nT → T * F | F        (Term)\nF → ( E ) | id       (Factor)\n```\nPhép `*` nằm ở tầng T, **sâu hơn** (xa gốc hơn) tầng E của `+`, nên luôn được nhóm trước.",
+    pitfalls: ["\"Có hai suy dẫn khác nhau\" chưa đủ: mọi xâu dài đều có suy dẫn trái khác suy dẫn phải. Phải là hai **cây** khác nhau (hai suy dẫn trái).", "Toán tử ở tầng **gần lá** có ưu tiên **cao** hơn, không phải ở tầng gần gốc."],
+    ref: "Bài 3 tr.20–21"
+  }, {
+    title: "K7. Đệ quy và khử đệ quy trái",
+    body: "X là **đệ quy** nếu X ⇒* ω₁Xω₂. Đệ quy cho phép một tập luật hữu hạn sinh ra vô hạn xâu (cấu trúc lặp, lồng nhau).\n- Đệ quy **trái** `X → Xa | b`; đệ quy **phải** `X → aX | b`; đệ quy **giữa** `X → (X) | b`.\n- **Trực tiếp** (một bước, X ⇒ ω₁Xω₂) hoặc **gián tiếp** (nhiều bước, X ⇒* ω₁Xω₂).\n\n**Khử đệ quy trái trực tiếp** (tr.23–24). Tách các A-luật thành\n```\nA → Aα₁ | … | Aαₙ        (có đệ quy trái)\nA → β₁  | … | βₘ          (không đệ quy trái)\n```\nthay bằng (A' là ký hiệu mới):\n```\nA  → β₁A' | … | βₘA'\nA' → α₁A' | … | αₙA' | ε\n```\nÁp dụng cho E/T/F:\n```\nE  → T E'\nE' → + T E' | ε\nT  → F T'\nT' → * F T' | ε\nF  → ( E ) | id\n```",
+    pitfalls: ["**Slide trang 25 có lỗi chép**: ghi `E' → +TE' | T` và `T' → *FT' | F`; theo công thức trang 24 phải là `| ε`. Với bản sai, xâu ngắn nhất là `id id id id` và không sinh được `id`.", "Quên luật A' → ε: A' không bao giờ biến mất.", "Phải nối A' sau **mọi** βᵢ, không chỉ β₁.", "A' đặt **sau** β (A → βA'), không phải trước.", "Công thức chỉ khử đệ quy trái **trực tiếp**. Đệ quy gián tiếp (vd S → Aa, A → Sc) phải thế luật trước rồi mới áp dụng.", "Khử đệ quy trái **không** khử nhập nhằng."],
+    ref: "Bài 3 tr.22–25"
+  }],
+
+  questions: [
+  /* ======================= MỨC 1 – NHỚ ======================= */
+  {
+    id: "ch3-q01", type: "single", level: 1, tags: ["bang-chu"],
+    stem: "Theo định nghĩa, **bảng chữ** là gì?",
+    options: [
+      { id: "a", text: "Tập hữu hạn, không rỗng các ký hiệu", why: "Đúng định nghĩa ở trang 3." },
+      { id: "b", text: "Tập vô hạn các ký hiệu", why: "Bảng chữ phải hữu hạn; chỉ ngôn ngữ (tập xâu) mới có thể vô hạn." },
+      { id: "c", text: "Tập các xâu ký hiệu", why: "Tập các xâu là **ngôn ngữ**, không phải bảng chữ." },
+      { id: "d", text: "Tập hữu hạn các ký hiệu, có thể rỗng", why: "Bảng chữ phải **không rỗng**." }
+    ],
+    answer: ["a"],
+    explanation: "Bảng chữ Σ là tập **hữu hạn, không rỗng** các ký hiệu, ví dụ {0, 1}, {a, …, z}, tập từ tố của C.",
+    ref: "Bài 3 tr.3"
+  }, {
+    id: "ch3-q02", type: "single", level: 1, tags: ["epsilon", "xau"],
+    stem: "Ký hiệu **ε** biểu diễn gì?",
+    options: [
+      { id: "a", text: "Xâu không gồm ký hiệu nào (độ dài 0)", why: "Đúng: ε là xâu rỗng." },
+      { id: "b", text: "Một ký hiệu đặc biệt có trong mọi bảng chữ", why: "ε là một **xâu**, không phải ký hiệu thuộc Σ." },
+      { id: "c", text: "Ngôn ngữ không chứa xâu nào", why: "Đó là ∅. Còn {ε} là ngôn ngữ có đúng một xâu." },
+      { id: "d", text: "Ký tự khoảng trắng", why: "Khoảng trắng là một ký hiệu thật (độ dài 1), không phải xâu rỗng." }
+    ],
+    answer: ["a"],
+    explanation: "Xâu rỗng ε không gồm ký hiệu nào. Phân biệt: ε (một xâu), {ε} (ngôn ngữ chứa xâu rỗng), ∅ (ngôn ngữ rỗng).",
+    ref: "Bài 3 tr.5"
+  }, {
+    id: "ch3-q03", type: "single", level: 1, tags: ["chomsky"],
+    stem: "Phần cú pháp chính của **ngôn ngữ lập trình** thuộc lớp ngôn ngữ nào, và công cụ **đoán nhận** của lớp đó là gì?",
+    options: [
+      { id: "a", text: "Phi ngữ cảnh – ôtômat đẩy xuống", why: "Đúng theo bảng trang 9." },
+      { id: "b", text: "Chính quy – ôtômat hữu hạn", why: "Lớp chính quy dùng cho **từ tố** (từ vựng), không đủ cho cú pháp (vd ngoặc lồng nhau)." },
+      { id: "c", text: "Cảm ngữ cảnh – ôtômat tuyến tính giới nội", why: "Slide xếp ngôn ngữ tự nhiên, DNA vào lớp này." },
+      { id: "d", text: "Phi ngữ cảnh – ôtômat hữu hạn", why: "Đúng lớp nhưng sai công cụ: ôtômat hữu hạn đoán nhận ngôn ngữ chính quy." }
+    ],
+    answer: ["a"],
+    explanation: "Ngôn ngữ lập trình: phi ngữ cảnh, sinh bởi văn phạm phi ngữ cảnh, đoán nhận bởi ôtômat đẩy xuống. Từ tố: chính quy, ôtômat hữu hạn.",
+    ref: "Bài 3 tr.7, 9"
+  }, {
+    id: "ch3-q04", type: "table", level: 1, mode: "text", tags: ["chomsky"],
+    stem: "Điền **công cụ đoán nhận** cho mỗi lớp ngôn ngữ. Gõ mã: `TM` = máy Turing, `LBA` = ôtômat tuyến tính giới nội, `PDA` = ôtômat đẩy xuống, `FA` = ôtômat hữu hạn.",
+    corner: "Lớp ngôn ngữ", cols: ["Công cụ đoán nhận"],
+    rows: ["Đệ quy kể được (loại 0)", "Cảm ngữ cảnh (loại 1)", "Phi ngữ cảnh (loại 2)", "Chính quy (loại 3)"],
+    answer: { "0|0": "TM", "1|0": "LBA", "2|0": "PDA", "3|0": "FA" },
+    explanation: "Loại 0: máy Turing. Loại 1: ôtômat tuyến tính giới nội. Loại 2: ôtômat đẩy xuống. Loại 3: ôtômat hữu hạn (còn biểu diễn được bằng biểu thức chính quy). Công cụ **sản sinh** tương ứng là văn phạm loại 0, 1, 2, 3.",
+    ref: "Bài 3 tr.9"
+  }, {
+    id: "ch3-q05", type: "single", level: 1, tags: ["van-pham"],
+    stem: "Trong văn phạm **G = (Σ, Δ, P, S)**, phát biểu nào đúng?",
+    options: [
+      { id: "a", text: "Δ là tập ký hiệu không kết thúc và S ∈ Δ", why: "Đúng định nghĩa trang 12." },
+      { id: "b", text: "Δ là tập ký hiệu kết thúc và S ∈ Σ", why: "Đổi ngược vai trò: Σ mới là tập ký hiệu kết thúc, và S không thuộc Σ." },
+      { id: "c", text: "S là một ký hiệu kết thúc đặc biệt", why: "S là ký hiệu **không kết thúc**, vì mọi suy dẫn bắt đầu bằng việc thay S." },
+      { id: "d", text: "P là tập các xâu mà văn phạm sinh ra", why: "P là tập **luật sinh**; tập xâu sinh ra là L(G)." }
+    ],
+    answer: ["a"],
+    explanation: "Σ: ký hiệu kết thúc; Δ: ký hiệu không kết thúc; S ∈ Δ: ký hiệu đầu; P: tập luật sinh α → β.",
+    ref: "Bài 3 tr.12"
+  }, {
+    id: "ch3-q06", type: "multi", level: 1, partial: true, tags: ["cay-suy-dan"],
+    stem: "Chọn **tất cả** các tính chất đúng của cây suy dẫn.",
+    options: [
+      { id: "a", text: "Nút gốc có nhãn là ký hiệu đầu S", why: "Tính chất 2." },
+      { id: "b", text: "Nút trong có nhãn là ký hiệu không kết thúc", why: "Tính chất 3." },
+      { id: "c", text: "Nếu nút A có các con X₁ … Xₖ (trái sang phải) thì có luật A → X₁ … Xₖ", why: "Tính chất 4." },
+      { id: "d", text: "Lá có thể mang nhãn ký hiệu không kết thúc", why: "Sai: lá mang ký hiệu kết thúc hoặc ε." },
+      { id: "e", text: "Lá ε có thể có các nút anh em bên cạnh", why: "Sai: lá ε phải là **con duy nhất** của nút cha (tính chất 5)." }
+    ],
+    answer: ["a", "b", "c"],
+    explanation: "Năm tính chất ở trang 18: nhãn hợp lệ; gốc S; nút trong là ký hiệu không kết thúc, lá là ký hiệu kết thúc hoặc ε; con ↔ luật; lá ε chỉ khi có A → ε và là con duy nhất.",
+    ref: "Bài 3 tr.18"
+  }, {
+    id: "ch3-q25", type: "multi", level: 1, partial: true, tags: ["xau", "ngon-ngu"],
+    stem: "Chọn **tất cả** các phát biểu đúng về xâu và ngôn ngữ.",
+    options: [
+      { id: "a", text: "Xâu là dãy hữu hạn ký hiệu trên một bảng chữ", why: "Đúng định nghĩa trang 5." },
+      { id: "b", text: "Một ngôn ngữ có thể có vô hạn xâu", why: "Đúng, ví dụ { aⁿ | n là số nguyên tố } hay ngôn ngữ C." },
+      { id: "c", text: "Một chương trình C có thể xem là một xâu các từ tố", why: "Đúng, slide trang 5 nêu ví dụ này." },
+      { id: "d", text: "Xâu có thể dài vô hạn", why: "Sai: xâu là dãy **hữu hạn**. Chỉ số lượng xâu trong ngôn ngữ mới có thể vô hạn." },
+      { id: "e", text: "Mọi ngôn ngữ đều chứa xâu rỗng ε", why: "Sai: ví dụ { aⁿ | n nguyên tố } không chứa ε." }
+    ],
+    answer: ["a", "b", "c"],
+    explanation: "Xâu luôn hữu hạn; ngôn ngữ là tập xâu và có thể vô hạn; ngôn ngữ không nhất thiết chứa ε.",
+    ref: "Bài 3 tr.5–6"
+  }, {
+    id: "ch3-q26", type: "single", level: 1, tags: ["chomsky", "van-pham"],
+    stem: "Theo slide, văn phạm và ôtômat đóng vai trò gì trong việc biểu diễn ngôn ngữ?",
+    options: [
+      { id: "a", text: "Văn phạm là công cụ sản sinh, ôtômat là công cụ đoán nhận; cả hai là mô tả hữu hạn của ngôn ngữ", why: "Đúng: biểu diễn phải hữu hạn dù ngôn ngữ có thể vô hạn (trang 8)." },
+      { id: "b", text: "Văn phạm là công cụ đoán nhận, ôtômat là công cụ sản sinh", why: "Đảo ngược vai trò." },
+      { id: "c", text: "Văn phạm liệt kê toàn bộ các xâu của ngôn ngữ", why: "Không liệt kê được khi ngôn ngữ vô hạn; văn phạm mô tả cách **sinh** xâu." },
+      { id: "d", text: "Ôtômat chỉ dùng được cho ngôn ngữ hữu hạn", why: "Ôtômat đoán nhận cả ngôn ngữ vô hạn, vd ôtômat hữu hạn cho tập mọi định danh." }
+    ],
+    answer: ["a"],
+    explanation: "Vấn đề biểu diễn ngôn ngữ thực chất là biểu diễn cú pháp bằng một mô tả **hữu hạn**: văn phạm (sản sinh) hoặc ôtômat (đoán nhận).",
+    ref: "Bài 3 tr.8"
+  },
+
+  /* ======================= MỨC 2 – HIỂU ======================= */
+  {
+    id: "ch3-q07", type: "multi", level: 2, partial: true, tags: ["ngon-ngu", "epsilon"],
+    stem: "Tập nào sau đây là một **ngôn ngữ trên Σ = {0, 1}**?",
+    options: [
+      { id: "a", text: "∅", why: "Đúng: tập rỗng là một tập các xâu (không có xâu nào)." },
+      { id: "b", text: "{ε}", why: "Đúng: tập gồm đúng một xâu là xâu rỗng. Khác ∅." },
+      { id: "c", text: "Tập tất cả các xâu nhị phân", why: "Đúng: ví dụ ở trang 6." },
+      { id: "d", text: "{ 0ⁿ1ⁿ | n ≥ 0 }", why: "Đúng: mọi xâu chỉ gồm 0 và 1." },
+      { id: "e", text: "{ 0, 1, 2 }", why: "Sai: xâu `2` dùng ký hiệu không thuộc Σ." }
+    ],
+    answer: ["a", "b", "c", "d"],
+    explanation: "Ngôn ngữ là **bất kỳ** tập xâu nào trên Σ, kể cả ∅ và {ε}. Hai tập này khác nhau: ∅ không có xâu nào, {ε} có một xâu.",
+    ref: "Bài 3 tr.6"
+  }, {
+    id: "ch3-q08", type: "order", level: 2, tags: ["chomsky"],
+    stem: "Sắp xếp bốn lớp ngôn ngữ trong phân cấp Chomsky từ **hẹp nhất** đến **rộng nhất**.",
+    items: [
+      { id: "r", text: "Chính quy (loại 3)" }, { id: "cf", text: "Phi ngữ cảnh (loại 2)" },
+      { id: "cs", text: "Cảm ngữ cảnh (loại 1)" }, { id: "re", text: "Đệ quy kể được (loại 0)" }
+    ],
+    answerOrder: ["r", "cf", "cs", "re"],
+    explanation: "Chính quy ⊂ phi ngữ cảnh ⊂ cảm ngữ cảnh ⊂ đệ quy kể được (hình các vòng lồng nhau ở trang 7). Số loại càng lớn thì lớp càng hẹp.",
+    ref: "Bài 3 tr.7"
+  }, {
+    id: "ch3-q09", type: "table", level: 2, mode: "text", tags: ["van-pham"],
+    stem: "Cho văn phạm số thực:\n```\nS → -A | A\nA → B.B | B\nB → CB | C\nC → 0 | 1 | … | 9\n```\nVới mỗi ký hiệu, gõ `KT` nếu là ký hiệu kết thúc (thuộc Σ) hoặc `KKT` nếu là ký hiệu không kết thúc (thuộc Δ).",
+    corner: "Ký hiệu", cols: ["KT hay KKT"],
+    rows: ["`S`", "`A`", "`B`", "`C`", "`-`", "`.`", "`0`"],
+    answer: { "0|0": "KKT", "1|0": "KKT", "2|0": "KKT", "3|0": "KKT", "4|0": "KT", "5|0": "KT", "6|0": "KT" },
+    explanation: "Quy ước trang 13: chữ in hoa là ký hiệu không kết thúc; chữ số, dấu là ký hiệu kết thúc. Δ = {S, A, B, C}, Σ = {-, ., 0, …, 9}, ký hiệu đầu S ∈ Δ.",
+    ref: "Bài 3 tr.13"
+  }, {
+    id: "ch3-q10", type: "single", level: 2, tags: ["phi-ngu-canh"],
+    stem: "Văn phạm nào **không** phải văn phạm phi ngữ cảnh?",
+    options: [
+      { id: "a", text: "`S → aSb | ε`", why: "Phi ngữ cảnh: vế trái là một ký hiệu S. Luật S → ε hợp lệ vì β được phép rỗng." },
+      { id: "b", text: "`S → AB`, `AB → ba`", why: "Đúng: luật `AB → ba` có vế trái gồm **hai** ký hiệu nên không phải phi ngữ cảnh." },
+      { id: "c", text: "`E → E + T | T`, `T → id`", why: "Phi ngữ cảnh: mọi vế trái là một ký hiệu không kết thúc." },
+      { id: "d", text: "`S → (S) | SS | ε`", why: "Phi ngữ cảnh: mọi vế trái là S." }
+    ],
+    answer: ["b"],
+    explanation: "Phi ngữ cảnh: **mọi** luật có dạng A → β với A là **một** ký hiệu không kết thúc; β tuỳ ý, kể cả ε.",
+    ref: "Bài 3 tr.12"
+  }, {
+    id: "ch3-q11", type: "single", level: 2, tags: ["suy-dan", "suy-dan-trai-phai"],
+    stem: "Với văn phạm số thực (`S → -A | A`, `A → B.B | B`, `B → CB | C`, `C → 0 | … | 9`), xét suy dẫn:\n```\nS ⇒ A ⇒ B.B ⇒ B.C ⇒ C.C ⇒ 7.C ⇒ 7.5\n```\nĐây là loại suy dẫn nào?",
+    options: [
+      { id: "a", text: "Suy dẫn trái", why: "Bước `B.B ⇒ B.C` thay B bên **phải** nên không phải suy dẫn trái." },
+      { id: "b", text: "Suy dẫn phải", why: "Bước `B.C ⇒ C.C` thay B bên trái trong khi ký hiệu cực phải là C, nên không phải suy dẫn phải." },
+      { id: "c", text: "Vừa trái vừa phải", why: "Chỉ đúng với các bước khi dạng câu có một ký hiệu không kết thúc." },
+      { id: "d", text: "Không phải suy dẫn trái, cũng không phải suy dẫn phải (nhưng vẫn là suy dẫn hợp lệ)", why: "Đúng: mỗi bước đều dùng một luật hợp lệ, nhưng lúc thay bên phải, lúc thay bên trái." }
+    ],
+    answer: ["d"],
+    explanation: "Theo trang 16, mỗi bước được thay **bất kỳ** ký hiệu không kết thúc nào nên đây vẫn là suy dẫn hợp lệ. Nó chỉ là suy dẫn trái/phải nếu **mọi** bước đều thay ký hiệu cực trái/cực phải.",
+    ref: "Bài 3 tr.16–17"
+  }, {
+    id: "ch3-q12", type: "table", level: 2, mode: "text", tags: ["de-quy"],
+    stem: "Phân loại mỗi luật. Gõ `T` = đệ quy trái, `P` = đệ quy phải, `G` = đệ quy giữa, `K` = không đệ quy.",
+    corner: "Luật", cols: ["Loại"],
+    rows: ["`X → Xa`", "`X → aX`", "`X → (X)`", "`X → b`", "`E → E + T`", "`L → id , L`"],
+    answer: { "0|0": "T", "1|0": "P", "2|0": "G", "3|0": "K", "4|0": "T", "5|0": "P" },
+    explanation: "Đệ quy trái: vế trái xuất hiện **đầu** vế phải. Đệ quy phải: xuất hiện **cuối**. Đệ quy giữa: xuất hiện ở giữa, hai bên đều có ký hiệu (vd ngoặc lồng nhau).",
+    ref: "Bài 3 tr.22"
+  }, {
+    id: "ch3-q13", type: "single", level: 2, tags: ["nhap-nhang"],
+    stem: "Văn phạm G được gọi là **nhập nhằng** khi nào?",
+    options: [
+      { id: "a", text: "Có ít nhất một xâu có hai cây suy dẫn khác nhau (tương đương: hai suy dẫn trái khác nhau)", why: "Đúng." },
+      { id: "b", text: "Có ít nhất một xâu có hai suy dẫn khác nhau", why: "Chưa đủ: `-3.14` có suy dẫn trái và suy dẫn phải khác nhau (trang 17) nhưng cùng một cây, và văn phạm số thực không nhập nhằng." },
+      { id: "c", text: "Văn phạm có đệ quy trái", why: "Đệ quy trái và nhập nhằng là hai tính chất độc lập; `E → E + T | T` đệ quy trái nhưng không nhập nhằng." },
+      { id: "d", text: "Có hai luật cùng vế trái", why: "Hầu hết văn phạm đều có, vd `B → CB | C`; điều đó không gây nhập nhằng." }
+    ],
+    answer: ["a"],
+    explanation: "Slide trang 20 nói \"hai suy dẫn khác nhau\"; cần hiểu chặt là hai **cây** khác nhau, hay hai suy dẫn **trái** khác nhau, vì mỗi cây ứng với đúng một suy dẫn trái.",
+    ref: "Bài 3 tr.20"
+  }, {
+    id: "ch3-q14", type: "single", level: 2, tags: ["nhap-nhang"],
+    stem: "Trong văn phạm `E → E + T | T`, `T → T * F | F`, `F → ( E ) | id`, vì sao phép `*` luôn được thực hiện trước phép `+`?",
+    options: [
+      { id: "a", text: "Vì `*` thuộc luật của T, ở tầng sâu hơn (xa gốc hơn) tầng E của `+`, nên các toán hạng của `*` được nhóm trước", why: "Đúng: cây con T được tính xong rồi mới đến nút E chứa `+`." },
+      { id: "b", text: "Vì luật chứa `*` được viết sau luật chứa `+`", why: "Thứ tự viết luật không ảnh hưởng đến cây." },
+      { id: "c", text: "Vì `T → T * F` là đệ quy trái", why: "Đệ quy trái quyết định cách kết hợp trái của các phép `*` liên tiếp, không quyết định ưu tiên giữa `*` và `+`." },
+      { id: "d", text: "Vì `*` nằm gần gốc cây hơn", why: "Ngược lại: toán tử gần gốc được thực hiện **sau cùng**." }
+    ],
+    answer: ["a"],
+    explanation: "Khử nhập nhằng bằng cách thêm ký hiệu không kết thúc (T, F) và luật để bảo đảm ưu tiên: mỗi mức ưu tiên là một tầng, toán tử ưu tiên càng cao càng nằm sâu.",
+    ref: "Bài 3 tr.21"
+  }, {
+    id: "ch3-q27", type: "multi", level: 2, partial: true, tags: ["suy-dan", "suy-dan-trai-phai"],
+    stem: "Với văn phạm số thực (`B → CB | C`, …), dạng câu hiện tại là `-B.CB`. Chọn **tất cả** các phát biểu đúng.",
+    options: [
+      { id: "a", text: "Một bước suy dẫn **trái** dùng luật B → C cho `-C.CB`", why: "Đúng: ký hiệu không kết thúc cực trái là B đứng trước dấu chấm." },
+      { id: "b", text: "Một bước suy dẫn **phải** dùng luật B → C cho `-B.CC`", why: "Đúng: ký hiệu không kết thúc cực phải là B cuối cùng." },
+      { id: "c", text: "`-B.CB` đã là một xâu do văn phạm sinh ra vì có chứa ký hiệu kết thúc", why: "Sai: thuật toán chỉ dừng khi **không còn** ký hiệu không kết thúc nào." },
+      { id: "d", text: "Một bước suy dẫn được thay cả hai B cùng lúc, cho `-C.CC`", why: "Sai: mỗi bước chỉ thay **một** ký hiệu không kết thúc." }
+    ],
+    answer: ["a", "b"],
+    explanation: "Mỗi bước suy dẫn thay đúng một ký hiệu không kết thúc. Thuật toán sinh xâu (trang 14) lặp cho đến khi dạng câu chỉ còn ký hiệu kết thúc.",
+    ref: "Bài 3 tr.14, 16–17"
+  }, {
+    id: "ch3-q28", type: "single", level: 2, tags: ["cay-suy-dan"],
+    stem: "Văn phạm `S → SS | (S) | ε`. Cây suy dẫn sau sinh ra xâu nào?\n```\nS\n├─ (\n├─ S\n│  ├─ S\n│  │  ├─ (\n│  │  ├─ S\n│  │  │  └─ ε\n│  │  └─ )\n│  └─ S\n│     └─ ε\n└─ )\n```",
+    options: [
+      { id: "a", text: "`(())`", why: "Đúng: đọc các lá từ trái sang phải `(`, `(`, ε, `)`, ε, `)` rồi bỏ ε." },
+      { id: "b", text: "`(()ε)`", why: "ε là xâu rỗng nên không xuất hiện trong kết quả." },
+      { id: "c", text: "`()()`", why: "Muốn được `()()` thì gốc phải dùng S → SS; ở đây gốc dùng S → (S)." },
+      { id: "d", text: "`((S))`", why: "S là nút trong, không phải lá; kết quả chỉ gồm các lá." }
+    ],
+    answer: ["a"],
+    explanation: "Xâu sinh bởi cây = các lá đọc từ trái sang phải, bỏ ε. Gốc S → (S); S bên trong → SS; S trái → (S) → (ε); S phải → ε. Kết quả `(())`.",
+    ref: "Bài 3 tr.18–19"
+  }, {
+    id: "ch3-q29", type: "table", level: 2, mode: "text", tags: ["khu-de-quy-trai"],
+    stem: "Chuẩn bị khử đệ quy trái cho `A → Ax | Ay | c | d` theo công thức trang 23–24. Với mỗi luật, gõ `alpha` nếu luật có đệ quy trái (dạng A → Aα), `beta` nếu không; rồi điền **phần α hoặc β** tương ứng.",
+    corner: "Luật", cols: ["Nhóm", "Phần α / β"],
+    rows: ["`A → Ax`", "`A → Ay`", "`A → c`", "`A → d`"],
+    answer: { "0|0": "alpha", "0|1": "x", "1|0": "alpha", "1|1": "y", "2|0": "beta", "2|1": "c", "3|0": "beta", "3|1": "d" },
+    explanation: "α là phần **đứng sau A** trong luật đệ quy trái: α₁ = x, α₂ = y. β là toàn bộ vế phải của luật không đệ quy trái: β₁ = c, β₂ = d. Kết quả: `A → cA' | dA'`, `A' → xA' | yA' | ε`.",
+    ref: "Bài 3 tr.23–24"
+  }, {
+    id: "ch3-q30", type: "multi", level: 2, partial: true, tags: ["de-quy"],
+    stem: "Cho văn phạm\n```\nS → Ab | c\nA → Sd | e\nB → aB | f\nC → g\n```\nChọn **tất cả** các phát biểu đúng.",
+    options: [
+      { id: "a", text: "S là ký hiệu đệ quy, vì S ⇒ Ab ⇒ Sdb", why: "Đúng: X ⇒* ω₁Xω₂ với ω₁ = ε, ω₂ = db (đệ quy gián tiếp)." },
+      { id: "b", text: "A là ký hiệu đệ quy, vì A ⇒ Sd ⇒ Abd", why: "Đúng: đệ quy gián tiếp." },
+      { id: "c", text: "C là ký hiệu đệ quy", why: "Sai: C chỉ sinh ra g." },
+      { id: "d", text: "Chỉ B là đệ quy, vì chỉ B có luật mà vế phải chứa chính nó", why: "Sai: định nghĩa dùng ⇒* (nhiều bước) nên S và A cũng đệ quy." },
+      { id: "e", text: "Nhờ đệ quy, một tập luật hữu hạn sinh được vô hạn xâu (cấu trúc lặp, lồng nhau)", why: "Đúng, trang 22." }
+    ],
+    answer: ["a", "b", "e"],
+    explanation: "X đệ quy nếu X ⇒* ω₁Xω₂. Trực tiếp: một bước (B → aB). Gián tiếp: qua nhiều bước (S ⇒ Ab ⇒ Sdb).",
+    ref: "Bài 3 tr.22"
+  },
+
+  /* ======================= MỨC 3 – VẬN DỤNG ======================= */
+  {
+    id: "ch3-q15", type: "order", level: 3, tags: ["suy-dan", "suy-dan-trai-phai"],
+    stem: "Với văn phạm số thực (`S → -A | A`, `A → B.B | B`, `B → CB | C`, `C → 0 | … | 9`), sắp xếp các dạng câu thành **suy dẫn trái** của xâu `-12.5`.",
+    items: [
+      { id: "s0", text: "`S`" }, { id: "s1", text: "`-A`" }, { id: "s2", text: "`-B.B`" },
+      { id: "s3", text: "`-CB.B`" }, { id: "s4", text: "`-1B.B`" }, { id: "s5", text: "`-1C.B`" },
+      { id: "s6", text: "`-12.B`" }, { id: "s7", text: "`-12.C`" }, { id: "s8", text: "`-12.5`" }
+    ],
+    answerOrder: ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"],
+    explanation: "Luôn thay ký hiệu không kết thúc cực trái: S → -A; A → B.B; B (trái) → CB; C → 1; B → C; C → 2; B (phải) → C; C → 5. B bên phải chỉ được đụng tới khi phần bên trái đã toàn ký hiệu kết thúc.",
+    ref: "Bài 3 tr.13, 17"
+  }, {
+    id: "ch3-q16", type: "multi", level: 3, partial: true, tags: ["suy-dan"],
+    stem: "Với văn phạm số thực (`S → -A | A`, `A → B.B | B`, `B → CB | C`, `C → 0 | … | 9`), những xâu nào **thuộc L(G)**?",
+    options: [
+      { id: "a", text: "`-3.14`", why: "Thuộc: ví dụ của slide trang 15." },
+      { id: "b", text: "`007`", why: "Thuộc: S ⇒ A ⇒ B, và B sinh dãy chữ số bất kỳ, kể cả số 0 ở đầu." },
+      { id: "c", text: "`3.`", why: "Không thuộc: A → B.B đòi có dãy chữ số **sau** dấu chấm." },
+      { id: "d", text: "`.5`", why: "Không thuộc: phải có dãy chữ số **trước** dấu chấm." },
+      { id: "e", text: "`--1`", why: "Không thuộc: chỉ có một luật sinh dấu `-` (S → -A) và S chỉ xuất hiện ở gốc." },
+      { id: "f", text: "`1.2.3`", why: "Không thuộc: chỉ A → B.B sinh dấu chấm và A chỉ xuất hiện một lần." }
+    ],
+    answer: ["a", "b"],
+    explanation: "L(G) = { [-] d⁺ [ . d⁺ ] }: có thể có một dấu trừ, một dãy chữ số, và có thể thêm dấu chấm cùng một dãy chữ số nữa. Xâu thuộc L(G) khi suy dẫn được từ S thành đúng xâu đó.",
+    ref: "Bài 3 tr.11, 13–14"
+  }, {
+    id: "ch3-q17", type: "cloze", level: 3, tags: ["suy-dan-trai-phai", "cay-suy-dan"],
+    stem: "Văn phạm `S → SS | (S) | ε`. Hoàn thành **suy dẫn trái** của xâu `(())()`.",
+    code: "S ⇒ SS\n  ⇒ {{b1}}\n  ⇒ ((S))S\n  ⇒ {{b2}}\n  ⇒ (())(S)\n  ⇒ {{b3}}",
+    blanks: [
+      { id: "b1", choices: ["(S)S", "S(S)", "(S)"], answer: "(S)S" },
+      { id: "b2", choices: ["(())S", "((S))(S)", "(S)S"], answer: "(())S" },
+      { id: "b3", choices: ["(())()", "(()())", "(())S"], answer: "(())()" }
+    ],
+    explanation: "- [1] Thay S **cực trái** bằng (S): `(S)S`. `S(S)` là thay S bên phải (suy dẫn phải).\n- [2] Ký hiệu cực trái lúc này là S trong `((S))`, thay bằng ε: `(())S`.\n- [3] S trong `(S)` → ε: `(())()`.\nCác luật dùng: S → SS, S → (S), S → (S), S → ε, S → (S), S → ε.",
+    ref: "Bài 3 tr.17–19"
+  }, {
+    id: "ch3-q18", type: "cloze", level: 3, tags: ["khu-de-quy-trai"],
+    stem: "Khử đệ quy trái cho `A → Ab | Ac | d`. Điền vào chỗ trống.",
+    code: "A  → d{{b1}}\nA' → bA' | cA' | {{b2}}",
+    blanks: [
+      { id: "b1", choices: ["A'", "A", "bA'"], answer: "A'" },
+      { id: "b2", choices: ["ε", "d", "dA'"], answer: "ε" }
+    ],
+    explanation: "α₁ = b, α₂ = c, β = d. Theo công thức: `A → dA'`, `A' → bA' | cA' | ε`. Nếu viết `A → dA` thì vẫn đệ quy (vô hạn); thiếu ε thì A' không bao giờ kết thúc. Ngôn ngữ: d(b|c)*.",
+    ref: "Bài 3 tr.24"
+  }, {
+    id: "ch3-q19", type: "single", level: 3, tags: ["khu-de-quy-trai"],
+    stem: "Kết quả khử đệ quy trái của `S → S0 | S1 | 1` là gì?",
+    options: [
+      { id: "a", text: "`S → 1S'`, `S' → 0S' | 1S' | ε`", why: "Đúng: β = 1, α₁ = 0, α₂ = 1." },
+      { id: "b", text: "`S → 1S'`, `S' → 0S' | 1S'`", why: "Thiếu `S' → ε`: S' không bao giờ biến mất, ngôn ngữ thành rỗng." },
+      { id: "c", text: "`S → S'1`, `S' → 0S' | 1S' | ε`", why: "S' đặt trước β: sinh các xâu **kết thúc** bằng 1 thay vì **bắt đầu** bằng 1, sai ngôn ngữ." },
+      { id: "d", text: "`S → 1S' | S0`, `S' → 1S' | ε`", why: "Vẫn giữ luật đệ quy trái S → S0 và thiếu α = 0 trong S'." }
+    ],
+    answer: ["a"],
+    explanation: "Ngôn ngữ gốc là 1(0|1)*: mọi xâu nhị phân bắt đầu bằng 1. Kết quả: S → βS' = 1S'; S' → αS' cho từng α, cộng thêm S' → ε.",
+    ref: "Bài 3 tr.24"
+  }, {
+    id: "ch3-q20", type: "multi", level: 3, partial: true, tags: ["nhap-nhang", "suy-dan-trai-phai"],
+    stem: "Văn phạm `E → E + E | E * E | ( E ) | id`. Chọn **tất cả** các dãy là **suy dẫn trái** hợp lệ của xâu `id * id + id`.",
+    options: [
+      { id: "a", text: "`E ⇒ E + E ⇒ E * E + E ⇒ id * E + E ⇒ id * id + E ⇒ id * id + id`", why: "Hợp lệ, ứng với cây (id * id) + id." },
+      { id: "b", text: "`E ⇒ E * E ⇒ id * E ⇒ id * E + E ⇒ id * id + E ⇒ id * id + id`", why: "Hợp lệ, ứng với cây id * (id + id)." },
+      { id: "c", text: "`E ⇒ E + E ⇒ E + id ⇒ E * E + id ⇒ id * E + id ⇒ id * id + id`", why: "Bước thứ hai thay E bên **phải**, nên không phải suy dẫn trái." },
+      { id: "d", text: "`E ⇒ E * E ⇒ E * E + E ⇒ id * E + E ⇒ id * id + E ⇒ id * id + id`", why: "Bước thứ hai thay E bên phải (`E * E ⇒ E * E + E`), nên không phải suy dẫn trái." }
+    ],
+    answer: ["a", "b"],
+    explanation: "Có **hai suy dẫn trái khác nhau** (hai cây khác nhau) cho cùng một xâu, nên văn phạm nhập nhằng. Hai cây cho hai thứ tự tính khác nhau.",
+    ref: "Bài 3 tr.17, 20"
+  }, {
+    id: "ch3-q31", type: "single", level: 3, tags: ["khu-de-quy-trai"],
+    stem: "Kết quả khử đệ quy trái của `A → Aa | b | c` là gì?",
+    options: [
+      { id: "a", text: "`A → bA' | cA'`, `A' → aA' | ε`", why: "Đúng: nối A' sau **mọi** β." },
+      { id: "b", text: "`A → bA' | c`, `A' → aA' | ε`", why: "Chỉ nối A' sau β₁: mất các xâu `ca`, `caa`, …" },
+      { id: "c", text: "`A → b | c | A'`, `A' → aA' | ε`", why: "A' đứng riêng: sinh `a`, `aa`, … là các xâu không thuộc ngôn ngữ gốc." },
+      { id: "d", text: "`A → bA' | cA'`, `A' → aA'`", why: "Thiếu A' → ε nên A' không bao giờ biến mất." }
+    ],
+    answer: ["a"],
+    explanation: "Ngôn ngữ gốc: (b|c)a*. β₁ = b, β₂ = c, α = a. Mỗi β phải được nối A' phía sau.",
+    ref: "Bài 3 tr.24"
+  }, {
+    id: "ch3-q32", type: "cloze", level: 3, tags: ["khu-de-quy-trai", "epsilon"],
+    stem: "Khử đệ quy trái cho `A → Ab | ε` (trường hợp **β = ε**). Điền vào chỗ trống.",
+    code: "A  → {{b1}}\nA' → bA' | {{b2}}",
+    blanks: [
+      { id: "b1", choices: ["A'", "ε", "bA'"], answer: "A'" },
+      { id: "b2", choices: ["ε", "b", "A"], answer: "ε" }
+    ],
+    explanation: "α = b, β = ε. Công thức cho A → βA' = εA' = A', và A' → bA' | ε. Ngôn ngữ vẫn là b* (gồm cả ε). Văn phạm tương đương gọn hơn là A → bA | ε.",
+    ref: "Bài 3 tr.24"
+  }, {
+    id: "ch3-q33", type: "single", level: 3, tags: ["suy-dan", "ngon-ngu"],
+    stem: "Văn phạm `S → aSb | ε` sinh ra ngôn ngữ nào?",
+    options: [
+      { id: "a", text: "{ aⁿbⁿ | n ≥ 0 }", why: "Đúng: mỗi lần dùng S → aSb thêm một a bên trái và một b bên phải; kết thúc bằng S → ε." },
+      { id: "b", text: "{ aⁿbⁿ | n ≥ 1 }", why: "Thiếu ε: S ⇒ ε trực tiếp nên ε ∈ L(G)." },
+      { id: "c", text: "{ aᵐbⁿ | m, n ≥ 0 }", why: "Số a và số b luôn bằng nhau, nên `aab` không thuộc L(G)." },
+      { id: "d", text: "{ (ab)ⁿ | n ≥ 0 }", why: "Các a luôn đứng trước mọi b (S nằm **giữa** a và b), nên `abab` không thuộc L(G)." }
+    ],
+    answer: ["a"],
+    explanation: "S ⇒ aSb ⇒ aaSbb ⇒ … ⇒ aⁿSbⁿ ⇒ aⁿbⁿ. Đây là đệ quy giữa, sinh cấu trúc lồng nhau, giống ngoặc cân bằng.",
+    ref: "Bài 3 tr.14, 22"
+  },
+
+  /* ======================= MỨC 4 – VẬN DỤNG CAO ======================= */
+  {
+    id: "ch3-q21", type: "scenario", level: 4, tags: ["khu-de-quy-trai"],
+    stem: "Một bạn chép lời giải khử đệ quy trái cho `E → E + T | T`, `T → T * F | F`, `F → ( E ) | id` như sau (giống trang 25 của slide):\n```\nE  → T E'\nE' → + T E' | T\nT  → F T'\nT' → * F T' | F\nF  → ( E ) | id\n```",
+    parts: [{
+      type: "single",
+      stem: "So với công thức ở trang 24, lời giải sai ở đâu?",
+      options: [
+        { id: "a", text: "`E' → + T E' | T` và `T' → * F T' | F` phải là `| ε`", why: "Đúng: luật A' → ε trong công thức bị chép thành β." },
+        { id: "b", text: "`E → T E'` phải là `E → E' T`", why: "A' đặt sau β, nên `E → T E'` là đúng." },
+        { id: "c", text: "F phải khử đệ quy trái thành `F → ( E ) F'`", why: "F không có đệ quy trái nên giữ nguyên." },
+        { id: "d", text: "Không sai chỗ nào", why: "Có sai: xem câu tiếp theo để thấy hậu quả." }
+      ],
+      answer: ["a"], explanation: "Công thức: A' → αA' | ε. Ở đây α của E là `+ T`, α của T là `* F`."
+    }, {
+      type: "single",
+      stem: "Với văn phạm **đã chép** ở trên, xâu `id` có sinh được không?",
+      options: [
+        { id: "a", text: "Có: E ⇒ T E' ⇒ F T' E' ⇒ id …", why: "T' và E' không thể biến mất nên không dừng ở `id` được." },
+        { id: "b", text: "Không: E' và T' không bao giờ biến mất; mỗi T sinh ít nhất `id id`, nên xâu ngắn nhất là `id id id id`", why: "Đúng: T' → F buộc thêm một F, E' → T buộc thêm một T." },
+        { id: "c", text: "Không, vì văn phạm vẫn còn đệ quy trái", why: "Không còn đệ quy trái; lỗi nằm ở việc thiếu luật ε." },
+        { id: "d", text: "Có, nhưng phải dùng F → ( E )", why: "Dùng F → ( E ) chỉ làm xâu dài thêm." }
+      ],
+      answer: ["b"], explanation: "Xâu ngắn nhất: E ⇒ TE' ⇒ FT'E' ⇒ id T' E' ⇒ id F E' ⇒ id id E' ⇒ id id T ⇒ … ⇒ `id id id id`. Văn phạm còn sinh các xâu không có toán tử, rõ ràng sai."
+    }],
+    explanation: "Slide trang 25 có lỗi chép: hai luật cuối của E' và T' phải là ε. Luôn đối chiếu với công thức tổng quát ở trang 24: A → β₁A' | … | βₘA', A' → α₁A' | … | αₙA' | ε.",
+    ref: "Bài 3 tr.24–25"
+  }, {
+    id: "ch3-q22", type: "scenario", level: 4, tags: ["nhap-nhang", "khu-de-quy-trai"],
+    stem: "Xuất phát từ văn phạm nhập nhằng `E → E + E | E * E | ( E ) | id`.",
+    parts: [{
+      type: "single",
+      stem: "Bước 1: chọn văn phạm **không nhập nhằng** sinh cùng ngôn ngữ và bảo đảm `*` ưu tiên hơn `+`.",
+      options: [
+        { id: "a", text: "`E → E + T | T`, `T → T * F | F`, `F → ( E ) | id`", why: "Đúng: văn phạm trang 21." },
+        { id: "b", text: "`E → E * T | T`, `T → T + F | F`, `F → ( E ) | id`", why: "Không nhập nhằng nhưng `+` nằm sâu hơn nên ưu tiên hơn `*`: sai ưu tiên." },
+        { id: "c", text: "`E → E + E | T`, `T → T * T | F`, `F → ( E ) | id`", why: "Vẫn nhập nhằng: `id + id + id` có hai cây." },
+        { id: "d", text: "`E → T + E | T * E | T`, `T → ( E ) | id`", why: "Không nhập nhằng nhưng `+` và `*` cùng một tầng, nên không có ưu tiên." }
+      ],
+      answer: ["a"], explanation: "Mỗi mức ưu tiên là một ký hiệu không kết thúc: E cho `+`, T cho `*`, F cho toán hạng."
+    }, {
+      type: "single",
+      stem: "Bước 2: khử đệ quy trái cho văn phạm ở bước 1.",
+      options: [
+        { id: "a", text: "`E → TE'`, `E' → +TE' | ε`, `T → FT'`, `T' → *FT' | ε`, `F → (E) | id`", why: "Đúng." },
+        { id: "b", text: "`E → TE'`, `E' → +TE' | T`, `T → FT'`, `T' → *FT' | F`, `F → (E) | id`", why: "Lỗi chép như slide trang 25: thiếu ε." },
+        { id: "c", text: "`E → TE'`, `E' → +TE' | ε`, `T → T * F | F`, `F → (E) | id`", why: "Chưa khử đệ quy trái của T." },
+        { id: "d", text: "`E → E'T`, `E' → E'+T | ε`, `T → T'F`, `T' → T'*F | ε`, `F → (E) | id`", why: "Đặt A' trước β và E' vẫn còn đệ quy trái." }
+      ],
+      answer: ["a"], explanation: "E: β = T, α = +T. T: β = F, α = *F. F không đệ quy trái."
+    }, {
+      type: "single",
+      stem: "Bước 3: trong văn phạm ở **bước 1**, cây suy dẫn của `id + id * id` cho thấy điều gì?",
+      options: [
+        { id: "a", text: "Gốc dùng E → E + T; `id * id` nằm trọn trong cây con T, nên `*` được tính trước", why: "Đúng." },
+        { id: "b", text: "Gốc dùng T → T * F, nên `+` được tính trước", why: "Gốc của mọi cây là E, không phải T." },
+        { id: "c", text: "Gốc dùng E → E + T và `+` được tính trước vì đứng trước trong xâu", why: "Toán tử ở gốc được tính **sau cùng**." },
+        { id: "d", text: "Có hai cây nên không xác định được", why: "Văn phạm bước 1 không nhập nhằng: chỉ có một cây." }
+      ],
+      answer: ["a"], explanation: "E → E + T: E trái ⇒ T ⇒ F ⇒ id; T phải ⇒ T * F ⇒ id * id. Đây là cây ở trang 21."
+    }],
+    explanation: "Chuỗi điển hình trước khi sang bài 7: khử nhập nhằng (phân tầng) → khử đệ quy trái → văn phạm dùng được cho phân tích tiền định. Khử đệ quy trái giữ nguyên ngôn ngữ và cấu trúc ưu tiên.",
+    ref: "Bài 3 tr.20–25"
+  }, {
+    id: "ch3-q23", type: "single", level: 4, tags: ["de-quy", "khu-de-quy-trai"],
+    stem: "Cho văn phạm `S → Aa | b`, `A → Sc | d`. Phát biểu nào đúng?",
+    options: [
+      { id: "a", text: "Có đệ quy trái **gián tiếp** (S ⇒ Aa ⇒ Sca). Áp công thức trang 24 cho từng luật riêng lẻ là không đủ; phải thế A vào S trước (S → Sca | da | b) rồi mới khử", why: "Đúng." },
+      { id: "b", text: "Không có đệ quy trái, vì không luật nào có vế phải bắt đầu bằng chính vế trái", why: "Đó chỉ là đệ quy trái **trực tiếp**; định nghĩa dùng ⇒* nên S vẫn đệ quy trái." },
+      { id: "c", text: "Có đệ quy trái; coi A như α và áp dụng công thức cho S → Aa là đủ", why: "S → Aa không có dạng S → Sα nên công thức không áp dụng được." },
+      { id: "d", text: "Có đệ quy phải, cần khử đệ quy phải", why: "S ⇒ Aa ⇒ Sca: S xuất hiện ở **đầu** nên là đệ quy trái." }
+    ],
+    answer: ["a"],
+    explanation: "Thế A → Sc | d vào S → Aa: S → Sca | da | b. Giờ có đệ quy trái trực tiếp với α = ca, β₁ = da, β₂ = b: S → daS' | bS', S' → caS' | ε. Slide bài 3 chỉ cho công thức đệ quy trái **trực tiếp**.",
+    ref: "Bài 3 tr.22–24"
+  }, {
+    id: "ch3-q24", type: "scenario", level: 4, tags: ["nhap-nhang", "khu-de-quy-trai"],
+    stem: "Cho văn phạm `S → aS | Sa | a`.",
+    parts: [{
+      type: "single",
+      stem: "Xâu **ngắn nhất** có hai cây suy dẫn khác nhau là?",
+      options: [
+        { id: "a", text: "`aa`", why: "Đúng: S → aS (S → a) và S → Sa (S → a)." },
+        { id: "b", text: "`a`", why: "Chỉ có một cây: S → a." },
+        { id: "c", text: "`aaa`", why: "Có nhiều cây nhưng không phải xâu ngắn nhất." },
+        { id: "d", text: "Không có, văn phạm không nhập nhằng", why: "`aa` có hai cây." }
+      ],
+      answer: ["a"], explanation: "Cây 1: S → aS, S → a. Cây 2: S → Sa, S → a. Hai suy dẫn trái: S ⇒ aS ⇒ aa và S ⇒ Sa ⇒ aa."
+    }, {
+      type: "single",
+      stem: "Khử đệ quy trái cho văn phạm trên.",
+      options: [
+        { id: "a", text: "`S → aSS' | aS'`, `S' → aS' | ε`", why: "Đúng: β₁ = aS, β₂ = a, α = a." },
+        { id: "b", text: "`S → aS'`, `S' → aS' | ε`", why: "Bỏ mất β₁ = aS. Ngôn ngữ vẫn đúng (a⁺) nhưng đây không phải kết quả của công thức." },
+        { id: "c", text: "`S → aS | aS'`, `S' → aS' | ε`", why: "Chỉ nối S' sau β₂, quên nối sau β₁." },
+        { id: "d", text: "`S → aSS' | aS'`, `S' → aS'`", why: "Thiếu S' → ε." }
+      ],
+      answer: ["a"], explanation: "Đệ quy trái: S → Sa (α = a). Không đệ quy trái: S → aS (β₁ = aS), S → a (β₂ = a)."
+    }, {
+      type: "single",
+      stem: "Văn phạm `S → aSS' | aS'`, `S' → aS' | ε` còn nhập nhằng không?",
+      options: [
+        { id: "a", text: "Còn: `aa` vẫn có hai suy dẫn trái S ⇒ aSS' ⇒ aaS'S' ⇒ aaS' ⇒ aa và S ⇒ aS' ⇒ aaS' ⇒ aa", why: "Đúng." },
+        { id: "b", text: "Không, vì khử đệ quy trái luôn khử luôn nhập nhằng", why: "Hai tính chất độc lập; khử đệ quy trái giữ nguyên ngôn ngữ nhưng không bảo đảm chỉ có một cây." },
+        { id: "c", text: "Không, vì văn phạm mới không còn đệ quy trái", why: "Không có đệ quy trái không có nghĩa là không nhập nhằng." },
+        { id: "d", text: "Còn, nhưng chỉ với xâu `a`", why: "`a` chỉ có một cây: S → aS', S' → ε." }
+      ],
+      answer: ["a"], explanation: "Hai suy dẫn trái khác nhau cho `aa` nên văn phạm mới vẫn nhập nhằng."
+    }],
+    explanation: "Bài học: **khử đệ quy trái không khử nhập nhằng**. Muốn hết nhập nhằng phải thiết kế lại văn phạm, ví dụ S → aS | a.",
+    ref: "Bài 3 tr.20–25"
+  }, {
+    id: "ch3-q34", type: "scenario", level: 4, tags: ["nhap-nhang"],
+    stem: "Cần mở rộng văn phạm `E → E + T | T`, `T → T * F | F`, `F → ( E ) | id` để có thêm phép **trừ** `-` và **chia** `/`, theo quy ước toán học: `+`, `-` cùng mức ưu tiên; `*`, `/` cùng mức và cao hơn; các phép tính cùng mức thực hiện từ trái sang phải.",
+    parts: [{
+      type: "single",
+      stem: "Nên đặt `-` và `/` vào tầng nào?",
+      options: [
+        { id: "a", text: "`-` cùng tầng với `+` (luật của E), `/` cùng tầng với `*` (luật của T)", why: "Đúng: cùng mức ưu tiên thì cùng tầng." },
+        { id: "b", text: "Cả hai vào tầng F", why: "Khi đó `-` và `/` sẽ ưu tiên cao hơn cả `*`." },
+        { id: "c", text: "`-` vào tầng T, `/` vào tầng E", why: "Đảo ưu tiên: `-` sẽ hơn `+`, `/` sẽ thấp hơn `*`." },
+        { id: "d", text: "Thêm một tầng mới phía trên E cho `-`", why: "Khi đó `-` ưu tiên thấp hơn `+`, sai quy ước." }
+      ],
+      answer: ["a"], explanation: "Mỗi mức ưu tiên ứng với một tầng: tầng E chứa các phép cộng, trừ; tầng T chứa các phép nhân, chia."
+    }, {
+      type: "single",
+      stem: "Chọn văn phạm đáp ứng **đủ** yêu cầu (không nhập nhằng, đúng ưu tiên, tính từ trái sang phải).",
+      options: [
+        { id: "a", text: "`E → E + T | E - T | T`, `T → T * F | T / F | F`, `F → ( E ) | id`", why: "Đúng: đệ quy trái nên `a - b - c` được nhóm thành `(a - b) - c`." },
+        { id: "b", text: "`E → T + E | T - E | T`, `T → F * T | F / T | F`, `F → ( E ) | id`", why: "Không nhập nhằng, đúng ưu tiên, nhưng đệ quy phải nên `a - b - c` thành `a - (b - c)`: sai thứ tự tính." },
+        { id: "c", text: "`E → E + E | E - E | T`, `T → T * T | T / T | F`, `F → ( E ) | id`", why: "Nhập nhằng: `id - id - id` có hai cây." },
+        { id: "d", text: "`E → E + T | T`, `T → T * F | T - F | T / F | F`, `F → ( E ) | id`", why: "`-` bị đặt ở tầng T nên ưu tiên ngang `*`, sai quy ước." }
+      ],
+      answer: ["a"], explanation: "Đệ quy trái trong E → E - T làm phép bên trái nằm sâu hơn nên được tính trước. Đây là lý do văn phạm biểu thức gốc dùng đệ quy trái; bài 7 sẽ khử đệ quy trái này để phân tích tiền định."
+    }],
+    explanation: "Thiết kế văn phạm biểu thức: mỗi mức ưu tiên một tầng (tr.21); đệ quy trái cho phép tính từ trái sang phải. Ý về thứ tự kết hợp là mở rộng của slide, không có trực tiếp trong bài 3.",
+    ref: "Bài 3 tr.21"
+  },
+
+  /* ======================= TỰ LUẬN TỪNG BƯỚC ======================= */
+  {
+    id: "ch3-tl1", type: "scenario", level: 3, essay: true, tags: ["suy-dan-trai-phai", "cay-suy-dan"],
+    stem: "**Tự luận.** Cho văn phạm số thực `S → -A | A`, `A → B.B | B`, `B → CB | C`, `C → 0 | 1 | … | 9`. Với xâu `-40.25`: (1) viết suy dẫn trái, (2) viết suy dẫn phải, (3) vẽ cây suy dẫn. Hãy làm ra giấy trước, rồi trả lời các câu kiểm tra dưới đây và đối chiếu lời giải.",
+    parts: [{
+      type: "single",
+      stem: "Suy dẫn trái của `-40.25` có bao nhiêu bước (số lần dùng `⇒`)?",
+      options: [
+        { id: "a", text: "10" }, { id: "b", text: "8", why: "Thiếu các bước B → C." },
+        { id: "c", text: "6", why: "Chỉ đếm các bước sinh chữ số và dấu." }, { id: "d", text: "12" }
+      ],
+      answer: ["a"], explanation: "S → -A, A → B.B, hai lần B → CB, hai lần B → C, bốn lần C → chữ số: 1 + 1 + 2 + 2 + 4 = 10."
+    }, {
+      type: "single",
+      stem: "Trong suy dẫn **phải**, dạng câu ngay sau `-B.CB` là gì?",
+      options: [
+        { id: "a", text: "`-B.CC`", why: "Đúng: thay B cực phải bằng C." },
+        { id: "b", text: "`-CB.CB`", why: "Đó là thay B bên trái." },
+        { id: "c", text: "`-B.2B`", why: "Thay C, không phải ký hiệu cực phải." },
+        { id: "d", text: "`-B.CCB`", why: "Đã dùng B → CB, sai với xâu `25` có hai chữ số." }
+      ],
+      answer: ["a"], explanation: "Ký hiệu không kết thúc cực phải của `-B.CB` là B cuối cùng."
+    }, {
+      type: "single",
+      stem: "Trong cây suy dẫn, nút A có những con nào?",
+      options: [
+        { id: "a", text: "Ba con: B, `.`, B", why: "Đúng: luật A → B.B." },
+        { id: "b", text: "Hai con: B, B", why: "Thiếu nút lá `.`; mọi ký hiệu ở vế phải đều là một nút con." },
+        { id: "c", text: "Một con: B", why: "Đó là luật A → B, dùng cho số nguyên." },
+        { id: "d", text: "Hai con: `-`, A", why: "Đó là con của S." }
+      ],
+      answer: ["a"], explanation: "Tính chất 4: nút A có các con X₁ … Xₖ thì có luật A → X₁ … Xₖ."
+    }],
+    explanation: "**Lời giải.**\n**(1) Suy dẫn trái:**\n```\nS ⇒ -A ⇒ -B.B ⇒ -CB.B ⇒ -4B.B ⇒ -4C.B ⇒ -40.B ⇒ -40.CB ⇒ -40.2B ⇒ -40.2C ⇒ -40.25\n```\n**(2) Suy dẫn phải:**\n```\nS ⇒ -A ⇒ -B.B ⇒ -B.CB ⇒ -B.CC ⇒ -B.C5 ⇒ -B.25 ⇒ -CB.25 ⇒ -CC.25 ⇒ -C0.25 ⇒ -40.25\n```\n**(3) Cây suy dẫn:**\n```\nS\n├─ -\n└─ A\n   ├─ B\n   │  ├─ C ── 4\n   │  └─ B\n   │     └─ C ── 0\n   ├─ .\n   └─ B\n      ├─ C ── 2\n      └─ B\n         └─ C ── 5\n```\nCả hai suy dẫn dùng cùng các luật, chỉ khác thứ tự thay; chúng ứng với **cùng một cây**.",
+    ref: "Bài 3 tr.13–19"
+  }, {
+    id: "ch3-tl2", type: "scenario", level: 4, essay: true, tags: ["nhap-nhang", "cay-suy-dan"],
+    stem: "**Tự luận.** Chứng minh văn phạm `S → SS | (S) | ε` là nhập nhằng. Hãy làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
+    parts: [{
+      type: "single",
+      stem: "Để chứng minh văn phạm nhập nhằng, cần chỉ ra điều gì?",
+      options: [
+        { id: "a", text: "Một xâu có hai suy dẫn trái khác nhau (hai cây khác nhau)", why: "Đúng." },
+        { id: "b", text: "Một xâu có một suy dẫn trái và một suy dẫn phải khác nhau", why: "Mọi cây đều có suy dẫn trái và phải khác nhau; không chứng minh được gì." },
+        { id: "c", text: "Văn phạm có đệ quy trái", why: "Đệ quy trái không kéo theo nhập nhằng." },
+        { id: "d", text: "Văn phạm có luật ε", why: "Có luật ε không kéo theo nhập nhằng, vd S → aSb | ε không nhập nhằng." }
+      ],
+      answer: ["a"], explanation: "Định nghĩa: tồn tại xâu có hai cây suy dẫn khác nhau."
+    }, {
+      type: "multi",
+      stem: "Chọn **tất cả** các suy dẫn trái hợp lệ của xâu `()()()`.",
+      options: [
+        { id: "a", text: "`S ⇒ SS ⇒ SSS ⇒ (S)SS ⇒ ()SS ⇒ ()(S)S ⇒ ()()S ⇒ ()()(S) ⇒ ()()()`", why: "Hợp lệ: S cực trái được thay bằng SS, cây nhóm (()()) với ()." },
+        { id: "b", text: "`S ⇒ SS ⇒ (S)S ⇒ ()S ⇒ ()SS ⇒ ()(S)S ⇒ ()()S ⇒ ()()(S) ⇒ ()()()`", why: "Hợp lệ: S bên phải được thay bằng SS, cây nhóm () với (()())." },
+        { id: "c", text: "`S ⇒ SS ⇒ S(S) ⇒ S() ⇒ SS() ⇒ …`", why: "Bước thứ hai thay S bên phải: không phải suy dẫn trái." },
+        { id: "d", text: "`S ⇒ (S) ⇒ (SS) ⇒ …`", why: "Gốc dùng S → (S) thì xâu phải có dạng `( … )` bao ngoài cùng, không ra `()()()`." }
+      ],
+      answer: ["a", "b"], explanation: "Hai suy dẫn trái khác nhau ứng với hai cây khác nhau."
+    }],
+    explanation: "**Lời giải.** Chọn w = `()()()`.\n**Cây 1** (S → SS, con trái lại là SS):\n```\nS\n├─ S\n│  ├─ S ── ( S ) với S → ε\n│  └─ S ── ( S ) với S → ε\n└─ S ── ( S ) với S → ε\n```\n**Cây 2** (S → SS, con phải lại là SS):\n```\nS\n├─ S ── ( S ) với S → ε\n└─ S\n   ├─ S ── ( S ) với S → ε\n   └─ S ── ( S ) với S → ε\n```\nHai cây khác nhau (tương ứng hai suy dẫn trái a, b ở trên) nên văn phạm nhập nhằng.\n\nGhi chú: ngay cả `()` cũng có hai cây (S → (S) với S → ε; hoặc S → SS với S₁ → () và S₂ → ε), nhưng `()()()` cho lời giải dễ thấy hơn.",
+    ref: "Bài 3 tr.18–20"
+  }, {
+    id: "ch3-tl3", type: "scenario", level: 3, essay: true, tags: ["khu-de-quy-trai"],
+    stem: "**Tự luận.** Khử đệ quy trái cho văn phạm\n```\nE → E - T | T\nT → T / F | F\nF → ( E ) | num\n```\nHãy làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
+    parts: [{
+      type: "single",
+      stem: "Với các E-luật, α và β là gì?",
+      options: [
+        { id: "a", text: "α = `- T`, β = `T`", why: "Đúng." },
+        { id: "b", text: "α = `E -`, β = `T`", why: "α là phần **sau** E, không gồm E." },
+        { id: "c", text: "α = `T`, β = `- T`", why: "Đảo vai trò." },
+        { id: "d", text: "α = `- T`, β = `ε`", why: "β là vế phải của luật không đệ quy, ở đây là T." }
+      ],
+      answer: ["a"], explanation: "E → E α với α = - T; E → β với β = T."
+    }, {
+      type: "single",
+      stem: "Kết quả khử đệ quy trái cho cả văn phạm là?",
+      options: [
+        { id: "a", text: "`E → TE'`, `E' → -TE' | ε`, `T → FT'`, `T' → /FT' | ε`, `F → (E) | num`", why: "Đúng." },
+        { id: "b", text: "`E → TE'`, `E' → -TE' | T`, `T → FT'`, `T' → /FT' | F`, `F → (E) | num`", why: "Lỗi chép như slide trang 25: thiếu ε." },
+        { id: "c", text: "`E → TE'`, `E' → -T | ε`, `T → FT'`, `T' → /F | ε`, `F → (E) | num`", why: "Thiếu E', T' ở cuối: chỉ cho tối đa một phép trừ, một phép chia." },
+        { id: "d", text: "`E → TE'`, `E' → -TE' | ε`, `T → T / F | F`, `F → (E) | num`", why: "Chưa khử cho T." }
+      ],
+      answer: ["a"], explanation: "Làm lần lượt cho E (α = -T, β = T) và T (α = /F, β = F); F không đệ quy trái."
+    }, {
+      type: "single",
+      stem: "Văn phạm kết quả còn đệ quy trái không?",
+      options: [
+        { id: "a", text: "Không: vế phải của mọi luật bắt đầu bằng ký hiệu kết thúc, ε, hoặc ký hiệu không kết thúc ở tầng dưới (E → T…, T → F…, F → ( …), nên không có X ⇒⁺ X…", why: "Đúng." },
+        { id: "b", text: "Còn, vì E' → -TE' chứa E' ở cuối", why: "Đó là đệ quy **phải**, không phải đệ quy trái." },
+        { id: "c", text: "Còn, vì F → ( E ) chứa E", why: "F → ( E ) bắt đầu bằng `(`, là đệ quy giữa." },
+        { id: "d", text: "Còn, vì E → TE' và T → FT'", why: "E ⇒ T… ⇒ F… ⇒ ( … hoặc num: không quay lại E ở đầu." }
+      ],
+      answer: ["a"], explanation: "Kiểm tra: đi theo ký hiệu đầu tiên của vế phải từ mỗi ký hiệu, nếu không quay lại chính nó thì không còn đệ quy trái."
+    }],
+    explanation: "**Lời giải.**\n1. E-luật: `E → E - T` (α = `- T`), `E → T` (β = `T`) ⇒ `E → T E'`, `E' → - T E' | ε`.\n2. T-luật: `T → T / F` (α = `/ F`), `T → F` (β = `F`) ⇒ `T → F T'`, `T' → / F T' | ε`.\n3. F không đệ quy trái: giữ `F → ( E ) | num`.\n```\nE  → T E'\nE' → - T E' | ε\nT  → F T'\nT' → / F T' | ε\nF  → ( E ) | num\n```\n4. Kiểm tra: không ký hiệu nào suy dẫn ra chính nó ở đầu, ngôn ngữ giữ nguyên.",
+    ref: "Bài 3 tr.23–25"
+  }, {
+    id: "ch3-tl4", type: "scenario", level: 3, essay: true, tags: ["khu-de-quy-trai", "epsilon"],
+    stem: "**Tự luận.** Khử đệ quy trái cho\n```\nA → Ax | Ay | c | d\nB → Bz | ε\n```\nHãy làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
+    parts: [{
+      type: "single",
+      stem: "Kết quả cho A là?",
+      options: [
+        { id: "a", text: "`A → cA' | dA'`, `A' → xA' | yA' | ε`", why: "Đúng." },
+        { id: "b", text: "`A → cA' | d`, `A' → xA' | yA' | ε`", why: "Chỉ nối A' sau β₁." },
+        { id: "c", text: "`A → cA' | dA'`, `A' → xyA' | ε`", why: "Gộp α₁, α₂ thành một: chỉ sinh được `xy` lặp lại." },
+        { id: "d", text: "`A → A'c | A'd`, `A' → xA' | yA' | ε`", why: "A' đặt trước β: sai ngôn ngữ." }
+      ],
+      answer: ["a"], explanation: "Hai β (c, d) và hai α (x, y)."
+    }, {
+      type: "single",
+      stem: "Kết quả cho B (β = ε) là?",
+      options: [
+        { id: "a", text: "`B → B'`, `B' → zB' | ε`", why: "Đúng: B → εB' = B'." },
+        { id: "b", text: "`B → zB'`, `B' → ε`", why: "Chỉ sinh `z`, mất ε và `zz`, …" },
+        { id: "c", text: "`B → B'z`, `B' → zB' | ε`", why: "Thiếu ε trong ngôn ngữ của B và còn thừa z." },
+        { id: "d", text: "Không khử được vì β = ε", why: "Công thức vẫn áp dụng, chỉ là βA' = A'." }
+      ],
+      answer: ["a"], explanation: "Có thể rút gọn thành B → zB | ε, cùng ngôn ngữ z*."
+    }, {
+      type: "multi",
+      stem: "Chọn **tất cả** các xâu sinh được từ A.",
+      options: [
+        { id: "a", text: "`c`", why: "A ⇒ cA' ⇒ c." },
+        { id: "b", text: "`dxy`", why: "A ⇒ dA' ⇒ dxA' ⇒ dxyA' ⇒ dxy." },
+        { id: "c", text: "`cyyx`", why: "A' lặp x, y theo thứ tự bất kỳ." },
+        { id: "d", text: "`xc`", why: "Mọi xâu bắt đầu bằng c hoặc d." },
+        { id: "e", text: "`cd`", why: "Chỉ có một β ở đầu; sau đó chỉ có x, y." }
+      ],
+      answer: ["a", "b", "c"], explanation: "L(A) = (c|d)(x|y)*."
+    }],
+    explanation: "**Lời giải.**\n1. A: α₁ = x, α₂ = y, β₁ = c, β₂ = d ⇒ `A → cA' | dA'`, `A' → xA' | yA' | ε`. Nối A' sau **mọi** β.\n2. B: α = z, β = ε ⇒ `B → εB' = B'`, `B' → zB' | ε` (tương đương `B → zB | ε`).\n3. Kiểm tra ngôn ngữ: A sinh (c|d)(x|y)*, giống văn phạm gốc; B sinh z*.",
+    ref: "Bài 3 tr.23–24"
+  }, {
+    id: "ch3-tl5", type: "scenario", level: 4, essay: true, tags: ["nhap-nhang", "khu-de-quy-trai"],
+    stem: "**Tự luận.** Cho văn phạm `S → SS | a`. (1) Chứng minh G nhập nhằng. (2) Khử đệ quy trái. (3) Văn phạm mới còn nhập nhằng không? Hãy làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
+    parts: [{
+      type: "single",
+      stem: "Xâu **ngắn nhất** có hai cây suy dẫn là?",
+      options: [
+        { id: "a", text: "`aaa`", why: "Đúng: (aa)a và a(aa)." },
+        { id: "b", text: "`aa`", why: "Chỉ có một cây: S → SS, mỗi S → a." },
+        { id: "c", text: "`a`", why: "Chỉ có một cây: S → a." },
+        { id: "d", text: "`aaaa`", why: "Có nhiều cây nhưng không ngắn nhất." }
+      ],
+      answer: ["a"], explanation: "`aaa`: S → SS với con trái là SS, hoặc con phải là SS."
+    }, {
+      type: "single",
+      stem: "Áp dụng **đúng công thức** trang 24, kết quả khử đệ quy trái là?",
+      options: [
+        { id: "a", text: "`S → aS'`, `S' → SS' | ε`", why: "Đúng: α = S, β = a." },
+        { id: "b", text: "`S → aS'`, `S' → aS' | ε`", why: "Cùng ngôn ngữ a⁺ nhưng không phải kết quả của công thức (α là S, không phải a)." },
+        { id: "c", text: "`S → SS' | a`", why: "Vẫn còn đệ quy trái." },
+        { id: "d", text: "`S → aS'`, `S' → SS'`", why: "Thiếu S' → ε." }
+      ],
+      answer: ["a"], explanation: "S → SS có dạng S → Sα với α = S; β = a."
+    }, {
+      type: "single",
+      stem: "Văn phạm `S → aS'`, `S' → SS' | ε` còn nhập nhằng không?",
+      options: [
+        { id: "a", text: "Còn: `aaa` vẫn có hai cây", why: "Đúng: xem lời giải." },
+        { id: "b", text: "Không, vì đã khử đệ quy trái", why: "Khử đệ quy trái không khử nhập nhằng." },
+        { id: "c", text: "Không, vì `aa` chỉ có một cây", why: "Chỉ xét `aa` là chưa đủ; `aaa` có hai cây." },
+        { id: "d", text: "Còn, và `aa` cũng có hai cây", why: "`aa` chỉ có một cây trong văn phạm mới." }
+      ],
+      answer: ["a"], explanation: "Văn phạm mới vẫn nhập nhằng."
+    }],
+    explanation: "**Lời giải.**\n(1) `aaa` có hai suy dẫn trái:\n```\nS ⇒ SS ⇒ SSS ⇒ aSS ⇒ aaS ⇒ aaa     (cây (aa)a)\nS ⇒ SS ⇒ aS ⇒ aSS ⇒ aaS ⇒ aaa      (cây a(aa))\n```\n(2) α = S, β = a: `S → aS'`, `S' → SS' | ε`.\n(3) Với `aaa`: S ⇒ aS', còn S' phải sinh `aa`. S' → SS' có hai cách chia: S sinh `aa` và S' sinh ε, hoặc S sinh `a` và S' sinh `a`. Hai cách cho hai cây, nên văn phạm mới **vẫn nhập nhằng**.\n\nVăn phạm không nhập nhằng cho cùng ngôn ngữ a⁺: `S → aS | a`.",
+    ref: "Bài 3 tr.20–25"
+  }]
+});

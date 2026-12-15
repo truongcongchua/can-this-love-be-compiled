@@ -10,3 +10,7 @@ node_modules/
 Thumbs.db
 .vscode/
 .idea/
+
+# Unrelated local assets
+E-learning-v1.0.0/
+web/images/
