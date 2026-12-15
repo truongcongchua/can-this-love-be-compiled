@@ -53,6 +53,8 @@ Mọi câu **bắt buộc** có `explanation` và `why` cho từng đáp án sai
 | order | đúng toàn bộ thứ tự | kéo-thả/nút lên-xuống; các pha, bước thuật toán |
 | scenario (vận dụng cao) | gồm 1–3 câu con (single/multi) trên cùng 1 đề dài | văn phạm/chương trình mẫu, hỏi suy luận nhiều bước |
 
+**Tự luận từng bước** (đề cuối kỳ có tự luận): dùng loại `scenario` với `essay: true`; câu con là các điểm kiểm tra, lời giải đầy đủ từng bước trong `explanation` (chốt 15/12/2026, không đổi engine).
+
 Chế độ: **Luyện tập** (phản hồi ngay), **Kiểm tra** (chấm cuối bài), **Thi thử** (ngẫu nhiên mọi chương, đồng hồ, phân bố dễ→khó 30/40/20/10).
 
 ## 4. Màn hình
@@ -76,7 +78,8 @@ Chế độ: **Luyện tập** (phản hồi ngay), **Kiểm tra** (chấm cuố
 **Cấu trúc hai tầng (đã chốt 15/12/2026):**
 - **Tầng bài = mỗi slide/unit:** 1 file `design/chNN.md` gồm toàn bộ 9 mục bên dưới.
 - **Tầng module (nhóm 1–3 slide, xem `docs/01-module-design.md`):** 1 file ngắn `design/moduleN.md` chỉ chứa phần liên bài: đường học gợi ý, ghi chú tiên quyết, câu **tình huống liên bài**, bài ôn tổng hợp cuối module. Viết SAU khi các bài thành phần xong.
-- **Thứ tự làm đầu tiên:** blueprint unit 8, unit 9, rồi `module-M5.md`; đối chiếu và chỉnh 18 câu mẫu hiện có.
+- **Thứ tự làm:** theo `docs/05-design-order.md`: Bài 3 → 7 → 8 → 9 → 10 → 11 → 5 → 13 → 12 → 6 → 4, 2, 1; xong chuỗi 3, 7, 8, 9 thì viết `design/module-M5.md`. Khi làm tới bài có câu mẫu cũ trong `sample.js` thì viết lại theo blueprint và bỏ câu mẫu.
+- **Quy trình chi tiết cho mỗi slide:** `docs/06-quy-trinh-thiet-ke-bai-tap.md` (rút ra từ Bài 3).
 - Cách chia module (8 module) và trường `requires` vẫn là đề xuất, chờ kiểm chứng slide (xem `docs/03-decisions-and-open-questions.md`).
 
 Mỗi file `design/chNN.md`:
@@ -88,13 +91,14 @@ Mỗi file `design/chNN.md`:
 6. **Ngân hàng đáp án nhiễu:** ghi trước các lỗi hiểu sai phổ biến của chương để dùng làm đáp án sai (vd: nhầm First với Follow, quên ε, quên `break`).
 7. **Ánh xạ code thực hành:** với mỗi chương có code, chọn trước đoạn hàm để đục lỗ (file, tên hàm, chỗ cần xoá, vì sao chỗ đó quan trọng).
 8. **Lộ trình học gợi ý:** thứ tự đọc kiến thức → quiz dễ → quiz khó → câu sai, gắn thành "đường học" trên trang chủ.
-9. **Duyệt thiết kế:** bạn xem nhanh blueprint từng chương (1 trang) rồi mới viết nội dung.
+9. **Đo độ phủ:** `design/chNN-coverage.md`, năm cách đo mượn từ kiểm thử (ma trận đặc tả, đơn vị kiến thức, kiểu đầu vào, hiểu sai, Anderson–Krathwohl); bổ sung câu đến khi phủ 100% ý lõi (xem `docs/06` mục 3).
+10. **Duyệt thiết kế:** bạn duyệt blueprint rồi mới viết nội dung.
 **Xong khi:** mỗi chương có `design/chNN.md` được duyệt.
 
-### Giai đoạn B – Nội dung lõi (chương 5–9 trước), viết theo blueprint của B0
-Thứ tự: 5 (Scanner) → 6 → 7 → 8 → 9 → 3–4 → 10 → 11 → 13 → 12 → 1–2.
-Mỗi chương: đọc slide → viết notes (5–10 thẻ) → **18–25 câu** phân bố: 6 dễ, 8 trung bình, 5 khó, 3 vận dụng cao; ≥2 multi, ≥1 cloze/scenario ở chương có code/thuật toán.
-Tổng mục tiêu: ~250–300 câu.
+### Giai đoạn B – Nội dung, viết theo blueprint đã duyệt của B0
+Thứ tự: như B0 (`docs/05`). Mỗi slide: notes (5–10 thẻ) → câu hỏi → tự luận → script kiểm đáp án `web/tools/check-chNN.js` → `validate.js` → xem trên web.
+Số câu: khung chung **18–25 câu/slide**; slide nhóm 1 (`docs/04`) được vượt khung khi đo độ phủ đòi hỏi. Số câu và phân bố cụ thể của từng slide quyết định trong blueprint của slide đó (ví dụ riêng Bài 3: 34 câu + 5 tự luận, mức 1/2/3/4 = 8/12/9/5). ≥2 multi, ≥1 cloze/scenario ở slide có code/thuật toán.
+Tổng ước tính: ~300–340 câu (tăng so với 250–300 ban đầu do các slide nhóm 1 nhiều câu hơn).
 
 ### Giai đoạn C – Nguyên liệu từ bài thực hành (cloze & scenario)
 | File | Dùng cho chương | Ý tưởng câu hỏi |
@@ -129,10 +133,22 @@ Thi thử, ôn câu sai (lặp ngắt quãng), thống kê, cheatsheet, export/i
 
 ## 8. Mốc hoàn thành (checklist)
 - [x] A: engine + 6 loại câu chạy (xong 15/12/2026; dùng script thường thay ES module để chạy được bằng file://; renderers gộp 1 file; 18 câu mẫu ở `web/data/sample.js`; `node web/tools/validate.js` để kiểm tra dữ liệu)
-- [ ] B0: blueprint thiết kế cho ch5–9 (rồi các chương còn lại)
-- [ ] B1: ch5–9 đủ notes + câu hỏi
+- [ ] B0 + B: từng slide theo thứ tự ở `docs/05` (blueprint → đo độ phủ → duyệt → nội dung → kiểm). 13 slide thuộc 8 module (`docs/01`, cách chia module chưa chốt); module ghi trong ngoặc.
+  - [x] Bài 3 (M2) – 15/12/2026: `design/ch03.md`, `design/ch03-coverage.md`, `web/data/ch03.js` (7 thẻ, 34 câu, 5 tự luận), `web/tools/check-ch03.js`; phát hiện lỗi slide tr.17, tr.25
+  - [ ] Bài 7 (M4)
+  - [ ] Bài 8 (M5)
+  - [ ] Bài 9 (M5)
+  - [ ] Tổng hợp liên bài chuỗi cú pháp: `design/module-M5.md` (sau Bài 3, 7, 8, 9)
+  - [ ] Bài 10 (M6)
+  - [ ] Bài 11 (M7)
+  - [ ] Bài 5 (M3)
+  - [ ] Bài 13 (M8)
+  - [ ] Bài 12 (M8)
+  - [ ] Bài 6 (M4)
+  - [ ] Bài 4 (M2)
+  - [ ] Bài 2 (M1)
+  - [ ] Bài 1 (M1)
+  - [ ] Tổng hợp liên bài các module còn lại: `design/moduleN.md` (viết khi đủ các bài của module đó)
 - [ ] C: ≥20 câu cloze từ code thực hành
-- [ ] B2: ch3–4, 10, 11, 13
-- [ ] B3: ch1–2, 12
 - [ ] D: thi thử, thống kê, ôn câu sai
 - [ ] E: validate + test thiết bị
