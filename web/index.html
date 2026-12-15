@@ -4,20 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn thi IT3323</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#/">IT3323 <span>Ôn thi Chương trình dịch</span></a>
-  <nav>
-    <a href="#/">Chương</a>
-    <a href="#/config">Làm quiz</a>
-    <a href="#/stats">Thống kê</a>
-    <button id="themeBtn" class="ghost" title="Đổi giao diện sáng/tối">◐</button>
-  </nav>
+<header class="top" id="top">
+  <div class="container bar-in">
+    <a class="brand" href="#/"><span class="mark">IT</span><span>IT3323<small>Ôn thi Chương trình dịch</small></span></a>
+    <nav id="mainNav">
+      <a href="#/" data-r="">Trang chủ</a>
+      <a href="#/config" data-r="config">Làm quiz</a>
+      <a href="#/quick/mock" data-r="quick">Thi thử</a>
+      <a href="#/stats" data-r="stats">Thống kê</a>
+    </nav>
+    <div class="actions">
+      <a class="pill solid" href="#/quick/wrong">Ôn câu sai</a>
+      <button id="themeBtn" class="ghost" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">◐</button>
+      <button id="menuBtn" class="ghost" aria-label="Mở menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
 </header>
 <main id="app" tabindex="-1"></main>
+<footer class="foot">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#/"><span class="mark">IT</span><span>IT3323</span></a>
+        <p>Web ôn thi trắc nghiệm môn Xây dựng chương trình dịch: kiến thức theo bài, quiz nhiều dạng, có đáp án và giải thích.</p>
+      </div>
+      <div>
+        <h4>Liên kết</h4>
+        <ul>
+          <li><a href="#/">Trang chủ</a></li>
+          <li><a href="#/config">Làm quiz</a></li>
+          <li><a href="#/quick/mock">Thi thử</a></li>
+          <li><a href="#/stats">Thống kê</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Luyện tập</h4>
+        <ul>
+          <li><a href="#/quick/wrong">Ôn câu sai</a></li>
+          <li><a href="#/config">Chọn bài, mức độ, loại câu</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Lưu ý</h4>
+        <p>Câu hỏi mẫu do AI soạn từ slide và bài thực hành, cần đối chiếu với slide trước khi dùng để học.</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>Tiến độ được lưu trong trình duyệt của bạn.</span>
+      <span>Giao diện: eLearning template – <a href="https://themewagon.com/themes/e-learning/" target="_blank" rel="noopener">ThemeWagon</a></span>
+    </div>
+  </div>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
@@ -25,6 +69,7 @@
 <script src="js/store.js"></script>
 <script src="data/_registry.js"></script>
 <script src="data/sample.js"></script>
+<script src="data/ch03.js"></script>
 <script src="js/quiz-engine.js"></script>
 <script src="js/renderers.js"></script>
 <script src="js/app.js"></script>
