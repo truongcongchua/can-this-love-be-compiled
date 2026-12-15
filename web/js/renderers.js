@@ -1,0 +1,225 @@
+/* Hiển thị câu hỏi. build(q, ctx) -> {el, get(), reveal(result), press(n)}.
+   ctx: {resp, onChange, nested} */
+(function () {
+  'use strict';
+  const { h, md, esc, shuffle, highlight, LEVELS, TYPES } = U;
+  const L = i => String.fromCharCode(65 + i);
+
+  function feedback(q, res) {
+    const cls = res.correct ? 'ok' : (res.score > 0 ? 'part' : 'bad');
+    const title = res.correct ? '✓ Chính xác' : (res.score > 0 ? '≈ Đúng một phần (' + Math.round(res.score * 100) + '%)' : '✗ Chưa đúng');
+    const box = h('div', { class: 'fb ' + cls, role: 'status' }, h('h4', null, title));
+    if (q.explanation) box.append(h('div', { html: md(q.explanation) }));
+    if (q.ref) box.append(h('div', { class: 'meta' }, 'Nguồn: ' + q.ref));
+    return box;
+  }
+
+  /* ---------- single / multi ---------- */
+  function buildChoice(q, ctx, multi) {
+    const opts = q.fixedOrder ? q.options : shuffle(q.options);
+    const sel = new Set();
+    if (ctx.resp != null) (multi ? ctx.resp : [ctx.resp]).forEach(x => sel.add(x));
+    let locked = false;
+    const name = 'q' + Math.random().toString(36).slice(2);
+    const rows = opts.map((o, i) => {
+      const input = h('input', { type: multi ? 'checkbox' : 'radio', name, value: o.id });
+      input.checked = sel.has(o.id);
+      const why = h('span', { class: 'why', hidden: true });
+      const row = h('label', { class: 'opt' + (input.checked ? ' sel' : '') },
+        input, h('span', { class: 'k' }, L(i)), h('span', null, h('span', { html: md(o.text) }), why));
+      input.addEventListener('change', () => {
+        if (locked) return;
+        if (multi) { input.checked ? sel.add(o.id) : sel.delete(o.id); }
+        else { sel.clear(); sel.add(o.id); rows.forEach(r => r.row.classList.remove('sel')); }
+        row.classList.toggle('sel', input.checked);
+        ctx.onChange && ctx.onChange();
+      });
+      return { o, input, row, why };
+    });
+    const el = h('div', { class: 'opts' }, rows.map(r => r.row));
+    return {
+      el,
+      get: () => multi ? (sel.size ? Array.from(sel) : null) : (sel.size ? Array.from(sel)[0] : null),
+      press(n) { const r = rows[n]; if (r && !locked) { r.input.checked = multi ? !r.input.checked : true; r.input.dispatchEvent(new Event('change')); } },
+      reveal() {
+        locked = true; el.classList.add('locked');
+        const ans = new Set(q.answer);
+        rows.forEach(r => {
+          r.input.disabled = true;
+          const isAns = ans.has(r.o.id), picked = sel.has(r.o.id);
+          r.row.classList.remove('sel');
+          if (isAns) r.row.classList.add('right'); else if (picked) r.row.classList.add('wrong');
+          if (r.o.why) { r.why.hidden = false; r.why.innerHTML = (isAns ? '✓ ' : '✗ ') + md(r.o.why); }
+        });
+      }
+    };
+  }
+
+  /* ---------- cloze (đục lỗ code) ---------- */
+  function buildCloze(q, ctx) {
+    const resp = Object.assign({}, ctx.resp || {});
+    const selects = {};
+    const wrap = h('div', { class: 'codewrap', role: 'group', 'aria-label': 'Đoạn code có chỗ trống' });
+    let n = 0;
+    q.code.split(/(\{\{\w+\}\})/).forEach(part => {
+      const m = part.match(/^\{\{(\w+)\}\}$/);
+      if (!m) { wrap.append(part); return; }
+      const b = q.blanks.find(x => x.id === m[1]);
+      n++;
+      const s = h('select', { 'aria-label': 'Chỗ trống ' + n }, h('option', { value: '' }, '[' + n + '] chọn…'),
+        shuffle(b.choices).map(c => h('option', { value: c }, c)));
+      if (resp[b.id]) s.value = resp[b.id];
+      s.addEventListener('change', () => {
+        if (s.value) resp[b.id] = s.value; else delete resp[b.id];
+        ctx.onChange && ctx.onChange();
+      });
+      selects[b.id] = s; wrap.append(s);
+    });
+    const note = h('div', { class: 'meta', hidden: true });
+    return {
+      el: h('div', null, wrap, note),
+      get: () => Object.keys(resp).length ? resp : null,
+      press() {},
+      reveal() {
+        const wrongs = [];
+        q.blanks.forEach((b, i) => {
+          const s = selects[b.id]; s.disabled = true;
+          const ok = resp[b.id] === b.answer;
+          s.classList.add(ok ? 'right' : 'wrong');
+          if (!ok) wrongs.push('Chỗ [' + (i + 1) + '] đúng là: ' + b.answer);
+        });
+        if (wrongs.length) { note.hidden = false; note.innerHTML = wrongs.map(esc).join('<br>'); }
+      }
+    };
+  }
+
+  /* ---------- table ---------- */
+  function buildTable(q, ctx) {
+    const resp = Object.assign({}, ctx.resp || {});
+    const inputs = {};
+    const given = q.given || {};
+    const mode = q.mode || 'set';
+    const tbl = h('table', { class: 'tb' },
+      h('thead', null, h('tr', null, h('th', null, q.corner || ''), q.cols.map(c => h('th', null, c)))),
+      h('tbody', null, q.rows.map((rl, r) => h('tr', null, h('th', null, rl), q.cols.map((c, ci) => {
+        const key = r + '|' + ci;
+        if (!(key in q.answer)) return h('td', { html: md(given[key] || '') });
+        const inp = h('input', { type: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': rl + ' – ' + c,
+          placeholder: mode === 'set' ? '{a, b, ε}' : '' });
+        if (resp[key] != null) inp.value = resp[key];
+        inp.addEventListener('input', () => {
+          if (inp.value.trim()) resp[key] = inp.value; else delete resp[key];
+          ctx.onChange && ctx.onChange();
+        });
+        inputs[key] = inp;
+        return h('td', null, inp, h('div', { class: 'ans', hidden: true }));
+      })))));
+    return {
+      el: h('div', { style: 'overflow-x:auto' }, tbl),
+      get: () => Object.keys(resp).length ? resp : null,
+      press() {},
+      reveal() {
+        Object.keys(q.answer).forEach(k => {
+          const inp = inputs[k]; inp.disabled = true;
+          const ok = mode === 'text'
+            ? String(resp[k] || '').trim().toLowerCase() === String(q.answer[k]).trim().toLowerCase()
+            : Engine.normSet(resp[k]) === Engine.normSet(q.answer[k]);
+          inp.classList.add(ok ? 'right' : 'wrong');
+          if (!ok) { const a = inp.parentNode.querySelector('.ans'); a.hidden = false; a.textContent = 'Đúng: ' + q.answer[k]; }
+        });
+      }
+    };
+  }
+
+  /* ---------- order ---------- */
+  function buildOrder(q, ctx) {
+    const byId = Object.fromEntries(q.items.map(i => [i.id, i]));
+    let order = Array.isArray(ctx.resp) ? ctx.resp.slice() : shuffle(q.items.map(i => i.id));
+    let touched = Array.isArray(ctx.resp);
+    let locked = false;
+    const list = h('ol', { class: 'ordlist' });
+    const extra = h('div', { class: 'meta', hidden: true });
+    function paint() {
+      list.replaceChildren(...order.map((id, i) => h('li', null,
+        h('span', { class: 'k' }, (i + 1) + '.'),
+        h('span', { class: 'txt', html: md(byId[id].text) }),
+        h('button', { type: 'button', 'aria-label': 'Lên', disabled: locked || i === 0, onclick: () => move(i, -1) }, '▲'),
+        h('button', { type: 'button', 'aria-label': 'Xuống', disabled: locked || i === order.length - 1, onclick: () => move(i, 1) }, '▼'))));
+    }
+    function move(i, d) {
+      [order[i], order[i + d]] = [order[i + d], order[i]];
+      touched = true; paint(); ctx.onChange && ctx.onChange();
+    }
+    paint();
+    return {
+      el: h('div', null, h('div', { class: 'meta' }, 'Dùng nút ▲ ▼ để sắp xếp đúng thứ tự.'), list, extra),
+      get: () => touched ? order.slice() : null,
+      press() {},
+      reveal() {
+        locked = true; paint();
+        Array.from(list.children).forEach((li, i) => li.classList.add(order[i] === q.answerOrder[i] ? 'right' : 'wrong'));
+        extra.hidden = false;
+        extra.innerHTML = '<b>Thứ tự đúng:</b><br>' + q.answerOrder.map((id, i) => (i + 1) + '. ' + md(byId[id].text)).join('<br>');
+      }
+    };
+  }
+
+  /* ---------- scenario ---------- */
+  function buildScenario(q, ctx) {
+    const resp = Object.assign({}, ctx.resp || {});
+    const kids = q.parts.map((p, i) => {
+      const part = Object.assign({ id: q.id + '#' + (i + 1) }, p);
+      const c = build(part, { nested: true, resp: resp[i], onChange() {
+        const v = c.get(); if (v == null) delete resp[i]; else resp[i] = v;
+        ctx.onChange && ctx.onChange();
+      } });
+      return c;
+    });
+    const el = h('div', null, kids.map((c, i) => h('div', { class: 'sub' }, h('b', null, 'Câu ' + (i + 1) + '/' + kids.length), c.el)));
+    return {
+      el,
+      get: () => Object.keys(resp).length ? resp : null,
+      press(n) { const f = kids.find(k => !k.done); f && f.press(n); },
+      reveal(res) { kids.forEach((c, i) => c.reveal(res.detail.parts[i])); }
+    };
+  }
+
+  const builders = {
+    single: (q, c) => buildChoice(q, c, false),
+    multi: (q, c) => buildChoice(q, c, true),
+    cloze: buildCloze, table: buildTable, order: buildOrder, scenario: buildScenario
+  };
+
+  function build(q, ctx) {
+    ctx = ctx || {};
+    const body = builders[q.type](q, ctx);
+    const el = h('div', { class: 'question' });
+    if (!ctx.nested) {
+      el.append(h('div', { class: 'row' },
+        h('span', { class: 'tag lv' + q.level }, LEVELS[q.level]),
+        h('span', { class: 'tag' }, TYPES[q.type]),
+        h('span', { class: 'tag' }, 'Chương ' + q.chapter)));
+    }
+    el.append(h('div', { class: 'stem', html: md(q.stem) }));
+    if (q.code && q.type !== 'cloze') el.append(h('div', { html: md('```\n' + q.code + '\n```') }));
+    if (q.type === 'multi') el.append(h('div', { class: 'meta' }, 'Chọn tất cả đáp án đúng.'));
+    el.append(body.el);
+    const fb = h('div');
+    el.append(fb);
+    let revealed = false;
+    const api = {
+      el, get: body.get, press: n => body.press(n),
+      get done() { return revealed; },
+      reveal(res) {
+        if (revealed) return; revealed = true;
+        body.reveal(res);
+        fb.replaceChildren(feedback(q, res));
+        highlight(el);
+      }
+    };
+    highlight(el);
+    return api;
+  }
+
+  window.R = { build };
+})();
