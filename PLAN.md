@@ -144,7 +144,7 @@ Thi thử, ôn câu sai (lặp ngắt quãng), thống kê, cheatsheet, export/i
   - [ ] Bài 5 (M3)
   - [ ] Bài 13 (M8)
   - [ ] Bài 12 (M8)
-  - [ ] Bài 6 (M4)
+  - [x] Bài 6 (M4) – 16/12/2026: `design/ch06.md`, `design/ch06-coverage.md`, `web/data/ch06.js` (7 thẻ, 24 câu, 3 tự luận), `web/tools/check-ch06.js`; phát hiện thiếu bảng quy tắc chuyển hình trạng và lỗi mã hóa KPL tr.25–28
   - [ ] Bài 4 (M2)
   - [ ] Bài 2 (M1)
   - [ ] Bài 1 (M1)
