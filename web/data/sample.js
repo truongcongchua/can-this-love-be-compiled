@@ -1,5 +1,5 @@
 /* Bộ câu hỏi mẫu giai đoạn A: đủ 6 loại câu để kiểm thử engine.
-   Sẽ được thay bằng ch01.js … ch13.js ở giai đoạn B/C. Bài 3 đã chuyển sang ch03.js. */
+   Sẽ được thay bằng ch01.js … ch13.js ở giai đoạn B/C. Bài 3, 11 đã chuyển sang ch03.js, ch11.js. */
 
 DATA.add({
   id: 5, title: 'Bộ phân tích từ vựng',
@@ -273,51 +273,5 @@ DATA.add({
     answer: ['a'],
     explanation: 'Khi `lookAhead` nằm trong Follow thì Term2 dẫn ra ε — hàm kết thúc mà không tiêu thụ token.',
     ref: 'Bài 9'
-  }]
-});
-
-DATA.add({
-  id: 11, title: 'Sinh mã trung gian',
-  summary: 'Mã ba địa chỉ cho biểu thức và lệnh điều khiển.',
-  notes: [{
-    title: 'Mã ba địa chỉ',
-    body: 'Mỗi lệnh có **tối đa 3 địa chỉ**: `x = y op z` (hai toán hạng nguồn, một đích). Biểu thức phức tạp được tách bằng các biến tạm `t1, t2, …`.\n\nVí dụ `a = b + c * d` → `t1 = c * d`, `t2 = b + t1`, `a = t2`.',
-    pitfalls: ['Phép toán có độ ưu tiên cao hơn phải được sinh mã trước.']
-  }],
-  questions: [{
-    id: 'ch11-q01', type: 'single', level: 1,
-    stem: 'Mã ba địa chỉ có đặc điểm nào?',
-    options: [
-      { id: 'a', text: 'Mỗi lệnh có tối đa ba địa chỉ (hai toán hạng nguồn và một đích)', why: 'Đúng.' },
-      { id: 'b', text: 'Mỗi chương trình chỉ dùng đúng ba biến', why: 'Không liên quan.' },
-      { id: 'c', text: 'Mỗi lệnh có thể chứa biểu thức lồng nhau tuỳ ý', why: 'Biểu thức lồng được tách bằng biến tạm.' },
-      { id: 'd', text: 'Mã chạy trực tiếp trên mọi CPU', why: 'Đây là mã trung gian, độc lập máy đích.' }
-    ],
-    answer: ['a'],
-    explanation: 'Tên gọi xuất phát từ việc mỗi lệnh dùng tối đa ba địa chỉ.',
-    ref: 'Bài 11'
-  }, {
-    id: 'ch11-q02', type: 'order', level: 3,
-    stem: 'Sắp xếp các lệnh ba địa chỉ sinh ra cho `a = b + c * d` (theo thứ tự thực hiện).',
-    items: [
-      { id: 'i1', text: '`t1 = c * d`' }, { id: 'i2', text: '`t2 = b + t1`' }, { id: 'i3', text: '`a = t2`' }
-    ],
-    answerOrder: ['i1', 'i2', 'i3'],
-    explanation: '`*` ưu tiên cao hơn `+` nên `c * d` tính trước, sau đó cộng với `b`, cuối cùng gán cho `a`.',
-    ref: 'Bài 11'
-  }, {
-    id: 'ch11-q03', type: 'cloze', level: 3,
-    stem: 'Mã ba địa chỉ cho `while (x < 10) x = x + 1;`. Điền vào chỗ trống.',
-    code: `L1: if {{b1}} goto L2
-    goto L3
-L2: x = x + 1
-    {{b2}}
-L3: ...`,
-    blanks: [
-      { id: 'b1', choices: ['x < 10', 'x >= 10', 'x == 10'], answer: 'x < 10' },
-      { id: 'b2', choices: ['goto L1', 'goto L3', 'goto L2'], answer: 'goto L1' }
-    ],
-    explanation: '- Điều kiện thoả (`x < 10`) thì vào thân vòng lặp `L2`, ngược lại nhảy ra `L3`.\n- Sau thân vòng lặp phải **quay về kiểm tra điều kiện** → `goto L1`. `goto L3` sẽ thoát ngay sau 1 lần lặp; `goto L2` lặp vô hạn bỏ qua điều kiện.',
-    ref: 'Bài 11'
   }]
 });
