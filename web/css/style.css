@@ -216,7 +216,8 @@ table.tb{border-collapse:separate;border-spacing:0;width:100%;margin:.6em 0;bord
 .note h3{margin:.2em 0 .5em}
 .pit{background:var(--warn-bg);border-radius:14px;padding:10px 16px;margin-top:10px;font-size:.95rem}
 .pit>b{display:block}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:28px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px}
+.layout>*{min-width:0}
 .toc a{display:block;padding:6px 12px;text-decoration:none;color:var(--muted);border-radius:10px;font-size:.95rem}
 .toc a:hover{background:var(--soft);color:var(--primary)}
 .toc{position:sticky;top:calc(var(--head-h) + 16px);align-self:start}
