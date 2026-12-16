@@ -237,14 +237,15 @@
       const last = s.idx === s.questions.length - 1;
       const graded = !!s.results[s.idx];
       const q = s.questions[s.idx];
-      actions.replaceChildren(
+      actions.replaceChildren(...[
         h('button', { type: 'button', disabled: s.idx === 0, onclick: () => go(s.idx - 1) }, '← Trước'),
         s.mode === 'practice' && !graded
           ? h('button', { type: 'button', class: 'primary', disabled: !s.answered(s.idx), onclick: check }, 'Kiểm tra (Enter)') : null,
         h('button', { type: 'button', onclick: () => { Store.toggleBookmark(q.id); paintActions(); } }, Store.isBookmarked(q.id) ? '★ Đã đánh dấu' : '☆ Đánh dấu (B)'),
         last
           ? h('button', { type: 'button', class: 'primary', onclick: finish }, 'Nộp bài')
-          : h('button', { type: 'button', class: s.mode === 'practice' && graded ? 'primary' : '', onclick: () => go(s.idx + 1) }, 'Câu tiếp →'));
+          : h('button', { type: 'button', class: s.mode === 'practice' && graded ? 'primary' : '', onclick: () => go(s.idx + 1) }, 'Câu tiếp →')
+      ].filter(Boolean));
     }
     function go(i) {
       s.idx = i;
