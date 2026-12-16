@@ -1,5 +1,5 @@
 /* Bộ câu hỏi mẫu giai đoạn A: giữ lại Bài 5 chờ thay bằng ch05.js ở giai đoạn B/C.
-   Bài 3, 7, 8, 9, 11 đã chuyển sang ch03.js, ch07.js, ch08.js, ch09.js, ch11.js. */
+   Bài 3, 6, 7, 8, 9, 10, 11, 13 đã chuyển sang các file ch*.js riêng. */
 
 DATA.add({
   id: 5, title: 'Bộ phân tích từ vựng',
