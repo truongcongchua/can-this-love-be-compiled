@@ -5,8 +5,11 @@ Web tĩnh (HTML/CSS/JS thuần, không build) ôn thi cuối kỳ. Slide ở `Sl
 ## Quy tắc bắt buộc
 - **Thiết kế trước, chờ duyệt rồi mới làm.** Mỗi slide có blueprint `design/chNN.md`; chỉ viết nội dung `web/data/chNN.js` khi blueprint ghi "ĐÃ DUYỆT". Quy trình đầy đủ: [docs/06-quy-trinh-thiet-ke-bai-tap.md](docs/06-quy-trinh-thiet-ke-bai-tap.md).
 - Thứ tự làm các slide: [docs/05-design-order.md](docs/05-design-order.md).
+- **Đề nâng cao** (bộ câu khó bổ sung cho bài đã duyệt, file `design/chNN-nang-cao.md`): theo [docs/07-quy-trinh-de-nang-cao.md](docs/07-quy-trinh-de-nang-cao.md).
 - **Slide có thể sai.** Đối chiếu ví dụ với định nghĩa/công thức; mọi đáp án tính toán phải được script kiểm (mẫu `web/tools/check-ch03.js`).
 - Câu mức 3–4 dùng ví dụ **không có trong slide**; mọi câu có `explanation`, mọi đáp án có `why`, `ref` ghi số trang.
+
+- **Rà soát đề trước khi duyệt** bằng skill `education-agent-skills:assessment-validity-checker` (và `coverage-audit` khi đối chiếu nguồn ngoài). Quy trình và danh sách lỗi cần kiểm: mục "Rà soát đề…" trong [AGENTS.md](AGENTS.md).
 
 ## Kiểm tra trước khi báo xong
 ```bash
