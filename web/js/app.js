@@ -38,7 +38,7 @@
     return [
       h('section', { class: 'pagehead' }, h('div', { class: 'container narrow' },
         h('h1', null, title),
-        h('div', { class: 'crumb' }, h('a', { href: '#/' }, 'Trang chủ'), crumb ? ' / ' + crumb : ''))),
+        h('div', { class: 'crumb' }, h('a', { href: '#/' }, 'Trang chủ'), crumb ? ' / ' : '', crumb || ''))),
       h('div', { class: 'container narrow pagebody' }, body)
     ];
   }
@@ -51,9 +51,11 @@
     const open = topEl.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', open);
   });
-  function markNav(name) {
+  function markNav(name, arg) {
     topEl.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
-    const key = ['notes'].includes(name) ? '' : (name === 'quiz' || name === 'result' ? 'config' : name);
+    // Quiz mở từ một chương thì không sáng tab "Làm quiz" (người dùng đang ở ngữ cảnh bài học)
+    const fromChapter = session && session.chapter && (name === 'quiz' || name === 'result');
+    const key = fromChapter || (name === 'config' && arg) ? '-' : name === 'notes' ? '' : (name === 'quiz' || name === 'result' ? 'config' : name);
     topEl.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.dataset.r === key));
   }
 
@@ -164,7 +166,9 @@
     });
     show(page('Chương ' + c.id + ': ' + c.title, 'Kiến thức',
       c.summary ? h('p', { class: 'meta', style: 'margin:0 0 14px' }, c.summary) : null,
-      h('a', { class: 'pill solid', href: '#/config/' + id }, 'Làm quiz chương này (' + c.questions.length + ' câu)'),
+      h('div', { class: 'row', style: 'gap:10px' },
+        h('a', { class: 'pill solid', href: '#/chapter/' + id }, 'Làm quiz chương này (' + c.questions.length + ' câu)'),
+        h('a', { class: 'pill', href: '#/config/' + id, title: 'Chọn mức độ, loại câu, số câu, chế độ…' }, '⚙ Tuỳ chỉnh bộ lọc')),
       h('div', { class: 'layout', style: 'margin-top:24px' }, toc, h('div', null, body))));
     U.highlight(app);
   }
@@ -174,11 +178,20 @@
     const checks = (name, items, picked) => items.map(([v, label]) =>
       h('label', { class: 'chk' }, h('input', { type: 'checkbox', name, value: v, checked: picked.includes(String(v)) }), label));
     const pre = preChapter ? [String(preChapter)] : [];
+    // Nút "Bỏ chọn" nằm cạnh tiêu đề bộ lọc; chỉ bật khi có ô đang chọn
+    const group = (title, name, items, picked) => {
+      const boxes = () => [...fs.querySelectorAll('input[name="' + name + '"]')];
+      const clear = h('button', { type: 'button', class: 'clr', title: 'Bỏ chọn tất cả: ' + title, onclick: () => { boxes().forEach(b => { b.checked = false; }); sync(); } }, '↺ Bỏ chọn');
+      const sync = () => { clear.disabled = !boxes().some(b => b.checked); };
+      const fs = h('fieldset', null, h('legend', null, title, clear), checks(name, items, picked));
+      fs.addEventListener('change', sync);
+      queueMicrotask(sync);
+      return fs;
+    };
     const form = h('form', null,
-      h('fieldset', null, h('legend', null, 'Chương'),
-        checks('ch', DATA.list().map(c => [c.id, c.id + '. ' + c.title + ' (' + c.questions.length + ')']), pre)),
-      h('fieldset', null, h('legend', null, 'Mức độ'), checks('lv', Object.entries(LEVELS), [])),
-      h('fieldset', null, h('legend', null, 'Loại câu'), checks('ty', Object.entries(TYPES), [])),
+      group('Chương', 'ch', DATA.list().map(c => [c.id, c.id + '. ' + c.title + ' (' + c.questions.length + ')']), pre),
+      group('Mức độ', 'lv', Object.entries(LEVELS), []),
+      group('Loại câu', 'ty', Object.entries(TYPES), []),
       h('fieldset', null, h('legend', null, 'Tuỳ chọn'),
         h('label', { class: 'chk' }, 'Số câu ', h('input', { type: 'number', name: 'count', value: 10, min: 1, max: 100, style: 'width:70px;margin-left:6px' })),
         h('label', { class: 'chk' }, 'Nguồn ', h('select', { name: 'only' },
@@ -196,6 +209,13 @@
       };
       start(Engine.select(opts, DATA.allQuestions()), fd.get('mode'));
     });
+    // Mở từ một chương: giữ ngữ cảnh chương (breadcrumb + nút quay lại), không coi là tab "Làm quiz"
+    if (preChapter && DATA.chapters[preChapter]) {
+      const back = h('div', { class: 'row', style: 'gap:10px;margin-bottom:12px' },
+        h('a', { class: 'btn', href: '#/notes/' + preChapter }, '← Về bài học'));
+      return show(page('Tuỳ chỉnh quiz · Chương ' + preChapter,
+        h('span', null, h('a', { href: '#/notes/' + preChapter }, 'Chương ' + preChapter), ' / Tuỳ chỉnh quiz'), back, form));
+    }
     show(page('Cấu hình quiz', 'Làm quiz', form));
   }
 
@@ -203,6 +223,22 @@
     const all = DATA.allQuestions();
     if (kind === 'wrong') return start(Engine.select({ only: 'wrong', count: 0 }, all), 'practice');
     start(Engine.select({ count: 20, sortByLevel: true }, all), 'test');
+  }
+
+  /* Vào thẳng quiz của một chương: toàn bộ câu, chế độ luyện tập */
+  function chapterQuiz(id) {
+    start(Engine.select({ chapters: [id], count: 0 }, DATA.allQuestions()), 'practice');
+    if (session) session.chapter = id;   // nhớ nguồn để giữ breadcrumb và nút quay lại
+  }
+
+  // Breadcrumb + thanh lối tắt cho quiz mở từ một chương
+  function chapterCrumb(s, last) {
+    return h('span', null, h('a', { href: '#/notes/' + s.chapter }, 'Chương ' + s.chapter), ' / ' + last);
+  }
+  function chapterBar(s) {
+    return h('div', { class: 'row', style: 'gap:10px;margin-bottom:12px' },
+      h('a', { class: 'btn', href: '#/notes/' + s.chapter }, '← Về bài học'),
+      h('a', { class: 'btn', href: '#/config/' + s.chapter }, '⚙ Tuỳ chỉnh bộ lọc'));
   }
 
   function start(questions, mode) {
@@ -281,7 +317,10 @@
       else if (e.key === 'b' || e.key === 'B') { Store.toggleBookmark(s.questions[s.idx].id); paintActions(); }
     }
     document.addEventListener('keydown', onKey);
-    show(page(s.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra', 'Làm quiz',
+    const qTitle = s.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra';
+    show(page(s.chapter ? 'Chương ' + s.chapter + ': ' + qTitle : qTitle,
+      s.chapter ? chapterCrumb(s, 'Quiz') : 'Làm quiz',
+      s.chapter ? chapterBar(s) : null,
       h('div', { class: 'row', style: 'justify-content:flex-end' }, timer),
       progress, nav, h('div', { class: 'card' }, holder), actions));
     teardown = () => { clearInterval(tick); document.removeEventListener('keydown', onKey); };
@@ -301,18 +340,19 @@
         h('summary', null, (s.results[i].correct ? '✓ ' : '✗ ') + 'Câu ' + (i + 1) + ' · ' + TYPES[q.type] + ' · ' + LEVELS[q.level]),
         c.el);
     });
-    show(page('Kết quả', 'Làm quiz',
+    show(page('Kết quả', s.chapter ? chapterCrumb(s, 'Kết quả') : 'Làm quiz',
       h('div', { class: 'card' },
         h('div', { class: 'score' }, sum.score.toFixed(1) + ' / ' + sum.total + ' (' + pct(sum.score, sum.total) + '%)'),
         h('div', { class: 'meta' }, 'Thời gian: ' + fmtTime(s.end - s.start) + ' · ' + (s.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra'))),
       h('div', { class: 'row', style: 'margin-bottom:12px' },
-        h('a', { class: 'pill solid', href: '#/config' }, 'Làm bài khác'),
+        s.chapter ? h('a', { class: 'pill solid', href: '#/chapter/' + s.chapter }, 'Làm lại chương ' + s.chapter) : null,
+        h('a', { class: s.chapter ? 'btn' : 'pill solid', href: s.chapter ? '#/config/' + s.chapter : '#/config' }, s.chapter ? 'Tuỳ chỉnh bộ lọc' : 'Làm bài khác'),
         h('a', { class: 'btn', href: '#/quick/wrong' }, 'Làm lại câu sai'),
         h('a', { class: 'btn', href: '#/' }, 'Trang chủ')),
       h('div', { class: 'grid' },
         h('table', { class: 'tb' }, h('thead', null, h('tr', null, h('th', null, 'Mức độ'), h('th', null, 'Điểm'), h('th', null, '%'))), h('tbody', null, rows(sum.byLevel, k => LEVELS[k]))),
         h('table', { class: 'tb' }, h('thead', null, h('tr', null, h('th', null, 'Chương'), h('th', null, 'Điểm'), h('th', null, '%'))), h('tbody', null, rows(sum.byChapter, k => 'Ch. ' + k)))),
-      h('h2', null, 'Xem lại từng câu'), review));
+      h('h2', null, 'Xem lại từng câu'), ...review));
   }
 
   /* ---------- Thống kê (bản gọn, hoàn thiện ở giai đoạn D) ---------- */
@@ -338,12 +378,13 @@
 
   function route() {
     const [, name, arg] = location.hash.split('/');
-    markNav(name || '');
+    markNav(name || '', arg);
     switch (name || '') {
       case '': return home();
       case 'notes': return notes(+arg);
       case 'config': return config(arg ? +arg : null);
       case 'quick': return quick(arg);
+      case 'chapter': return chapterQuiz(+arg);
       case 'quiz': return quiz();
       case 'result': return result();
       case 'stats': return stats();
