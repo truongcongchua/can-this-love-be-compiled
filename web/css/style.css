@@ -1,4 +1,4 @@
-/* Giao diện theo template "eLearning" (ThemeWagon, Tailwind): màu, font Poppins, header pill, card bo lớn, footer nhạt. */
+/* Giao diện theo template "eLearning" (ThemeWagon, Tailwind): màu, font Be Vietnam Pro (hỗ trợ tiếng Việt), header pill, card bo lớn, footer nhạt. */
 :root{
   --primary:#6556ff; --secondary:#1a21bc; --cyan:#1cbeee;
   --bg:#fff; --soft:#f6faff; --deep:#d5effa; --surface:#fff; --text:#222c44; --muted:#57595f; --border:#e3e8f2;
@@ -22,7 +22,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 "Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--accent)}
 .container{max-width:1200px;margin:0 auto;padding:0 16px}
 .container.narrow{max-width:960px}
@@ -40,7 +40,7 @@ a{color:var(--accent)}
 .top nav a.active{color:var(--text)}
 .top nav a.active::after{content:"";position:absolute;left:0;bottom:-6px;width:32px;height:4px;border-radius:99px;background:var(--primary)}
 .top .actions{display:flex;gap:10px;align-items:center}
-.pill{display:inline-block;border-radius:999px;padding:12px 30px;font:500 1rem "Poppins",inherit;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s}
+.pill{display:inline-block;border-radius:999px;padding:12px 30px;font:500 1rem "Be Vietnam Pro",inherit;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s}
 .pill.solid{background:var(--primary);color:#fff}
 .pill.solid:hover{background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary)}
 .pill.soft{background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary)}
