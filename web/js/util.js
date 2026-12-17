@@ -4,10 +4,13 @@
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   /* Mini-markdown an toàn: escape trước, rồi hỗ trợ ```code```, `code`, **bold**, xuống dòng. */
+  /* `code` được tách riêng trước, để `**` bên trong code (vd toán tử lũy thừa) không bị coi là chữ đậm. */
   function inline(s) {
+    const codes = [];
     return esc(s)
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/`([^`]+)`/g, (_, c) => '\u0000' + (codes.push(c) - 1) + '\u0000')
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\u0000(\d+)\u0000/g, (_, i) => '<code>' + codes[i] + '</code>')
       .replace(/\n/g, '<br>');
   }
   function md(text) {
