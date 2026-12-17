@@ -39,6 +39,7 @@ Sau khi xong chuỗi cú pháp (bài 3, 7, 8, 9) thì viết `design/module-M5.m
 
 ## Việc kế tiếp
 - **Bài 3: xong** (15/12/2026). Quy trình rút ra ghi ở [06](06-quy-trinh-thiet-ke-bai-tap.md).
-- **Bài 7: xong** (16/12/2026); tiếp theo: blueprint **Bài 8**.
+- **Bài 7: xong** (16/12/2026).
+- **Bài 8: xong** (16/12/2026); tiếp theo: blueprint **Bài 9**.
 - **Bài 6: xong** (16/12/2026).
 - [PLAN.md](../PLAN.md) đã cập nhật theo thứ tự này và cách làm tự luận từng bước.

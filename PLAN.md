@@ -136,7 +136,7 @@ Thi thử, ôn câu sai (lặp ngắt quãng), thống kê, cheatsheet, export/i
 - [ ] B0 + B: từng slide theo thứ tự ở `docs/05` (blueprint → đo độ phủ → duyệt → nội dung → kiểm). 13 slide thuộc 8 module (`docs/01`, cách chia module chưa chốt); module ghi trong ngoặc.
   - [x] Bài 3 (M2) – 15/12/2026: `design/ch03.md`, `design/ch03-coverage.md`, `web/data/ch03.js` (7 thẻ, 34 câu, 5 tự luận), `web/tools/check-ch03.js`; phát hiện lỗi slide tr.17, tr.25
   - [x] Bài 7 (M4) – 16/12/2026: `design/ch07.md`, `design/ch07-coverage.md`, `web/data/ch07.js` (7 thẻ, 36 câu, 6 tự luận), `web/tools/check-ch07.js`; phát hiện lỗi slide tr.6, 9, 12, 16, 24, 25, 28, 29
-  - [ ] Bài 8 (M5)
+  - [x] Bài 8 (M5) – 16/12/2026: `design/ch08.md`, `design/ch08-coverage.md`, `web/data/ch08.js` (6 thẻ, 30 câu, 4 tự luận), `web/tools/check-ch08.js`; phát hiện lỗi slide tr.2, 4, 5, 6, 7, 8, 13, 14, 18
   - [ ] Bài 9 (M5)
   - [ ] Tổng hợp liên bài chuỗi cú pháp: `design/module-M5.md` (sau Bài 3, 7, 8, 9)
   - [ ] Bài 10 (M6)

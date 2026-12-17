@@ -16,7 +16,7 @@ DATA.add({
     title: "K1. Phân cấp lớp văn phạm phi ngữ cảnh và ngôn ngữ LL(k)",
     body: "**Phân cấp các lớp văn phạm phi ngữ cảnh (tr.2):**\n```\nNgôn ngữ / văn phạm phi ngữ cảnh (CFG)\n├─ LR(k) ⊃ LR(1) ⊃ LALR(1) ⊃ SLR ⊃ LR(0)\n└─ LL(k) ⊃ LL(1) ⊃ LL(0)\nQuan hệ: LL(0) ⊂ LR(0), LL(1) ⊂ LR(1), LL(k) ⊂ LR(k)\n```\nTrong đó `LL(1)` là lớp con thực sự của `LR(1)` (mọi văn phạm `LL(1)` đều là `LR(1)`, nhưng nhiều văn phạm `LR(1)` — kể cả văn phạm có đệ quy trái — không phải `LL(1)`). Còn `SLR` và `LL(1)` cắt nhau (không cái nào chứa trọn cái nào).\n\n**Ngôn ngữ LL(k) (tr.3):**\n- Bộ phân tích chỉ cần **xem trước k ký hiệu** trên xâu vào để quyết định sản xuất được sử dụng.\n- Một ngôn ngữ được gọi là ngôn ngữ `LL(k)` nếu nó được sinh ra bởi **ít nhất một** văn phạm `LL(k)`.\n\n**Ví dụ.** Tập ngôn ngữ `a*b` vừa có văn phạm không phải `LL(1)` (như `S → A B`, `A → a A | ε`, `B → a b | b`), vừa có văn phạm `LL(1)` đơn giản `S → a S | b`. Vì tồn tại văn phạm `LL(1)` sinh ra nó, `a*b` là **ngôn ngữ LL(1)**.\n\n**Tóm tắt.** `LL(0) ⊂ LL(1) ⊂ LL(k)` và `LL(k) ⊂ LR(k)`; phân biệt **văn phạm LL(k)** (tính chất của bộ luật sinh) với **ngôn ngữ LL(k)** (tồn tại ít nhất một văn phạm `LL(k)` sinh ra nó).\n\n**Tự kiểm tra:** `ch8-q01`, `ch8-q08`.",
     pitfalls: [
-      "**Slide tr.2** đặt tiêu đề là \"Phân cấp các **ngôn ngữ** phi ngữ cảnh\", nhưng hình vẽ thực chất biểu diễn phân cấp các **lớp văn phạm** (nếu xét theo *ngôn ngữ* tất định thì `LR(0) ⊂ SLR = LALR(1) = LR(1) = LR(k) = DCFL`, không tách rộng thành các vòng `LR(1) ⊂ LR(k)`).",
+      "**Slide tr.2** đặt tiêu đề là \"Phân cấp các **ngôn ngữ** phi ngữ cảnh\", nhưng hình vẽ thực chất biểu diễn phân cấp các **lớp văn phạm** (nếu xét theo ngôn ngữ tất định thì `LR(0) ⊂ SLR = LALR(1) = LR(1) = LR(k) = DCFL`, không tách rộng thành các vòng `LR(1) ⊂ LR(k)`).",
       "Đừng đảo chiều thành `LR(1) ⊂ LL(1)` hay tưởng `LL(1) ⊂ SLR`."
     ],
     ref: "Bài 8 tr.2–3"
@@ -26,7 +26,7 @@ DATA.add({
     pitfalls: [
       "**Slide tr.4** viết nhầm `α` thành \"a là một xâu...\".",
       "**Slide tr.5** lỗi phông viết `x ∈ S*` trong phần giải thích (đúng phải là `x ∈ Σ*`) và bỏ qua điều kiện `β ∈ Σ*` (tương đương khi văn phạm đã rút gọn).",
-      "**Slide tr.6 sai:** viết `S` suy dẫn ra `bA` (lỗi phông của `βA`) và kết luận **`FOLLOW₁(A) = {$}`** — sai! Đúng phải là **`$ ∈ FOLLOW₁(A)`** (`FOLLOW₁(A)` *chứa* `$`, như tr.7 đã viết lại).",
+      "**Slide tr.6 sai:** viết `S` suy dẫn ra `bA` (lỗi phông của `βA`) và kết luận **`FOLLOW₁(A) = {$}`** — sai! Đúng phải là **`$ ∈ FOLLOW₁(A)`** (`FOLLOW₁(A)` **chứa** `$`, như tr.7 đã viết lại).",
       "**Slide tr.7** viết `α = A ∈ Δ*` (đúng phải là `A ∈ Δ`). Ngoài ra, công thức `FOLLOW_k` tổng quát cho `ε ∈ FOLLOW_k(A)` khi `δ = ε`, còn trường hợp `k = 1` dùng `$ ∈ FOLLOW₁(A)` (tương ứng đặt `S' → S$` để thống nhất với Bài 7)."
     ],
     ref: "Bài 8 tr.4–7, 9"
@@ -358,7 +358,7 @@ DATA.add({
     id: "ch8-q24", type: "single", level: 3, tags: ["dinh-nghia-llk", "ll2"],
     stem: "Xác định bậc `LL(k)` nhỏ nhất của văn phạm sau:\n```\nS → a b A | a c B | d\nA → a A | ε\nB → b B | ε\n```",
     options: [
-      { id: "a", text: "`LL(2)`", why: "Đúng: ở `S`, `FIRST₁(abA) = FIRST₁(acB) = {a}` nên không phải `LL(1)`; xét `k = 2` thì `FIRST₂` của ba nhánh là `{ab, aa}`? Không — `a` đứng trước `b`/`c` nên `FIRST₂(abA) = {ab}`, `FIRST₂(acB) = {ac}`, `FIRST₂(d) = {d}` rời nhau hoàn toàn; `A` và `B` đã là `LL(1)` (`FOLLOW₁(A) = FOLLOW₁(B) = {$}`)." },
+      { id: "a", text: "`LL(2)`", why: "Đúng: ở `S`, `FIRST₁(abA) = FIRST₁(acB) = {a}` nên không phải `LL(1)`; xét `k = 2` thì `FIRST₂(abA) = {ab}`, `FIRST₂(acB) = {ac}`, `FIRST₂(d) = {d}` rời nhau hoàn toàn; `A` và `B` đã là `LL(1)` (`FOLLOW₁(A) = FOLLOW₁(B) = {$}`)." },
       { id: "b", text: "`LL(1)`", why: "Sai: `S → a b A` và `S → a c B` cùng bắt đầu bằng `a`." },
       { id: "c", text: "`LL(3)`", why: "Sai: `FIRST₂` của các nhánh `S` đã phân biệt (`ab` vs `ac` vs `d`), không cần tới `k = 3` (tránh nhầm độ dài vế phải `3` với bậc `k`)." },
       { id: "d", text: "Không phải `LL(k)` với mọi `k`", why: "Sai: chỉ cần xem trước 2 ký hiệu là phân biệt được mọi nhánh." }
@@ -431,11 +431,11 @@ Ref' → [ num ] | . id | {{b2}}
       explanation: "`A` sinh `a*`, `B` sinh `{ab, b}` nên `L(G) = a* · {ab, b} = a*b`, sinh được bởi văn phạm `LL(1)` đơn giản `S → a S | b`.",
       ref: "Bài 8 tr.3"
     }],
-    explanation: "Tình huống nối liền Bài 7 và Bài 8: tính `FOLLOW₁` → kiểm tra Định lý `LL(1)` → thấy ô xung đột `M[A, a]` → phân biệt *văn phạm* không `LL(1)` với *ngôn ngữ* vẫn là `LL(1)`.",
+    explanation: "Tình huống nối liền Bài 7 và Bài 8: tính `FOLLOW₁` → kiểm tra Định lý `LL(1)` → thấy ô xung đột `M[A, a]` → phân biệt **văn phạm** không `LL(1)` với **ngôn ngữ** vẫn là `LL(1)`.",
     ref: "Bài 8 tr.3, 11"
   }, {
     id: "ch8-q27", type: "scenario", level: 4, tags: ["dinh-nghia-llk", "nhap-nhang", "de-quy"],
-    stem: "Trang 8 khẳng định: *\"Mọi văn phạm `LL(k)` không nhập nhằng và không đệ quy trái\"*. Để kiểm tra chiều đảo, xét văn phạm `G`:\n```\nS → A b | B c\nA → a A | a\nB → a B | a\n```",
+    stem: "Trang 8 khẳng định: \"Mọi văn phạm `LL(k)` không nhập nhằng và không đệ quy trái\". Để kiểm tra chiều đảo, xét văn phạm `G`:\n```\nS → A b | B c\nA → a A | a\nB → a B | a\n```",
     parts: [{
       type: "single",
       stem: "`G` có nhập nhằng hay có đệ quy trái không?",
@@ -530,7 +530,7 @@ Ref' → [ num ] | . id | {{b2}}
         { id: "d", text: "Bộ tối ưu mã", why: "Sai." }
       ],
       answer: ["a"],
-      explanation: "Trang 20 nêu rõ nguyên tắc thiết kế KPL: *\"Việc phân biệt định danh đóng vai trò gì (hằng, biến, hàm) do bộ phân tích ngữ nghĩa đảm nhiệm\"*.",
+      explanation: "Trang 20 nêu rõ nguyên tắc thiết kế KPL: \"Việc phân biệt định danh đóng vai trò gì (hằng, biến, hàm) do bộ phân tích ngữ nghĩa đảm nhiệm\".",
       ref: "Bài 8 tr.20"
     }],
     explanation: "Tích hợp kiến thức Bài 8 (tr.20–21) với cài đặt `compileFactor` trong `2_Parser`: tách pha ngữ nghĩa cho `TK_IDENT`, điều kiện `FOLLOW` cho `LL(2)` và nhân tử trái về `LL(1)`.",
@@ -721,7 +721,7 @@ Ref' → [ num ] | . id | {{b2}}
     ref: "Bài 8 tr.4–8"
   }, {
     id: "ch8-tl4", type: "scenario", level: 4, essay: true, tags: ["kpl-ll1", "ll2", "nhan-tu-trai", "nhap-nhang"],
-    stem: "**Tự luận 4 (Chuỗi biến đổi `AssignSt` từ gốc → `LL(2)` → `LL(1)` trong `2_Parser`).** Xét văn phạm gốc của lệnh gán trong KPL (rút gọn biểu thức thành `Expr → num`, dựa theo trang 14 và 19):\n```\nAssignSt  → Variable := Expr | FuncIdent := Expr\nVariable  → id | id (. Expr .)\nFuncIdent → id\n```\n(1) Chứng minh văn phạm gốc không `LL(1)` và thậm chí **nhập nhằng** (không `LL(k)` với mọi `k`). (2) Biến đổi thành dạng tường minh `AssignSt → id (. Expr .) := Expr | id := Expr` (tr.19) và chứng minh là `LL(2)`. (3) *(Mở rộng đối chiếu `2_Parser`)* Nhân tử trái đưa về `LL(1)` và liên hệ với hàm `compileAssignSt`.",
+    stem: "**Tự luận 4 (Chuỗi biến đổi `AssignSt` từ gốc → `LL(2)` → `LL(1)` trong `2_Parser`).** Xét văn phạm gốc của lệnh gán trong KPL (rút gọn biểu thức thành `Expr → num`, dựa theo trang 14 và 19):\n```\nAssignSt  → Variable := Expr | FuncIdent := Expr\nVariable  → id | id (. Expr .)\nFuncIdent → id\n```\n(1) Chứng minh văn phạm gốc không `LL(1)` và thậm chí **nhập nhằng** (không `LL(k)` với mọi `k`). (2) Biến đổi thành dạng tường minh `AssignSt → id (. Expr .) := Expr | id := Expr` (tr.19) và chứng minh là `LL(2)`. (3) (Mở rộng đối chiếu `2_Parser`) Nhân tử trái đưa về `LL(1)` và liên hệ với hàm `compileAssignSt`.",
     parts: [{
       type: "single",
       stem: "(1) Vì sao văn phạm gốc `Variable := Expr | FuncIdent := Expr` thậm chí **không `LL(k)` với mọi `k`**?",
