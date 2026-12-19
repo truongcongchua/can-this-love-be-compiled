@@ -67,3 +67,42 @@ Ngoài ra, các văn phạm trong Stanford P2, USF 6 và Cambridge G2 có thể 
 - Bảng chỉ đo **có hay không có** dạng bài trong blueprint, không đo độ sâu hay độ khó.
 - Phạm vi slide suy ra từ blueprint, chưa xem lại slide gốc. Các dòng ghi "biên" và "cần đối chiếu slide" phải kiểm bằng mắt trước khi viết câu.
 - Lời giải của Oslo là gợi ý và tác giả ghi rõ không bảo đảm đúng hết. Mọi đáp án lấy từ đây vẫn phải chạy script kiểm.
+
+---
+
+## Đợt 2: nguồn LL(1) cho đề nâng cao Bài 7 (19/12/2026)
+Cách làm như đợt 1 (skill **coverage-audit**). Nguồn: 10 nguồn trong `refs/ch07-nang-cao/` (danh mục ở [refs/ch07-nang-cao/README.md](../refs/ch07-nang-cao/README.md)). Đối chiếu với blueprint đã duyệt `ch03`, `ch07`, `ch08`, `ch09` và blueprint **đang chờ duyệt** [ch07-nang-cao.md](ch07-nang-cao.md). Dòng nào chỉ được phủ nhờ `ch07-nang-cao` thì cột "Mức phủ" ghi mức **khi chưa có** bản nâng cao, ghi chú mức sau khi duyệt.
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| R28 | Nhân tử trái xong vẫn xung đột do FOLLOW; phải sửa luật **dùng** ký hiệu đó (Stanford 2012 #2) | ch07 q32 (xung đột không sửa được) | một phần | trong slide | Thành trực tiếp nhờ ch07-nang-cao q44 |
+| R29 | Thứ tự sản xuất của LL(1) = suy dẫn trái (Stanford 2012 #4i) | ch07 q01 (nghĩa chữ L) | gián tiếp | trong slide | ch07-nang-cao q37 |
+| R30 | Văn phạm nhập nhằng không thể LL(1), kể cả khi biết độ ưu tiên (Stanford 2012 #4ii) | ch07 q32 | gián tiếp | mở rộng | ch07-nang-cao q38, q45(d), đã ghi nhãn ngoài slide |
+| R31 | Khử đệ quy trái khi các α có tiền tố chung, văn phạm có chu trình đơn vị `U → T`, `T → U` (Stanford WA2 #3b) | ch07 q30 (tiền tố chung ở β) | một phần | biên | ch07-nang-cao q45 phủ phần tiền tố chung ở α. Phần chu trình: slide tr.9 đòi văn phạm không chu trình, không làm |
+| R32 | Nhân tử trái nhiều tầng, giữ đệ quy trái riêng (Stanford WA2 #3a) | ch07 q21, q30 | trực tiếp | trong slide | |
+| R33 | FIRST, FOLLOW, bảng, vết cho văn phạm 3 ký hiệu gọi chéo, nhiều ε (Stanford WA2 #4) | ch07 tl1, tl3, tl4 | trực tiếp | trong slide | ch07-nang-cao tl7 thêm văn phạm lạ |
+| R34 | Sửa thành LL(1) **không được thêm ký hiệu mới** (Stanford 2011 #2, văn phạm LISP) | ch07 tl5 (sửa nhưng có thêm `S'`) | một phần | trong slide | Chưa có câu có ràng buộc "không thêm ký hiệu"; ứng viên cho lần bổ sung sau |
+| R35 | Nullable, FIRST, FOLLOW khi có ký hiệu không đến được từ ký hiệu đầu (UPC #3) | — | không | biên | Slide không nói ký hiệu vô ích; FOLLOW của ký hiệu không đến được là rỗng. Đề xuất bỏ |
+| R36 | Văn phạm trông như có xung đột nhưng là LL(1) (UPC #4) | — | không | trong slide | Thành trực tiếp nhờ ch07-nang-cao q42(a) |
+| R37 | Bảng LL(1), chỉ ra không LL(1), "sửa ít nhất có thể" (UPC #5) | ch07 tl5 | một phần | trong slide | ch07-nang-cao tl8 |
+| R38 | Nhân tử trái văn phạm đệ quy phải `E → T + E \| T`, `T → num T \| num`, rồi dựng parser bảng (UPC #6) | ch07 q20, q35 | trực tiếp | trong slide | |
+| R39 | FIRST/FOLLOW trên EBNF, viết parser đệ quy xuống kiểu ANTLR (UPC #9) | ch09 MT6, MT7 | một phần | trong slide | ch09 dùng sơ đồ cú pháp KPL, không dùng EBNF |
+| R40 | FIRST/FOLLOW theo quy ước **không thêm `$`** (UW #1) | ch07 K5 (luôn có `$`) | gián tiếp | quy ước khác | Không làm câu; ghi chú trong thẻ K5 rằng một số tài liệu bỏ `$` |
+| R41 | Kiểm LL(1) ba văn phạm, có tiền tố chung ẩn sau ký hiệu không kết thúc (UW #2) | ch08 q18, tl4 (`AssignSt` ẩn qua `Variable`, `FuncIdent`) | trực tiếp | trong slide | ch07-nang-cao q41 cùng dạng với ch08 tl4, xem mục kết quả rà soát của blueprint đó |
+| R42 | Khử đệ quy trái và nhân tử trái, rồi viết và gộp các hàm đệ quy xuống (Portland State #3) | ch09 MT5, MT7 | trực tiếp | trong slide | |
+| R43 | FIRST/FOLLOW, bảng, hai câu "có LL(1) không" (UC Davis #1) | ch07, ch08 | trực tiếp | trong slide | Văn phạm là ảnh, chưa xem bằng mắt |
+| R44 | Điền ô bảng bị che, FOLLOW đi qua luật đơn vị (GATE 2012) | ch07 q25 (điền cả bảng) | một phần | trong slide | Thành trực tiếp nhờ ch07-nang-cao q40, q46 |
+| R45 | FOLLOW qua ký hiệu rỗng được tự đệ quy; điền ô đánh số có lựa chọn "ô trống" (GATE 2021) | ch07 q23, tl1 | một phần | trong slide | Thành trực tiếp nhờ ch07-nang-cao q39, q40 |
+| R46 | Câu chọn phát biểu đúng về FIRST/FOLLOW, ô bảng (Polito First & Follows) | ch07 q24, q33 | trực tiếp | trong slide | Đề Polito bài 3 ghi sai "LL(1)", đã dùng làm ý q42(b) |
+| R47 | Câu chọn kết quả khử đệ quy trái, nhân tử trái (Polito Manipulating Grammars) | ch07 q20, q21, q30 | trực tiếp | trong slide | Kết quả bài 4 vẫn xung đột, dùng làm ý q43 |
+| R48 | Viết văn phạm cho ngôn ngữ mô tả bằng lời (Stanford WA2 #1, UPC #1) | ch03-nang-cao MT9 | trực tiếp | mở rộng | Thuộc Bài 3 |
+| R49 | Chứng minh văn phạm if-else nhập nhằng (Stanford WA2 #2) | ch03-nang-cao, ch07 q32 | trực tiếp | trong slide | |
+| R50 | LR(0), LR(1), SLR, LALR, so sánh bộ nhớ stack (Stanford 2011 #3–4, 2012 #3–4b, WA2 #5; UC Davis #2) | — | không | ngoài slide | Như R03, R18: ghi lại rồi bỏ |
+| R51 | Phân tích Earley (Stanford 2011 #5) | — | không | ngoài slide | Bỏ |
+| R52 | Lược đồ dịch kiểm cây nhị phân có thứ tự (UC Davis #3) | ch10 MT5 | một phần | trong slide | Cùng loại với R19 (viết luật ngữ nghĩa) |
+
+**Thống kê đợt 2 (25 dạng):** 10 trực tiếp, 8 một phần, 3 gián tiếp, 4 không (R50, R51 ngoài slide; R35 biên; R36 trong slide). Nếu duyệt ch07-nang-cao: 6 dòng lên trực tiếp (R28, R29, R36, R37, R44, R45), R30 lên trực tiếp ở mức mở rộng, R31 phủ được phần tiền tố chung.
+
+**Khoảng trống còn lại trong slide** (sau khi tính ch07-nang-cao): R34 (sửa thành LL(1) không thêm ký hiệu mới) và R39 (FIRST/FOLLOW trên EBNF). Phần chu trình đơn vị của R31 nằm ngoài điều kiện của slide tr.9, không làm. R35 và R40 là chuyện quy ước, đề xuất chỉ ghi chú trong thẻ kiến thức. R50, R51 ngoài slide, bỏ.
+
+**Giới hạn:** như đợt 1. Mức phủ đo **có hay không có** dạng bài, không đo độ khó. Cột "Đã có ở" dựa trên blueprint; riêng ch07 và ch08 đã đối chiếu thêm với văn phạm thật trong `web/data/ch07.js`, `web/data/ch08.js` (19/12/2026). Không xuất CSV vì bảng đợt 1 cũng chỉ có Markdown.

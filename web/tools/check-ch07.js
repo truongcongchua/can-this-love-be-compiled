@@ -431,5 +431,210 @@ console.log('5. Tự luận tl1–tl6');
   ok(isLL1(M2), 'tl5: văn phạm sửa là LL(1)');
 }
 
+/* ================= ĐỀ NÂNG CAO q37–q46, tl7, tl8 (design/ch07-nang-cao.md) =================
+   Xung đột = ô có >= 2 sản xuất KHÁC NHAU (cùng một sản xuất điền hai lần không tính). */
+{
+const an = g => { const F = computeFirst(g), FL = computeFollow(g, F), M = buildTable(g, F, FL); return { F, FL, M }; };
+// xung đột thật = ô có >= 2 sản xuất KHÁC NHAU
+const cell = (M, A, a) => [...new Set((M[A][a] || []).map(fmtProd))];
+const conflicts = M => {
+  const o = [];
+  for (const A of Object.keys(M)) for (const a of Object.keys(M[A])) if (cell(M, A, a).length > 1) o.push(A + ',' + a);
+  return o;
+};
+const ll1 = M => conflicts(M).length === 0;
+function trees(g, w) {
+  const memo = new Map();
+  const cnt = (s, i, j) => {
+    if (!g.nts.has(s)) return (j === i + 1 && w[i] === s) ? 1 : 0;
+    const k = s + ',' + i + ',' + j;
+    if (memo.has(k)) return memo.get(k);
+    memo.set(k, 0);
+    let t = 0;
+    for (const r of g.rules[s]) t += seq(r, i, j);
+    memo.set(k, t);
+    return t;
+  };
+  const seq = (r, i, j) => {
+    if (!r.length) return i === j ? 1 : 0;
+    let t = 0;
+    for (let m = i; m <= j; m++) { const c = cnt(r[0], i, m); if (c) t += c * seq(r.slice(1), m, j); }
+    return t;
+  };
+  return cnt(g.start, 0, w.length);
+}
+
+console.log('q37');
+{
+  const g = G('S', { S: 'x A B', A: 'y C', B: 'z', C: 'w' });
+  const { M } = an(g);
+  const acts = traceLL1(g, M, 'x y w z'.split(' ')).rows.map(r => r.action).filter(a => a.includes('→'));
+  ok(acts.join(' ; ') === 'S → x A B ; A → y C ; C → w ; B → z', 'dãy sản xuất = suy dẫn trái: ' + acts.join(' ; '));
+}
+
+console.log('q38');
+{
+  const g = G('E', { E: 'id E1', E1: '+ E E1 | * E E1 | ε' });
+  const { M } = an(g);
+  ok(conflicts(M).includes('E1,+'), '(d) sai: M[E1, +] xung đột');
+  ok(trees(g, 'id + id + id'.split(' ')) === 2, '(e) đúng: id+id+id có 2 cây sau khử');
+  ok(same(g, G('E', { E: 'E + E | E * E | id' }), 7), 'khử giữ ngôn ngữ');
+  const g2 = G('E', { E: 'E + T | T', T: 'id' });
+  ok(trees(g2, 'id + id + id'.split(' ')) === 1 && !ll1(an(g2).M), '(c) phản ví dụ: không nhập nhằng mà không LL(1)');
+}
+
+console.log('q39, q40');
+{
+  const g = G('S', { S: 'c A | B d', A: 'a S | ε', B: 'b A C B | ε', C: 'e | ε' });
+  const { F, FL, M } = an(g);
+  ok(setEq(F.S, ['b', 'c', 'd']), 'FIRST(S) = {b, c, d}');
+  ok(setEq(FL.S, ['b', 'd', 'e', '$']), 'FOLLOW(S) = {b, d, e, $} (dùng trong lời giải)');
+  ok(setEq(firstOfSeq(g, ['A', 'C', 'B'], F), ['a', 'b', 'e', 'ε']), 'FIRST(A C B) = {a, b, e, ε}');
+  ok(setEq(FL.A, ['b', 'd', 'e', '$']), 'FOLLOW(A) = {b, d, e, $}');
+  ok(setEq(FL.B, ['d']), 'FOLLOW(B) = {d}');
+  ok(setEq(FL.C, ['b', 'd']), 'FOLLOW(C) = {b, d}');
+  ok(ll1(M), 'LL(1)');
+  const want = { 'S,b': 'S → B d', 'A,e': 'A → ε', 'A,c': '-', 'B,d': 'B → ε', 'C,b': 'C → ε', 'B,e': '-' };
+  for (const [k, v] of Object.entries(want)) {
+    const [A, a] = k.split(',');
+    const c = cell(M, A, a);
+    ok(c.length <= 1 && (c[0] || '-') === v, 'M[' + k + '] = ' + v);
+  }
+}
+
+console.log('q41');
+{
+  const g0 = G('St', { St: 'x := e | Call', Call: 'x ( ) | go x' });
+  ok(conflicts(an(g0).M).includes('St,x'), 'gốc: xung đột M[St, x]');
+  const A = G('St', { St: 'x St1 | go x', St1: ':= e | ( )' });
+  ok(ll1(an(A).M) && same(A, g0, 5), '(A) LL(1), cùng ngôn ngữ');
+  ok(!ll1(an(G('St', { St: 'x := e | Call', Call: 'x Call1 | go x', Call1: '( )' })).M), '(C) vẫn xung đột');
+  ok(!ll1(an(G('St', { St: 'x St1 | Call', St1: ':= e | ( )', Call: 'x ( ) | go x' })).M), '(D) vẫn xung đột');
+}
+
+console.log('N1 đề xuất cho q42');
+{
+  ok(ll1(an(G('S', { S: 'A c B', A: 'a | ε', B: 'b | ε' })).M), '(d) mới không xung đột');
+  ok(conflicts(an(G('S', { S: 'x T | y', T: 'U z | x', U: 'x U | ε' })).M).join() === 'T,x', '(e) mới xung đột M[T, x]');
+}
+console.log('q42');
+{
+  const c = (n, g, want) => ok(ll1(an(g).M) === want, n + (want ? ' không xung đột' : ' có xung đột') + ' [' + conflicts(an(g).M) + ']');
+  c('(a)', G('S', { S: '[ A B ]', A: 'x A x | y', B: 'z B z | y' }), true);
+  c('(b)', G('S', { S: 'a S b | b S a | ε' }), false);
+  c('(c)', G('P', { P: '( P ) P | ε' }), true);
+  c('(d)', G('S', { S: 'A B', A: 'a | ε', B: 'b | ε' }), true);
+  c('(e)', G('S', { S: 'A b | c', A: 'c A | ε' }), false);
+  const ga = an(G('S', { S: '[ A B ]', A: 'x A x | y', B: 'z B z | y' }));
+  ok(ga.FL.A.has('y') && ga.F.A.has('y'), '(a) bẫy: y thuộc FIRST(A) và FOLLOW(A) mà không xung đột');
+}
+
+console.log('q43');
+{
+  const g0 = G('A', { A: 'x A A y | x A A z | x y | y' });
+  const g = G('A', { A: 'x A1 | y', A1: 'A A A2 | y', A2: 'y | z' });
+  ok(same(g0, g, 9), 'nhân tử giữ ngôn ngữ');
+  const cs = conflicts(an(g).M);
+  ok(cs.length === 1 && cs[0] === 'A1,y', 'xung đột duy nhất M[A1, y]: ' + cs);
+}
+
+console.log('q44');
+{
+  const g0 = G('F', { F: 'P / P . e', P: 'id | id / P' });
+  const g1 = G('F', { F: 'P / P . e', P: 'id P1', P1: '/ P | ε' });
+  const r1 = an(g1);
+  ok(setEq(r1.FL.P1, ['/', '.']), '(a) FOLLOW(P1) = {/, .}');
+  ok(conflicts(r1.M).join() === 'P1,/', '(b) xung đột duy nhất M[P1, /]');
+  const fx = G('F', { F: 'id / P . e', P: 'id P1', P1: '/ P | ε' });
+  ok(same(g0, fx, 11) && ll1(an(fx).M), '(d) F → id / P . e: cùng ngôn ngữ, LL(1)');
+  const d2 = G('F', { F: 'P / id . e', P: 'id P1', P1: '/ P | ε' });
+  ok(same(g0, d2, 11) && !ll1(an(d2).M), '(d) nhiễu F → P / id . e: cùng ngôn ngữ nhưng còn xung đột');
+  const d3 = G('F', { F: 'P . e', P: 'id P1', P1: '/ P | ε' });
+  ok(!same(g0, d3, 11) && lang(d3, 3).has('id . e'), '(d) nhiễu F → P . e: đổi ngôn ngữ (nhận id . e)');
+  const d4 = G('F', { F: 'P / P . e', P: 'id | P / id' });
+  ok(same(g0, d4, 11) && !ll1(an(d4).M), '(d) nhiễu P → id | P / id: cùng ngôn ngữ nhưng đệ quy trái');
+}
+
+console.log('q45');
+{
+  const g0 = G('A', { A: 'A b A | A b | c' });
+  const g1 = G('A', { A: 'c A1', A1: 'b A A1 | b A1 | ε' });
+  const g2 = G('A', { A: 'c A1', A1: 'b A2 | ε', A2: 'A A1 | A1' });
+  ok(same(g0, g1, 9) && same(g0, g2, 9), '(a)(b) giữ ngôn ngữ');
+  ok(!same(g0, G('A', { A: 'c A1', A1: 'b A1 | ε' }), 7), '(a) nhiễu A1 → b A1 | ε đổi ngôn ngữ');
+  ok(!same(g0, G('A', { A: 'c A1 | ε', A1: 'b A A1 | b A1 | ε' }), 7), '(a) nhiễu A → c A1 | ε đổi ngôn ngữ (thêm xâu rỗng)');
+  ok(same(g0, G('A', { A: 'c | c A1', A1: 'b A A1 | b A1 | ε' }), 9), 'N2: nhiễu cũ A → c | c A1 cùng ngôn ngữ (đã bỏ)');
+  ok(conflicts(an(g2).M).join() === 'A1,b', '(c) xung đột duy nhất M[A1, b]');
+  ok((an(g2).M.A2.b || []).length === 2 && cell(an(g2).M, 'A2', 'b').length === 1, '(c) M[A2, b] chứa cùng một sản xuất 2 lần');
+  const short = [...lang(g0, 4)].filter(w => trees(g0, w.split(' ')) > 1);
+  ok(short.length === 1 && short[0] === 'c b c b', '(d) xâu dài <= 4 duy nhất có 2 cây: ' + short);
+  ok(trees(g0, 'c b c'.split(' ')) === 1, '(d) nhiễu cbc chỉ 1 cây');
+  ok(trees(g0, 'c b c b c'.split(' ')) >= 2, '(d) nhiễu cbcbc có >= 2 cây nhưng không ngắn nhất');
+}
+
+console.log('q46');
+{
+  const g = G('S', { S: 'x A y S | y S | ε', A: 'S | z' });
+  const { F, FL, M } = an(g);
+  ok(setEq(F.A, ['x', 'y', 'z', 'ε']), '(a) đúng');
+  ok(setEq(FL.S, ['$', 'y']), '(b) sai: FOLLOW(S) = {y, $}');
+  ok(setEq(FL.A, ['y']), '(c) đúng');
+  ok(M.A.y.length === 2 && cell(M, 'A', 'y').length === 1, '(d) sai: M[A, y] chỉ một sản xuất A → S');
+  ok(conflicts(M).join() === 'S,y', '(e) đúng: xung đột duy nhất M[S, y]');
+  ok(cell(M, 'S', 'x').length === 1, '(f) sai: M[S, x] chỉ có S → x A y S');
+}
+
+console.log('tl7');
+{
+  const g = G('S', { S: 'A x | y B S', A: 'a B | ε', B: 'b S c | A d' });
+  const { F, FL, M } = an(g);
+  ok(setEq(F.S, ['a', 'x', 'y']) && setEq(F.A, ['a', 'ε']) && setEq(F.B, ['a', 'b', 'd']), 'FIRST');
+  ok(setEq(FL.S, ['c', '$']) && setEq(FL.A, ['x', 'd']) && setEq(FL.B, ['a', 'd', 'x', 'y']), 'FOLLOW');
+  ok(ll1(M), 'LL(1)');
+  const t1 = traceLL1(g, M, 'y b x c a d x'.split(' '));
+  ok(t1.status === 'accept' && t1.rows.length === 16, 'vết y b x c a d x: 16 dòng, nhận');
+  const t2 = traceLL1(g, M, 'y b a x c x'.split(' '));
+  ok(t2.status === 'error' && t2.errorStep === 8 && t2.errorCell.join() === 'B,x', 'vết y b a x c x: lỗi bước 8 tại M[B, x]');
+}
+
+console.log('tl8');
+{
+  const g0 = G('P', { P: 'k L O e', L: 'i L1', L1: ', L | ε', O: 'Q R', Q: 'p | ε', R: 'p q | ε' });
+  const r0 = an(g0);
+  ok(setEq(r0.F.O, ['p', 'ε']) && setEq(r0.F.Q, ['p', 'ε']) && setEq(r0.F.R, ['p', 'ε']) && setEq(r0.F.L1, [',', 'ε']), 'FIRST gốc');
+  ok(setEq(r0.FL.L, ['p', 'e']) && setEq(r0.FL.L1, ['p', 'e']) && setEq(r0.FL.Q, ['p', 'e']) && setEq(r0.FL.O, ['e']) && setEq(r0.FL.R, ['e']), 'FOLLOW gốc');
+  ok(conflicts(r0.M).join() === 'Q,p', 'gốc: xung đột duy nhất M[Q, p]');
+  const g1 = G('P', { P: 'k L O e', L: 'i L1', L1: ', L | ε', O: 'p O1 | ε', O1: 'p q | q | ε' });
+  const r1 = an(g1);
+  ok(same(g0, g1, 10) && ll1(r1.M), 'sửa: cùng ngôn ngữ, LL(1)');
+  ok(setEq(r1.FL.O1, ['e']), 'FOLLOW(O1) = {e}');
+  ok(!same(g0, G('P', { P: 'k L O e', L: 'i L1', L1: ', L | ε', O: 'Q R', Q: 'p | ε', R: 'q | ε' }), 10), 'sai: R → q | ε đổi ngôn ngữ');
+  ok(!same(g0, G('P', { P: 'k L O e', L: 'i L1', L1: ', L | ε', O: 'p O1 | ε', O1: 'p q | ε' }), 10), 'sai: O1 → p q | ε đổi ngôn ngữ');
+  ok(!ll1(an(G('P', { P: 'k L O e', L: 'i L1', L1: ', L | ε', O: 'Q R', Q: 'p Q1 | ε', Q1: 'ε', R: 'p q | ε' })).M), 'sai: chỉ nhân tử trái Q vẫn xung đột');
+  const t1 = traceLL1(g1, r1.M, 'k i , i p q e'.split(' '));
+  ok(t1.status === 'accept' && t1.rows.length === 15, 'vết k i , i p q e: 15 dòng, nhận');
+  const t2 = traceLL1(g1, r1.M, 'k i p p e'.split(' '));
+  ok(t2.status === 'error' && t2.errorStep === 10 && t2.errorCell.join() === 'q,e', 'vết k i p p e: lỗi bước 10 tại M[q, e]');
+}
+
+console.log('q45 lời giải: văn phạm LL(1) cùng ngôn ngữ');
+{
+  const g0 = G('A', { A: 'A b A | A b | c' });
+  const g = G('A', { A: 'c A1', A1: 'b A2 | ε', A2: 'c A1 | A1' });
+  ok(same(g0, g, 10) && ll1(an(g).M), 'A → c A1, A1 → b A2 | ε, A2 → c A1 | A1: cùng ngôn ngữ, LL(1)');
+}
+console.log('tl7 bảng M (số sản xuất)');
+{
+  const g = G('S', { S: 'A x | y B S', A: 'a B | ε', B: 'b S c | A d' });
+  const { M } = an(g);
+  const num = { 'S → A x': '1', 'S → y B S': '2', 'A → a B': '3', 'A → ε': '4', 'B → b S c': '5', 'B → A d': '6' };
+  const want = { S: '1 - - - 1 2 -', A: '3 - - 4 4 - -', B: '6 5 - 6 - - -' };
+  for (const A of ['S', 'A', 'B']) {
+    const got = ['a', 'b', 'c', 'd', 'x', 'y', '$'].map(t => { const c = cell(M, A, t); return c.length ? num[c[0]] : '-'; }).join(' ');
+    ok(got === want[A], 'tl7 hàng ' + A + ': ' + got);
+  }
+}
+}
+
 console.log(fails.length ? '\nSAI (' + fails.length + '):\n- ' + fails.join('\n- ') : '\nTất cả đúng.');
 process.exit(fails.length ? 1 : 0);

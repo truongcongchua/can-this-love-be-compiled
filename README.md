@@ -45,7 +45,7 @@ Trang tải Prism.js (tô màu code) và font từ CDN. Khi offline web vẫn ch
 
 Mỗi bài là một file `web/data/chNN.js` gọi `DATA.add({...})`, rồi thêm `<script>` vào `web/index.html`. Cách viết từng loại câu có trong [web/README.md](web/README.md).
 
-Quy trình làm một bài: **blueprint** (`design/chNN.md`) → bạn duyệt → soạn nội dung → script kiểm đáp án. Chỉ viết nội dung khi blueprint ghi "ĐÃ DUYỆT". Chi tiết: [docs/06-quy-trinh-thiet-ke-bai-tap.md](docs/06-quy-trinh-thiet-ke-bai-tap.md).
+Quy trình làm một bài: **blueprint** (`design/chNN.md`) → đo độ phủ → script kiểm đáp án → **rà soát** bằng skill → bạn duyệt → soạn nội dung → kiểm và xem trên web. Khung đầy đủ 10 giai đoạn: mục "Quy trình ra đề" của [AGENTS.md](AGENTS.md). Chỉ viết nội dung khi blueprint ghi "ĐÃ DUYỆT". Chi tiết: [docs/06-quy-trinh-thiet-ke-bai-tap.md](docs/06-quy-trinh-thiet-ke-bai-tap.md).
 
 Trước khi báo xong, chạy:
 
