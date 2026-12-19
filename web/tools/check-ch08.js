@@ -375,7 +375,7 @@ console.log('4. Cấu trúc & mini-markdown web/data/ch08.js');
     ok(ch8.notes.length === 6, 'đúng 6 thẻ kiến thức K1–K6');
     const normalQs = ch8.questions.filter(q => !q.essay);
     const essayQs = ch8.questions.filter(q => q.essay);
-    ok(ch8.questions.length === 34 && normalQs.length === 30 && essayQs.length === 4, 'đúng 34 câu (30 trắc nghiệm + 4 tự luận)');
+    ok(ch8.questions.length === 43 && normalQs.length === 37 && essayQs.length === 6, 'đúng 43 câu (37 trắc nghiệm + 6 tự luận)');
 
     // Regex của util.js là /\*\*([^*]+)\*\*/g nên không được có * lẻ bên trong **...**
     const hasBrokenBold = s => {
@@ -400,6 +400,200 @@ console.log('4. Cấu trúc & mini-markdown web/data/ch08.js');
     scanVal(ch8.questions, 'questions');
     ok(brokenCount === 0, 'không có **đậm** chứa ký tự * gây hỏng mini-markdown');
   }
+}
+
+/* ================= 5. ĐỀ NÂNG CAO q31–q37, tl5, tl6 (design/ch08-nang-cao.md) =================
+   Thư viện LL(k) riêng của khối này: FIRST_k, FOLLOW_k (cuối xâu là ε theo tr.7), tập dự đoán LA_k,
+   strong LL(k) (theo FOLLOW_k), LL(k) THEO ĐỊNH NGHĨA tr.8 (duyệt mọi cặp (A, FIRST_k của phần đứng sau)
+   đến được từ S), k nhỏ nhất, đếm cây, so ngôn ngữ. Văn phạm viết "S -> a B | eps ; B -> b". */
+console.log('5. Đề nâng cao q31–q37, tl5, tl6');
+const NC = (() => {
+// Thư viện kiểm LL(k) cho đề nâng cao Bài 8 (nháp).
+// Văn phạm: { S: [['a','A','b'], []], ... } ; ký hiệu không kết thúc = khóa của object.
+function G(text) { // "S -> a A b | eps ; A -> x | eps"
+  const g = {}; let start = null;
+  for (const rule of text.split(';').map(s => s.trim()).filter(Boolean)) {
+    const [lhs, rhs] = rule.split('->').map(s => s.trim());
+    if (!start) start = lhs;
+    g[lhs] = g[lhs] || [];
+    for (const alt of rhs.split('|')) {
+      const syms = alt.trim().split(/\s+/).filter(s => s && s !== 'eps' && s !== 'ε');
+      g[lhs].push(syms);
+    }
+  }
+  g.__start = start; return g;
+}
+const NT = g => Object.keys(g).filter(k => k !== '__start');
+const isNT = (g, s) => Object.prototype.hasOwnProperty.call(g, s) && s !== '__start';
+const SEP = ' ';
+// xâu = mảng ký hiệu, mã hóa bằng join(' ')
+const enc = a => a.join(SEP); const dec = s => s === '' ? [] : s.split(SEP);
+function concatK(A, B, k) { const r = new Set(); for (const x of A) { const xa = dec(x); if (xa.length >= k) { r.add(x); continue; } for (const y of B) r.add(enc(xa.concat(dec(y)).slice(0, k))); } return r; }
+function firstK(g, k) {
+  const F = {}; for (const n of NT(g)) F[n] = new Set();
+  let ch = true;
+  while (ch) { ch = false;
+    for (const n of NT(g)) for (const alt of g[n]) for (const x of seqFirst(g, F, alt, k)) if (!F[n].has(x)) { F[n].add(x); ch = true; } }
+  return F;
+}
+function seqFirst(g, F, seq, k) { let cur = new Set(['']); for (const s of seq) { const S = isNT(g, s) ? F[s] : new Set([s]); cur = concatK(cur, S, k); } return cur; }
+function followK(g, k, F) { // kết thúc xâu = ε (theo công thức tr.7); dùng '$' nếu muốn thì thêm S' -> S $
+  F = F || firstK(g, k); const FO = {}; for (const n of NT(g)) FO[n] = new Set(); FO[g.__start].add('');
+  let ch = true;
+  while (ch) { ch = false;
+    for (const n of NT(g)) for (const alt of g[n]) alt.forEach((s, i) => { if (!isNT(g, s)) return;
+      const add = concatK(seqFirst(g, F, alt.slice(i + 1), k), FO[n], k);
+      for (const x of add) if (!FO[s].has(x)) { FO[s].add(x); ch = true; } }); }
+  return FO;
+}
+const inter = (A, B) => [...A].filter(x => B.has(x));
+// Strong LL(k): LA_k(A->α) = FIRST_k(α FOLLOW_k(A)) rời nhau
+function strongLL(g, k) {
+  const F = firstK(g, k), FO = followK(g, k, F); const bad = [];
+  for (const n of NT(g)) { const las = g[n].map(a => concatK(seqFirst(g, F, a, k), FO[n], k));
+    for (let i = 0; i < las.length; i++) for (let j = i + 1; j < las.length; j++) { const c = inter(las[i], las[j]); if (c.length) bad.push({ n, i, j, c }); } }
+  return { ok: bad.length === 0, bad };
+}
+function laSets(g, k) { const F = firstK(g, k), FO = followK(g, k, F); const r = {}; for (const n of NT(g)) r[n] = g[n].map(a => [...concatK(seqFirst(g, F, a, k), FO[n], k)].sort()); return r; }
+// LL(k) theo định nghĩa (tr.8): xét mọi cặp (A, L) với L = FIRST_k(α) của dạng câu trái w A α
+function fullLL(g, k) {
+  const F = firstK(g, k); const seen = new Map(); const key = (n, L) => n + '|' + [...L].sort().join(',');
+  const q = [[g.__start, new Set([''])]]; seen.set(key(g.__start, q[0][1]), q[0]);
+  const bad = [];
+  while (q.length) { const [n, L] = q.shift();
+    const las = g[n].map(a => concatK(seqFirst(g, F, a, k), L, k));
+    for (let i = 0; i < las.length; i++) for (let j = i + 1; j < las.length; j++) { const c = inter(las[i], las[j]); if (c.length) bad.push({ n, L: [...L], i, j, c }); }
+    for (const alt of g[n]) alt.forEach((s, i) => { if (!isNT(g, s)) return; const L2 = concatK(seqFirst(g, F, alt.slice(i + 1), k), L, k); const kk = key(s, L2); if (!seen.has(kk)) { seen.set(kk, 1); q.push([s, L2]); } }); }
+  return { ok: bad.length === 0, bad, contexts: [...seen.keys()] };
+}
+function minK(g, test, max = 8) { for (let k = 1; k <= max; k++) if (test(g, k).ok) return k; return null; }
+// đếm cây suy dẫn của xâu w (mảng) — văn phạm không chu trình ε
+function countTrees(g, w) {
+  const memo = new Map();
+  function sym(s, i, j) { if (!isNT(g, s)) return (j === i + 1 && w[i] === s) ? 1 : 0;
+    const kk = s + ',' + i + ',' + j; if (memo.has(kk)) return memo.get(kk); memo.set(kk, 0);
+    let t = 0; for (const alt of g[s]) t += seq(alt, 0, i, j); memo.set(kk, t); return t; }
+  function seq(alt, p, i, j) { if (p === alt.length) return i === j ? 1 : 0; let t = 0;
+    for (let m = i; m <= j; m++) { const a = sym(alt[p], i, m); if (a) t += a * seq(alt, p + 1, m, j); } return t; }
+  return sym(g.__start, 0, w.length);
+}
+function terminals(g) { const t = new Set(); for (const n of NT(g)) for (const a of g[n]) for (const s of a) if (!isNT(g, s)) t.add(s); return [...t].sort(); }
+function* allStrings(alpha, n) { for (let len = 0; len <= n; len++) { const idx = Array(len).fill(0); while (true) { yield idx.map(i => alpha[i]); let p = len - 1; while (p >= 0 && ++idx[p] === alpha.length) { idx[p] = 0; p--; } if (p < 0) break; } } }
+function language(g, n, alpha) { alpha = alpha || terminals(g); const L = []; for (const w of allStrings(alpha, n)) if (countTrees(g, w) > 0) L.push(enc(w)); return L; }
+function sameLang(g1, g2, n) { const alpha = [...new Set(terminals(g1).concat(terminals(g2)))].sort(); const a = language(g1, n, alpha), b = new Set(language(g2, n, alpha)); const diff = a.filter(x => !b.has(x)).concat([...b].filter(x => !a.includes(x))); return { ok: diff.length === 0, diff: diff.slice(0, 5), count: a.length }; }
+function ambiguous(g, n) { for (const w of allStrings(terminals(g), n)) { const c = countTrees(g, w); if (c > 1) return { amb: true, w: enc(w), c }; } return { amb: false }; }
+const show = S => '{' + [...S].map(x => x === '' ? 'ε' : x.replace(/ /g, '')).sort().join(', ') + '}';
+
+return { G, firstK, followK, strongLL, fullLL, laSets, minK, countTrees, language, sameLang, ambiguous, show, seqFirst };
+})();
+{
+const L = NC, set = L.show;
+const kFull = (g, max = 7) => L.minK(g, L.fullLL, max), kStrong = (g, max = 7) => L.minK(g, L.strongLL, max);
+const okN = (id, c, m) => ok(c, id + ': ' + m);
+const flat = arr => arr.map(x => x.replace(/ /g, '')).join();
+// công cụ thử trên đáp án đã biết của nguồn
+const metu = L.G('S -> A a b d | c A b c d ; A -> a | b | eps');
+okN('công cụ', kFull(metu) === 2 && !L.strongLL(metu, 2).ok, 'METU 3b: LL(2), không strong LL(2)');
+okN('công cụ', kFull(L.G('A -> a B a a | b C b a ; B -> b | eps ; C -> b | eps')) === 2, 'Toronto 2015: LL(2)');
+okN('công cụ', kFull(L.G('Z -> X ; X -> Y | b Y a ; Y -> c | c a')) === 3, 'Toronto 2010: LL(3)');
+const usf = L.G('A -> B A B A | eps ; B -> o');
+okN('công cụ', L.ambiguous(usf, 6).amb && kFull(usf) === null, 'USF 6: nhập nhằng, không LL(k)');
+okN('công cụ', kFull(L.G('S -> a A c | a B d ; A -> b | eps ; B -> b e | f')) === 3, 'tl3 vẫn LL(3)');
+
+// q31
+okN('q31', kFull(L.G('S -> a A ; A -> b | b c')) === 2, '(c) S → aA, A → b | bc là LL(2), không LL(1)');
+for (const t of ['S -> a A ; A -> b | b c', 'S -> a A c | a B d ; A -> b | eps ; B -> b e | f', 'S -> p A q r | q A r q ; A -> q | eps'])
+  for (let k = 1; k <= 4; k++) { const g = L.G(t); if (L.fullLL(g, k).ok) okN('q31', L.fullLL(g, k + 1).ok, '(a)(b) LL(' + k + ') ⇒ LL(' + (k + 1) + '): ' + t); }
+{ const g = L.G('S -> X a a ; X -> a | eps'), F2 = L.firstK(g, 2);
+  okN('q31', kFull(g) === 3 && set(L.seqFirst(g, F2, ['a'], 2)) === '{a}' && set(L.seqFirst(g, F2, [], 2)) === '{ε}', '(d) FIRST₂ vế phải rời nhau nhưng là LL(3)'); }
+
+// q32
+const g32 = L.G('S -> a B b c | c C a ; B -> b | eps ; C -> a C | eps');
+const FO32 = L.followK(g32, 2), LA32 = L.laSets(g32, 2), F132 = L.followK(g32, 1);
+okN('q32', set(FO32.B) === '{bc}' && set(FO32.C) === '{a}', 'FOLLOW₂(B) = {bc}, FOLLOW₂(C) = {a}');
+okN('q32', LA32.B.map(flat).join('|') === 'bb|bc' && LA32.C.map(flat).join('|') === 'aa|a', 'LA₂(B→b)={bb}, LA₂(B→ε)={bc}, LA₂(C→aC)={aa}, LA₂(C→ε)={a}');
+okN('q32', kFull(g32) === 2 && kStrong(g32) === 2 && set(F132.B) === '{b}' && set(F132.C) === '{a}', 'LL(2), không LL(1) (b ∈ FOLLOW₁(B), a ∈ FOLLOW₁(C))');
+
+// q33 (EBNF → BNF; dấu chấm viết là "dot")
+const g33 = L.G('S -> begin L end ; L -> T M | eps ; M -> dot T M | eps ; T -> id P | if E then T ; P -> ( E ) | eps ; E -> id N ; N -> + id N | eps');
+const F33 = L.firstK(g33, 1), FO33 = L.followK(g33, 1, F33);
+okN('q33', set(F33.L) === '{id, if, ε}' && set(FO33.L) === '{end}' && set(FO33.T) === '{dot, end}' && set(FO33.E) === '{), then}', '4 ô FIRST/FOLLOW');
+okN('q33', kFull(g33) === 1, 'văn phạm EBNF thỏa LL(1)');
+
+// q34
+const D34 = [['C -> f ( A ) ; A -> E R | eps ; R -> , E R | eps ; E -> id | num', 1],
+  ['P -> f ( Ps ) ; Ps -> id R ; R -> , id R | O ; O -> , dots | eps', 2],
+  ['C -> f ( A ) ; A -> Lp It ; Lp -> It , Lp | eps ; It -> id | ( It )', null],
+  ['B -> begin L end ; L -> St sc L | eps ; St -> id | eps', 1]];
+D34.forEach(([t, k], i) => okN('q34', kFull(L.G(t), 8) === k, 'D' + (i + 1) + ' bậc ' + (k || 'không LL(k), kiểm tới k = 8')));
+
+// q35
+const g35 = L.G('S -> A A ; A -> a A | eps');
+okN('q35', [[], ['a'], ['a', 'a']].map(w => L.countTrees(g35, w)).join() === '1,2,3', 'ε, a, aa có 1, 2, 3 cây');
+okN('q35', kFull(g35, 8) === null && L.sameLang(g35, L.G('S -> a S | eps'), 10).ok, 'không LL(k) tới k = 8; L(G) = L(S → aS | ε)');
+
+// q36
+const g36 = L.G('S -> p A q r | q A r q ; A -> q | eps');
+okN('q36', set(L.followK(g36, 2).A) === '{qr, rq}', '(a) FOLLOW₂(A)');
+okN('q36', L.laSets(g36, 2).A.map(x => x.join()).join('|') === 'q q,q r|q r,r q' && !L.strongLL(g36, 2).ok, '(b) LA₂ giao tại qr');
+okN('q36', L.fullLL(g36, 2).ok && !L.fullLL(g36, 1).ok, '(c) LL(2) theo định nghĩa, không LL(1)');
+const g36d = L.G('S -> p A q r | q B r q ; A -> q | eps ; B -> q | eps');
+okN('q36', L.strongLL(g36d, 2).ok && L.sameLang(g36, g36d, 6).ok && !L.sameLang(g36, L.G('S -> p q q r | q q r q'), 6).ok, '(d) tách A, B: LA₂ rời nhau, cùng ngôn ngữ; bỏ A → ε đổi ngôn ngữ');
+
+// q37
+const V37 = 'V -> id | id [ Ex ] ; Ex -> T X ; X -> + T X | eps ; T -> V | num';
+const g37 = L.G('As -> Ls Ex ; Ls -> Lf | Ls Lf ; Lf -> V := ; ' + V37), g37b = L.G('As -> Lf M ; M -> Lf M | Ex ; Lf -> V := ; ' + V37);
+const tail37 = ' ; V -> id I ; I -> [ Ex ] | eps ; Ex -> T X ; X -> + T X | eps ; T -> V | num';
+const g37c = L.G('As -> V := R ; R -> V Tl | num X ; Tl -> := R | X' + tail37);
+okN('q37', L.sameLang(g37, g37b, 6).ok && kFull(g37b) === null, '(b) khử đệ quy trái: cùng ngôn ngữ, không LL(k) tới k = 7');
+okN('q37', kFull(g37c) === 1 && L.sameLang(g37, g37c, 6).ok, '(c) đáp án: LL(1), cùng ngôn ngữ');
+okN('q37', kFull(L.G('As -> Lf M ; M -> Lf M | Ex ; Lf -> id I := ; I -> [ Ex ] | eps ; Ex -> T X ; X -> + T X | eps ; T -> id I | num')) === null, '(c) nhiễu b vẫn không LL(k)');
+okN('q37', kFull(L.G('As -> V := R ; R -> V Tl | Ex ; Tl -> := R | X' + tail37)) === null, '(c) nhiễu c vẫn không LL(k)');
+{ const w = L.G('As -> V := R ; R -> V Tl | num ; Tl -> := R | X' + tail37);
+  okN('q37', kFull(w) === 1 && L.countTrees(w, 'id := num + id'.split(' ')) === 0 && L.countTrees(g37, 'id := num + id'.split(' ')) === 1, '(c) nhiễu d LL(1) nhưng mất id := num + id'); }
+{ const a = 'id := id [ id ] := num'.split(' '), b = 'id := id [ id ] + num'.split(' ');
+  okN('q37', L.countTrees(g37b, a) === 1 && L.countTrees(g37b, b) === 1, '(b) x := a[i] := 1 và x := a[i] + 1 chung 6 ký hiệu đầu'); }
+
+// tl5
+const g5 = L.G('S -> a X | X c ; X -> b | b c');
+okN('tl5', kFull(g5) === 3 && L.fullLL(g5, 2).bad[0].c.join() === 'b c' && kStrong(g5) === null, 'LL(3); xung đột LL(2) tại bc; strong không qua với mọi k');
+const g5a = L.G('S -> a b T | b c T ; T -> c | eps');
+okN('tl5', L.sameLang(g5, g5a, 6).ok && kFull(g5a) === 1, '(4) đáp án LL(1), cùng 4 xâu');
+okN('tl5', !L.sameLang(g5, L.G('S -> a b T | b c ; T -> c | eps'), 6).ok && kFull(L.G('S -> a X | b c T ; X -> b | b c ; T -> c | eps')) !== 1, '(4) nhiễu c đổi ngôn ngữ, nhiễu b chưa LL(1)');
+{ const d = L.G('S -> a X | X c ; X -> b T ; T -> c | eps'); okN('tl5', L.sameLang(g5, d, 6).ok && !L.fullLL(d, 1).ok, '(4) nhiễu d cùng ngôn ngữ nhưng không LL(1)'); }
+
+// tl6
+const t6 = L.G('D -> rec Fs end ; Fs -> F R O ; R -> sc F R | eps ; O -> sc | eps ; F -> id : id');
+const t6a = L.G('D -> rec Fs end ; Fs -> F T ; T -> sc U | eps ; U -> Fs | eps ; F -> id : id');
+okN('tl6', kFull(t6) === 2 && kFull(t6a) === 1 && L.sameLang(t6, t6a, 9).ok, 'gốc LL(2); F [ ; [Fs] ] LL(1), cùng ngôn ngữ');
+okN('tl6', L.countTrees(L.G('D -> rec Fs end ; Fs -> F R ; R -> sc Q R | eps ; Q -> F | eps ; F -> id : id'), 'rec id : id sc sc end'.split(' ')) > 0, 'F {; [F]} nhận ;;');
+{ const w2 = L.G('D -> rec Fs end ; Fs -> F sc Fs | eps ; F -> id : id');
+  okN('tl6', L.countTrees(w2, ['rec', 'end']) > 0 && L.countTrees(w2, 'rec id : id end'.split(' ')) === 0, '{F ;} nhận bản ghi rỗng, từ chối record x : t end'); }
+{ const w3 = L.G('D -> rec F O R end ; R -> sc F R | eps ; O -> sc | eps ; F -> id : id');
+  okN('tl6', L.countTrees(w3, 'rec id : id sc sc id : id end'.split(' ')) > 0 && kFull(w3) !== 1, 'đổi thứ tự [;] {;F}: sinh ;; và vẫn xung đột'); }
+
+// đối chiếu đáp án ghi trong web/data/ch08.js (chấm qua Engine.normSet như trên web)
+{
+  const ctx = {}; ctx.window = ctx; vm.createContext(ctx);
+  const root = path.join(__dirname, '..');
+  vm.runInContext(fs.readFileSync(path.join(root, 'data/_registry.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(root, 'data/ch08.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(root, 'js/quiz-engine.js'), 'utf8'), ctx);
+  const ns = ctx.Engine.normSet;
+  const Q = id => ctx.DATA.chapters[8].questions.find(q => q.id === id);
+  const fromSet = S => '{' + [...S].map(x => x === '' ? 'ε' : x.replace(/ /g, '').replace(/^dot$/, '.')).join(', ') + '}';
+  const fromArr = a => '{' + a.map(x => x === '' ? 'ε' : x.replace(/ /g, '')).join(', ') + '}';
+  const a32 = Q('ch8-q32').answer;
+  const exp32 = [fromSet(FO32.B), fromArr(LA32.B[0]), fromArr(LA32.B[1]), fromSet(FO32.C), fromArr(LA32.C[0]), fromArr(LA32.C[1])];
+  okN('data q32', exp32.every((e, i) => ns(a32[i + '|0']) === ns(e)), 'đáp án trong ch08.js khớp script');
+  const a33 = Q('ch8-q33').answer, exp33 = [fromSet(F33.L), fromSet(FO33.L), fromSet(FO33.T), fromSet(FO33.E)];
+  okN('data q33', exp33.every((e, i) => ns(a33[i + '|0']) === ns(e)), 'đáp án trong ch08.js khớp script');
+  okN('data q33', ns(a33['2|0']) === '.,end' && ns('{end}') !== ns(a33['2|0']), 'ô FOLLOW(T) giữ được dấu chấm, gõ thiếu "." bị chấm sai');
+  okN('data q32', ns('{b}') !== ns(a32['1|0']) && ns('{a$}') !== ns(a32['3|0']), 'nhiễu {b}, {a$} bị chấm sai');
+  const code = k => k === 1 ? 'LL1' : k === 2 ? 'LL2' : 'KLLK', a34 = Q('ch8-q34').answer;
+  okN('data q34', D34.every(([, k], i) => a34[i + '|0'] === code(k)), 'mã D1–D4 khớp script');
+  okN('data', Q('ch8-q31').answer.join() === 'a,c' && Q('ch8-q35').answer.join() === 'a,b,e', 'đáp án multi q31, q35');
+}
 }
 
 console.log(fails.length ? '\nSAI (' + fails.length + '):\n- ' + fails.join('\n- ') : '\nTất cả đúng.');
