@@ -1,21 +1,24 @@
 # 06. Quy trình thiết kế bài tập cho một slide
 
-Cập nhật: 15/12/2026. Rút ra từ lần làm Bài 3 ([design/ch03.md](../design/ch03.md), [design/ch03-coverage.md](../design/ch03-coverage.md)). Áp dụng cho mọi slide còn lại theo thứ tự ở [05](05-design-order.md).
+Cập nhật: 19/12/2026 (thêm bước kiểm script nháp và rà soát trước khi duyệt, đánh số lại theo [AGENTS.md](../AGENTS.md)). Rút ra từ lần làm Bài 3 ([design/ch03.md](../design/ch03.md), [design/ch03-coverage.md](../design/ch03-coverage.md)). Áp dụng cho mọi slide còn lại theo thứ tự ở [05](05-design-order.md).
 
 ## 1. Các bước
+Số bước trùng với số giai đoạn của "Quy trình ra đề" trong [AGENTS.md](../AGENTS.md); bảng dưới là phần riêng cho blueprint một bài.
+
 | # | Bước | Đầu ra | Ai làm |
 |---|---|---|---|
 | 1 | Đọc **toàn bộ** slide theo trang | ghi chú nội dung, lỗi slide nếu có | Claude |
-| 2 | Viết blueprint | `design/chNN.md` (mục 2 bên dưới) | Claude |
-| 3 | Đo độ phủ, bổ sung câu cho chỗ trống | `design/chNN-coverage.md` (mục 3) | Claude |
-| 4 | **Duyệt** blueprint và các điểm cần quyết định | trạng thái "ĐÃ DUYỆT" + mục quyết định | **Bạn** |
-| 5 | Viết nội dung | `web/data/chNN.js`, thêm `<script>` vào `web/index.html` | Claude |
-| 6 | Kiểm đáp án tính toán bằng script | `web/tools/check-chNN.js` chạy pass | Claude |
-| 7 | Chạy validator | `node web/tools/validate.js` pass | Claude |
-| 8 | Xem trên trình duyệt | dựng đủ mọi câu, không lỗi hiển thị | Claude |
-| 9 | Commit khi bạn đồng ý | | Bạn quyết |
+| 2 | Viết blueprint | `design/chNN.md` (mục 2 bên dưới), trạng thái CHỜ DUYỆT | Claude |
+| 3 | Đo độ phủ, bổ sung câu cho chỗ trống | `design/chNN-coverage.md` (mục 3); thêm `coverage-audit` nếu có nguồn ngoài trong `refs/` | Claude |
+| 4 | Kiểm mọi đáp án tính toán và mọi phương án nhiễu bằng script nháp | mục "Kiểm đáp án" trong blueprint (mục 5 bên dưới) | Claude |
+| 5 | **Rà soát** bằng `assessment-validity-checker` | mục "Kết quả rà soát" (nặng / vừa / nhẹ); cách làm ở mục "Rà soát đề…" của [AGENTS.md](../AGENTS.md) | Claude |
+| 6 | Sửa sau rà soát theo quy tắc sửa của AGENTS.md (đổi văn phạm, dạng câu, đáp án thì chờ bạn) | mục "Lịch sử sửa"; chạy lại bước 4 cho câu đã sửa | Claude, bạn |
+| 7 | **Duyệt** blueprint và các điểm cần quyết định | trạng thái "ĐÃ DUYỆT" + mục quyết định | **Bạn** |
+| 8 | Viết nội dung | `web/data/chNN.js`, thêm `<script>` vào `web/index.html` | Claude |
+| 9 | Gộp script nháp vào `web/tools/check-chNN.js`; chạy script, `node web/tools/validate.js`; dựng thử mọi câu trên trình duyệt | script và validator pass, không lỗi hiển thị | Claude |
+| 10 | Commit khi bạn đồng ý | | Bạn quyết |
 
-**Không viết nội dung (bước 5) khi blueprint chưa được duyệt.**
+**Không viết nội dung (bước 8) khi blueprint chưa được duyệt. Không trình duyệt (bước 7) khi chưa có "Kết quả rà soát".**
 
 ## 2. Blueprint `design/chNN.md`
 1. **Mục tiêu học tập** (4–8), mỗi mục gắn mức Bloom và số trang.
@@ -30,6 +33,8 @@ Cập nhật: 15/12/2026. Rút ra từ lần làm Bài 3 ([design/ch03.md](../de
 10. **Lộ trình học gợi ý**.
 11. **Vấn đề phát hiện trong slide và dữ liệu hiện có**.
 12. **Cần bạn quyết định** (sau khi duyệt đổi thành "Quyết định đã chốt").
+13. **Kiểm đáp án**: script đã chạy, số kiểm tra đúng, giới hạn của cách kiểm (bước 4).
+14. **Kết quả rà soát** (bước 5) và **Lịch sử sửa** (bước 6).
 
 ### Số câu
 - Khung chung: 18–25 câu/slide. Slide nhóm 1 ([04](04-content-priorities.md)) được vượt khung nếu kết quả đo độ phủ đòi hỏi.

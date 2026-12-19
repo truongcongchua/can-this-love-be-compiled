@@ -8,13 +8,13 @@ Web tĩnh (HTML/CSS/JS thuần, không build) ôn thi cuối kỳ. Slide ở `Sl
 - **Đề nâng cao** (bộ câu khó bổ sung cho bài đã duyệt, file `design/chNN-nang-cao.md`): theo [docs/07-quy-trinh-de-nang-cao.md](docs/07-quy-trinh-de-nang-cao.md).
 - **Slide có thể sai.** Đối chiếu ví dụ với định nghĩa/công thức; mọi đáp án tính toán phải được script kiểm (mẫu `web/tools/check-ch03.js`).
 - Câu mức 3–4 dùng ví dụ **không có trong slide**; mọi câu có `explanation`, mọi đáp án có `why`, `ref` ghi số trang.
-
-- **Rà soát đề trước khi duyệt** bằng skill `education-agent-skills:assessment-validity-checker` (và `coverage-audit` khi đối chiếu nguồn ngoài). Quy trình và danh sách lỗi cần kiểm: mục "Rà soát đề…" trong [AGENTS.md](AGENTS.md).
+- **Quy trình ra đề 10 giai đoạn** (thu thập → blueprint → độ phủ → script kiểm → rà soát → sửa → duyệt → nội dung → kiểm → commit): mục "Quy trình ra đề" trong [AGENTS.md](AGENTS.md). Áp dụng cho cả blueprint một bài và đề nâng cao.
+- **Rà soát đề trước khi trình duyệt** bằng skill `education-agent-skills:assessment-validity-checker`; `coverage-audit` **bắt buộc** khi có nguồn ngoài mới hoặc làm đề nâng cao. Ghi "Kết quả rà soát" (nặng / vừa / nhẹ) vào blueprint. Thay câu, đổi văn phạm hay đáp án đúng thì chờ bạn đồng ý mới sửa. Chi tiết: mục "Rà soát đề…" trong [AGENTS.md](AGENTS.md).
 
 ## Kiểm tra trước khi báo xong
 ```bash
 node web/tools/validate.js
-node web/tools/check-ch03.js
+node web/tools/check-chNN.js   # NN là bài vừa viết, vd check-ch03.js
 ```
 Sau đó mở web (cấu hình `web-on-thi` trong `.claude/launch.json`, cổng 5173) và dựng thử mọi câu của bài vừa viết.
 
