@@ -1,5 +1,6 @@
 /* Bài 8 – Văn phạm LL(k) (Slides/unit8.pdf, 21 trang).
-   Thiết kế: design/ch08.md (đã duyệt 16/12/2026), độ phủ: design/ch08-coverage.md.
+   Thiết kế: design/ch08.md (đã duyệt 16/12/2026), độ phủ: design/ch08-coverage.md;
+   đề nâng cao q31–q37, tl5, tl6: design/ch08-nang-cao.md (đã duyệt 19/12/2026).
    Kiểm chứng tính toán: web/tools/check-ch08.js.
    Ghi chú: Nội dung và câu hỏi do AI biên soạn dựa trên slide và code bài thực hành,
    cần đối chiếu với slide môn học khi ôn thi. Các chỗ mở rộng nối sang bài thực hành
@@ -45,7 +46,8 @@ DATA.add({
     pitfalls: [
       "Quên điều kiện 2 hoặc chỉ kiểm đk 2 khi thấy luật viết tường minh `A → ε`, bỏ sót trường hợp rỗng gián tiếp (`B C ⇒* ε`).",
       "Nhầm chỉ số trong đk 2 thành `FIRST₁(αᵢ) ∩ FOLLOW₁(A)` (lấy `αᵢ` thay vì `αⱼ` với `j ≠ i`).",
-      "Áp dụng điều kiện 2 cả khi **không** có nhánh nào `⇒* ε` (vd kiểm `<Block>` của KPL là không cần `FOLLOW`)."
+      "Áp dụng điều kiện 2 cả khi **không** có nhánh nào `⇒* ε` (vd kiểm `<Block>` của KPL là không cần `FOLLOW`).",
+      "Định lý tr.11 chỉ phát biểu cho `k = 1`. Với `k ≥ 2` **không** thay nguyên văn `FIRST₁`, `FOLLOW₁` bằng `FIRST_k`, `FOLLOW_k` được: `FOLLOW_k(A)` gộp phần đứng sau `A` của mọi dạng câu, nên điều kiện đó chỉ là điều kiện đủ (văn phạm *strong* `LL(k)`; mở rộng ngoài slide, xem câu q36). Khi cần kết luận chắc chắn, xét từng dạng câu theo định nghĩa tr.8."
     ],
     ref: "Bài 8 tr.11"
   }, {
@@ -758,5 +760,227 @@ Ref' → [ num ] | . id | {{b2}}
     }],
     explanation: "**Lời giải.**\n**(1) Văn phạm gốc không `LL(k)`:**\nHai suy dẫn trái khác nhau cùng sinh xâu `id := num`:\n- `AssignSt ⇒ Variable := Expr ⇒ id := Expr ⇒ id := num`\n- `AssignSt ⇒ FuncIdent := Expr ⇒ id := Expr ⇒ id := num`\n⇒ Văn phạm gốc **nhập nhằng** (vi phạm tính chất trang 8) ⇒ không `LL(1)` và không `LL(k)` với mọi `k`.\n\n**(2) Dạng tường minh (tr.19) là `LL(2)`:**\nGộp chung vai trò định danh (việc phân biệt biến hay tên hàm trả về giao cho bộ phân tích ngữ nghĩa):\n```\nAssignSt → id (. Expr .) := Expr | id := Expr\n```\n- Với `k = 1`: `FIRST₁` của cả hai vế đều là `{id}` ⇒ chưa `LL(1)`.\n- Với `k = 2`: `FIRST₂` là `{id (.}` và `{id :=}`, giao bằng `∅` ⇒ **`LL(2)`** và giữ nguyên ngôn ngữ.\n\n**(3) Mở rộng sang bài thực hành `2_Parser` (nhân tử trái → `LL(1)`):**\nTách tiền tố chung `id`:\n```\nAssignSt   → id AssignTail\nAssignTail → (. Expr .) := Expr | := Expr\n```\n- `AssignTail` có `FIRST₁((. Expr .) := Expr) = {(.}` và `FIRST₁(:= Expr) = {:=}` rời nhau ⇒ văn phạm là **`LL(1)`**.\n- Đối chiếu với `compileAssignSt` trong `2_Parser/parser_a1bbf2_80pts.c`:\n```c\neat(TK_IDENT);\nif (lookAhead->tokenType == SB_LSEL)\n  compileIndexes();\neat(SB_ASSIGN);\ncompileExpression();\n```",
     ref: "Bài 8 tr.8, 14, 19–20; bài thực hành Parser"
-  }]
+  },
+
+  /* ============ ĐỀ NÂNG CAO (design/ch08-nang-cao.md, duyệt 19/12/2026) ============
+     Câu và văn phạm do Claude soạn theo dạng đề của các trường (nguồn ở refs/ch08-nang-cao/);
+     chỗ vượt slide ghi "mở rộng ngoài slide". Kiểm đáp án: web/tools/check-ch08.js mục 5. */
+  {
+    id: "ch8-q31", type: "multi", level: 2, partial: true, tags: ["dinh-nghia-llk", "ll-k", "ll2"],
+    stem: "Theo định nghĩa văn phạm `LL(k)` ở trang 8 (so `FIRST_k` của phần còn lại sau mỗi cặp suy dẫn trái), chọn **tất cả** các phát biểu đúng.",
+    options: [
+      { id: "a", text: "Mọi văn phạm `LL(1)` đều là `LL(2)`", why: "Đúng: nếu `FIRST₂(Z₁) = FIRST₂(Z₂)` thì ký hiệu đầu của `Z₁`, `Z₂` cũng trùng nhau, tức `FIRST₁(Z₁) = FIRST₁(Z₂)`; văn phạm `LL(1)` khi đó đã buộc `β₁ = β₂`. Nhìn thêm ký hiệu không làm mất thông tin." },
+      { id: "b", text: "Có văn phạm là `LL(2)` nhưng không là `LL(3)`", why: "Sai: cùng lập luận như (a) cho thấy `LL(k) ⊆ LL(k+1)` với mọi `k`." },
+      { id: "c", text: "`S → a A`, `A → b | b c` là `LL(2)` nhưng không là `LL(1)`", why: "Đúng: sau `a`, nhìn 1 ký hiệu chỉ thấy `b` cho cả hai sản xuất của `A`; nhìn 2 ký hiệu thì thấy xâu `b` (đã hết) hoặc `bc`." },
+      { id: "d", text: "Nếu ở mọi tập sản xuất, `FIRST₂` của các vế phải rời nhau từng đôi thì văn phạm là `LL(2)`", why: "Sai: phải xét cả phần đứng sau ký hiệu. Ví dụ `S → X a a`, `X → a | ε`: `FIRST₂(a) = {a}` rời `FIRST₂(ε) = {ε}`, nhưng trong dạng câu `X a a` cả hai sản xuất đều cho `aa` (`a·aa` và `aa`). Văn phạm này là `LL(3)`." }
+    ],
+    answer: ["a", "c"],
+    explanation: "Theo dạng đề Stanford CS143 (2011, Problem Set 2, bài 2). `LL(0) ⊂ LL(1) ⊂ LL(k)` ở hình trang 2 có lý do từ chính định nghĩa trang 8: nhìn trước nhiều hơn không bao giờ làm mất khả năng chọn sản xuất. Ngược lại, khi kiểm `LL(k)` với `k ≥ 2` không chỉ so các vế phải mà phải tính cả phần đứng sau ký hiệu trong dạng câu.",
+    ref: "Bài 8 tr.2, 8"
+  }, {
+    id: "ch8-q32", type: "table", level: 3, mode: "set", tags: ["follow-k", "first-k", "ll2", "strong-llk"],
+    stem: "Cho văn phạm (ký hiệu đầu `S`):\n```\nS → a B b c | c C a\nB → b | ε\nC → a C | ε\n```\n**Tập dự đoán** của một sản xuất: `LA₂(A → α) = FIRST₂(α · FOLLOW₂(A))`, trong đó `·` ghép từng cặp xâu rồi giữ tối đa 2 ký hiệu đầu (mở rộng ngoài slide). Theo quy ước trang 7: không dùng `$`; nếu phần đứng sau chỉ còn 1 ký hiệu tới cuối xâu thì ghi xâu 1 ký hiệu đó.\nĐiền các tập (viết dạng `{ab, c}`, mỗi xâu viết liền; dùng `ε` hoặc `eps` cho xâu rỗng).",
+    corner: "Tập", cols: ["Giá trị"],
+    rows: ["FOLLOW₂(B)", "LA₂(B → b)", "LA₂(B → ε)", "FOLLOW₂(C)", "LA₂(C → a C)", "LA₂(C → ε)"],
+    answer: { "0|0": "{bc}", "1|0": "{bb}", "2|0": "{bc}", "3|0": "{a}", "4|0": "{aa}", "5|0": "{a}" },
+    explanation: "Theo dạng đề Toronto CSC488 (final 2015, bài 1). Phần dùng `LA₂` là **mở rộng ngoài slide** (slide chỉ dùng `FIRST₁`, `FOLLOW₁` trong Định lý trang 11).\n- `B` chỉ đứng trong `a B b c` nên `FOLLOW₂(B) = {bc}`. Ghép: `LA₂(B → b) = FIRST₂(b·bc) = {bb}`, `LA₂(B → ε) = {bc}`. Lỗi hay gặp: ghi `{b}` (quên ghép `FOLLOW₂`).\n- `C` đứng trong `c C a`, sau nó chỉ còn `a` tới cuối xâu nên `FOLLOW₂(C) = {a}` (xâu ngắn hơn 2, **không** viết `a$` hay `aε`). Ghép: `LA₂(C → a C) = {aa}` (`a·a` hoặc `a·a…`), `LA₂(C → ε) = {a}`.\n- Kết luận: cả `B` và `C` vi phạm điều kiện 2 của Định lý `LL(1)` (`b ∈ FOLLOW₁(B)`, `a ∈ FOLLOW₁(C)`), nhưng từng cặp `LA₂` rời nhau nên văn phạm là `LL(2)`.",
+    ref: "Bài 8 tr.4–7, 11"
+  }, {
+    id: "ch8-q33", type: "table", level: 3, mode: "set", tags: ["first", "follow", "ebnf", "so-do-cu-phap"],
+    stem: "Văn phạm viết bằng **EBNF**: `[x]` nghĩa là có hoặc không có `x` (nhánh có đường rỗng trên sơ đồ trang 15); `{x}` nghĩa là lặp `x` 0 hay nhiều lần (vòng lặp trên sơ đồ). Ký hiệu kết thúc: `begin`, `end`, `.`, `id`, `(`, `)`, `if`, `then`, `+` (dấu chấm `.` là dấu phân cách lệnh).\n```\nS = begin L end\nL = [ T { . T } ]\nT = id [ ( E ) ] | if E then T\nE = id { + id }\n```\nĐiền các tập (viết dạng `{id, end}`; dùng `ε` hoặc `eps` cho xâu rỗng).",
+    corner: "Tập", cols: ["Giá trị"],
+    rows: ["FIRST(L)", "FOLLOW(L)", "FOLLOW(T)", "FOLLOW(E)"],
+    answer: { "0|0": "{id, if, ε}", "1|0": "{end}", "2|0": "{., end}", "3|0": "{), then}" },
+    explanation: "Theo dạng Wirth, *Compiler Construction* bài 4.2 và UPC bài 9. Đổi EBNF sang BNF để tính như Bài 7: `L → T M | ε`, `M → . T M | ε`, `T → id P | if E then T`, `P → ( E ) | ε`, `E → id N`, `N → + id N | ε`.\n- `FIRST(L) = {id, if, ε}`: `[ ]` cho phép rỗng.\n- `FOLLOW(L) = {end}`.\n- `FOLLOW(T)`: sau `T` có thể vào vòng lặp (gặp `.`) hoặc ra khỏi vòng rồi tới `end`; `T → if E then T` chỉ đưa `FOLLOW(T)` vào chính nó. Vậy `{., end}`. Lỗi hay gặp: chỉ ghi `{.}`.\n- `FOLLOW(E) = {), then}`. Dấu `+` nằm **trong** vòng lặp của chính `E`, không đứng sau `E`, nên không thuộc `FOLLOW(E)`.\n- Kiểm thêm: mọi lối rẽ đều thỏa hai điều kiện trang 15 (vd `[ ( E ) ]`: `{(}` rời `FOLLOW(T) = {., end}`), nên văn phạm là `LL(1)`. Ký hiệu EBNF là cách viết khác của sơ đồ cú pháp (mở rộng ngoài slide).",
+    ref: "Bài 8 tr.6–7, 15"
+  }, {
+    id: "ch8-q34", type: "table", level: 3, mode: "text", tags: ["so-do-cu-phap", "ll2", "nhin-truoc-vo-han"],
+    stem: "Bốn sơ đồ cú pháp viết bằng EBNF (`[x]`: có hoặc không; `{x}`: lặp 0 hay nhiều lần; ký hiệu in thường như `f`, `id`, `num`, `begin` và các dấu `(`, `)`, `,`, `;`, `...` là ký hiệu kết thúc):\n```\nD1: Call  = f ( [ E { , E } ] )         E  = id | num\nD2: Proto = f ( id { , id } [ , ... ] )\nD3: Call  = f ( { It , } It )            It = id | ( It )\nD4: Blk   = begin { St ; } end          St = id | (rỗng)\n```\nĐiền mã: `LL1` = thỏa hai điều kiện trang 15; `LL2` = không `LL(1)` nhưng nhìn trước 2 ký hiệu là đủ; `KLLK` = không `LL(k)` với mọi `k`.",
+    corner: "Sơ đồ", cols: ["Mã"],
+    rows: ["D1", "D2", "D3", "D4"],
+    answer: { "0|0": "LL1", "1|0": "LL2", "2|0": "KLLK", "3|0": "LL1" },
+    explanation: "Theo dạng Wirth, *Compiler Construction* mục 3–4 (điều kiện tất định trên `[ ]`, `{ }`).\n- **D1 `LL1`:** `[ … ]` bắt đầu bằng `{id, num}`, rời `)`; vòng `{ , E }` bắt đầu bằng `,`, rời `)`.\n- **D2 `LL2`:** sau mỗi `id`, nhánh vào vòng bắt đầu bằng `,`, còn đường ra khỏi vòng gặp ngay nhánh tùy chọn `, ...` cũng bắt đầu bằng `,` (vi phạm điều kiện 2). Nhìn 2 ký hiệu thì phân biệt được `, id` với `, ...`.\n- **D3 `KLLK`:** muốn biết `It` sắp đọc thuộc vòng `{ It , }` hay là `It` cuối, phải thấy dấu `,` **sau** nó; mà `It` dài tùy ý (`( ( ( id ) ) )`), nên không `k` nào đủ.\n- **D4 `LL1`** dù có đường rỗng trong vòng: vào vòng khi gặp `id` hoặc `;` (`St` rỗng được), ra khi gặp `end`; trong `St`, nhánh `id` rời `FOLLOW(St) = {;}`. Đường rỗng không phải lỗi, chỉ cần `FOLLOW` rời các nhánh.",
+    ref: "Bài 8 tr.15–21"
+  }, {
+    id: "ch8-q35", type: "multi", level: 3, partial: true, tags: ["nhap-nhang", "ll-k", "dinh-nghia-llk"],
+    stem: "Cho văn phạm `G` (ký hiệu đầu `S`):\n```\nS → A A\nA → a A | ε\n```\nChọn **tất cả** các phát biểu đúng.",
+    options: [
+      { id: "a", text: "`G` nhập nhằng", why: "Đúng: xâu `a` có 2 cây (`a` thuộc `A` thứ nhất, hoặc thuộc `A` thứ hai)." },
+      { id: "b", text: "`G` không là `LL(k)` với bất kỳ `k` nào", why: "Đúng: văn phạm nhập nhằng không thể là `LL(k)` (trang 8). Cụ thể, với xâu `aᵏ`, ở `A` thứ nhất nhìn `k` ký hiệu vẫn không biết nên dừng hay đọc tiếp." },
+      { id: "c", text: "`G` không đệ quy trái và không có hai vế phải chung tiền tố nên `G` là `LL(1)`", why: "Sai: đây là chiều đảo của nhận xét trang 8. Ở `A`, `a ∈ FIRST₁(a A) ∩ FOLLOW₁(A)` (vi phạm điều kiện 2)." },
+      { id: "d", text: "Mọi xâu khác rỗng của `L(G)` đều có đúng hai cây", why: "Sai: xâu `aa` có 3 cây (`aa`/`ε`, `a`/`a`, `ε`/`aa`); tổng quát `aⁿ` có `n + 1` cây." },
+      { id: "e", text: "`L(G)` là ngôn ngữ `LL(1)`", why: "Đúng: `L(G) = a*` (gồm cả xâu rỗng), sinh được bởi `S → a S | ε` là văn phạm `LL(1)`." }
+    ],
+    answer: ["a", "b", "e"],
+    explanation: "Theo dạng đề Toronto CSC488 (midterm 2013, bài 2: \"văn phạm nhập nhằng nên không LL với mọi k\") và USF Test 1 bài 6 (đề yêu cầu vẽ bảng LL(2) cho `A → B A B A | ε`, `B → o`, nhưng văn phạm đó cũng nhập nhằng nên bảng nào cũng có ô xung đột). Hai ký hiệu rỗng được, cùng sinh `a`, đứng cạnh nhau là nguồn nhập nhằng ẩn. Tăng `k` không cứu được; phải viết lại văn phạm.",
+    ref: "Bài 8 tr.3, 8"
+  }, {
+    id: "ch8-q36", type: "scenario", level: 4, tags: ["strong-llk", "follow-k", "dinh-nghia-llk", "ll2"],
+    stem: "Xét văn phạm `G` (ký hiệu đầu `S`):\n```\nS → p A q r | q A r q\nA → q | ε\n```\nKý hiệu `LA₂(A → α) = FIRST₂(α · FOLLOW₂(A))` (ghép từng cặp xâu, giữ tối đa 2 ký hiệu đầu; mở rộng ngoài slide).",
+    parts: [{
+      type: "single",
+      stem: "(a) `FOLLOW₂(A)` bằng bao nhiêu?",
+      options: [
+        { id: "a", text: "`{qr, rq}`", why: "Đúng: `A` đứng trước `q r` trong luật thứ nhất và trước `r q` trong luật thứ hai." },
+        { id: "b", text: "`{qr}`", why: "Sai: chỉ xét luật thứ nhất của `S`." },
+        { id: "c", text: "`{q, r}`", why: "Sai: đây là `FOLLOW₁(A)`." },
+        { id: "d", text: "`{qr, rq, ε}`", why: "Sai: `A` không đứng cuối dạng câu nào." }
+      ],
+      answer: ["a"],
+      explanation: "`FOLLOW₂(A) = FIRST₂(q r) ∪ FIRST₂(r q) = {qr, rq}`."
+    }, {
+      type: "single",
+      stem: "(b) Một bạn \"tổng quát hóa\" Định lý trang 11 lên `k = 2`: thay `FIRST₁`, `FOLLOW₁` bằng `FIRST₂`, `FOLLOW₂`, tức là đòi `LA₂(A → q)` và `LA₂(A → ε)` rời nhau. Bạn ấy được kết quả gì ở `A`?",
+      options: [
+        { id: "a", text: "Hai tập giao nhau tại `qr`, nên bạn ấy kết luận `G` không là `LL(2)`", why: "Đúng: `LA₂(A → q) = {qq, qr}`, `LA₂(A → ε) = {qr, rq}`." },
+        { id: "b", text: "Hai tập rời nhau, nên bạn ấy kết luận `G` là `LL(2)`", why: "Sai: cả hai tập đều chứa `qr`." },
+        { id: "c", text: "Hai tập giao nhau tại `q`", why: "Sai: các phần tử đều dài 2." },
+        { id: "d", text: "Hai tập giao nhau tại `rq`", why: "Sai: `rq ∉ LA₂(A → q)`." }
+      ],
+      answer: ["a"],
+      explanation: "`qr` lọt vào `LA₂(A → ε)` từ luật thứ nhất (`A` rỗng, sau đó là `q r`) và vào `LA₂(A → q)` từ luật thứ hai (`q` rồi `r`)."
+    }, {
+      type: "single",
+      stem: "(c) Kiểm lại theo **định nghĩa** trang 8: xét từng dạng câu trái chứa `A`, là `p A q r` và `q A r q`. Kết luận nào đúng?",
+      options: [
+        { id: "a", text: "`G` là `LL(2)`: trong `p A q r`, hai sản xuất của `A` cho `qq` và `qr`; trong `q A r q`, cho `qr` và `rq`. Mỗi dạng câu đều phân biệt được", why: "Đúng: định nghĩa so `FIRST₂` trong từng dạng câu, không gộp các dạng câu lại." },
+        { id: "b", text: "`G` không là `LL(2)` vì kết quả (b) có giao", why: "Sai: `qr` của hai sản xuất đến từ hai dạng câu **khác nhau**; trong cùng một dạng câu không bao giờ trùng." },
+        { id: "c", text: "`G` là `LL(1)`", why: "Sai: `q ∈ FIRST₁(q) ∩ FOLLOW₁(A)`, vi phạm điều kiện 2." },
+        { id: "d", text: "`G` không là `LL(k)` với mọi `k`", why: "Sai: `G` không nhập nhằng và với `k = 2` đã phân biệt được." }
+      ],
+      answer: ["a"],
+      explanation: "`LL(2)` theo định nghĩa trang 8, dù phép kiểm ở (b) báo xung đột."
+    }, {
+      type: "single",
+      stem: "(d) Văn phạm nào **cùng ngôn ngữ** với `G` và ở mọi tập sản xuất các `LA₂` rời nhau?",
+      options: [
+        { id: "a", text: "`S → p A q r | q B r q`, `A → q | ε`, `B → q | ε`", why: "Đúng: tách `A` thành hai ký hiệu, mỗi ký hiệu chỉ có một ngữ cảnh: `FOLLOW₂(A) = {qr}`, `FOLLOW₂(B) = {rq}`; `{qq}` rời `{qr}`, `{qr}` rời `{rq}`." },
+        { id: "b", text: "`S → p q q r | q q r q`", why: "Sai: bỏ `A → ε` làm mất hai xâu `p q r` và `q r q`." },
+        { id: "c", text: "Nhân tử trái `S`", why: "Sai: hai vế phải của `S` bắt đầu bằng `p` và `q`, không có tiền tố chung; giao ở `A` vẫn còn." },
+        { id: "d", text: "Thêm `S' → S $`", why: "Sai: `FOLLOW₂(A)` vẫn là `{qr, rq}`, giao vẫn còn." }
+      ],
+      answer: ["a"],
+      explanation: "Đây đúng là dạng văn phạm của đề Toronto 2015 (`A → a B a a | b C b a`, hai ký hiệu `B`, `C` riêng)."
+    }],
+    explanation: "Theo dạng METU CENG444 (bài giảng 3b) và RWTH Compiler Construction 2018/19 (phiếu 3, bài 5). **Mở rộng ngoài slide.** Định lý trang 11 chỉ phát biểu cho `k = 1`. Với `k ≥ 2`, điều kiện \"`LA_k` của các sản xuất rời nhau\" chỉ là điều kiện **đủ**: `FOLLOW_k(A)` gộp phần đứng sau `A` của **mọi** dạng câu, nên một xâu có thể lọt vào từ dạng câu khác và tạo xung đột giả. Văn phạm qua được điều kiện này gọi là *strong* `LL(k)`; `G` là `LL(2)` nhưng không strong `LL(2)`.",
+    ref: "Bài 8 tr.4–8, 11"
+  }, {
+    id: "ch8-q37", type: "scenario", level: 4, tags: ["nhin-truoc-vo-han", "ll-k", "nhan-tu-trai", "de-quy"],
+    stem: "Algol 60 có **phép gán bội** `v1 := v2 := … := e` (KPL không có lệnh này). Cú pháp rút gọn (ký hiệu kết thúc: `id`, `num`, `:=`, `[`, `]`, `+`):\n```\nAs → Ls Ex\nLs → Lf | Ls Lf\nLf → V :=\nV  → id | id [ Ex ]\nEx → T X\nX  → + T X | ε\nT  → V | num\n```\nVí dụ: `x := a[i] := y + 1`.",
+    parts: [{
+      type: "single",
+      stem: "(a) Lý do thấy ngay để nói `G` không là `LL(1)`?",
+      options: [
+        { id: "a", text: "`Ls` đệ quy trái trực tiếp (`Ls → Ls Lf`)", why: "Đúng: văn phạm `LL(k)` không đệ quy trái (trang 8)." },
+        { id: "b", text: "`Ex` đệ quy trái", why: "Sai: `X → + T X` là đệ quy phải." },
+        { id: "c", text: "`V` nhập nhằng", why: "Sai: `id` và `id [ Ex ]` là hai xâu khác nhau." },
+        { id: "d", text: "Không có lý do: `G` là `LL(1)`", why: "Sai." }
+      ],
+      answer: ["a"],
+      explanation: "Đệ quy trái là lý do thấy ngay; phần (b) cho thấy khử xong vẫn chưa đủ."
+    }, {
+      type: "single",
+      stem: "(b) Khử đệ quy trái được `As → Lf M`, `M → Lf M | Ex` (cùng ngôn ngữ). Văn phạm mới là `LL(k)` với `k` nhỏ nhất bằng bao nhiêu?",
+      options: [
+        { id: "a", text: "Không là `LL(k)` với mọi `k`", why: "Đúng: tại `M`, cả `Lf` và `Ex` đều có thể bắt đầu bằng `V`, mà `V` dài tùy ý (`a[a[a[…]]]`). Chỉ khi đọc hết `V` mới biết sau nó là `:=` (chọn `Lf`) hay không (chọn `Ex`)." },
+        { id: "b", text: "`LL(2)`, vì `id :=` khác `id +`", why: "Sai: đúng với `V = id`, nhưng `V` có thể là `id [ … ]` dài bao nhiêu cũng được." },
+        { id: "c", text: "`LL(3)`", why: "Sai: cặp `x := a[i] := 1` và `x := a[i] + 1` chung 6 ký hiệu đầu; lồng thêm `[ ]` thì phần chung dài thêm." },
+        { id: "d", text: "`LL(1)`, vì đã hết đệ quy trái", why: "Sai: không đệ quy trái chưa đủ để là `LL(1)` (chiều đảo của trang 8)." }
+      ],
+      answer: ["a"],
+      explanation: "Wirth (bài 4.1) hỏi đúng câu này: cú pháp gốc cần nhìn trước không giới hạn."
+    }, {
+      type: "single",
+      stem: "(c) Văn phạm nào **cùng ngôn ngữ** và là `LL(1)`? (`Ex`, `X`, `T` giữ như trên.)",
+      options: [
+        { id: "a", text: "`As → V := R`, `R → V Tl | num X`, `Tl → := R | X`, `V → id I`, `I → [ Ex ] | ε`", why: "Đúng: đọc hết `V` trước, rồi mới quyết định: gặp `:=` thì `V` là vế trái và gán tiếp, ngược lại `V` là đầu biểu thức. Mọi lối rẽ đều thỏa Định lý trang 11." },
+        { id: "b", text: "`As → Lf M`, `M → Lf M | Ex`, `Lf → id I :=`, `I → [ Ex ] | ε`, `T → id I | num`", why: "Sai: chỉ nhân tử `id` bên trong `V`; ở `M` vẫn phải đoán `Lf` hay `Ex` trước khi đọc hết `id I`, vẫn không `LL(k)`." },
+        { id: "c", text: "`As → V := R`, `R → V Tl | Ex`, `Tl → := R | X`, `V → id I`, `I → [ Ex ] | ε`", why: "Sai: `Ex` cũng bắt đầu bằng `V`, nên ở `R` vẫn là lựa chọn cũ, vẫn không `LL(k)`." },
+        { id: "d", text: "`As → V := R`, `R → V Tl | num`, `Tl → := R | X`, `V → id I`, `I → [ Ex ] | ε`", why: "Sai: là `LL(1)` nhưng **đổi ngôn ngữ**: sau `num` không còn `X`, mất xâu `x := 1 + y`." }
+      ],
+      answer: ["a"],
+      explanation: "Sửa bằng cách đổi cấu trúc: đưa phần chung `V` lên trước điểm rẽ. Nhân tử trái một token (`id`) là chưa đủ vì phần chung thật là cả `V`."
+    }, {
+      type: "single",
+      stem: "(d) Cách sửa ở (c) giống cách làm nào trong bài thực hành Parser KPL?",
+      options: [
+        { id: "a", text: "`compileAssignSt`, `compileFactor`: đọc phần chung (`eat(TK_IDENT)`) trước, rồi mới `switch` theo token kế tiếp", why: "Đúng: cùng ý \"đọc phần chung rồi mới rẽ\"." },
+        { id: "b", text: "Thử một nhánh, sai thì quay lui đọc lại", why: "Sai: bộ phân tích đệ quy trên xuống của KPL không quay lui." },
+        { id: "c", text: "Giao cho bộ phân tích ngữ nghĩa phân biệt vế trái và biểu thức", why: "Sai: khác với `Factor` (hằng / biến / hàm cùng là `TK_IDENT`), ở đây hai nhánh phân biệt được bằng **cú pháp** (có `:=` sau `V` hay không), không cần biết loại định danh." },
+        { id: "d", text: "Nhìn trước đủ nhiều token bằng bộ đệm cố định", why: "Sai: phần chung dài tùy ý nên không bộ đệm cố định nào đủ." }
+      ],
+      answer: ["a"],
+      explanation: "Mở rộng nối sang bài thực hành Parser (2_Parser)."
+    }],
+    explanation: "Theo dạng Wirth, *Compiler Construction* bài 4.1. Khác `a⁺b | a⁺c` của câu q27: ở đây phần chung dài tùy ý là một cấu trúc **lồng nhau** của ngôn ngữ thật, và cách sửa là đổi thứ tự quyết định (đọc `V` trước), không chỉ nhân tử trái một token.",
+    ref: "Bài 8 tr.8, 14, 19–21; bài thực hành Parser"
+  }, {
+    id: "ch8-tl5", type: "scenario", level: 4, essay: true, tags: ["dinh-nghia-llk", "ll-k", "first-k", "nhan-tu-trai"],
+    stem: "**Tự luận 5 (Bậc `k` phụ thuộc phần đứng sau).** Cho văn phạm `G` (ký hiệu đầu `S`):\n```\nS → a X | X c\nX → b | b c\n```\n(1) Chứng minh `G` không là `LL(1)`. (2) Bạn A viết: \"`FIRST₂(b) = {b}` khác `FIRST₂(bc) = {bc}` nên `G` là `LL(2)`\". Chỉ ra chỗ sai bằng một cặp suy dẫn trái theo định nghĩa trang 8. (3) Chứng minh `G` là `LL(3)`. (4) Viết văn phạm `LL(1)` cùng ngôn ngữ và kiểm bằng Định lý trang 11.\n\n**Thang điểm (10):** (1) 1,5; (2) 3; (3) 3; (4) 2,5.",
+    parts: [{
+      type: "single",
+      stem: "(2) Cặp suy dẫn trái nào chứng minh `G` không là `LL(2)`?",
+      options: [
+        { id: "a", text: "`S ⇒ X c ⇒ b c` và `S ⇒ X c ⇒ b c c`", why: "Đúng: `x = ε`, `Z₁ = bc`, `Z₂ = bcc`, `FIRST₂(Z₁) = FIRST₂(Z₂) = {bc}` nhưng `β₁ = b ≠ β₂ = bc`." },
+        { id: "b", text: "`S ⇒ a X ⇒ a b` và `S ⇒ a X ⇒ a b c`", why: "Sai: ở đây `Z₁ = b`, `Z₂ = bc`, `FIRST₂` khác nhau; cặp này không chứng minh được gì." },
+        { id: "c", text: "`S ⇒ a X` và `S ⇒ X c`", why: "Sai: hai vế phải của `S` bắt đầu bằng `a` và `b`, phân biệt được ngay." },
+        { id: "d", text: "Không có cặp nào: bạn A đúng", why: "Sai: bạn A chỉ so vế phải của `X`, quên phần `c` đứng sau `X`." }
+      ],
+      answer: ["a"],
+      explanation: "Trong ngữ cảnh `X c`, `b·c = bc` và `bc·c` bắt đầu bằng `bc`."
+    }, {
+      type: "single",
+      stem: "(3) Một bạn khác tính `FOLLOW₃(X) = {c, ε}` rồi thấy `FIRST₃(b · {c, ε}) = {bc, b}` giao `FIRST₃(bc · {c, ε}) = {bcc, bc}` tại `bc`, và kết luận \"không `LL(k)` với mọi `k`\". Nhận xét nào đúng?",
+      options: [
+        { id: "a", text: "Sai: `FOLLOW₃(X)` gộp hai ngữ cảnh (`a X` ở cuối và `X c`). Xét riêng từng ngữ cảnh: sau `a`, hai sản xuất cho `b` và `bc`; trước `c`, cho `bc` và `bcc`. Với `k = 3` mọi ngữ cảnh đều phân biệt được, nên `G` là `LL(3)`", why: "Đúng: định nghĩa trang 8 xét từng dạng câu." },
+        { id: "b", text: "Đúng: giao vẫn còn với mọi `k` nên `G` không là `LL(k)`", why: "Sai: giao đến từ hai ngữ cảnh khác nhau." },
+        { id: "c", text: "Sai: `G` là `LL(2)`", why: "Sai: ý (2) đã chỉ ra không `LL(2)`." },
+        { id: "d", text: "Sai: `G` là `LL(1)` vì `S` phân biệt được bằng `a`, `b`", why: "Sai: ở `X` vẫn trùng `b`." }
+      ],
+      answer: ["a"],
+      explanation: "Theo dạng Toronto CSC488 (final 2010, bài 2). Kiểm theo `FOLLOW_k` (mở rộng ngoài slide) không bao giờ qua với văn phạm này, nhưng theo định nghĩa trang 8 thì `G` là `LL(3)`."
+    }, {
+      type: "single",
+      stem: "(4) Văn phạm nào là `LL(1)` và cùng ngôn ngữ với `G`?",
+      options: [
+        { id: "a", text: "`S → a b T | b c T`, `T → c | ε`", why: "Đúng: `L(G) = {ab, abc, bc, bcc}`; ở `T`, `FIRST₁(c) = {c}` rời `FOLLOW₁(T) = {$}`." },
+        { id: "b", text: "`S → a X | b c T`, `X → b | b c`, `T → c | ε`", why: "Sai: vẫn giữ `X → b | b c`, còn trùng `b`." },
+        { id: "c", text: "`S → a b T | b c`, `T → c | ε`", why: "Sai: mất xâu `bcc`." },
+        { id: "d", text: "`S → a X | X c`, `X → b T`, `T → c | ε`", why: "Sai: cùng ngôn ngữ nhưng `c ∈ FIRST₁(c) ∩ FOLLOW₁(T)` (trong ngữ cảnh `X c`), vi phạm điều kiện 2." }
+      ],
+      answer: ["a"],
+      explanation: "Ngôn ngữ hữu hạn 4 xâu; nhân tử trái theo từng nhánh của `S` rồi gom phần đuôi `c` tùy chọn."
+    }],
+    explanation: "**Lời giải.**\n**(1)** Ở `X → b | b c`: `FIRST₁(b) = FIRST₁(bc) = {b}`, vi phạm điều kiện 1 ⇒ không `LL(1)`. (Ở `S`: `{a}` rời `{b}`.)\n\n**(2)** `S ⇒ X c ⇒ b c` và `S ⇒ X c ⇒ b c c` (suy dẫn trái): `x = ε`, `Z₁ = bc`, `Z₂ = bcc`, `FIRST₂(Z₁) = FIRST₂(Z₂) = {bc}` mà `β₁ = b ≠ β₂ = bc` ⇒ không `LL(2)`. Bạn A chỉ so vế phải của `X`, quên phần `c` đứng sau `X`.\n\n**(3)** Các dạng câu trái có lối rẽ: `S` (chọn `a X` hay `X c`: `a` khác `b`), `a X` (phần sau `X` rỗng: `b` khác `bc` khi `k ≥ 2`), `X c` (`bc` khác `bcc` khi `k = 3`). Mọi lối rẽ phân biệt được với `k = 3` ⇒ **`LL(3)`**.\n\n**(4)** `L(G) = {ab, abc, bc, bcc}`. Văn phạm `LL(1)`: `S → a b T | b c T`, `T → c | ε`. Kiểm: `S` có `{a}` rời `{b}`; `T` có `FIRST₁(c) = {c}` rời `FOLLOW₁(T) = {$}`.\n\n**Cũng chấp nhận:** mọi văn phạm `LL(1)` sinh đúng 4 xâu trên (đổi tên `T`, viết `S → a b C | b c C`…); ở (2) viết bằng lời \"trong ngữ cảnh `X c`, `FIRST₂(bc) = FIRST₂(bcc)`\"; ở (3) dùng `FIRST₃` theo từng ngữ cảnh.\n\n**Sai hay gặp:** đồng ý với bạn A; dùng cặp `S ⇒ a X ⇒ ab` / `abc` (cặp này phân biệt được ở `k = 2`); kết luận \"không `LL(k)`\" do dùng `FOLLOW₃(X)` gộp ngữ cảnh; ở (4) thiếu `abc` hoặc `bcc`, hoặc vẫn giữ `X → b | b c`.\n\nTheo dạng đề Toronto CSC488 (final 2010, bài 2; đề gốc không công bố lời giải, đáp án kiểm bằng script).",
+    ref: "Bài 8 tr.8, 11"
+  }, {
+    id: "ch8-tl6", type: "scenario", level: 4, essay: true, tags: ["so-do-cu-phap", "ebnf", "ll2"],
+    stem: "**Tự luận 6 (Danh sách cho phép dấu phân cách thừa ở cuối).** Sơ đồ khai báo bản ghi viết bằng EBNF (`[x]`: có hoặc không; `{x}`: lặp 0 hay nhiều lần):\n```\nRec = record F { ; F } [ ; ] end\nF   = id : id\n```\nVí dụ hợp lệ: `record x : t ; y : u end` và `record x : t ; y : u ; end`.\n(1) Chỉ ra lối rẽ vi phạm và điều kiện nào ở trang 15. (2) Sơ đồ là `LL(k)` với `k` nhỏ nhất bằng bao nhiêu, vì sao? (3) Viết lại (EBNF hoặc BNF) thành `LL(1)` cùng ngôn ngữ và kiểm lại hai điều kiện. (4) Hai bạn đề xuất `F { ; [ F ] }` và `{ F ; }` thay cho `F { ; F } [ ; ]`. Mỗi đề xuất sai ở đâu (chỉ một xâu cụ thể)?\n\n**Thang điểm (10):** (1) 2,5; (2) 2; (3) 3,5; (4) 2.",
+    parts: [{
+      type: "single",
+      stem: "(1)–(2) Sau mỗi `F`, sơ đồ gặp lối rẽ nào và cần nhìn trước bao nhiêu ký hiệu?",
+      options: [
+        { id: "a", text: "Lối rẽ đầu vòng lặp: nhánh vào vòng bắt đầu bằng `;`, đường ra khỏi vòng gặp ngay `[ ; ]` cũng bắt đầu bằng `;` (vi phạm điều kiện 2). Nhìn 2 ký hiệu: `; id` (vào vòng) khác `; end`", why: "Đúng." },
+        { id: "b", text: "Không lối rẽ nào vi phạm vì vòng lặp và nhánh tùy chọn được phép có đường rỗng", why: "Sai: đường rỗng được phép, nhưng phần đi sau nó phải rời các nhánh; ở đây cùng là `;`." },
+        { id: "c", text: "Chỉ nhánh tùy chọn `[ ; ]` vi phạm, cần `k = 1`", why: "Sai: `[ ; ]` một mình rời `end`; xung đột là giữa vòng lặp và nhánh tùy chọn, và cần `k = 2`." },
+        { id: "d", text: "Vi phạm và không `LL(k)` với mọi `k`", why: "Sai: ký hiệu thứ hai sau `;` luôn là `id` hoặc `end`." }
+      ],
+      answer: ["a"],
+      explanation: "Điểm rẽ là ngay sau `F`, trong vòng lặp."
+    }, {
+      type: "single",
+      stem: "(3) Viết lại nào là `LL(1)` và **cùng ngôn ngữ**?",
+      options: [
+        { id: "a", text: "`Rec = record Fs end`, `Fs = F [ ; [ Fs ] ]`", why: "Đúng: sau `;`, nhánh `Fs` bắt đầu bằng `id`, rời `FOLLOW = {end}`; nhánh `[ ; … ]` bắt đầu bằng `;`, rời `{end}`." },
+        { id: "b", text: "`Rec = record F { ; [ F ] } end`", why: "Sai: nhận `record x : t ; ; end` (hai dấu `;` liền)." },
+        { id: "c", text: "`Rec = record { F ; } end`", why: "Sai: nhận `record end` và từ chối `record x : t end` (bắt buộc `;` cuối)." },
+        { id: "d", text: "Giữ nguyên, chỉ cần đổi thứ tự `[ ; ]` lên trước `{ ; F }`", why: "Sai: `[ ; ] { ; F }` sinh `x : t ; ; y : u` và vẫn xung đột." }
+      ],
+      answer: ["a"],
+      explanation: "BNF tương đương: `Fs → F T`, `T → ; U | ε`, `U → Fs | ε`."
+    }],
+    explanation: "**Lời giải.**\n**(1)** Sau mỗi `F` là lối rẽ của vòng lặp `{ ; F }`: nhánh vào vòng bắt đầu bằng `;`; đường rỗng (ra khỏi vòng) đi tiếp tới `[ ; ]`, cũng bắt đầu bằng `;`. Ký hiệu đầu của nhánh vào vòng trùng với ký hiệu đi sau đường rỗng ⇒ vi phạm **điều kiện 2** trang 15.\n\n**(2)** `k = 2`: sau `;` là `id` nếu vào vòng, là `end` nếu đó là `;` thừa ở cuối.\n\n**(3)** `Rec = record Fs end`, `Fs = F [ ; [ Fs ] ]` (BNF: `Fs → F T`, `T → ; U | ε`, `U → Fs | ε`). Kiểm: lối rẽ `[ ; … ]`: `{;}` rời `FOLLOW(Fs) = {end}`; lối rẽ `[ Fs ]`: `{id}` rời `{end}` ⇒ `LL(1)`.\n\n**(4)** `F { ; [ F ] }` nhận `record x : t ; ; end` (sai); `{ F ; }` nhận `record end` và từ chối `record x : t end` (sai).\n\n**Cũng chấp nhận:** ở (1) gọi là \"vi phạm điều kiện 1\" nếu giải thích đúng hai đường cùng bắt đầu bằng `;`; ở (3) vẽ sơ đồ vòng lặp tương đương (sau `;` rẽ `F` quay lại hoặc ra `end`); ở (4) bất kỳ xâu nào đúng tính chất (vd `record x : t ; ; ; end`).\n\n**Sai hay gặp:** chỉ nói nhánh `[ ; ]` mà không nói vòng lặp; kết luận vi phạm chỉ vì \"có đường rỗng\"; `k = 1`; quên kiểm lối rẽ trong `[ Fs ]`.\n\nLiên hệ KPL: KPL cho phép lệnh rỗng (VP55, trang 13), nên `begin s ; end` đọc được như một danh sách có lệnh rỗng ở cuối. Đó là cách khác để cho phép dấu phân cách thừa.\n\nTheo dạng Wirth, *Compiler Construction* mục 3–4.",
+    ref: "Bài 8 tr.13, 15"
+  }
+  ]
 });

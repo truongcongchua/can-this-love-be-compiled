@@ -106,3 +106,31 @@ Cách làm như đợt 1 (skill **coverage-audit**). Nguồn: 10 nguồn trong `
 **Khoảng trống còn lại trong slide** (sau khi tính ch07-nang-cao): R34 (sửa thành LL(1) không thêm ký hiệu mới) và R39 (FIRST/FOLLOW trên EBNF). Phần chu trình đơn vị của R31 nằm ngoài điều kiện của slide tr.9, không làm. R35 và R40 là chuyện quy ước, đề xuất chỉ ghi chú trong thẻ kiến thức. R50, R51 ngoài slide, bỏ.
 
 **Giới hạn:** như đợt 1. Mức phủ đo **có hay không có** dạng bài, không đo độ khó. Cột "Đã có ở" dựa trên blueprint; riêng ch07 và ch08 đã đối chiếu thêm với văn phạm thật trong `web/data/ch07.js`, `web/data/ch08.js` (19/12/2026). Không xuất CSV vì bảng đợt 1 cũng chỉ có Markdown.
+
+---
+
+## Đợt 3: nguồn LL(k) cho đề nâng cao Bài 8 (19/12/2026)
+Cách làm như đợt 1, 2 (skill **coverage-audit**). Nguồn: 8 nguồn trong `refs/ch08-nang-cao/` (danh mục ở [refs/ch08-nang-cao/README.md](../refs/ch08-nang-cao/README.md)) và bài 6 của USF (`refs/test1.pdf`, đã có từ đợt 1). Đối chiếu với blueprint đã duyệt `ch07`, `ch07-nang-cao`, `ch08`, `ch09` và văn phạm thật trong `web/data/ch08.js`. Cột "Mức phủ" ghi mức **khi chưa có** [ch08-nang-cao.md](ch08-nang-cao.md) (đang chờ duyệt); cột "Ghi chú" ghi câu nâng cao sẽ phủ.
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| R53 | FIRST/FOLLOW và tập dự đoán `FIRST₂(α·FOLLOW₂(A))` cho văn phạm LL(2) (Toronto 2015 #1) | ch08 q16, q17 (`FIRST₂`, `FOLLOW₂` riêng lẻ) | một phần | biên | Slide chỉ có Định lý cho `k = 1`; ghép `FIRST₂` với `FOLLOW₂` là bước mở rộng. ch08-nang-cao q32 |
+| R54 | Xác định `k` khi phải nhìn qua ký hiệu không kết thúc vào phần đứng sau nó (Toronto 2010 #2) | ch08 q24, tl3 (`k` quyết định ngay ở vế phải của `S`) | một phần | trong slide (định nghĩa tr.8) | ch08-nang-cao tl5 |
+| R55 | Văn phạm nhập nhằng nên không LL(k) với mọi k (Toronto 2013 midterm #2) | ch08 tl4(1), ch07-nang-cao q38 | trực tiếp | trong slide | |
+| R56 | LL(k) và strong LL(k); bảng LL(k) theo tập `LA_k` (METU CENG444) | ch08 K2 (chỉ `FIRST_k`, `FOLLOW_k`) | không | mở rộng | Chỉ làm phần phân biệt (q36). Dựng bảng LL(k) với `k ≥ 2`: ngoài slide, bỏ |
+| R57 | Hai đặc trưng LL(k) (theo suy dẫn trái và theo `la_k`) không tương đương khi `k > 1` (RWTH 2018 bài 5) | — | không | mở rộng | Cùng ý với R56; ch08-nang-cao q36 |
+| R58 | FIRST/FOLLOW, kiểm LL(1) văn phạm có đệ quy trái (RWTH 2018 bài 4) | ch07, ch08 q18 | trực tiếp | trong slide | Văn phạm có luật `B → B` (chu trình), slide tr.9 Bài 7 loại trừ; không dùng |
+| R59 | `LL(1) ⊆ LL(2)`; văn phạm LL(0) khi mỗi ký hiệu chỉ một sản xuất (Stanford 2011 PS2 #2–3) | ch08 q01 (phân cấp, mức nhớ) | gián tiếp | trong slide (tr.2) | ch08-nang-cao q31 |
+| R60 | Văn phạm nhân tử trái được mà vẫn LL(1) (Stanford 2011 PS2 #4ii: `A → X \| Xa`, `X → ε`) | — | không | biên | Chỉ xảy ra khi ký hiệu chung chỉ sinh `ε` (văn phạm không gọn). Đề xuất bỏ |
+| R61 | Điều kiện tất định trên EBNF/sơ đồ: lựa chọn, dãy có phần rỗng, `[ ]`, `{ }` (Wirth ch.3–4) | ch08 q05, q14, q23, q30 | một phần | trong slide (tr.15) | Vòng lặp chỉ có câu "thỏa" (q30b); chưa có vòng lặp vi phạm hoặc cần nhìn trước vô hạn. ch08-nang-cao q34, tl6 |
+| R62 | Phép gán bội `v1 := v2 := … e`: cần nhìn trước bao nhiêu, đề xuất cú pháp LL(1) (Wirth 4.1) | ch08 q27 (`a⁺b \| a⁺c`), tl4 (`AssignSt` LL(2)) | một phần | trong slide | Chưa có phần chung dài tùy ý **lồng nhau** trong cú pháp thật và cách sửa bằng đổi cấu trúc. ch08-nang-cao q37 |
+| R63 | FIRST/FOLLOW của cấu trúc EBNF (Wirth 4.2, UPC #9) | R39 (ch09 dùng sơ đồ KPL) | một phần | trong slide (sơ đồ tr.15) | ch08-nang-cao q33; R39 lên trực tiếp nếu duyệt |
+| R64 | Viết parser cho EBNF, sinh cấu trúc dữ liệu (Wirth 4.3) | ch09 | gián tiếp | ngoài phạm vi | Bài lập trình, bỏ |
+| R65 | Bảng LL(1), LL(2) rồi viết lại LL(1) cho `A → BABA \| ε`, `B → o` (USF 6) | ch08 MT7 (R08 ghi trực tiếp ở đợt 1) | một phần | trong slide | **Nguồn có vấn đề:** script cho thấy văn phạm nhập nhằng (`oooo` có 2 cây) nên không có bảng LL(2) không xung đột. ch08-nang-cao q35 dùng dạng "nhập nhằng ẩn" |
+| R66 | Xung đột `else` trên EBNF, chọn tham lam (UPC #9) | ch08 q30 | trực tiếp | trong slide | |
+
+**Thống kê đợt 3 (14 dạng):** 3 trực tiếp, 6 một phần, 2 gián tiếp, 3 không (R56, R57 mở rộng; R60 biên). Nếu duyệt ch08-nang-cao: R53, R54, R59, R61, R62, R63, R65 lên trực tiếp; R56, R57 phủ phần phân biệt (mở rộng ngoài slide).
+
+**Khoảng trống còn lại:** dựng bảng LL(k) với `k ≥ 2` (R56, ngoài slide), viết parser EBNF (R64, thuộc bài thực hành), R60 (chỉ có ví dụ không gọn).
+
+**Giới hạn:** như đợt 1, 2. Mức phủ đo có hay không có dạng bài, không đo độ khó. Toronto không công bố lời giải đề final 2010 và 2015 (404); đáp án của các dạng R53, R54 lấy từ script kiểm (`k` nhỏ nhất theo định nghĩa: Toronto 2010 là LL(3), Toronto 2015 là LL(2)).
