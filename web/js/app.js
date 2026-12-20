@@ -222,7 +222,7 @@
 
   function quick(kind) {
     const all = DATA.allQuestions();
-    if (kind === 'wrong') return start(Engine.select({ only: 'wrong', count: 0 }, all), 'practice');
+    if (kind === 'wrong') return void location.replace('#/stats/wrong');
     if (kind === 'marked') return start(Engine.select({ only: 'marked', count: 0 }, all), 'practice');
     if (kind === 'new') return start(Engine.select({ only: 'new', count: 20 }, all), 'practice');
     start(Engine.select({ count: 20, sortByLevel: true }, all), 'test');
@@ -370,7 +370,7 @@
       h('div', { class: 'row', style: 'margin-bottom:12px' },
         s.chapter ? h('a', { class: 'pill solid', href: '#/chapter/' + s.chapter }, 'Làm lại chương ' + s.chapter) : null,
         h('a', { class: s.chapter ? 'btn' : 'pill solid', href: s.chapter ? '#/config/' + s.chapter : '#/config' }, s.chapter ? 'Tuỳ chỉnh bộ lọc' : 'Làm bài khác'),
-        h('a', { class: 'btn', href: '#/quick/wrong' }, 'Làm lại câu sai'),
+        h('a', { class: 'btn', href: '#/stats/wrong' }, 'Làm lại câu sai'),
         h('a', { class: 'btn', href: '#/' }, 'Trang chủ')),
       h('div', { class: 'grid' },
         h('table', { class: 'tb' }, h('thead', null, h('tr', null, h('th', null, 'Mức độ'), h('th', null, 'Điểm'), h('th', null, '%'))), h('tbody', null, rows(sum.byLevel, k => LEVELS[k]))),
@@ -378,10 +378,21 @@
       h('h2', null, 'Xem lại từng câu'), ...review));
   }
 
-  /* ---------- Thống kê ---------- */
-  function stats() {
+  /* ---------- Thống kê (tab: Tổng quan / Câu sai / Đã đánh dấu / Lịch sử) ---------- */
+  function stats(arg) {
+    const [tab0, qstr] = (arg || '').split('?');
+    const tab = ['wrong', 'marked', 'history'].includes(tab0) ? tab0 : 'overview';
+    const nWrong = Store.wrongIds().length, nMarked = Store.bookmarkIds().length;
+    const tabs = [['overview', 'Tổng quan', ''], ['wrong', 'Câu sai (' + nWrong + ')', 'wrong'], ['marked', 'Đã đánh dấu (' + nMarked + ')', 'marked'], ['history', 'Lịch sử', 'history']];
+    const tabBar = h('nav', { class: 'tabs', 'aria-label': 'Mục thống kê' }, tabs.map(([k, label, seg]) =>
+      h('a', { href: '#/stats' + (seg ? '/' + seg : ''), class: k === tab ? 'on' : '', 'aria-current': k === tab ? 'page' : null }, label)));
+    const body = tab === 'wrong' ? reviewTab('wrong', qstr) : tab === 'marked' ? reviewTab('marked', qstr)
+      : tab === 'history' ? historyTab() : overviewTab();
+    show(page('Thống kê', 'Thống kê', tabBar, body));
+  }
+
+  function overviewTab() {
     const all = DATA.allQuestions();
-    const hist = Store.history();
     const agg = () => ({ total: 0, done: 0, n: 0, ok: 0, wrong: 0 });
     const add = (m, k, q) => {
       const a = m[k] || (m[k] = agg()), st = Store.stat(q.id);
@@ -390,63 +401,112 @@
     };
     const tot = agg(), byCh = {}, byLv = {}, byTy = {};
     all.forEach(q => { add({ t: tot }, 't', q); add(byCh, q.chapter, q); add(byLv, q.level, q); add(byTy, q.type, q); });
-    const marks = Store.bookmarkIds().length;
     const acc = a => a.n ? pct(a.ok, a.n) + '%' : '–';
     const card = (icon, val, label) => h('div', { class: 'stat' }, h('div', { class: 'ic' }, ico(icon)), h('div', null, h('b', null, val), h('span', null, label)));
-    const bar = (a, w) => h('div', { class: 'bar', style: 'min-width:' + (w || 90) + 'px' }, h('i', { style: 'width:' + pct(a.done, a.total) + '%' }));
-    const table = (title, keys, label, m) => h('div', null, h('h2', null, title),
+    const bar = a => h('div', { class: 'bar', style: 'min-width:90px' }, h('i', { style: 'width:' + pct(a.done, a.total) + '%' }));
+    const table = (title, keys, label, m, param) => h('div', null, h('h2', null, title),
       h('table', { class: 'tb' },
         h('thead', null, h('tr', null, ['', 'Đã làm', 'Tiến độ', 'Tỉ lệ đúng', 'Đang sai'].map(t => h('th', null, t)))),
         h('tbody', null, keys.map(k => { const a = m[k] || agg(); return h('tr', null,
           h('td', null, label(k)), h('td', null, a.done + '/' + a.total), h('td', null, bar(a)), h('td', null, acc(a)),
-          h('td', null, a.wrong ? h('span', { style: 'color:var(--bad)' }, a.wrong) : '0')); }))));
-    const accTxt = tot.n ? pct(tot.ok, tot.n) + '%' : '–';
-    const body = [
+          h('td', null, a.wrong ? h('a', { href: '#/stats/wrong?' + param + '=' + k, style: 'color:var(--bad);font-weight:600', title: 'Xem và làm lại các câu sai này' }, a.wrong) : '0')); }))));
+    return h('div', null,
       h('div', { class: 'stats', style: 'margin-bottom:24px' },
         card('check', tot.done + '/' + tot.total, 'Câu đã làm (' + pct(tot.done, tot.total) + '%)'),
-        card('target', accTxt, 'Tỉ lệ đúng ' + tot.n + ' lượt làm'),
+        card('target', tot.n ? pct(tot.ok, tot.n) + '%' : '–', 'Tỉ lệ đúng ' + tot.n + ' lượt làm'),
         card('redo', String(tot.wrong), 'Câu đang sai'),
         card('list', String(tot.total - tot.done), 'Câu chưa làm')),
       h('p', null,
-        h('a', { class: 'btn', href: '#/quick/wrong' }, 'Làm lại câu sai (' + tot.wrong + ')'), ' ',
-        h('a', { class: 'btn', href: '#/quick/new' }, 'Làm 20 câu chưa làm'), ' ',
-        marks ? h('a', { class: 'btn', href: '#/marked' }, 'Xem câu đã đánh dấu (' + marks + ')') : ''),
-      table('Theo chương', DATA.list().map(c => c.id), k => k + '. ' + chTitle(k), byCh),
-      table('Theo mức độ', Object.keys(LEVELS).map(Number), k => LEVELS[k], byLv),
-      table('Theo loại câu', Object.keys(TYPES), k => TYPES[k], byTy),
-      h('h2', null, 'Lịch sử làm bài'),
-      hist.length ? h('div', null,
-        h('table', { class: 'tb' },
-          h('thead', null, h('tr', null, ['Thời điểm', 'Chế độ', 'Điểm', 'Thời gian'].map(t => h('th', null, t)))),
-          h('tbody', null, hist.slice(0, 20).map(x => h('tr', null,
-            h('td', null, new Date(x.at).toLocaleString('vi-VN')), h('td', null, x.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra'),
-            h('td', null, x.score.toFixed(1) + '/' + x.total + ' (' + pct(x.score, x.total) + '%)'), h('td', null, fmtTime(x.ms))))))
-        ) : h('p', { class: 'empty' }, 'Chưa có lần làm bài nào.'),
-      h('button', { onclick: () => { if (confirm('Xoá toàn bộ tiến độ?')) { Store.reset(); stats(); } } }, 'Xoá tiến độ')
-    ];
-    show(page('Thống kê', 'Thống kê', ...body));
+        h('a', { class: 'btn', href: '#/stats/wrong' }, 'Ôn câu sai (' + tot.wrong + ')'), ' ',
+        h('a', { class: 'btn', href: '#/quick/new' }, 'Làm 20 câu chưa làm')),
+      table('Theo chương', DATA.list().map(c => c.id), k => k + '. ' + chTitle(k), byCh, 'ch'),
+      table('Theo mức độ', Object.keys(LEVELS).map(Number), k => LEVELS[k], byLv, 'lv'),
+      table('Theo loại câu', Object.keys(TYPES), k => TYPES[k], byTy, 'ty'));
   }
 
-  /* ---------- Câu đã đánh dấu: xem đáp án + giải thích ---------- */
-  function marked() {
-    const ids = new Set(Store.bookmarkIds());
-    const qs = DATA.allQuestions().filter(q => ids.has(q.id));
-    const items = qs.map(q => {
-      const c = R.build(q, {});
-      c.reveal(Engine.grade(q, undefined));
-      c.el.querySelectorAll('.fb').forEach(fb => { fb.className = 'fb'; const t = fb.querySelector('h4'); if (t) t.textContent = 'Đáp án và giải thích'; });
-      const d = h('details', { class: 'card' },
-        h('summary', null, 'Ch. ' + q.chapter + ' · ' + TYPES[q.type] + ' · ' + LEVELS[q.level] + ' — ' + String(q.stem || q.title || q.id).replace(/[`*#]/g, '').split('\n')[0].slice(0, 90)),
-        c.el,
-        h('div', { class: 'row', style: 'margin-top:12px' },
-          h('button', { type: 'button', onclick: () => { Store.toggleBookmark(q.id); marked(); } }, '★ Bỏ đánh dấu')));
-      return d;
-    });
-    show(page('Câu đã đánh dấu', 'Đã đánh dấu',
-      qs.length ? h('div', { class: 'row', style: 'margin-bottom:12px' },
-        h('a', { class: 'pill solid', href: '#/quick/marked' }, 'Làm lại ' + qs.length + ' câu'),
-        h('span', { class: 'meta' }, 'Bấm vào từng câu để xem đáp án và giải thích.')) : null,
-      qs.length ? items : h('p', { class: 'empty' }, 'Chưa có câu nào được đánh dấu. Bấm ☆ Đánh dấu (hoặc phím B) khi đang làm bài.')));
+  function historyTab() {
+    const hist = Store.history();
+    return h('div', null,
+      hist.length ? h('table', { class: 'tb' },
+        h('thead', null, h('tr', null, ['Thời điểm', 'Chế độ', 'Điểm', 'Thời gian'].map(t => h('th', null, t)))),
+        h('tbody', null, hist.slice(0, 20).map(x => h('tr', null,
+          h('td', null, new Date(x.at).toLocaleString('vi-VN')), h('td', null, x.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra'),
+          h('td', null, x.score.toFixed(1) + '/' + x.total + ' (' + pct(x.score, x.total) + '%)'), h('td', null, fmtTime(x.ms))))))
+        : h('p', { class: 'empty' }, 'Chưa có lần làm bài nào.'),
+      h('button', { onclick: () => { if (confirm('Xoá toàn bộ tiến độ?')) { Store.reset(); stats('history'); } } }, 'Xoá tiến độ'));
+  }
+
+  /* Tab xem lại câu sai / câu đã đánh dấu: lọc theo chương, mức độ, loại; nội dung từng câu dựng khi mở. */
+  function reviewTab(kind, qstr) {
+    const isWrong = kind === 'wrong';
+    const f = Object.assign({ ch: '', lv: '', ty: '', sort: 'order' }, Object.fromEntries(new URLSearchParams(qstr || '')));
+    const PAGE = 30;
+    const pool = () => {
+      const ids = new Set(isWrong ? Store.wrongIds() : Store.bookmarkIds());
+      const miss = q => { const st = Store.stat(q.id); return st ? st.n - st.ok : 0; };
+      let qs = DATA.allQuestions().filter(q => ids.has(q.id) &&
+        (!f.ch || String(q.chapter) === f.ch) && (!f.lv || String(q.level) === f.lv) && (!f.ty || q.type === f.ty));
+      if (isWrong && f.sort === 'most') qs = qs.map((q, i) => [q, i]).sort((x, y) => miss(y[0]) - miss(x[0]) || x[1] - y[1]).map(x => x[0]);
+      return qs;
+    };
+    const sel = (key, label, opts) => h('label', { class: 'chk' }, label + ' ', h('select', { onchange: e => { f[key] = e.target.value; sync(); render(); } },
+      opts.map(([v, t]) => h('option', Object.assign({ value: v }, String(v) === String(f[key]) ? { selected: true } : {}), t))));
+    const filters = h('div', { class: 'row', style: 'margin:6px 0 14px' },
+      sel('ch', 'Chương', [['', 'Tất cả']].concat(DATA.list().map(c => [String(c.id), c.id + '. ' + c.title]))),
+      sel('lv', 'Mức độ', [['', 'Tất cả']].concat(Object.entries(LEVELS))),
+      sel('ty', 'Loại câu', [['', 'Tất cả']].concat(Object.entries(TYPES))),
+      isWrong ? sel('sort', 'Sắp xếp', [['order', 'Theo thứ tự bài'], ['most', 'Sai nhiều nhất']]) : null);
+    const out = h('div');
+    const query = () => {
+      const p = new URLSearchParams();
+      ['ch', 'lv', 'ty'].forEach(k => { if (f[k]) p.set(k, f[k]); });
+      if (isWrong && f.sort !== 'order') p.set('sort', f.sort);
+      return p.toString() ? '?' + p : '';
+    };
+    const sync = () => history.replaceState(null, '', '#/stats/' + kind + query());
+    function item(q) {
+      const st = Store.stat(q.id);
+      const body = h('div');
+      const det = h('details', { class: 'card' },
+        h('summary', null, 'Ch. ' + q.chapter + ' · ' + TYPES[q.type] + ' · ' + LEVELS[q.level] +
+          (isWrong && st ? ' · sai ' + (st.n - st.ok) + '/' + st.n + ' lượt' : '') + ' — ' +
+          String(q.stem || q.id).replace(/[`*#]/g, '').split('\n')[0].slice(0, 90)), body);
+      det.addEventListener('toggle', () => {
+        if (!det.open || body.firstChild) return;
+        const c = R.build(q, {});
+        c.reveal(Engine.grade(q, undefined));
+        c.el.querySelectorAll('.fb').forEach(fb => { fb.className = 'fb'; const t = fb.querySelector('h4'); if (t) t.textContent = 'Đáp án và giải thích'; });
+        const mark = h('button', { type: 'button' }, Store.isBookmarked(q.id) ? '★ Bỏ đánh dấu' : '☆ Đánh dấu');
+        mark.onclick = () => {
+          const on = Store.toggleBookmark(q.id);
+          mark.textContent = on ? '★ Bỏ đánh dấu' : '☆ Đánh dấu';
+          const a = document.querySelector('.tabs a[href$="/marked"]'); if (a) a.textContent = 'Đã đánh dấu (' + Store.bookmarkIds().length + ')';
+        };
+        body.append(c.el, h('div', { class: 'row', style: 'margin-top:12px' }, mark));
+      });
+      return det;
+    }
+    function render() {
+      const qs = pool();
+      let shown = 0;
+      const list = h('div'), more = h('button', { type: 'button' }, 'Hiện thêm');
+      const next = () => {
+        qs.slice(shown, shown + PAGE).forEach(q => list.append(item(q)));
+        shown = Math.min(qs.length, shown + PAGE);
+        more.hidden = shown >= qs.length; more.textContent = 'Hiện thêm (' + (qs.length - shown) + ')';
+      };
+      more.onclick = next;
+      const empty = qs.length ? null : h('p', { class: 'empty' },
+        isWrong ? 'Không có câu sai nào khớp bộ lọc.' : 'Không có câu đánh dấu nào khớp bộ lọc. Bấm ☆ Đánh dấu (hoặc phím B) khi đang làm bài.');
+      out.replaceChildren(
+        h('div', { class: 'row', style: 'margin-bottom:12px' },
+          qs.length ? h('button', { type: 'button', class: 'primary', onclick: () => start(U.shuffle(qs.slice()), 'practice') }, 'Làm ngay ' + qs.length + ' câu') : null,
+          h('span', { class: 'meta' }, qs.length + ' câu · bấm vào từng câu để xem đáp án và giải thích.')),
+        empty, list, more);
+      next();
+    }
+    render();
+    return h('div', null, filters, out);
   }
 
   function notFound() {
@@ -468,8 +528,8 @@
       case 'chapter': return chapterQuiz(+arg);
       case 'quiz': return quiz();
       case 'result': return result();
-      case 'stats': return stats();
-      case 'marked': return marked();
+      case 'stats': return stats(arg);
+      case 'marked': return location.replace('#/stats/marked');
       default: return notFound();
     }
   }
