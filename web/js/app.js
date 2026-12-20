@@ -410,7 +410,7 @@
       h('p', null,
         h('a', { class: 'btn', href: '#/quick/wrong' }, 'Làm lại câu sai (' + tot.wrong + ')'), ' ',
         h('a', { class: 'btn', href: '#/quick/new' }, 'Làm 20 câu chưa làm'), ' ',
-        marks ? h('a', { class: 'btn', href: '#/quick/marked' }, 'Câu đã đánh dấu (' + marks + ')') : ''),
+        marks ? h('a', { class: 'btn', href: '#/marked' }, 'Xem câu đã đánh dấu (' + marks + ')') : ''),
       table('Theo chương', DATA.list().map(c => c.id), k => k + '. ' + chTitle(k), byCh),
       table('Theo mức độ', Object.keys(LEVELS).map(Number), k => LEVELS[k], byLv),
       table('Theo loại câu', Object.keys(TYPES), k => TYPES[k], byTy),
@@ -425,6 +425,28 @@
       h('button', { onclick: () => { if (confirm('Xoá toàn bộ tiến độ?')) { Store.reset(); stats(); } } }, 'Xoá tiến độ')
     ];
     show(page('Thống kê', 'Thống kê', ...body));
+  }
+
+  /* ---------- Câu đã đánh dấu: xem đáp án + giải thích ---------- */
+  function marked() {
+    const ids = new Set(Store.bookmarkIds());
+    const qs = DATA.allQuestions().filter(q => ids.has(q.id));
+    const items = qs.map(q => {
+      const c = R.build(q, {});
+      c.reveal(Engine.grade(q, undefined));
+      c.el.querySelectorAll('.fb').forEach(fb => { fb.className = 'fb'; const t = fb.querySelector('h4'); if (t) t.textContent = 'Đáp án và giải thích'; });
+      const d = h('details', { class: 'card' },
+        h('summary', null, 'Ch. ' + q.chapter + ' · ' + TYPES[q.type] + ' · ' + LEVELS[q.level] + ' — ' + String(q.stem || q.title || q.id).replace(/[`*#]/g, '').split('\n')[0].slice(0, 90)),
+        c.el,
+        h('div', { class: 'row', style: 'margin-top:12px' },
+          h('button', { type: 'button', onclick: () => { Store.toggleBookmark(q.id); marked(); } }, '★ Bỏ đánh dấu')));
+      return d;
+    });
+    show(page('Câu đã đánh dấu', 'Đã đánh dấu',
+      qs.length ? h('div', { class: 'row', style: 'margin-bottom:12px' },
+        h('a', { class: 'pill solid', href: '#/quick/marked' }, 'Làm lại ' + qs.length + ' câu'),
+        h('span', { class: 'meta' }, 'Bấm vào từng câu để xem đáp án và giải thích.')) : null,
+      qs.length ? items : h('p', { class: 'empty' }, 'Chưa có câu nào được đánh dấu. Bấm ☆ Đánh dấu (hoặc phím B) khi đang làm bài.')));
   }
 
   function notFound() {
@@ -447,6 +469,7 @@
       case 'quiz': return quiz();
       case 'result': return result();
       case 'stats': return stats();
+      case 'marked': return marked();
       default: return notFound();
     }
   }
