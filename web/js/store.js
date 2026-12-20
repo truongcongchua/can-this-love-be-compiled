@@ -35,6 +35,10 @@
     bookmarkIds() { return load().bookmarks.slice(); },
     addHistory(entry) { const d = load(); d.history.unshift(entry); d.history = d.history.slice(0, 100); save(); },
     history() { return load().history; },
+    /* Bài đang làm dở (một bản duy nhất). */
+    saveActive(snap) { load().active = snap; save(); },
+    active() { return load().active || null; },
+    clearActive() { const d = load(); if (d.active) { delete d.active; save(); } },
     all() { return load(); },
     reset() { mem = blank(); save(); },
     theme: {

@@ -134,6 +134,7 @@
           stat('list', allQs.length, 'Câu hỏi'),
           stat('check', seen.length, 'Câu đã làm'),
           stat('target', accAll == null ? '–' : accAll + '%', 'Tỉ lệ đúng'))))),
+      resumeCard() ? h('section', { class: 'sec', style: 'padding-bottom:0' }, h('div', { class: 'container' }, resumeCard())) : null,
       h('section', { class: 'sec', id: 'courses' }, h('div', { class: 'container' },
         h('div', { class: 'sec-head' }, h('h2', null, 'Các chương.'), h('a', { href: '#/config' }, 'Làm quiz tuỳ chọn >')),
         grid, none)),
@@ -216,7 +217,7 @@
       return show(page('Tuỳ chỉnh quiz · Chương ' + preChapter,
         h('span', null, h('a', { href: '#/notes/' + preChapter }, 'Chương ' + preChapter), ' / Tuỳ chỉnh quiz'), back, form));
     }
-    show(page('Cấu hình quiz', 'Làm quiz', form));
+    show(page('Cấu hình quiz', 'Làm quiz', resumeCard(), form));
   }
 
   function quick(kind) {
@@ -241,6 +242,25 @@
     return h('div', { class: 'row', style: 'gap:10px;margin-bottom:12px' },
       h('a', { class: 'btn', href: '#/notes/' + s.chapter }, '← Về bài học'),
       h('a', { class: 'btn', href: '#/config/' + s.chapter }, '⚙ Tuỳ chỉnh bộ lọc'));
+  }
+
+  /* ---------- bài làm dở ---------- */
+  function resumeCard() {
+    const snap = Store.active();
+    if (!snap) return null;
+    const total = snap.ids.length, done = Object.keys(snap.results || {}).length;
+    return h('div', { class: 'card', style: 'display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap' },
+      h('div', null, h('b', null, 'Bài đang làm dở'),
+        h('div', { class: 'meta', style: 'margin:4px 0 0' },
+          (snap.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra') + ' · câu ' + (snap.idx + 1) + '/' + total + ' · đã chấm ' + done +
+          ' · ' + fmtTime(snap.elapsed || 0) + ' · lưu lúc ' + new Date(snap.savedAt).toLocaleString('vi-VN'))),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', onclick: () => {
+          const s = Engine.Session.restore(snap, DATA.allQuestions());
+          if (!s) { Store.clearActive(); return route(); }
+          session = s; location.hash = '#/quiz'; if (location.hash === '#/quiz') route();
+        } }, 'Tiếp tục'),
+        h('button', { type: 'button', onclick: () => { if (confirm('Bỏ bài đang làm dở?')) { Store.clearActive(); route(); } } }, 'Bỏ bài này')));
   }
 
   function start(questions, mode) {
@@ -285,20 +305,21 @@
           : h('button', { type: 'button', class: s.mode === 'practice' && graded ? 'primary' : '', onclick: () => go(s.idx + 1) }, 'Câu tiếp →')
       ].filter(Boolean));
     }
+    const persist = () => { if (!s.end) Store.saveActive(s.snapshot()); };
     function go(i) {
       s.idx = i;
       const q = s.questions[i];
       ctrl = R.build(q, { resp: s.responses[i], onChange() {
         const v = ctrl.get(); if (v == null) delete s.responses[i]; else s.responses[i] = v;
-        paintNav(); paintActions();
+        paintNav(); paintActions(); persist();
       } });
       holder.replaceChildren(h('div', { class: 'meta' }, 'Câu ' + (i + 1) + '/' + s.questions.length), ctrl.el);
       if (s.results[i]) ctrl.reveal(s.results[i]);
-      paintNav(); paintActions();
+      paintNav(); paintActions(); persist();
     }
     function check() {
       if (!s.answered(s.idx) || s.results[s.idx]) return;
-      ctrl.reveal(s.submit(s.idx)); paintNav(); paintActions();
+      ctrl.reveal(s.submit(s.idx)); paintNav(); paintActions(); persist();
     }
     function finish() {
       const unanswered = s.questions.filter((_, i) => !s.answered(i)).length;

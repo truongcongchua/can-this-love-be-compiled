@@ -83,6 +83,27 @@
       this.start = Date.now();
       this.end = null;
     }
+    /* Ảnh chụp để lưu/khôi phục bài làm dở. */
+    snapshot() {
+      return { ids: this.questions.map(q => q.id), mode: this.mode, idx: this.idx, chapter: this.chapter || null,
+        responses: this.responses, results: this.results, elapsed: Date.now() - this.start, savedAt: Date.now() };
+    }
+    static restore(snap, all) {
+      const byId = {}; all.forEach(q => { byId[q.id] = q; });
+      const keep = []; // chỉ số cũ còn câu trong dữ liệu
+      snap.ids.forEach((id, i) => { if (byId[id]) keep.push(i); });
+      if (!keep.length) return null;
+      const s = new Session(keep.map(i => byId[snap.ids[i]]), snap.mode);
+      keep.forEach((old, n) => {
+        if (snap.responses[old] != null) s.responses[n] = snap.responses[old];
+        if (snap.results[old]) s.results[n] = snap.results[old];
+      });
+      const at = keep.indexOf(snap.idx);
+      s.idx = at >= 0 ? at : 0;
+      s.start = Date.now() - (snap.elapsed || 0);
+      if (snap.chapter) s.chapter = snap.chapter;
+      return s;
+    }
     submit(i) {
       if (this.results[i]) return this.results[i];
       const q = this.questions[i];
@@ -101,6 +122,7 @@
     finish() {
       this.questions.forEach((_, i) => this.submit(i));
       this.end = Date.now();
+      if (window.Store) Store.clearActive();
       const sum = { total: this.questions.length, score: 0, byLevel: {}, byChapter: {} };
       this.questions.forEach((q, i) => {
         const s = this.results[i].score;
