@@ -502,7 +502,7 @@
         h('div', { class: 'row', style: 'margin-bottom:12px' },
           qs.length ? h('button', { type: 'button', class: 'primary', onclick: () => start(U.shuffle(qs.slice()), 'practice') }, 'Làm ngay ' + qs.length + ' câu') : null,
           h('span', { class: 'meta' }, qs.length + ' câu · bấm vào từng câu để xem đáp án và giải thích.')),
-        empty, list, more);
+        ...[empty, list, more].filter(Boolean));
       next();
     }
     render();
