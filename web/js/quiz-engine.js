@@ -65,7 +65,7 @@
       (!o.chapters.length || o.chapters.includes(q.chapter)) &&
       (!o.levels.length || o.levels.includes(q.level)) &&
       (!o.types.length || o.types.includes(q.type)) &&
-      (o.only === 'all' || (o.only === 'wrong' && wrong.has(q.id)) || (o.only === 'marked' && marks.has(q.id))));
+      (o.only === 'all' || (o.only === 'new' && !(window.Store && Store.stat(q.id))) || (o.only === 'wrong' && wrong.has(q.id)) || (o.only === 'marked' && marks.has(q.id))));
     if (o.shuffle) pool = window.U ? U.shuffle(pool) : pool;
     if (o.count > 0) pool = pool.slice(0, o.count);
     if (o.sortByLevel) pool.sort((a, b) => a.level - b.level);

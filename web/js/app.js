@@ -195,7 +195,7 @@
       h('fieldset', null, h('legend', null, 'Tuỳ chọn'),
         h('label', { class: 'chk' }, 'Số câu ', h('input', { type: 'number', name: 'count', value: 10, min: 1, max: 100, style: 'width:70px;margin-left:6px' })),
         h('label', { class: 'chk' }, 'Nguồn ', h('select', { name: 'only' },
-          h('option', { value: 'all' }, 'Tất cả câu'), h('option', { value: 'wrong' }, 'Chỉ câu đã làm sai'), h('option', { value: 'marked' }, 'Chỉ câu đã đánh dấu'))),
+          h('option', { value: 'all' }, 'Tất cả câu'), h('option', { value: 'new' }, 'Chỉ câu chưa làm'), h('option', { value: 'wrong' }, 'Chỉ câu đã làm sai'), h('option', { value: 'marked' }, 'Chỉ câu đã đánh dấu'))),
         h('label', { class: 'chk' }, 'Chế độ ', h('select', { name: 'mode' },
           h('option', { value: 'practice' }, 'Luyện tập (đáp án ngay)'), h('option', { value: 'test' }, 'Kiểm tra (chấm cuối bài)'))),
         h('label', { class: 'chk' }, h('input', { type: 'checkbox', name: 'sort' }), 'Xếp từ dễ → khó')),
@@ -222,6 +222,8 @@
   function quick(kind) {
     const all = DATA.allQuestions();
     if (kind === 'wrong') return start(Engine.select({ only: 'wrong', count: 0 }, all), 'practice');
+    if (kind === 'marked') return start(Engine.select({ only: 'marked', count: 0 }, all), 'practice');
+    if (kind === 'new') return start(Engine.select({ only: 'new', count: 20 }, all), 'practice');
     start(Engine.select({ count: 20, sortByLevel: true }, all), 'test');
   }
 
@@ -355,17 +357,53 @@
       h('h2', null, 'Xem lại từng câu'), ...review));
   }
 
-  /* ---------- Thống kê (bản gọn, hoàn thiện ở giai đoạn D) ---------- */
+  /* ---------- Thống kê ---------- */
   function stats() {
+    const all = DATA.allQuestions();
     const hist = Store.history();
-    show(page('Thống kê', 'Thống kê',
-      hist.length ? h('table', { class: 'tb' },
-        h('thead', null, h('tr', null, ['Thời điểm', 'Chế độ', 'Điểm', 'Thời gian'].map(t => h('th', null, t)))),
-        h('tbody', null, hist.slice(0, 20).map(x => h('tr', null,
-          h('td', null, new Date(x.at).toLocaleString('vi-VN')), h('td', null, x.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra'),
-          h('td', null, x.score.toFixed(1) + '/' + x.total + ' (' + pct(x.score, x.total) + '%)'), h('td', null, fmtTime(x.ms))))))
-        : h('p', { class: 'empty' }, 'Chưa có lần làm bài nào.'),
-      h('button', { onclick: () => { if (confirm('Xoá toàn bộ tiến độ?')) { Store.reset(); stats(); } } }, 'Xoá tiến độ')));
+    const agg = () => ({ total: 0, done: 0, n: 0, ok: 0, wrong: 0 });
+    const add = (m, k, q) => {
+      const a = m[k] || (m[k] = agg()), st = Store.stat(q.id);
+      a.total++;
+      if (st) { a.done++; a.n += st.n; a.ok += st.ok; if (st.wrong) a.wrong++; }
+    };
+    const tot = agg(), byCh = {}, byLv = {}, byTy = {};
+    all.forEach(q => { add({ t: tot }, 't', q); add(byCh, q.chapter, q); add(byLv, q.level, q); add(byTy, q.type, q); });
+    const marks = Store.bookmarkIds().length;
+    const acc = a => a.n ? pct(a.ok, a.n) + '%' : '–';
+    const card = (icon, val, label) => h('div', { class: 'stat' }, h('div', { class: 'ic' }, ico(icon)), h('div', null, h('b', null, val), h('span', null, label)));
+    const bar = (a, w) => h('div', { class: 'bar', style: 'min-width:' + (w || 90) + 'px' }, h('i', { style: 'width:' + pct(a.done, a.total) + '%' }));
+    const table = (title, keys, label, m) => h('div', null, h('h2', null, title),
+      h('table', { class: 'tb' },
+        h('thead', null, h('tr', null, ['', 'Đã làm', 'Tiến độ', 'Tỉ lệ đúng', 'Đang sai'].map(t => h('th', null, t)))),
+        h('tbody', null, keys.map(k => { const a = m[k] || agg(); return h('tr', null,
+          h('td', null, label(k)), h('td', null, a.done + '/' + a.total), h('td', null, bar(a)), h('td', null, acc(a)),
+          h('td', null, a.wrong ? h('span', { style: 'color:var(--bad)' }, a.wrong) : '0')); }))));
+    const accTxt = tot.n ? pct(tot.ok, tot.n) + '%' : '–';
+    const body = [
+      h('div', { class: 'stats', style: 'margin-bottom:24px' },
+        card('check', tot.done + '/' + tot.total, 'Câu đã làm (' + pct(tot.done, tot.total) + '%)'),
+        card('target', accTxt, 'Tỉ lệ đúng ' + tot.n + ' lượt làm'),
+        card('redo', String(tot.wrong), 'Câu đang sai'),
+        card('list', String(tot.total - tot.done), 'Câu chưa làm')),
+      h('p', null,
+        h('a', { class: 'btn', href: '#/quick/wrong' }, 'Làm lại câu sai (' + tot.wrong + ')'), ' ',
+        h('a', { class: 'btn', href: '#/quick/new' }, 'Làm 20 câu chưa làm'), ' ',
+        marks ? h('a', { class: 'btn', href: '#/quick/marked' }, 'Câu đã đánh dấu (' + marks + ')') : ''),
+      table('Theo chương', DATA.list().map(c => c.id), k => k + '. ' + chTitle(k), byCh),
+      table('Theo mức độ', Object.keys(LEVELS).map(Number), k => LEVELS[k], byLv),
+      table('Theo loại câu', Object.keys(TYPES), k => TYPES[k], byTy),
+      h('h2', null, 'Lịch sử làm bài'),
+      hist.length ? h('div', null,
+        h('table', { class: 'tb' },
+          h('thead', null, h('tr', null, ['Thời điểm', 'Chế độ', 'Điểm', 'Thời gian'].map(t => h('th', null, t)))),
+          h('tbody', null, hist.slice(0, 20).map(x => h('tr', null,
+            h('td', null, new Date(x.at).toLocaleString('vi-VN')), h('td', null, x.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra'),
+            h('td', null, x.score.toFixed(1) + '/' + x.total + ' (' + pct(x.score, x.total) + '%)'), h('td', null, fmtTime(x.ms))))))
+        ) : h('p', { class: 'empty' }, 'Chưa có lần làm bài nào.'),
+      h('button', { onclick: () => { if (confirm('Xoá toàn bộ tiến độ?')) { Store.reset(); stats(); } } }, 'Xoá tiến độ')
+    ];
+    show(page('Thống kê', 'Thống kê', ...body));
   }
 
   function notFound() {
