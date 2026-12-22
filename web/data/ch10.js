@@ -1,5 +1,5 @@
 /* Bài 10 – Phân tích ngữ nghĩa (Slides/unit10.pdf, 51 trang) và 3 bài thực hành Semantics 2, 3, 4.
-   Thiết kế: design/ch10.md (đã duyệt 16/12/2026), độ phủ: design/ch10-coverage.md.
+   Thiết kế: design/ch10.md (đã duyệt 16/12/2026), đề nâng cao: design/ch10-nang-cao.md (đã duyệt 22/12/2026), độ phủ: design/ch10-coverage.md.
    Kiểm chứng tính toán & quy tắc kiểu: web/tools/check-ch10.js.
    Quy ước: 8 thẻ kiến thức K1–K8 chia theo 4 chặng (A)–(D) của slide;
    câu essay: true là bài tự luận từng bước (lời giải đầy đủ ở explanation). */
@@ -328,7 +328,7 @@ DATA.add({
     ref: "Bài 10 tr.6–7"
   }, {
     id: "ch10-q20", type: "table", level: 3, mode: "text", tags: ["bang-ky-hieu", "kpl-symtab", "cau-truc-khoi"],
-    stem: "Cho chương trình KPL mới với 3 cấp phạm vi lồng nhau:\n```pascal\nPROGRAM Matrix;\n  CONST N = 5;\n  TYPE Row = ARRAY (. 5 .) OF INTEGER;\n  VAR a : Row; k : INTEGER;\n  PROCEDURE Init(VAR a : Row; v : INTEGER);\n    VAR i : INTEGER;\n    FUNCTION Clamp(v : INTEGER) : INTEGER;\n      VAR k : INTEGER;\n      BEGIN (* điểm (1) *) END;\n    BEGIN END;\nBEGIN END.\n```\nTại **điểm (1)** trong thân hàm `Clamp`, `lookupObject` sẽ tìm thấy các định danh dưới đây ở phạm vi nào? Điền mã: `CLAMP`, `INIT`, `MATRIX`, `GLOBAL`.",
+    stem: "Cho chương trình KPL mới với 3 cấp phạm vi lồng nhau:\n```pascal\nPROGRAM Matrix;\n  CONST N = 5;\n  TYPE Row = ARRAY (. 5 .) OF INTEGER;\n  VAR a : Row; k : INTEGER;\n  PROCEDURE Init(VAR a : INTEGER; v : INTEGER);\n    VAR i : INTEGER;\n    FUNCTION Clamp(v : INTEGER) : INTEGER;\n      VAR k : INTEGER;\n      BEGIN (* điểm (1) *) END;\n    BEGIN END;\nBEGIN END.\n```\nTại **điểm (1)** trong thân hàm `Clamp`, `lookupObject` sẽ tìm thấy các định danh dưới đây ở phạm vi nào? Điền mã: `CLAMP`, `INIT`, `MATRIX`, `GLOBAL`.",
     corner: "Định danh", cols: ["Phạm vi tìm thấy"],
     rows: ["k", "v", "a", "N", "WRITEI"],
     answer: {
@@ -710,7 +710,195 @@ void checkFreshIdent(char *name) {
     ref: "Bài 10 tr.20–22, 49"
   },
 
-  /* ======================= 5 BÀI TỰ LUẬN TỪNG BƯỚC ======================= */
+  /* ======================= ĐỀ NÂNG CAO (q37–q46) =======================
+     Thiết kế: design/ch10-nang-cao.md (đã duyệt 22/12/2026). Câu do Claude soạn theo dạng đề các trường;
+     chỗ vượt slide ghi "mở rộng ngoài slide". Kiểm đáp án: web/tools/check-ch10.js mục 7. */
+  {
+    id: "ch10-q37", type: "table", level: 3, mode: "text", tags: ["thuoc-tinh-tong-hop-ke-thua", "dinh-nghia-tua-cu-phap", "cay-chu-giai"],
+    stem: "Cho SDD tính giá trị của số có **cơ số đứng cuối** (`b` = cơ số 2, `o` = cơ số 8; `d` là một chữ số 0–9):\n```\nN → L K    { L.base = K.base ; N.val = L.val }\nL → L₁ d   { L₁.base = L.base ;\n             nếu L₁.val = err hoặc d.lexval ≥ L.base thì L.val = err\n             ngược lại L.val = L₁.val * L.base + d.lexval }\nL → d      { nếu d.lexval ≥ L.base thì L.val = err\n             ngược lại L.val = d.lexval }\nK → b      { K.base = 2 }\nK → o      { K.base = 8 }\n```\nĐiền giá trị (viết ở hệ thập phân) hoặc `err`.",
+    corner: "Thuộc tính", cols: ["Giá trị"],
+    rows: ["N.val của 107o", "N.val của 1101b", "N.val của 192o", "L.val tại nút L phủ hai chữ số 21 trong 2104o"],
+    answer: { "0|0": "71", "1|0": "13", "2|0": "err", "3|0": "17" },
+    explanation: "`K.base` là thuộc tính tổng hợp, sang `L.base` (kế thừa, lấy từ anh em **bên phải**), xuống mọi nút `L`; sau đó `L.val` tổng hợp từ dưới lên.\n- `107o`: `1` → `1*8 + 0 = 8` → `8*8 + 7 = 71`.\n- `1101b`: `1` → `3` → `6` → `13`.\n- `192o`: chữ số `9 ≥ 8` nên `err`, và `err` lan lên gốc. Nếu quên kiểm chữ số sẽ ra `138`.\n- `2104o`: nút `L` phủ `21` có giá trị `2*8 + 1 = 17`; `21` là quên cơ số, `1092` là giá trị của cả số.\n\nTheo dạng đề GATE 2023 (tính giá trị số bằng SDD); cơ số đặt ở cuối nên phải dùng thuộc tính kế thừa.",
+    ref: "Bài 10 tr.25–30"
+  }, {
+    id: "ch10-q38", type: "order", level: 3, tags: ["thu-tu-tinh-thuoc-tinh", "thuoc-tinh-tong-hop-ke-thua", "dinh-nghia-tua-cu-phap"],
+    stem: "**(Mở rộng ngoài slide: thứ tự tính thuộc tính)** Cho SDD sau, `S.n` cho trước:\n```\nS → X Y Z   { Z.i = S.n ; X.i = Z.s + 1 ; Y.i = X.s * 2 ;\n              S.s = Y.s - Z.s }\nX → a       { X.s = X.i + 3 }\nY → b       { Y.s = Y.i - 1 }\nZ → c       { Z.s = 2 * Z.i }\n```\nMỗi thuộc tính chỉ tính được khi mọi thuộc tính ở vế phải luật của nó đã có giá trị. Xếp 7 thuộc tính theo đúng thứ tự tính.",
+    items: [
+      { id: "zi", text: "`Z.i`" }, { id: "zs", text: "`Z.s`" }, { id: "xi", text: "`X.i`" }, { id: "xs", text: "`X.s`" },
+      { id: "yi", text: "`Y.i`" }, { id: "ys", text: "`Y.s`" }, { id: "ss", text: "`S.s`" }
+    ],
+    answerOrder: ["zi", "zs", "xi", "xs", "yi", "ys", "ss"],
+    explanation: "Vẽ mũi tên từ thuộc tính được dùng sang thuộc tính cần nó: `S.n → Z.i → Z.s → X.i → X.s → Y.i → Y.s → S.s`. Mỗi bước chỉ có đúng một thuộc tính sẵn sàng nên thứ tự là duy nhất. Con `Z` ở **bên phải** phải được tính trước `X` và `Y`, nên không tính được trong một lượt duyệt trái sang phải.\n\nVí dụ `S.n = 5`: `Z.i = 5`, `Z.s = 10`, `X.i = 11`, `X.s = 14`, `Y.i = 28`, `Y.s = 27`, `S.s = 17`.\n\n**Mở rộng ngoài slide:** slide tr.25–26 chỉ định nghĩa hai loại thuộc tính, không dạy đồ thị phụ thuộc. Theo dạng Oslo INF5110 (2022, series 5, bài 3).",
+    ref: "Bài 10 tr.25–26 (mở rộng ngoài slide)"
+  }, {
+    id: "ch10-q39", type: "table", level: 3, mode: "text", tags: ["thu-tu-tinh-thuoc-tinh", "thuoc-tinh-tong-hop-ke-thua"],
+    stem: "**(Mở rộng ngoài slide: thứ tự tính thuộc tính)** Xét sản xuất `A → B C`; `i` là thuộc tính kế thừa, `s` là thuộc tính tổng hợp. Giả thiết: `A.i` có sẵn; nếu `B.i` (hoặc `C.i`) được gán thì `B.s` (hoặc `C.s`) phụ thuộc vào nó.\n\nXét các mã theo thứ tự dưới đây, điền mã **đầu tiên** đúng cho mỗi bộ luật:\n- `TH`: bộ luật chỉ có thuộc tính tổng hợp.\n- `MOT`: tính được trong **một** lượt duyệt theo chiều sâu, con trái trước con phải (vào nút thì đã có `i`, ra khỏi nút thì có `s`).\n- `NHIEU`: không tính được trong một lượt như vậy, nhưng vẫn có thứ tự tính.\n- `VONG`: có phụ thuộc vòng, không có thứ tự tính.",
+    corner: "Bộ luật", cols: ["Mã"],
+    rows: ["B.i = A.i ; C.i = B.s + A.i ; A.s = C.s", "A.s = B.s * C.s", "C.i = A.i ; B.i = C.s ; A.s = B.s", "B.i = C.s ; C.i = B.s ; A.s = B.s", "C.i = A.i ; A.s = C.s ; B.i = A.s"],
+    answer: { "0|0": "MOT", "1|0": "TH", "2|0": "NHIEU", "3|0": "VONG", "4|0": "NHIEU" },
+    explanation: "- **Bộ 1 `MOT`:** `C.i` chỉ dùng cha (`A.i`) và anh em **trái** (`B.s`).\n- **Bộ 2 `TH`:** cũng tính được trong một lượt, nhưng `TH` đứng trước.\n- **Bộ 3 `NHIEU`:** `B` cần `C.s` ở bên phải; thăm `C` rồi `B` là được, không có vòng.\n- **Bộ 4 `VONG`:** `B.i` cần `C.s`, `C.s` cần `C.i`, `C.i` cần `B.s`, `B.s` cần `B.i`.\n- **Bộ 5 `NHIEU`:** `B.i` lấy từ cha, nhưng là thuộc tính **tổng hợp** `A.s`, chỉ có sau khi xong `C`.\n\n**Mở rộng ngoài slide.** Tên quốc tế: `TH` là S-attributed; `TH` hoặc `MOT` là L-attributed. Theo dạng đề GATE 2020 và 2025.",
+    ref: "Bài 10 tr.25–26 (mở rộng ngoài slide)"
+  }, {
+    id: "ch10-q40", type: "table", level: 3, mode: "text", tags: ["chuyen-doi-kieu", "kiem-tra-kieu"],
+    stem: "Cho `i, j, k : int`; `x, y : real`; `c : char`. Theo bảng tr.51, mỗi khi một phép toán có **đúng một** toán hạng `int` và một toán hạng `real`, trình biên dịch chèn **một** phép đổi `int → real` cho toán hạng `int` đó. Phép `*` ưu tiên hơn `+` và `-`; `+`, `-` kết hợp trái.\n\nĐiền **số phép đổi** được chèn, hoặc `err` nếu biểu thức có kiểu `type_error`.",
+    corner: "Biểu thức", cols: ["Số phép đổi"],
+    rows: ["i * j + x", "i + x * j - k", "(i + k) * (j + y)", "(x + i) * c"],
+    answer: { "0|0": "1", "1|0": "3", "2|0": "2", "3|0": "err" },
+    explanation: "Đi từ dưới lên theo cây biểu thức:\n- `i * j + x`: `i * j` là phép nhân nguyên, kết quả `int`; chỉ đổi kết quả đó khi cộng với `x` ⇒ **1**.\n- `i + x * j - k`: đổi `j` (nhân với `x`), đổi `i` (cộng với số thực), đổi `k` (trừ vào số thực) ⇒ **3**.\n- `(i + k) * (j + y)`: `i + k` là `int`; đổi `j`; rồi đổi kết quả `i + k` ⇒ **2**.\n- `(x + i) * c`: `char` không nằm trong bảng tr.51 ⇒ `type_error`.\n\nLỗi hay gặp: đổi mọi biến nguyên ngay từ lá. Câu do Claude soạn.",
+    ref: "Bài 10 tr.50–51"
+  }, {
+    id: "ch10-q41", type: "table", level: 3, mode: "text", tags: ["tuong-duong-kieu", "bieu-thuc-kieu"],
+    stem: "**(Mở rộng ngoài slide: tương đương theo tên)** Cho các khai báo kiểu:\n```pascal\ntype T1 = array[10] of int;\n     T2 = array[10] of int;\n     T3 = T1;\n     N1 = array[5] of T1;\n     N2 = array[5] of T2;\n     R1 = record x : int; y : int end;\n     R2 = record u : int; v : int end;\n```\n- **Theo cấu trúc:** thay mọi tên kiểu bằng định nghĩa rồi so như `sequiv` (tr.49); tên trường là một phần của biểu thức kiểu bản ghi (tr.21).\n- **Theo tên:** hai biến cùng kiểu khi và chỉ khi được khai báo bằng **cùng một tên kiểu**; `T3 = T1` vẫn tạo ra một tên khác.\n\nHai biến có kiểu như ở mỗi hàng có tương đương không? Điền `CA` (theo cả hai cách), `CT` (chỉ theo cấu trúc) hoặc `KO` (không theo cách nào).",
+    corner: "Kiểu của hai biến", cols: ["Mã"],
+    rows: ["T1 và T1", "T1 và T2", "T1 và T3", "R1 và R2", "N1 và N2"],
+    answer: { "0|0": "CA", "1|0": "CT", "2|0": "CT", "3|0": "KO", "4|0": "CT" },
+    explanation: "- `T1`, `T1`: cùng tên thì cũng cùng cấu trúc ⇒ `CA`.\n- `T1`, `T2`: cùng là `array(1..10, int)` nhưng khác tên ⇒ `CT`.\n- `T1`, `T3`: theo quy tắc của đề, `T3` là một tên khác ⇒ `CT`. (Có ngôn ngữ coi `T3` là bí danh của `T1`.)\n- `R1`, `R2`: khác tên trường nên biểu thức kiểu khác nhau, tên kiểu cũng khác ⇒ `KO`.\n- `N1`, `N2`: mở tiếp `T1`, `T2` thì đều là `array(1..5, array(1..10, int))` ⇒ `CT`.\n\n**Mở rộng ngoài slide:** slide chỉ dạy tương đương cấu trúc. Theo dạng JKU Compiler Book bài 5.5–5.6; lời giải ở đó (MicroJava) bỏ qua cỡ mảng và tên trường, nên kết quả tùy quy tắc của từng ngôn ngữ.",
+    ref: "Bài 10 tr.20–22, 49 (mở rộng ngoài slide)"
+  }, {
+    id: "ch10-q42", type: "table", level: 3, mode: "text", tags: ["tham-tri-tham-bien", "bi-danh"],
+    stem: "Cho chương trình KPL, phần tham số của `MIX` còn để trống:\n```pascal\nPROGRAM ALIAS;\nVAR G : INTEGER;\nPROCEDURE MIX( ... );\nBEGIN\n  A := A + B;\n  B := A * 2;\n  G := G + 1;\n  A := A + B\nEND;\nBEGIN\n  G := 3;\n  CALL MIX(G, G);\n  CALL WRITEI(G)\nEND.\n```\nVới mỗi cách khai báo tham số dưới đây, chương trình in ra số nào?",
+    corner: "Tham số của MIX", cols: ["In ra"],
+    rows: ["VAR A : INTEGER; B : INTEGER", "A : INTEGER; B : INTEGER", "VAR A : INTEGER; VAR B : INTEGER", "A : INTEGER; VAR B : INTEGER"],
+    answer: { "0|0": "19", "1|0": "4", "2|0": "26", "3|0": "13" },
+    explanation: "Tham biến là **chính biến** được truyền; tham trị là ô riêng chứa bản sao (ban đầu bằng 3).\n- `VAR A; B`: `A` là `G`. `G = 6`; `B = 12`; `G = 7`; `G = 7 + 12 = ` **19**.\n- `A; B`: chỉ lệnh thứ ba đổi `G` ⇒ **4**.\n- `VAR A; VAR B`: `A`, `B`, `G` là một ô: `3 + 3 = 6`; `12`; `13`; `13 + 13 = ` **26**.\n- `A; VAR B`: `B` là `G`. `A = 6`; `G = 12`; `G = 13`; `A = 19` nhưng `A` là ô riêng ⇒ in **13**.\n\nLỗi hay gặp: coi tham biến là chép vào rồi chép ra, hoặc quên rằng `G := G + 1` cũng đổi `A` khi `A` là tham biến. Mã đích của hai cách truyền: Bài 13. Theo dạng Oslo INF5110 (đề 2006, câu 4a).",
+    ref: "Bài 10 tr.45, 48"
+  }, {
+    id: "ch10-q43", type: "multi", level: 3, partial: true, tags: ["kpl-typecheck", "tham-tri-tham-bien"],
+    stem: "Cho phần khai báo của một chương trình KPL (thân các hàm, thủ tục lược bớt):\n```pascal\nCONST LIM = 4;\nVAR I : INTEGER;\n    C : CHAR;\n    ROW : ARRAY (. 5 .) OF INTEGER;\n    MAT : ARRAY (. 3 .) OF ARRAY (. 5 .) OF INTEGER;\nFUNCTION CODE(X : CHAR) : INTEGER;\nPROCEDURE INC(VAR U : INTEGER; D : INTEGER);\nPROCEDURE SCAN(N : INTEGER);\n```\nXét **riêng rẽ** từng lệnh, đặt trong chương trình chính nếu không nói gì thêm. Bộ kiểm tra ngữ nghĩa `Semantics 4` **chấp nhận** những lệnh nào?",
+    options: [
+      { id: "a", text: "`FOR C := 'a' TO 'f' DO I := I + 1`", why: "Chấp nhận: `compileForSt` chỉ đòi biến đếm là biến và cùng kiểu với hai biểu thức; `CHAR` cũng được." },
+      { id: "b", text: "`MAT(. 2 .) := ROW`", why: "Chấp nhận: sau một chỉ số, vế trái còn kiểu mảng 5 số nguyên, `compareType` thấy cùng cấu trúc với `ROW`." },
+      { id: "c", text: "`CALL INC(ROW(. LIM .), CODE(C))`", why: "Chấp nhận: phần tử mảng là L-value nên truyền được cho tham biến; tham trị nhận lời gọi hàm kiểu `INTEGER`." },
+      { id: "d", text: "`FOR N := 1 TO LIM DO I := I + N` (đặt trong thân `SCAN`)", why: "Báo `ERR_INVALID_VARIABLE`: `N` là tham số (`OBJ_PARAMETER`), còn `compileForSt` gọi `checkDeclaredVariable`. Lệnh `N := 1` thì vẫn được." },
+      { id: "e", text: "`CALL INC(LIM, 1)`", why: "Báo `ERR_INVALID_IDENT`: `LIM` là hằng, không phải L-value." },
+      { id: "f", text: "`WHILE MAT(. 1 .) = ROW DO I := I + 1`", why: "Báo `ERR_TYPE_INCONSISTENCY`: hai vế cùng kiểu nhưng là kiểu mảng, không phải kiểu cơ sở (tr.43)." }
+    ],
+    answer: ["a", "b", "c"],
+    explanation: "Điểm mấu chốt: **gán** hai mảng cùng cấu trúc được, **so sánh** hai mảng thì không; tham số gán được nhưng không làm biến đếm `FOR` được. Kết quả lấy từ việc chạy trình biên dịch trong `5_Semantics_Part4`; bản cài đặt khác có thể xử lý khác. Câu do Claude soạn.",
+    ref: "Bài 10 tr.42–43, 45, 48; Semantics 4"
+  }, {
+    id: "ch10-q44", type: "scenario", level: 4, tags: ["thu-tu-tinh-thuoc-tinh", "thuoc-tinh-tong-hop-ke-thua", "dinh-nghia-tua-cu-phap", "bang-ky-hieu"],
+    stem: "SDD sau kiểm tra khai báo và lời gọi thủ tục. `in`, `out`, `all` là các tập tên; `add(s, x)` trả về tập `s` có thêm `x`.\n```\nP → L              { L.in = ∅ ; L.all = L.out }\nL → L₁ D           { L₁.in = L.in ; D.in = L₁.out ; L.out = D.out ;\n                     L₁.all = L.all ; D.all = L.all }\nL → ε              { L.out = L.in }\nD → proc id { C }  { kiểm id.name ∉ D.in ;\n                     D.out = add(D.in, id.name) ; C.all = D.all }\nC → C₁ call id ;   { C₁.all = C.all ; kiểm id.name ∈ C.all }\nC → ε\n```",
+    parts: [{
+      type: "single",
+      stem: "(a) `in`, `out`, `all` lần lượt là thuộc tính loại nào?",
+      options: [
+        { id: "a", text: "Kế thừa, tổng hợp, kế thừa", why: "Đúng: `in` và `all` của một nút do cha hoặc anh em đưa vào; `out` tính từ các con." },
+        { id: "b", text: "Kế thừa, tổng hợp, tổng hợp (vì `L.all = L.out`)", why: "Sai: luật `L.all = L.out` thuộc sản xuất `P → L`, tức là do nút **cha** `P` gán cho con `L`." },
+        { id: "c", text: "Kế thừa, kế thừa, kế thừa", why: "Sai: `L.out = D.out` là thuộc tính của vế trái tính từ con, nên `out` là tổng hợp." },
+        { id: "d", text: "Tổng hợp, kế thừa, kế thừa", why: "Sai: đảo `in` và `out`." }
+      ],
+      answer: ["a"],
+      explanation: "Xét thuộc tính được gán ở vế trái (tổng hợp) hay ở một ký hiệu vế phải của sản xuất (kế thừa)."
+    }, {
+      type: "single",
+      stem: "(b) Với đầu vào `proc p { call q; } proc q { call p; call r; }`, những lần kiểm nào thất bại?",
+      options: [
+        { id: "a", text: "Chỉ `call r`", why: "Đúng: `all = {p, q}` ở mọi thân thủ tục, chỉ thiếu `r`." },
+        { id: "b", text: "`call q` và `call r`", why: "Sai: `C.all` là tập **đầy đủ** ở gốc, không phải tập các tên đã khai báo tới lúc đó." },
+        { id: "c", text: "`call q`, `call p` và `call r`", why: "Sai: `p` và `q` đều có trong `all`." },
+        { id: "d", text: "Chỉ `call q`", why: "Sai: `q` có trong `all`, còn `r` không được khai báo ở đâu cả." }
+      ],
+      answer: ["a"],
+      explanation: "`L.out` ở gốc là `{p, q}`, được đưa ngược xuống qua `all`."
+    }, {
+      type: "single",
+      stem: "(c) Có tính được mọi thuộc tính trong **một** lượt duyệt trái sang phải không? (mở rộng ngoài slide)",
+      options: [
+        { id: "a", text: "Không: `all` chỉ biết sau khi đi hết danh sách (`L.out` ở gốc) nhưng lại cần ở bên trong; hai lượt thì đủ", why: "Đúng: lượt một tính `in`, `out`; lượt hai đưa `all` xuống và kiểm các lời gọi." },
+        { id: "b", text: "Được, vì `D.in` chỉ dùng anh em trái `L₁`", why: "Sai: đúng với `in`, nhưng `all` thì không." },
+        { id: "c", text: "Không, vì các thuộc tính phụ thuộc vòng", why: "Sai: `in` và `out` không dùng `all`, nên không có vòng." },
+        { id: "d", text: "Được, vì `all` là thuộc tính kế thừa lấy từ cha", why: "Sai: lấy từ cha chưa đủ; giá trị ở gốc phải chờ `L.out`." }
+      ],
+      answer: ["a"],
+      explanation: "`L.all` phụ thuộc `L.out` của chính nút `L` đó, mà `L.out` chỉ có khi đã duyệt xong `L`."
+    }, {
+      type: "single",
+      stem: "(d) KPL không có khai báo trước (`forward`), và `compileProcDecl` khai báo tên thủ tục ngay trước khi dịch thân. Luật nào cho `C.all` trong `D → proc id { C }` khớp với cách KPL kiểm lời gọi?",
+      options: [
+        { id: "a", text: "`C.all = add(D.in, id.name)`", why: "Đúng: thân thấy các thủ tục khai báo trước nó và chính nó." },
+        { id: "b", text: "`C.all = D.in`", why: "Sai: cấm cả gọi đệ quy, trong khi KPL cho phép." },
+        { id: "c", text: "`C.all = D.all`", why: "Sai: cho gọi thủ tục khai báo ở phía sau, KPL báo `ERR_UNDECLARED_PROCEDURE`." },
+        { id: "d", text: "`C.all = {id.name}`", why: "Sai: chỉ cho gọi đệ quy, không cho gọi thủ tục khai báo trước." }
+      ],
+      answer: ["a"],
+      explanation: "Với luật này, thuộc tính `all` ở `L` và `D` không còn cần nữa và mọi thứ tính được trong một lượt, đúng kiểu dịch một lượt của KPL."
+    }],
+    explanation: "Bộ luật gốc cho phép gọi thủ tục khai báo ở phía sau, đổi lại phải duyệt hai lượt. KPL dịch một lượt nên chỉ thấy tên đã khai báo tới thời điểm đó, kể cả chính thủ tục đang dịch. Ý (c) là phần **mở rộng ngoài slide**. Theo dạng Berkeley CS164 (1997, midterm 2, bài 1).",
+    ref: "Bài 10 tr.8, 25–26"
+  }, {
+    id: "ch10-q45", type: "scenario", level: 4, tags: ["bang-bam", "bang-ky-hieu", "cau-truc-khoi"],
+    stem: "**(Mở rộng ngoài slide: cài đặt bảng băm)** Trình biên dịch dùng **một** bảng băm chung cho mọi phạm vi, có 3 ô, `h(tên) = (vị trí chữ cái, a = 0) mod 3`. Mỗi ô là một dây các nút; mỗi nút ghi tên và **mức** phạm vi. Nút mới luôn chèn vào **đầu** dây. Viết `a₂` là nút `a` ở mức 2.\n```\nvào G (mức 1): khai báo a, b, d\n  vào F (mức 2): khai báo a, e, g\n    vào H (mức 3): khai báo d, b\n      ← thời điểm (1)\n    ra khỏi H\n  ra khỏi F\n```",
+    parts: [{
+      type: "single",
+      stem: "(a) Dây ở ô 0 tại thời điểm (1)?",
+      options: [
+        { id: "a", text: "`d₃ → g₂ → a₂ → d₁ → a₁`", why: "Đúng: `a`, `d`, `g` ở vị trí 0, 3, 6 nên cùng vào ô 0; nút khai báo sau đứng trước." },
+        { id: "b", text: "`a₁ → d₁ → a₂ → g₂ → d₃`", why: "Sai: đây là thứ tự khi chèn vào cuối dây." },
+        { id: "c", text: "`d₃ → g₂ → a₂`", why: "Sai: `insert` không được ghi đè khai báo ở phạm vi ngoài (tr.14)." },
+        { id: "d", text: "`a₂ → a₁ → d₃ → d₁ → g₂`", why: "Sai: dây không gom theo tên." }
+      ],
+      answer: ["a"],
+      explanation: "Thứ tự khai báo vào ô 0: `a₁, d₁, a₂, g₂, d₃`; chèn đầu dây thì đảo lại."
+    }, {
+      type: "single",
+      stem: "(b) Tại thời điểm (1), `lookup(a)` so sánh mấy nút và trả về nút nào?",
+      options: [
+        { id: "a", text: "3 nút, trả về `a₂`", why: "Đúng: qua `d₃`, `g₂` rồi gặp `a₂`." },
+        { id: "b", text: "5 nút, trả về `a₁`", why: "Sai: dừng ở nút trùng tên đầu tiên." },
+        { id: "c", text: "1 nút, trả về `a₂`", why: "Sai: hai nút khác tên đứng trước `a₂` vẫn phải so sánh." },
+        { id: "d", text: "4 nút, trả về `a₁`", why: "Sai: `a₂` đứng trước `a₁`." }
+      ],
+      answer: ["a"],
+      explanation: "Nút trùng tên gặp đầu tiên luôn thuộc phạm vi gần nhất."
+    }, {
+      type: "single",
+      stem: "(c) Sau khi ra khỏi `H` rồi ra khỏi `F`, ô 0 còn gì?",
+      options: [
+        { id: "a", text: "`d₁ → a₁`", why: "Đúng: bỏ `d₃` khi ra khỏi `H`; bỏ `g₂`, `a₂` khi ra khỏi `F`." },
+        { id: "b", text: "`d₁`", why: "Sai: chỉ xóa khai báo của phạm vi vừa thoát, không xóa mọi nút tên `a`." },
+        { id: "c", text: "`g₂ → d₁ → a₁`", why: "Sai: ở mức 2 có hai nút trong ô 0, phải xóa cả hai." },
+        { id: "d", text: "Rỗng", why: "Sai: các khai báo của `G` vẫn còn hiệu lực." }
+      ],
+      answer: ["a"],
+      explanation: "Đúng luật tr.14: `delete` chỉ xóa khai báo gần nhất."
+    }, {
+      type: "single",
+      stem: "(d) Nếu đổi sang chèn vào **cuối** dây mà `lookup` vẫn dừng ở nút trùng tên đầu tiên thì sao?",
+      options: [
+        { id: "a", text: "`lookup(a)` tại (1) trả về `a₁`, vi phạm luật phạm vi gần nhất", why: "Đúng: `a₁` được chèn trước nên đứng trước `a₂`." },
+        { id: "b", text: "Vẫn đúng, chỉ chậm hơn", why: "Sai: kết quả tra cứu sai, không chỉ chậm." },
+        { id: "c", text: "`insert` sẽ ghi đè `a₁`", why: "Sai: chèn cuối dây không đụng tới nút cũ." },
+        { id: "d", text: "`lookup(a)` không tìm thấy gì", why: "Sai: vẫn tìm thấy, nhưng là khai báo bị che khuất." }
+      ],
+      answer: ["a"],
+      explanation: "Vị trí chèn quyết định tính đúng đắn của luật lồng nhau gần nhất."
+    }, {
+      type: "single",
+      stem: "(e) Khi ra khỏi một phạm vi, cách xóa nào trên một dây là đủ và ít việc nhất?",
+      options: [
+        { id: "a", text: "Xóa liên tiếp từ đầu dây, dừng ở nút đầu tiên có mức khác mức hiện hành", why: "Đúng: mọi nút của phạm vi hiện hành luôn nằm liền nhau ở đầu dây." },
+        { id: "b", text: "Luôn duyệt hết dây để tìm nút có mức hiện hành", why: "Đúng kết quả nhưng thừa việc: sau nút đầu tiên khác mức thì không còn nút nào của phạm vi hiện hành." },
+        { id: "c", text: "Xóa đúng một nút ở đầu dây", why: "Sai: một phạm vi có thể có nhiều nút (hoặc không có nút nào) trong cùng ô." },
+        { id: "d", text: "Xóa mọi nút trùng tên với các khai báo của phạm vi đó", why: "Sai: làm mất khai báo cùng tên ở phạm vi ngoài." }
+      ],
+      answer: ["a"],
+      explanation: "Các phạm vi mở sau luôn đóng trước, nên dây hoạt động như một ngăn xếp."
+    }],
+    explanation: "Slide tr.11–12 dùng nhiều bảng nối nhau; một bảng băm chung có ghi mức là cách cài đặt khác cho **cùng ba luật** ở tr.14.\n\n**Mở rộng ngoài slide:** tr.15 chỉ nêu bảng băm \"thường được dùng nhất\", không dạy cách cài đặt nhiều phạm vi. Theo dạng Berkeley CS164 (1997, midterm 2, bài 4).",
+    ref: "Bài 10 tr.13–15 (mở rộng ngoài slide)"
+  }, {
+    id: "ch10-q46", type: "table", level: 4, mode: "text", tags: ["kpl-symtab", "bang-ky-hieu"],
+    stem: "Ba bản sửa **sai** của bộ kiểm tra KPL (`Semantics 4`), mỗi bản chỉ sửa một chỗ:\n- `M1`: trong `compileProcDecl`, gọi `enterBlock(procObj->procAttrs->scope)` **trước** `declareObject(procObj)`.\n- `M2`: `checkFreshIdent` dùng `lookupObject(name)` thay cho `findObject(symtab->currentScope->objList, name)`.\n- `M3`: trong `compileProcDecl`, chuyển `declareObject(procObj)` xuống **sau** `exitBlock()`.\n\nBốn chương trình sau đều hợp lệ với bản gốc:\n```pascal\n(* T1 *) PROGRAM A;\n         PROCEDURE P(N : INTEGER);\n         BEGIN IF N > 0 THEN CALL P(N - 1) END;\n         BEGIN END.\n(* T2 *) PROGRAM A;\n         PROCEDURE P; BEGIN END;\n         BEGIN CALL P END.\n(* T3 *) PROGRAM A;\n         PROCEDURE P(P : INTEGER); BEGIN END;\n         BEGIN END.\n(* T4 *) PROGRAM A;\n         VAR X : INTEGER;\n         PROCEDURE P; VAR X : CHAR; BEGIN X := 'a' END;\n         BEGIN END.\n```\nMỗi bản sửa làm hỏng ít nhất một chương trình. Điền kết quả: `OK` (không báo lỗi), `DUP` (`ERR_DUPLICATE_IDENT`), `UND` (`ERR_UNDECLARED_PROCEDURE`).",
+    corner: "Chương trình", cols: ["M1", "M2", "M3"],
+    rows: ["T1", "T2", "T3", "T4"],
+    answer: { "0|0": "OK", "0|1": "OK", "0|2": "UND", "1|0": "UND", "1|1": "OK", "1|2": "OK", "2|0": "DUP", "2|1": "DUP", "2|2": "OK", "3|0": "OK", "3|1": "DUP", "3|2": "OK" },
+    explanation: "- **`M1`:** `P` bị khai báo vào **chính phạm vi của nó**. Đệ quy (T1) vẫn thấy `P`; nhưng ra khỏi `P` thì chương trình chính không thấy nữa (T2 `UND`), và tham số tên `P` trùng với thủ tục `P` trong cùng phạm vi (T3 `DUP`).\n- **`M2`:** kiểm trùng ở mọi phạm vi nên cấm luôn che khuất hợp lệ: tham số `P` trùng tên thủ tục ngoài (T3), biến `X` trùng tên biến ngoài (T4) đều `DUP`.\n- **`M3`:** trong thân chưa có tên `P` nên đệ quy lỗi (T1 `UND`); dịch xong mới khai báo nên chương trình chính gọi vẫn được (T2 `OK`).\n\nThứ tự đúng: `checkFreshIdent` → `declareObject` ở phạm vi cha → `enterBlock`. Kết quả lấy từ việc sửa và chạy thật mã nguồn trong `5_Semantics_Part4`. Câu do Claude soạn.",
+    ref: "Bài 10 tr.13–14, 45–46; Semantics 4"
+  },
+
+  /* ======================= 7 BÀI TỰ LUẬN TỪNG BƯỚC ======================= */
   {
     id: "ch10-tl1", type: "scenario", level: 3, essay: true, tags: ["bang-ky-hieu", "pham-vi-tinh-dong", "kpl-symtab"],
     stem: "**Tự luận 1 (Cây bảng ký hiệu & Phạm vi tĩnh/động).** Cho chương trình KPL mới:\n```pascal\nPROGRAM Calc;\nCONST base = 10;\nVAR a : INTEGER; b : INTEGER;\nFUNCTION Add(x : INTEGER) : INTEGER;\n  BEGIN Add := x + a + base END;\nPROCEDURE Compute(a : INTEGER; VAR res : INTEGER);\n  VAR tmp : INTEGER;\n  FUNCTION Step(y : INTEGER) : INTEGER;\n    VAR b : INTEGER;\n    BEGIN b := 2; Step := Add(y) + a + b END;\n  BEGIN tmp := Step(3); res := tmp END;\nBEGIN\n  a := 5; b := 1;\n  CALL Compute(20, b);\n  CALL WRITEI(b)\nEND.\n```\n(1) Vẽ hệ thống các bảng ký hiệu của `Calc` (ghi rõ tên bảng, `outer`, các đối tượng và loại của chúng theo mẫu tr.11–12).\n(2) Tính giá trị biến `b` được `WRITEI(b)` in ra dưới **phạm vi tĩnh** và dưới **phạm vi động**.",
@@ -855,5 +1043,79 @@ void checkFreshIdent(char *name) {
     }],
     explanation: "**Lời giải.**\n**1. Phân tích nguyên nhân:**\nỞ `compileExpression2`/`compileExpression3`, `compileExpression3` trả `NULL` khi vào nhánh `ε` (`FOLLOW`) và trả `Type*` (`TP_INT`) khi có `+`/`-`, nhờ đó `compileExpression2` biết lúc nào cần kiểm `checkTypeEquality(type1, type2)`. Ngược lại, `compileTerm2` trả `void` khiến `compileTerm` mù thông tin, làm `'A' * 2` lọt qua.\n\n**2. Cách sửa chuẩn (đối xứng với `compileExpression2`/`3`):**\n```c\nType* compileTerm(void) {\n  Type* type1 = compileFactor();\n  Type* type2 = compileTerm2();\n  if (type2 != NULL) checkTypeEquality(type1, type2);\n  return type1;\n}\n\nType* compileTerm2(void) {\n  Type *type1, *type2;\n  switch (lookAhead->tokenType) {\n  case SB_TIMES:\n    eat(SB_TIMES);\n    type1 = compileFactor(); checkIntType(type1);\n    type2 = compileTerm2(); if (type2 != NULL) checkIntType(type2);\n    return type1;\n  case SB_SLASH:\n    eat(SB_SLASH);\n    type1 = compileFactor(); checkIntType(type1);\n    type2 = compileTerm2(); if (type2 != NULL) checkIntType(type2);\n    return type1;\n  /* các case FOLLOW */\n    return NULL;\n  default:\n    error(ERR_INVALID_TERM, lookAhead->lineNo, lookAhead->colNo);\n    return NULL;\n  }\n}\n```\n**Lưu ý cách khác:** có thể giữ `void compileTerm2(void)` nhưng kiểm `if (lookAhead->tokenType == SB_TIMES || lookAhead->tokenType == SB_SLASH) checkIntType(type);` ngay trước khi gọi `compileTerm2()`.\n\n**3. Kiểm vết:**\n- `'A'`: `type1 = charType`, `compileTerm2` vào nhánh `FOLLOW` trả `NULL` ⇒ trả về `charType`.\n- `'A' * 2`: `type1 = charType`, `compileTerm2` kiểm `2` (`intType`) rồi trả `intType` ⇒ `checkTypeEquality(charType, intType)` báo **`ERR_TYPE_INCONSISTENCY`**.\n- `6 / 2`: `type1 = intType`, `type2 = intType` ⇒ hợp lệ, trả về `intType`.",
     ref: "Bài 10 tr.40; Semantics 4"
+  }, {
+    id: "ch10-tl6", type: "scenario", level: 4, essay: true, tags: ["thiet-ke-sdd", "thuoc-tinh-tong-hop-ke-thua", "dinh-nghia-tua-cu-phap", "tham-tri-tham-bien"],
+    stem: "**Tự luận 6 (Viết luật kiểm đối số của tham biến).** Cho văn phạm lời gọi thủ tục:\n```\ncall → id ( Args )\nArgs → Args₁ , E | E\nE    → id | id [ E₁ ] | E₁ + E₂ | num | ( E₁ )\n```\n`kinds(id.name)` trả về danh sách loại tham số hình thức, mỗi phần tử là `tri` (tham trị) hoặc `bien` (tham biến). Quy định: đối số ứng với `bien` phải có dạng `id` hoặc `id [ E ]`; số đối số phải bằng số tham số. Không xét kiểu dữ liệu; mọi `id` trong `E` là tên biến.\n(1) Chọn thuộc tính, ghi loại (tổng hợp / kế thừa) và ý nghĩa. (2) Viết luật ngữ nghĩa cho **mọi** sản xuất để `call.ok` đúng khi và chỉ khi lời gọi hợp lệ. (3) Với `kinds(p) = [bien, tri]`, tính `ok` cho `p(a[x+1], y)`, `p(x+1, a[i])`, `p(x)`, `p((x), 1)`. (4) Trong `compileArgument(Object *param)` của KPL, `param` đóng vai trò của thuộc tính nào?\n\n**Thang điểm (10):** (1) 2; (2) 4; (3) 3; (4) 1.",
+    parts: [{
+      type: "single",
+      stem: "(1) Bộ thuộc tính nào dùng được?",
+      options: [
+        { id: "a", text: "`Args.ds` (danh sách loại tham số) kế thừa; `Args.n` (số đối số), `Args.ok`, `E.lv` (có phải L-value) tổng hợp", why: "Đúng: loại tham số biết từ tên thủ tục ở trên và phải đưa xuống; còn lại tính từ con lên." },
+        { id: "b", text: "`E.lv` kế thừa; `Args.ds`, `Args.n`, `Args.ok` tổng hợp", why: "Sai: dạng của `E` do chính các con của `E` quyết định, còn `ds` không tính được từ các đối số." },
+        { id: "c", text: "Chỉ cần `E.lv`; `call.ok` là `and` của mọi `E.lv`", why: "Sai: như vậy tham trị cũng không nhận được biểu thức `x + 1`, và không kiểm số đối số." }
+      ],
+      answer: ["a"],
+      explanation: "Cách khác cũng đúng: chỉ dùng tổng hợp, cho `Args.lvs` là danh sách các `lv` rồi so một lần với `kinds` ở `call`."
+    }, {
+      type: "single",
+      stem: "(2) Luật nào đúng cho `E → id [ E₁ ]`?",
+      options: [
+        { id: "a", text: "`E.lv = true`", why: "Đúng: phần tử mảng luôn là L-value, bất kể biểu thức chỉ số." },
+        { id: "b", text: "`E.lv = E₁.lv`", why: "Sai: `a[x+1]` sẽ bị coi không phải L-value." },
+        { id: "c", text: "`E.lv = false`", why: "Sai: đề cho phép `id [ E ]` làm đối số của tham biến." }
+      ],
+      answer: ["a"],
+      explanation: "Tính chất L-value của `a[E]` không phụ thuộc `E`."
+    }, {
+      type: "single",
+      stem: "(3) Với `kinds(p) = [bien, tri]`, `ok` của `p(a[x+1], y)`, `p(x+1, a[i])`, `p(x)`, `p((x), 1)` lần lượt là gì?",
+      options: [
+        { id: "a", text: "đúng, sai, sai, sai", why: "Đúng: lời gọi 2 truyền biểu thức cho tham biến; lời gọi 3 thiếu đối số; lời gọi 4 có ngoặc nên không thuộc hai dạng cho phép." },
+        { id: "b", text: "đúng, sai, sai, đúng", why: "Sai: `(x)` không có dạng `id` hay `id [ E ]`." },
+        { id: "c", text: "đúng, sai, đúng, sai", why: "Sai: quên so số đối số với số tham số." },
+        { id: "d", text: "sai, sai, sai, sai", why: "Sai: `a[x+1]` là phần tử mảng, hợp lệ cho tham biến." }
+      ],
+      answer: ["a"],
+      explanation: "Chỉ lời gọi đầu tiên thỏa cả hai quy định."
+    }],
+    explanation: "**Lời giải.**\n**(1)** `Args.ds`: danh sách loại tham số, **kế thừa**. `Args.n`: số đối số, `Args.ok`: các đối số đã xét đều hợp lệ, `E.lv`: `E` có dạng L-value; cả ba **tổng hợp**.\n\n**(2)** Đặt `hop(ds, n, lv) = n ≤ len(ds) and (ds[n] = tri or lv)`.\n```\ncall → id ( Args )  { Args.ds = kinds(id.name) ;\n                      call.ok = Args.ok and Args.n = len(Args.ds) }\nArgs → Args₁ , E    { Args₁.ds = Args.ds ; Args.n = Args₁.n + 1 ;\n                      Args.ok = Args₁.ok and hop(Args.ds, Args.n, E.lv) }\nArgs → E            { Args.n = 1 ; Args.ok = hop(Args.ds, 1, E.lv) }\nE → id              { E.lv = true }\nE → id [ E₁ ]       { E.lv = true }\nE → E₁ + E₂         { E.lv = false }\nE → num             { E.lv = false }\nE → ( E₁ )          { E.lv = false }\n```\n**(3)** đúng, sai, sai, sai (0,75 điểm mỗi lời gọi).\n\n**(4)** `param` là phần tử thứ `n` của `ds`: thông tin **kế thừa** được `compileArguments` truyền xuống.\n\n**Cũng chấp nhận:** chỉ dùng tổng hợp với danh sách `Args.lvs`, so một lần ở `call`.\n\n**Sai hay gặp:** viết `E.lv = E₁.lv` cho `id [ E₁ ]` (làm `p(a[x+1], y)` bị báo sai); không so `Args.n` với độ dài `ds` (làm `p(x)` thành đúng); coi `(x)` là L-value.\n\n**Liên hệ KPL:** bộ kiểm tra thật không tính `lv` mà gọi `compileLValue()` khi gặp tham biến. Vì vậy với thủ tục có một tham biến, `CALL P(X + 1)` bị báo thiếu dấu `)`, không báo sai kiểu.\n\nTheo dạng Oslo INF5110 (đề 2006, câu 4c), mở rộng sang nhiều đối số.",
+    ref: "Bài 10 tr.25–26, 44, 47–48"
+  }, {
+    id: "ch10-tl7", type: "scenario", level: 4, essay: true, tags: ["thiet-ke-sdd", "thuoc-tinh-tong-hop-ke-thua", "dinh-nghia-tua-cu-phap"],
+    stem: "**Tự luận 7 (Viết luật kiểm `break n`).** Xét một ngôn ngữ giả định (KPL không có `break`):\n```\nP → S\nS → while id do S₁ | begin L end | break num | id := num\nL → L₁ ; S | S\n```\n`break n` thoát khỏi `n` vòng `while` bao quanh nó; hợp lệ khi `1 ≤ n ≤` số vòng `while` đang bao quanh.\n(1) Viết luật tính `P.ok` (mọi `break` đều hợp lệ) và `P.cao` (số vòng `while` lồng nhau sâu nhất). (2) Tính cho chương trình dưới, ghi độ sâu và kết quả tại từng `break`. (3) Bạn A không dùng thuộc tính kế thừa mà viết `S → break num { S.ok = num.val ≤ S.cao }`. Sai ở đâu? (4) Muốn thêm `break n` vào bộ dịch đệ quy xuống kiểu KPL thì truyền độ sâu bằng cách nào?\n```\nbegin\n  while a do begin\n    break 1 ;\n    while b do begin break 2 ; x := 1 end ;\n    break 2\n  end ;\n  break 1\nend\n```\n\n**Thang điểm (10):** (1) 4; (2) 3; (3) 2; (4) 1.",
+    parts: [{
+      type: "single",
+      stem: "(1) Đặt `S.sau` là số vòng `while` đang bao quanh `S`. Luật nào đúng cho `S → while id do S₁`?",
+      options: [
+        { id: "a", text: "`S₁.sau = S.sau + 1 ; S.ok = S₁.ok ; S.cao = S₁.cao + 1`", why: "Đúng: `sau` tăng khi đi **xuống** vào thân, `cao` tăng khi đi **lên**." },
+        { id: "b", text: "`S.sau = S₁.sau + 1 ; S.ok = S₁.ok ; S.cao = S₁.cao + 1`", why: "Sai: số vòng bao quanh phải truyền từ ngoài vào trong." },
+        { id: "c", text: "`S₁.sau = S.sau ; S.ok = S₁.ok ; S.cao = S₁.cao`", why: "Sai: không đếm chính vòng `while` này." }
+      ],
+      answer: ["a"],
+      explanation: "`sau` là thuộc tính kế thừa, `ok` và `cao` là tổng hợp."
+    }, {
+      type: "single",
+      stem: "(2) Kết quả của bốn lệnh `break` theo thứ tự xuất hiện, và `P.cao`?",
+      options: [
+        { id: "a", text: "đúng, đúng, sai, sai; `P.cao = 2`", why: "Đúng: độ sâu lần lượt là 1, 2, 1, 0." },
+        { id: "b", text: "đúng, đúng, đúng, sai; `P.cao = 2`", why: "Sai: `break 2` thứ hai nằm sau vòng `b`, chỉ còn một vòng `a` bao quanh." },
+        { id: "c", text: "đúng, đúng, sai, đúng; `P.cao = 2`", why: "Sai: `break 1` cuối nằm ngoài mọi vòng lặp." },
+        { id: "d", text: "đúng, đúng, sai, sai; `P.cao = 3`", why: "Sai: chỉ có hai vòng `while` lồng nhau." }
+      ],
+      answer: ["a"],
+      explanation: "Do đó `P.ok` là sai."
+    }, {
+      type: "single",
+      stem: "(3) Luật của bạn A sai ở đâu?",
+      options: [
+        { id: "a", text: "`S.cao` đo số vòng **bên trong** `S`; tại `break` nó luôn bằng 0 nên mọi `break` đều bị báo sai, kể cả `while a do break 1`", why: "Đúng: cần số vòng bao **ngoài**, không phải bên trong." },
+        { id: "b", text: "Không thể kiểm `break n` nếu chỉ dùng thuộc tính tổng hợp", why: "Sai: làm được, với `S.can` là số vòng còn thiếu (xem lời giải)." },
+        { id: "c", text: "Luật đúng, chỉ thiếu điều kiện `num.val ≥ 1`", why: "Sai: thêm điều kiện đó thì mọi `break` vẫn bị báo sai." }
+      ],
+      answer: ["a"],
+      explanation: "`break` là nút không có vòng lặp nào bên trong nên `cao = 0`."
+    }],
+    explanation: "**Lời giải.**\n**(1)** `sau` kế thừa; `ok`, `cao` tổng hợp.\n```\nP → S               { S.sau = 0 ; P.ok = S.ok ; P.cao = S.cao }\nS → while id do S₁  { S₁.sau = S.sau + 1 ; S.ok = S₁.ok ;\n                      S.cao = S₁.cao + 1 }\nS → begin L end     { L.sau = S.sau ; S.ok = L.ok ; S.cao = L.cao }\nS → break num       { S.ok = (1 ≤ num.val ≤ S.sau) ; S.cao = 0 }\nS → id := num       { S.ok = true ; S.cao = 0 }\nL → L₁ ; S          { L₁.sau = L.sau ; S.sau = L.sau ;\n                      L.ok = L₁.ok and S.ok ;\n                      L.cao = max(L₁.cao, S.cao) }\nL → S               { S.sau = L.sau ; L.ok = S.ok ; L.cao = S.cao }\n```\n**(2)** `break 1`: độ sâu 1, đúng. `break 2` trong vòng `b`: độ sâu 2, đúng. `break 2` sau vòng `b`: độ sâu 1, sai. `break 1` cuối: độ sâu 0, sai. `P.ok = false`, `P.cao = 2`.\n\n**(3)** `S.cao` nhìn vào trong, còn `break` cần biết bên ngoài. Tại `break`, `cao = 0` nên mọi `break` bị báo sai.\n\n**(4)** Thêm tham số độ sâu cho `compileStatement`, tăng 1 khi `compileWhileSt` dịch thân vòng lặp (vai trò của thuộc tính kế thừa). Biến toàn cục tăng trước và giảm sau khi dịch thân cũng được.\n\n**Cũng chấp nhận ở (1):** kiểm `ok` chỉ bằng thuộc tính tổng hợp: `S.can` là số vòng còn thiếu; `break n` cho `n`; `while` cho `max(0, S₁.can - 1)`; danh sách lấy `max`; hợp lệ khi `can = 0` ở gốc và mọi `n ≥ 1`.\n\n**Sai hay gặp:** tăng `sau` ở `begin`; quên truyền `sau` cho `L₁`; coi `break 2` thứ hai là đúng vì chương trình có hai vòng.\n\nTheo dạng Oslo INF5110 (2022, series 5, bài 4: đưa ngữ cảnh bao ngoài xuống bằng thuộc tính kế thừa).",
+    ref: "Bài 10 tr.25–26, 41"
   }]
 });

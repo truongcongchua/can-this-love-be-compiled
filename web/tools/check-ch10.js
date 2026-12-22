@@ -467,7 +467,7 @@ console.log('6. Kiểm tra tĩnh & đối chiếu cấu trúc web/data/ch10.js')
   ok(ch10.notes.length === 8, 'đủ 8 thẻ kiến thức K1–K8');
   const regular = ch10.questions.filter(q => !q.essay);
   const essays = ch10.questions.filter(q => q.essay);
-  ok(regular.length === 36 && essays.length === 5, 'đủ 36 câu trắc nghiệm + 5 bài tự luận');
+  ok(regular.length === 46 && essays.length === 7, 'đủ 46 câu trắc nghiệm + 7 bài tự luận');
 
   const mdLeaks = [];
   const checkMd = (label, s) => {
@@ -505,6 +505,260 @@ console.log('6. Kiểm tra tĩnh & đối chiếu cấu trúc web/data/ch10.js')
   ok(JSON.stringify(qById['ch10-q25'].answer) === JSON.stringify({
     '0|0': 'ptr_arr', '1|0': 'int', '2|0': 'err', '3|0': 'real'
   }), 'đáp án ch10-q25 trong file khớp mô phỏng');
+}
+
+console.log('7. Đề nâng cao q37–q46, tl6, tl7 (design/ch10-nang-cao.md)');
+// Phần KPL dịch bài nộp Semantics 4 (và 3 bản sửa sai) bằng gcc trong thư mục tạm rồi chạy thật; không có gcc thì BỎ QUA.
+{
+  const os = require('os'), { execFileSync, spawnSync } = require('child_process');
+  const Q = Object.fromEntries(DATA.chapters[10].questions.map(q => [q.id, q]));
+  const eq = (got, want, m) => {
+    const g = JSON.stringify(got), w = JSON.stringify(want);
+    ok(g === w, m + ' = ' + g + (g === w ? '' : ' (cần ' + w + ')'));
+  };
+  const col0 = id => Object.values(Q['ch10-' + id].answer);
+  eq(col0('q37'), ['71', '13', 'err', '17'], 'q37 trong file'); eq(Q['ch10-q38'].answerOrder, ['zi', 'zs', 'xi', 'xs', 'yi', 'ys', 'ss'], 'q38 trong file');
+  eq(col0('q39'), ['MOT', 'TH', 'NHIEU', 'VONG', 'NHIEU'], 'q39 trong file'); eq(col0('q40'), ['1', '3', '2', 'err'], 'q40 trong file');
+  eq(col0('q41'), ['CA', 'CT', 'CT', 'KO', 'CT'], 'q41 trong file'); eq(col0('q42'), ['19', '4', '26', '13'], 'q42 trong file');
+  ['q38', 'q39', 'q41', 'q45'].forEach(id => ok(/mở rộng ngoài slide/i.test(Q['ch10-' + id].stem) && /mở rộng ngoài slide/.test(Q['ch10-' + id].ref), id + ': có nhãn "mở rộng ngoài slide" ở đề và ref'));
+
+/* ---------- Văn phạm thuộc tính ----------
+   Nút: {p: tên sản xuất, k: [con], ...thuộc tính lá}. Luật: ['0.val', ['1.val','2.val'], fn], 0 = vế trái. */
+function evalAG(G, root, init = {}) {
+  const inst = []; let id = 0;
+  (function walk(n) { n.id = id++; n.v = {}; (n.k || []).forEach(walk); })(root);
+  Object.assign(root.v, init);
+  (function walk(n) {
+    if (n.lex) Object.assign(n.v, n.lex);
+    for (const [t, deps, f] of (G[n.p] || [])) {
+      const at = r => { const [i, a] = r.split('.'); return [+i ? n.k[i - 1] : n, a]; };
+      inst.push({ t: at(t), d: deps.map(at), f });
+    }
+    (n.k || []).forEach(walk);
+  })(root);
+  const order = []; let unique = true, todo = inst;
+  while (todo.length) {
+    const ready = todo.filter(r => r.d.every(([n, a]) => a in n.v));
+    if (!ready.length) return { cyclic: true };
+    if (ready.length > 1) unique = false;
+    const r = ready[0];
+    r.t[0].v[r.t[1]] = r.f(...r.d.map(([n, a]) => n.v[a]));
+    order.push((r.t[0].name || r.t[0].p) + '.' + r.t[1]);
+    todo = todo.filter(x => x !== r);
+  }
+  return { root, order, unique };
+}
+
+console.log('q37: số có cơ số đứng cuối');
+{
+  const digit = (v, b, d) => v === 'err' || d >= b ? 'err' : v * b + d;
+  const G = {
+    N: [['1.base', ['2.base'], x => x], ['0.val', ['1.val'], x => x]],
+    LL: [['1.base', ['0.base'], x => x], ['0.val', ['1.val', '0.base', '2.lexval'], digit]],
+    L: [['0.val', ['0.base', '1.lexval'], (b, d) => digit(0, b, d)]]
+  };
+  const tree = s => {
+    const ds = [...s.slice(0, -1)].map(c => ({ p: 'd', lex: { lexval: +c } }));
+    let L = { p: 'L', k: [ds[0]] };
+    for (const d of ds.slice(1)) L = { p: 'LL', k: [L, d] };
+    return { p: 'N', k: [L, { p: 'K', lex: { base: { b: 2, o: 8 }[s.slice(-1)] } }] };
+  };
+  const val = s => evalAG(G, tree(s)).root.v.val;
+  eq(val('107o'), 71, '107o'); eq(val('1101b'), 13, '1101b'); eq(val('192o'), 'err', '192o');
+  eq(evalAG(G, tree('2104o')).root.k[0].k[0].k[0].v.val, 17, '2104o: L phủ "21"');
+}
+
+console.log('q38: thứ tự tính duy nhất');
+const G38 = {
+  S: [['3.i', ['0.n'], n => n], ['1.i', ['3.s'], z => z + 1], ['2.i', ['1.s'], x => x * 2], ['0.s', ['2.s', '3.s'], (y, z) => y - z]],
+  X: [['0.s', ['0.i'], i => i + 3]], Y: [['0.s', ['0.i'], i => i - 1]], Z: [['0.s', ['0.i'], i => 2 * i]]
+};
+{
+  const r = evalAG(G38, { p: 'S', k: [{ p: 'X' }, { p: 'Y' }, { p: 'Z' }] }, { n: 5 });
+  eq(r.order, ['Z.i', 'Z.s', 'X.i', 'X.s', 'Y.i', 'Y.s', 'S.s'], 'thứ tự'); eq(r.unique, true, 'chỉ có một thứ tự');
+  eq(r.root.v.s, 17, 'S.s khi S.n = 5');
+}
+
+console.log('q39: phân loại bộ luật cho A → B C');
+{
+  // luật: [đích, nguồn[]]; con có .i thì .s của nó phụ thuộc .i
+  const sets = {
+    P1: [['B.i', ['A.i']], ['C.i', ['A.i', 'B.s']], ['A.s', ['C.s']]],
+    P2: [['A.s', ['B.s', 'C.s']]],
+    P3: [['C.i', ['A.i']], ['B.i', ['C.s']], ['A.s', ['B.s']]],
+    P4: [['B.i', ['C.s']], ['C.i', ['B.s']], ['A.s', ['B.s']]],
+    P5: [['C.i', ['A.i']], ['A.s', ['C.s']], ['B.i', ['A.s']]]
+  };
+  const cls = R => {
+    if (R.every(([t]) => t === 'A.s')) return 'TH';
+    const all = R.concat(R.filter(([t]) => /^[BC]\.i/.test(t)).map(([t]) => [t[0] + '.s', [t]]));
+    const seen = {}; const cyc = t => { if (seen[t] === 1) return true; if (seen[t]) return false; seen[t] = 1; const c = all.filter(r => r[0] === t).some(r => r[1].some(cyc)); seen[t] = 2; return c; };
+    if (all.some(r => cyc(r[0]))) return 'VONG';
+    const okL = R.every(([t, d]) => t === 'A.s' || d.every(x => x === 'A.i' || (t === 'C.i' && x[0] === 'B')));
+    return okL ? 'MOT' : 'NHIEU';
+  };
+  eq(Object.values(sets).map(cls), ['MOT', 'TH', 'NHIEU', 'VONG', 'NHIEU'], 'P1..P5');
+}
+
+console.log('q40: số phép đổi int → real');
+{
+  const env = { i: 'int', j: 'int', k: 'int', x: 'real', y: 'real', c: 'char' };
+  const run = e => {
+    if (typeof e === 'string') return [env[e], 0];
+    const [a, n] = run(e[0]), [b, m] = run(e[2]);
+    if (![a, b].every(t => t === 'int' || t === 'real')) return ['err', 'err'];
+    return a === b ? [a, n + m] : ['real', n + m + 1];
+  };
+  const n = e => run(e)[1];
+  eq(n([['i', '*', 'j'], '+', 'x']), 1, 'i * j + x');
+  eq(n([['i', '+', ['x', '*', 'j']], '-', 'k']), 3, 'i + x * j - k');
+  eq(n([['i', '+', 'k'], '*', ['j', '+', 'y']]), 2, '(i + k) * (j + y)');
+  eq(n([['x', '+', 'i'], '*', 'c']), 'err', '(x + i) * c');
+}
+
+console.log('q41: tương đương cấu trúc / theo tên');
+{
+  const T = { T1: ['arr', 10, 'int'], T2: ['arr', 10, 'int'], T3: 'T1', R1: ['rec', 'x', 'int', 'y', 'int'], R2: ['rec', 'u', 'int', 'v', 'int'], N1: ['arr', 5, 'T1'], N2: ['arr', 5, 'T2'] };
+  const exp = t => typeof t === 'string' ? (T[t] ? exp(T[t]) : t) : Array.isArray(t) ? t.map((x, i) => i ? exp(x) : x) : t;
+  const code = (a, b) => a === b ? 'CA' : JSON.stringify(exp(a)) === JSON.stringify(exp(b)) ? 'CT' : 'KO';
+  eq([['T1', 'T1'], ['T1', 'T2'], ['T1', 'T3'], ['R1', 'R2'], ['N1', 'N2']].map(p => code(...p)), ['CA', 'CT', 'CT', 'KO', 'CT'], '5 cặp');
+}
+
+console.log('q42: tham trị / tham biến có bí danh');
+{
+  const run = (ra, rb) => {
+    const G = { v: 3 }, a = ra ? G : { v: G.v }, b = rb ? G : { v: G.v };
+    a.v = a.v + b.v; b.v = a.v * 2; G.v = G.v + 1; a.v = a.v + b.v; return G.v;
+  };
+  eq([run(1, 0), run(0, 0), run(1, 1), run(0, 1)], [19, 4, 26, 13], '(VAR A; B), (A; B), (VAR A; VAR B), (A; VAR B)');
+}
+
+console.log('q44: môi trường in / out / all');
+{
+  const prog = [['p', ['q']], ['q', ['p', 'r']]];
+  const errs = pick => {
+    let inn = []; const all = prog.map(d => d[0]), bad = [];
+    for (const [id, calls] of prog) { const see = pick({ all, inn, id }); calls.forEach(c => see.includes(c) || bad.push(id + '→' + c)); inn = inn.concat(id); }
+    return bad;
+  };
+  eq(errs(o => o.all), ['q→r'], 'C.all = D.all');
+  eq(errs(o => o.inn.concat(o.id)), ['p→q', 'q→r'], 'C.all = add(D.in, id)');
+  const self = (pick) => pick({ all: ['p'], inn: [], id: 'p' }).includes('p');
+  eq([self(o => o.inn.concat(o.id)), self(o => o.inn)], [true, false], 'đệ quy được: add(D.in, id) / D.in');
+}
+
+console.log('q45: bảng băm có mức phạm vi');
+{
+  const h = c => (c.charCodeAt(0) - 97) % 3;
+  const build = tail => {
+    const B = [[], [], []]; let lv = 0;
+    const enter = s => { lv++; for (const c of s) tail ? B[h(c)].push(c + lv) : B[h(c)].unshift(c + lv); };
+    const exit = () => { for (const b of B) while (b.length && +b[0][1] === lv) b.shift(); lv--; };
+    return { B, enter, exit, look: c => { const i = B[h(c)].findIndex(x => x[0] === c); return [i + 1, B[h(c)][i]]; } };
+  };
+  const t = build(false); t.enter('abd'); t.enter('aeg'); t.enter('db');
+  eq(t.B[0], ['d3', 'g2', 'a2', 'd1', 'a1'], 'dây 0 tại (1)'); eq(t.look('a'), [3, 'a2'], 'lookup(a) tại (1)');
+  t.exit(); t.exit(); eq(t.B, [['d1', 'a1'], ['b1'], []], 'sau khi ra khỏi H và F');
+  const u = build(true); u.enter('abd'); u.enter('aeg'); u.enter('db'); eq(u.look('a')[1], 'a1', 'chèn cuối dây: lookup(a)');
+}
+
+console.log('tl6: đối số của tham biến phải là L-value');
+{
+  const at = (ds, n, lv) => n <= ds.length && (ds[n - 1] === 'tri' || lv);
+  const G = {
+    call: [['1.ds', ['0.kinds'], x => x], ['0.ok', ['1.ok', '1.n', '0.kinds'], (ok, n, ds) => ok && n === ds.length]],
+    AA: [['1.ds', ['0.ds'], x => x], ['0.n', ['1.n'], n => n + 1], ['0.ok', ['1.ok', '0.ds', '0.n', '2.lv'], (o, ds, n, lv) => o && at(ds, n, lv)]],
+    A: [['0.n', [], () => 1], ['0.ok', ['0.ds', '1.lv'], (ds, lv) => at(ds, 1, lv)]],
+    id: [['0.lv', [], () => true]], idx: [['0.lv', [], () => true]], add: [['0.lv', [], () => false]], num: [['0.lv', [], () => false]], par: [['0.lv', [], () => false]]
+  };
+  const id = () => ({ p: 'id' }), num = () => ({ p: 'num' }), add = (a, b) => ({ p: 'add', k: [a, b] }), idx = e => ({ p: 'idx', k: [e] }), par = e => ({ p: 'par', k: [e] });
+  const ok = (...as) => { let A = { p: 'A', k: [as[0]] }; for (const e of as.slice(1)) A = { p: 'AA', k: [A, e] }; return evalAG(G, { p: 'call', k: [A] }, { kinds: ['bien', 'tri'] }).root.v.ok; };
+  eq([ok(idx(add(id(), num())), id()), ok(add(id(), num()), idx(id())), ok(id()), ok(par(id()), num()), ok(id(), num(), num())],
+    [true, false, false, false, false], 'p(a[x+1],y) p(x+1,a[i]) p(x) p((x),1) p(x,1,2)');
+}
+
+console.log('tl7: break n');
+{
+  const mx = Math.max, G = {
+    P: [['1.sau', [], () => 0], ['0.ok', ['1.ok'], x => x], ['0.cao', ['1.cao'], x => x]],
+    wh: [['1.sau', ['0.sau'], x => x + 1], ['0.ok', ['1.ok'], x => x], ['0.cao', ['1.cao'], x => x + 1], ['0.can', ['1.can'], x => mx(0, x - 1)]],
+    blk: [['1.sau', ['0.sau'], x => x], ['0.ok', ['1.ok'], x => x], ['0.cao', ['1.cao'], x => x], ['0.can', ['1.can'], x => x]],
+    LL: [['1.sau', ['0.sau'], x => x], ['2.sau', ['0.sau'], x => x], ['0.ok', ['1.ok', '2.ok'], (a, b) => a && b], ['0.cao', ['1.cao', '2.cao'], mx], ['0.can', ['1.can', '2.can'], mx]],
+    br: [['0.ok', ['0.sau', '0.n'], (s, n) => 1 <= n && n <= s], ['0.cao', [], () => 0], ['0.can', ['0.n'], n => n]],
+    as: [['0.ok', [], () => true], ['0.cao', [], () => 0], ['0.can', [], () => 0]]
+  };
+  const br = n => ({ p: 'br', lex: { n } }), seq = (...s) => s.reduce((a, b) => ({ p: 'LL', k: [a, b] })), wh = (...s) => ({ p: 'wh', k: [{ p: 'blk', k: [seq(...s)] }] });
+  const b = [br(1), br(2), br(2), br(1)];
+  const r = evalAG(G, { p: 'P', k: [{ p: 'blk', k: [seq(wh(b[0], wh(b[1], { p: 'as' }), b[2]), b[3])] }] });
+  eq(b.map(x => [x.v.sau, x.v.ok]), [[1, true], [2, true], [1, false], [0, false]], '4 lệnh break [sau, ok]');
+  eq([r.root.v.ok, r.root.v.cao], [false, 2], 'P.ok, P.cao');
+  // cách chỉ dùng thuộc tính tổng hợp (cột "Cũng chấp nhận"): đúng khi can = 0; so trên cây ngẫu nhiên
+  let same = true, cnt = 0, seed = 7; const rnd = m => (seed = (seed * 1103515245 + 12345) % 2147483648) % m;
+  const gen = d => { const c = rnd(d ? 5 : 2); return c === 0 ? { p: 'as' } : c === 1 ? br(1 + rnd(3)) : c < 4 ? wh(gen(d - 1)) : { p: 'blk', k: [seq(gen(d - 1), gen(d - 1))] }; };
+  for (; cnt < 3000; cnt++) { const v = evalAG(G, { p: 'P', k: [gen(4)] }).root; if (v.v.ok !== (v.k[0].v.can === 0)) same = false; }
+  eq(same, true, 'cách tổng hợp S.can tương đương trên ' + cnt + ' cây (n ≥ 1)');
+}
+
+console.log('KPL: chạy trình biên dịch Semantics 4 thật');
+if (spawnSync('gcc', ['--version']).status !== 0) console.log('  BỎ QUA: không có gcc');
+else {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kpl-')), srcs = path.join(__dirname, '../../5_Semantics_Part4');
+  const src = fs.readFileSync(path.join(srcs, fs.readdirSync(srcs).find(f => /^semantics4.*\.c$/.test(f))), 'utf8').replace(/\r/g, '');
+  const once = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('không thấy đúng 1 chỗ: ' + a); return s.replace(a, () => b); };
+  // bỏ in/giải phóng bảng: bản M1 để thủ tục nằm trong chính phạm vi của nó nên in ra sẽ lặp vô hạn
+  const base = once(once(src, '    printObject(symtab->program, 0);\n', ''), 'compileProgram();\n    cleanSymTab();', 'compileProgram();');
+  const decl = '    declareObject(procObj);\n', enter = '    enterBlock(procObj->procAttrs->scope);\n';
+  const i0 = base.indexOf('void compileProcDecl(void) {'), i1 = base.indexOf('\n}', i0), body = base.slice(i0, i1);
+  const withBody = b => base.slice(0, i0) + b + base.slice(i1);
+  const build = (n, s) => { const c = path.join(dir, n + '.c'), x = path.join(dir, n + '.exe'); fs.writeFileSync(c, s); jobs.push([c, x]); return x; };
+  const jobs = [];
+  const exe = {
+    goc: build('goc', base),
+    M1: build('m1', withBody(once(body, decl + enter, enter + decl))),
+    M2: build('m2', once(base, 'if (findObject(symtab->currentScope->objList, name) != NULL)', 'if (lookupObject(name) != NULL)')),
+    M3: build('m3', withBody(once(body, decl, '') + '\n' + decl))
+  };
+  // dịch 4 bản cùng lúc cho nhanh; gcc lỗi thì tiến trình con trả mã khác 0 và execFileSync ném lỗi
+  execFileSync(process.execPath, ['-e', "JSON.parse(process.argv[1]).forEach(([c, x]) => require('child_process').spawn('gcc', ['-w', '-o', x, c], { stdio: 'inherit' }).on('close', s => { if (s) process.exitCode = 1; }))", JSON.stringify(jobs)]);
+  let k = 0;
+  const kpl = (prog, x = exe.goc) => {
+    const f = path.join(dir, 'p' + k++ + '.kpl'); fs.writeFileSync(f, prog + '\n');
+    const r = spawnSync(x, [f], { encoding: 'utf8', timeout: 30000 }); const o = (r.stdout + r.stderr).trim();
+    return r.error || r.signal || (r.status !== 0 && !o) ? 'HONG ' + r.status : o.replace(/^\d+-\d+:/, '').trim() || 'OK';
+  };
+  const p43 = (main, scan = '') => `PROGRAM CHECKS;
+CONST LIM = 4;
+VAR I : INTEGER; C : CHAR; ROW : ARRAY (. 5 .) OF INTEGER; MAT : ARRAY (. 3 .) OF ARRAY (. 5 .) OF INTEGER;
+FUNCTION CODE(X : CHAR) : INTEGER; BEGIN CODE := 1 END;
+PROCEDURE INC(VAR U : INTEGER; D : INTEGER); BEGIN U := U + D END;
+PROCEDURE SCAN(N : INTEGER); BEGIN ${scan} END;
+BEGIN ${main} END.`;
+  const TI = 'Type inconsistency', DUP = 'Duplicate identifier.', UND = 'Undeclared procedure.';
+  eq(kpl(p43("FOR C := 'a' TO 'f' DO I := I + 1")), 'OK', 'q43a'); eq(kpl(p43('MAT(. 2 .) := ROW')), 'OK', 'q43b');
+  eq(kpl(p43('CALL INC(ROW(. LIM .), CODE(C))')), 'OK', 'q43c'); eq(kpl(p43('', 'FOR N := 1 TO LIM DO I := I + N')), 'A variable expected.', 'q43d');
+  eq(kpl(p43('CALL INC(LIM, 1)')), 'An identifier expected.', 'q43e'); eq(kpl(p43('WHILE MAT(. 1 .) = ROW DO I := I + 1')), TI, 'q43f');
+  const V = { T1: 'PROGRAM A; PROCEDURE P(N : INTEGER); BEGIN IF N > 0 THEN CALL P(N - 1) END; BEGIN END.', T2: 'PROGRAM A; PROCEDURE P; BEGIN END; BEGIN CALL P END.',
+    T3: 'PROGRAM A; PROCEDURE P(P : INTEGER); BEGIN END; BEGIN END.', T4: "PROGRAM A; VAR X : INTEGER; PROCEDURE P; VAR X : CHAR; BEGIN X := 'a' END; BEGIN END." };
+  const col = x => Object.values(V).map(p => kpl(p, x));
+  eq(col(exe.goc), ['OK', 'OK', 'OK', 'OK'], 'q46 bản gốc'); eq(col(exe.M1), ['OK', UND, DUP, 'OK'], 'q46 M1');
+  eq(col(exe.M2), ['OK', 'OK', DUP, DUP], 'q46 M2'); eq(col(exe.M3), [UND, 'OK', 'OK', 'OK'], 'q46 M3');
+  for (const [a, b] of [['VAR ', ''], ['', ''], ['VAR ', 'VAR '], ['', 'VAR ']])
+    eq(kpl(`PROGRAM ALIAS; VAR G : INTEGER; PROCEDURE MIX(${a}A : INTEGER; ${b}B : INTEGER); BEGIN A := A + B; B := A * 2; G := G + 1; A := A + B END; BEGIN G := 3; CALL MIX(G, G); CALL WRITEI(G) END.`), 'OK', `q42 hợp lệ (${a}A; ${b}B)`);
+  eq(kpl('PROGRAM A; PROCEDURE P; BEGIN CALL Q END; PROCEDURE Q; BEGIN END; BEGIN END.'), UND, 'q44: KPL gọi thủ tục khai báo sau');
+  console.log('  ghi nhận: CALL P(X + 1) với VAR →', kpl('PROGRAM A; VAR X : INTEGER; PROCEDURE P(VAR U : INTEGER); BEGIN END; BEGIN CALL P(X + 1) END.'));
+  // chương trình lấy thẳng từ đề trong ch10.js
+  const prog = id => Q[id].stem.match(/```pascal\n([\s\S]*?)```/)[1];
+  eq(kpl(prog('ch10-q20').replace('(* điểm (1) *)', 'Clamp := v')), 'OK', 'q20: chương trình trong đề dịch được');
+  Q['ch10-q42'].rows.forEach(r => eq(kpl(prog('ch10-q42').replace('MIX( ... )', 'MIX(' + r + ')')), 'OK', 'q42 đề, hàng ' + r));
+  const four = prog('ch10-q46').split(/\(\* T\d \*\)/).slice(1), ma = { OK: 'OK', [DUP]: 'DUP', [UND]: 'UND' };
+  eq(four.map(p => kpl(p)), ['OK', 'OK', 'OK', 'OK'], 'q46 đề: bản gốc nhận cả 4');
+  const got46 = {}; four.forEach((p, r) => ['M1', 'M2', 'M3'].forEach((x, c) => { got46[r + '|' + c] = ma[kpl(p, exe[x])]; }));
+  eq(got46, Q['ch10-q46'].answer, 'q46: bảng đáp án trong file');
+  const decl43 = prog('ch10-q43'), code = o => o.text.match(/`([^`]+)`/)[1];
+  const full43 = (main, scan) => 'PROGRAM X; ' + decl43.replace(/(FUNCTION CODE.*;)/, '$1 BEGIN CODE := 1 END;').replace(/(PROCEDURE INC.*;)/, '$1 BEGIN END;').replace(/(PROCEDURE SCAN.*;)/, '$1 BEGIN ' + scan + ' END;') + ' BEGIN ' + main + ' END.';
+  eq(Q['ch10-q43'].options.filter(o => kpl(/thân `SCAN`/.test(o.text) ? full43('', code(o)) : full43(code(o), '')) === 'OK').map(o => o.id), Q['ch10-q43'].answer, 'q43: đáp án trong file');
+  fs.rmSync(dir, { recursive: true, force: true });
+}
 }
 
 console.log(fails.length ? '\nSAI (' + fails.length + '):\n- ' + fails.join('\n- ') : '\nTất cả đúng.');
