@@ -134,3 +134,34 @@ Cách làm như đợt 1, 2 (skill **coverage-audit**). Nguồn: 8 nguồn trong
 **Khoảng trống còn lại:** dựng bảng LL(k) với `k ≥ 2` (R56, ngoài slide), viết parser EBNF (R64, thuộc bài thực hành), R60 (chỉ có ví dụ không gọn).
 
 **Giới hạn:** như đợt 1, 2. Mức phủ đo có hay không có dạng bài, không đo độ khó. Toronto không công bố lời giải đề final 2010 và 2015 (404); đáp án của các dạng R53, R54 lấy từ script kiểm (`k` nhỏ nhất theo định nghĩa: Toronto 2010 là LL(3), Toronto 2015 là LL(2)).
+
+---
+
+## Đợt Bài 10: nguồn phân tích ngữ nghĩa cho đề nâng cao Bài 10 (22/12/2026)
+Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng tiền tố `B10-` để không đụng số với đợt khác đang làm song song. Nguồn và link: mục 0 của [ch10-nang-cao.md](ch10-nang-cao.md) (đã tải vào `refs/ch10-nang-cao/`). Đối chiếu với `ch10`, `ch11`–`ch13` và nội dung câu trong `web/data/ch10.js`. "Mức phủ" là mức **khi chưa có** bản nâng cao.
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| B10-01 | Phân loại thuộc tính kế thừa / tổng hợp (Berkeley 1a, IITM 1) | ch10 q06, q13, q32 | trực tiếp | trong slide | |
+| B10-02 | Môi trường `In`/`Out`/`Whole`, khai báo trước hay sau khi dùng (Berkeley 1) | ch10 tl2 (chỉ `addtype`) | gián tiếp | trong slide (tr.8, 25) | ch10-nang-cao q44 |
+| B10-03 | L-attributed, tính trong một lượt (Berkeley 1b–c, GATE 2020, 2025) | ch10 q32(a), một câu trong `why` | gián tiếp | mở rộng | q39, q44(c) |
+| B10-04 | Đồ thị phụ thuộc, thứ tự tính, phụ thuộc vòng (Oslo s5 #3) | — | không | mở rộng | q38, q39 |
+| B10-05 | SDD kiểu cho `decl → var-list : type` (Oslo s5 #2, GATE 2019) | ch10 q32 | trực tiếp | trong slide | |
+| B10-06 | Đổi biểu thức sang hậu tố bằng thuộc tính (Oslo s5 #1) | ch11 (sinh mã trung gian) | một phần | thuộc Bài 11 | Không đưa vào Bài 10 |
+| B10-07 | Viết luật kiểm ràng buộc theo ngữ cảnh bao ngoài (Oslo s5 #4; cùng loại R19) | ch10 MT5 | một phần | trong slide | tl7 |
+| B10-08 | Viết luật `call.ok` cho tham biến (Oslo cũ #4c, R19) | ch10 q29, q35(c) | một phần | trong slide | tl6 |
+| B10-09 | Chương trình in ra gì theo cách truyền tham số (Oslo cũ #4a, R20) | ch10 tl1, ch13 | một phần | trong slide (trừ value-result) | q42 |
+| B10-10 | Tính giá trị số bằng SDD (GATE 2022, 2023) | ch10 q24 | một phần | trong slide | q37 thêm thuộc tính kế thừa |
+| B10-11 | Luật kiểm kiểu có đủ cho mọi chương trình không (GATE 2021) | ch10 q25, q33 | một phần | trong slide | Chưa làm câu riêng |
+| B10-12 | Lỗi thuộc pha nào; bảng ký hiệu dùng ở pha nào (GATE 2020, 2021) | ch10 q01, q10; ch01 | trực tiếp | trong slide | |
+| B10-13 | Tương đương theo tên và theo cấu trúc (JKU 5.5) | ch10 q35(a) | một phần | mở rộng (slide chỉ có cấu trúc) | q41 |
+| B10-14 | Viết hàm so cấu trúc (JKU 5.6) | ch10 q23, q35, q36 | trực tiếp | trong slide | |
+| B10-15 | Bảng ký hiệu băm có `enterscope`, `exitscope` (Berkeley 4) | ch10 q03 | gián tiếp | biên (slide chỉ nêu tên) | q45 |
+| B10-16 | Kiểu tĩnh / động với kế thừa lớp, kiểu của `if` (Berkeley 3) | — | không | ngoài slide | Bỏ |
+| B10-17 | Lược đồ dịch in ra gì khi phân tích dưới lên (GATE 2016) | — | không | ngoài slide | Bỏ (LR) |
+
+**Thống kê (17 dạng):** 4 trực tiếp, 7 một phần, 3 gián tiếp, 3 không. Sau khi có ch10-nang-cao (duyệt 22/12/2026): B10-02, 07, 08, 09, 10 lên trực tiếp (R19 và phần tham trị, tham biến của R20 cũng vậy); B10-03, 04, 13, 15 lên trực tiếp ở mức mở rộng.
+
+**Khoảng trống còn lại trong slide:** B10-11. B10-06 để cho Bài 11.
+
+**Giới hạn:** như các đợt trước. Berkeley không có lời giải; đáp án các câu soạn theo nguồn ngoài lấy từ script hoặc lập luận, không chép từ nguồn. GATE 2019, 2024 có luật nằm trong ảnh, chưa xem.
