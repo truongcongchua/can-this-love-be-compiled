@@ -500,5 +500,361 @@ END.`,
     }],
     explanation: "**Lời giải từng bước.**\n1. **Các lỗi trong bản nháp:**\n   - Thứ tự `<Block>` (luật 02–06): `CONST` phải đứng trước `VAR`.\n   - `<VarDecl>` (luật 19): tách thành `VAR a: INTEGER; b: INTEGER;`.\n   - `<Params2>` (luật 27): dùng `;` thay cho `,` giữa các tham số.\n   - Trả về hàm (tr.16): thay `return x + y` bằng `sum := x + y`.\n   - Vào/ra chuẩn (tr.15, luật 58, 66): bỏ `()` ở `READI` và thêm `CALL` trước `WRITEI`, `WRITELN`.\n\n2. **Chương trình 1 – Nhập và in trực tiếp (bài tập tr.16):**\n```\nPROGRAM AddDirect;\nVAR a: INTEGER;\n    b: INTEGER;\nBEGIN\n  a := READI;\n  b := READI;\n  CALL WRITEI(a + b);\n  CALL WRITELN\nEND.\n```\n\n3. **Chương trình 2 – Dùng hàm `sum` (bài tập tr.16):**\n```\nPROGRAM AddWithSum;\nCONST ZERO = 0;\nVAR a: INTEGER;\n    b: INTEGER;\nFUNCTION sum(x: INTEGER; y: INTEGER): INTEGER;\nBEGIN\n  sum := x + y\nEND;\nBEGIN\n  a := READI;\n  b := READI;\n  CALL WRITEI(sum(a, b) + ZERO);\n  CALL WRITELN\nEND.\n```",
     ref: "Bài 4 tr.9–16"
+  },
+  /* Đề nâng cao: design/ch04-nang-cao.md (đã duyệt 22/12/2026).
+     Kiểm chứng: web/tools/check-ch04-nang-cao.js. */
+  {
+    id: "ch4-q22", type: "multi", level: 3, partial: true, tags: ["nang-cao", "ebnf", "tuong-duong-ebnf"],
+    stem: "Cho `a`, `b` là ký hiệu kết thúc. Trong EBNF, `[ X ]` là có hoặc không có `X`, `{ X }` là lặp `X` 0 hay nhiều lần. Những biểu thức nào sinh **đúng bằng** ngôn ngữ của `{ a | b }`?",
+    options: [
+      { id: "a", text: "`{ { a } { b } }`", why: "Đúng: mỗi vòng ngoài sinh được một `a` hoặc một `b` riêng lẻ, nên ghép được mọi xâu gồm `a`, `b`." },
+      { id: "b", text: "`{ a } { b { a } }`", why: "Đúng: tách xâu tại từng chữ `b`. Trước `b` đầu tiên là một dãy `a`, sau mỗi `b` lại là một dãy `a` (có thể rỗng)." },
+      { id: "c", text: "`{ [ a ] [ b ] }`", why: "Đúng: mỗi vòng chọn riêng `a` hoặc riêng `b`, nên thứ tự nào cũng ghép được." },
+      { id: "d", text: "`{ a } { b }`", why: "Sai: mọi `a` phải đứng trước mọi `b`, nên thiếu `ba`." },
+      { id: "e", text: "`[ { a | b } b ]`", why: "Sai: xâu khác rỗng luôn kết thúc bằng `b`, nên thiếu `a`." },
+      { id: "f", text: "`{ a | b b } [ b ]`", why: "Sai: một `b` lẻ chỉ được đứng cuối xâu, nên thiếu `ba`." }
+    ],
+    answer: ["a", "b", "c"],
+    explanation: "`{ a | b }` là tập mọi xâu gồm `a` và `b`, kể cả `ε`. Muốn bác bỏ một biểu thức thì chỉ cần **một xâu phản ví dụ**; hãy thử các xâu ngắn `a`, `b`, `ab`, `ba` trước. Muốn khẳng định bằng nhau thì phải lập luận mọi xâu đều ghép được.\n\nTheo dạng bài trong chương EBNF của Pattis (UC Irvine), ví dụ do Claude soạn.",
+    ref: "Bài 4 tr.6"
+  }, {
+    id: "ch4-q23", type: "table", level: 3, mode: "text", tags: ["nang-cao", "ebnf", "tuong-duong-ebnf"],
+    stem: "Gọi `L1`, `L2` là ngôn ngữ của hai biểu thức EBNF trên mỗi hàng (`x`, `y` là ký hiệu kết thúc). Gõ một mã:\n- `BANG`: `L1 = L2`\n- `CON`: `L1` nằm trong `L2` nhưng không bằng\n- `CHUA`: `L1` chứa `L2` nhưng không bằng\n- `KHAC`: mỗi bên đều có xâu mà bên kia không có",
+    corner: "L1 so với L2",
+    cols: ["Mã"],
+    rows: ["x { y x }  và  { x y } x", "[ x ] [ y ]  và  [ x | y ]", "{ x } [ y ]  và  { x [ y ] }", "[ x [ y ] ]  và  [ x ] [ y ]", "{ x | y x }  và  { [ y ] x }"],
+    answer: { "0|0": "BANG", "1|0": "CHUA", "2|0": "KHAC", "3|0": "CON", "4|0": "BANG" },
+    explanation: "1. **BANG:** cả hai là `x`, `xyx`, `xyxyx`…\n2. **CHUA:** bên trái có thêm `xy`; bên phải chỉ có `ε`, `x`, `y`.\n3. **KHAC:** bên trái có `y` (bỏ qua `x`), bên phải thì `y` luôn phải đi sau một `x`. Ngược lại, bên phải có `xyx`, còn bên trái chỉ cho một `y` ở cuối.\n4. **CON:** bên trái là `ε`, `x`, `xy`; bên phải có thêm `y`.\n5. **BANG:** `x | y x` chính là `[ y ] x`.\n\nTheo dạng bài trong chương EBNF của Pattis (UC Irvine), ví dụ do Claude soạn.",
+    ref: "Bài 4 tr.6"
+  }, {
+    id: "ch4-q24", type: "single", level: 3, tags: ["nang-cao", "ebnf"],
+    stem: "Chỉ số dưới là cận dưới, chỉ số trên là cận trên của số lần lặp. Luật sau sinh ra bao nhiêu xâu **khác nhau**?\n```\n<Ma> ::= { a | b }₁² [ - { c }₂³ ]\n```",
+    options: [
+      { id: "a", text: "18", why: "Đúng: phần đầu có 2 + 4 = 6 cách, phần sau có 1 (bỏ qua) + 2 (`-cc`, `-ccc`) = 3 cách; 6 × 3 = 18." },
+      { id: "b", text: "12", why: "Sai: đây là 6 × 2, quên trường hợp bỏ qua cả phần trong `[ ]`." },
+      { id: "c", text: "21", why: "Sai: đây là 7 × 3, tức là cho phần đầu lặp 0 lần, trái với cận dưới 1." },
+      { id: "d", text: "8", why: "Sai: đây là 6 + 2. Hai phần đứng nối tiếp nên phải nhân, không cộng." }
+    ],
+    answer: ["a"],
+    explanation: "Nối tiếp thì **nhân**, lựa chọn `|` hoặc các số lần lặp khác nhau thì **cộng**, còn `[ X ]` thêm một cách là `ε`.\n- `{ a | b }₁²`: một ký hiệu có 2 xâu, hai ký hiệu có 4 xâu, tổng 6.\n- `[ - { c }₂³ ]`: `ε`, `-cc`, `-ccc`, tổng 3.\n\nMỗi xâu chỉ tách được theo một cách (dấu `-` ngăn hai phần) nên không đếm trùng: 6 × 3 = 18.\n\nCâu do Claude soạn.",
+    ref: "Bài 4 tr.6"
+  }, {
+    id: "ch4-q25", type: "cloze", level: 3, tags: ["nang-cao", "ebnf", "bnf", "chuyen-doi-bnf-ebnf", "epsilon"],
+    stem: "Chuyển luật EBNF sau sang **BNF thuần** cùng ngôn ngữ (dấu `!` lặp từ 1 đến 3 lần):\n```\n<Lenh> ::= di { <Buoc> [ trai | phai ] } { '!' }₁³\n```",
+    code: "<Lenh>  ::= 'di' <Duong> <Nhan>\n<Duong> ::= {{b1}} | ε\n<Re>    ::= 'trai' | 'phai' | {{b2}}\n<Nhan>  ::= '!' <Nhan2>\n<Nhan2> ::= {{b3}} | ε\n<Nhan3> ::= {{b4}}",
+    blanks: [
+      { id: "b1", choices: ["<Buoc> <Re> <Duong>", "<Buoc> <Duong> <Re>", "<Buoc> <Re>"], answer: "<Buoc> <Re> <Duong>" },
+      { id: "b2", choices: ["ε", "<Re>", "<Buoc>"], answer: "ε" },
+      { id: "b3", choices: ["'!' <Nhan3>", "'!' <Nhan2>", "<Nhan3>"], answer: "'!' <Nhan3>" },
+      { id: "b4", choices: ["'!' | ε", "'!' <Nhan3> | ε", "'!'"], answer: "'!' | ε" }
+    ],
+    explanation: "- **Lỗ 1:** một vòng lặp là `<Buoc> <Re>`, rồi gọi lại `<Duong>`. Đặt `<Re>` sau `<Duong>` thì các chữ `trai`, `phai` bị dồn về cuối; bỏ `<Duong>` thì chỉ còn tối đa một vòng.\n- **Lỗ 2:** `[ trai | phai ]` là tùy chọn nên cần nhánh `ε`.\n- **Lỗ 3, 4:** cận lặp đổi thành **chuỗi ký hiệu phụ không đệ quy**: dấu thứ nhất bắt buộc, dấu thứ hai và thứ ba tùy chọn lồng nhau. `<Nhan2>` hoặc `<Nhan3>` gọi lại chính nó thì mất cận trên; lỗ 3 chọn `<Nhan3>` thì chỉ tới 2 dấu; lỗ 4 chỉ có `'!'` thì mất trường hợp đúng 2 dấu.\n\nTheo dạng bài trong chương EBNF của Pattis (UC Irvine), phần cận lặp do Claude thêm.",
+    ref: "Bài 4 tr.6–7"
+  }, {
+    id: "ch4-q26", type: "multi", level: 3, partial: true, tags: ["nang-cao", "so-do-cu-phap", "so-do-cu-phap-bnf", "ebnf"],
+    stem: "Cho sơ đồ cú pháp `Loc` (`(t)` là ký hiệu kết thúc, `[NT]` là ký hiệu không kết thúc). Sau `[Dk]`, hoặc đi ra qua dấu chấm, hoặc đi vòng xuống dưới rồi quay về trước `[Dk]`:\n```\nLoc:\n──► (loc) ──►┬──► [Dk] ──►┬──► (.) ──►\n             ▲            │\n             │            ├──► (va) ───►┐\n             │            └──► (hoac) ─►┤\n             │                          ▼\n             ├◄──── (khong) ◄───────────┤\n             └◄──── (bỏ qua) ◄──────────┘\n```\nNhững luật nào tương đương với sơ đồ? (`( )` dùng để gom nhóm như ở tr.8, `.` là ký hiệu kết thúc.)",
+    options: [
+      { id: "a", text: "`<Loc> ::= loc <Dk> { va [ khong ] <Dk> | hoac [ khong ] <Dk> } .`", why: "Đúng: mỗi lần quay lui đi qua `va` hoặc `hoac`, có thể qua `khong`, rồi qua `[Dk]` lần nữa." },
+      { id: "b", text: "`<Loc> ::= loc { <Dk> ( va | hoac ) [ khong ] } <Dk> .`", why: "Đúng: cùng dãy ký hiệu, chỉ nhóm lại theo cách khác, vì `P { Q P }` bằng `{ P Q } P`." },
+      { id: "c", text: "`<Loc> ::= loc [ khong ] <Dk> { ( va | hoac ) [ khong ] <Dk> } .`", why: "Sai: nhận `loc khong Dk .`, trong khi `khong` chỉ nằm trên đường quay lui nên không thể đứng trước `[Dk]` đầu tiên." },
+      { id: "d", text: "`<Loc> ::= loc <Dk> { ( va | hoac ) [ khong <Dk> ] } .`", why: "Sai: nhận `loc Dk va .`. Trên sơ đồ, sau `va` luôn phải qua `[Dk]`." },
+      { id: "e", text: "`<Loc> ::= loc <Dk> { { va | hoac } [ khong ] <Dk> } .`", why: "Sai: `{ va | hoac }` có thể rỗng nên nhận `loc Dk Dk .`." }
+    ],
+    answer: ["a", "b"],
+    explanation: "Quy tắc đọc vòng lặp: nếu đường đi tới là `P` và đường quay lui là `Q` thì EBNF là `P { Q P }`. Ở đây `P` là `<Dk>`, `Q` là `( va | hoac ) [ khong ]`. Nút chỉ nằm trên đường quay lui thì không xuất hiện ở lần đi đầu.\n\nCâu do Claude soạn.",
+    ref: "Bài 4 tr.8, 17–18"
+  }, {
+    id: "ch4-q27", type: "table", level: 3, mode: "text", tags: ["nang-cao", "so-do-cu-phap", "so-do-cu-phap-bnf", "ebnf"],
+    stem: "Mỗi sơ đồ tương đương với EBNF nào? Đọc đúng **chiều mũi tên**.\n```\nD1: ──►┬──► (a) ──►┬──►\n       ▲           │\n       └─── (b) ◄──┘\n\nD2: ──►┬──────────────────►┬──►\n       ▲                   │\n       └── (b) ◄── (a) ◄───┘\n\nD3: ──►┬──► (a) ──►┬──► (b) ──►\n       ▲           │\n       └───────────┘\n\nD4: ──►┬──► (a) ──►┬──► (b) ────►┬──►\n       ▲           └── (bỏ qua) ►┤\n       └─────────────────────────┘\n```\nGõ một mã (có mã không dùng tới):\n- `K1`: `a { b a }`\n- `K2`: `{ a b }`\n- `K3`: `{ b a }`\n- `K4`: `a { a } b`\n- `K5`: `{ a } b`\n- `K6`: `a [ b ] { a [ b ] }`",
+    corner: "Sơ đồ",
+    cols: ["Mã EBNF"],
+    rows: ["D1", "D2", "D3", "D4"],
+    answer: { "0|0": "K1", "1|0": "K2", "2|0": "K4", "3|0": "K6" },
+    explanation: "- **D1 = K1:** qua `a`, mỗi lần quay lui qua `b` rồi lại `a`.\n- **D2 = K2:** có thể đi thẳng ra (rỗng). Đường quay lui đi từ **phải sang trái** nên gặp `a` trước, `b` sau. Đọc theo thói quen từ trái sang phải sẽ ra `K3`.\n- **D3 = K4:** phải qua `a` ít nhất một lần, nên không phải `K5`.\n- **D4 = K6:** mỗi vòng là `a [ b ]`, lặp ít nhất một lần.\n\nCâu do Claude soạn.",
+    ref: "Bài 4 tr.17–18"
+  }, {
+    id: "ch4-q28", type: "multi", level: 3, partial: true, tags: ["nang-cao", "ebnf", "tuong-duong-ebnf"],
+    stem: "Danh sách các `X` viết theo quy tắc: một phần tử viết `X`; hai phần tử viết `X va X`; từ ba phần tử trở lên thì các phần tử cách nhau bởi `,`, riêng hai phần tử cuối cách nhau bởi `va`, ví dụ `X , X , X va X`. Những luật nào mô tả **đúng** quy tắc này?",
+    options: [
+      { id: "a", text: "`X [ { , X } va X ]`", why: "Đúng: hoặc chỉ `X`, hoặc có phần đuôi luôn kết thúc bằng `va X`." },
+      { id: "b", text: "`X | X { , X } va X`", why: "Đúng: tách riêng trường hợp một phần tử." },
+      { id: "c", text: "`X [ va X | , X { , X } va X ]`", why: "Đúng: dài hơn nhưng cùng ngôn ngữ. Nhánh đầu là hai phần tử, nhánh sau là từ ba phần tử." },
+      { id: "d", text: "`X { , X } [ va X ]`", why: "Sai: bỏ qua phần `va X` thì nhận `X , X`." },
+      { id: "e", text: "`X { , X } va X`", why: "Sai: luôn có `va`, nên không nhận danh sách một phần tử `X`." },
+      { id: "f", text: "`X { , X } { va X }`", why: "Sai: nhận `X va X va X` và cả `X , X`." }
+    ],
+    answer: ["a", "b", "c"],
+    explanation: "Điểm mấu chốt: dấu `,` và `va X` **phụ thuộc nhau** (đã có `,` thì phải có `va`), nên hai phần này phải nằm trong cùng một cặp `[ ]` hoặc cùng một nhánh. Để rời thành hai phần tùy chọn độc lập thì nhận thừa `X , X`.\n\nTheo dạng bài trong chương EBNF của Pattis (UC Irvine).",
+    ref: "Bài 4 tr.6"
+  }, {
+    id: "ch4-q29", type: "scenario", level: 4, tags: ["nang-cao", "ebnf", "phi-ngu-canh"],
+    stem: "Một khung dữ liệu có đúng một `H` ở đầu và đúng một `E` ở cuối. Ở giữa là 0 hay nhiều **đoạn**, theo thứ tự bất kỳ:\n- Đoạn dữ liệu là đúng hai ký hiệu `D`.\n- Đoạn thoại là 1 đến 3 ký hiệu `V`, rồi đúng một `C`.",
+    parts: [{
+      type: "multi", partial: true,
+      stem: "(a) Những khung nào hợp lệ?",
+      options: [
+        { id: "a", text: "`H E`", why: "Đúng: không có đoạn nào." },
+        { id: "b", text: "`H D D V C E`", why: "Đúng: một đoạn dữ liệu, một đoạn thoại." },
+        { id: "c", text: "`H V V V C V C E`", why: "Đúng: hai đoạn thoại, có 3 và 1 ký hiệu `V`." },
+        { id: "d", text: "`H D V C D E`", why: "Sai: hai ký hiệu `D` bị tách rời nên không tạo thành đoạn dữ liệu." },
+        { id: "e", text: "`H V V V V C E`", why: "Sai: 4 ký hiệu `V` trong một đoạn, quá cận trên 3." },
+        { id: "f", text: "`H D D C E`", why: "Sai: `C` phải có ít nhất một `V` đứng trước." }
+      ],
+      answer: ["a", "b", "c"],
+      explanation: "Tách phần giữa `H` và `E` thành các đoạn `D D` và `V…C`; không tách hết được thì khung sai."
+    }, {
+      type: "single",
+      stem: "(b) Luật EBNF nào mô tả đúng khung?",
+      options: [
+        { id: "a", text: "`H { D D | { V }₁³ C } E`", why: "Đúng: mỗi vòng chọn một trong hai loại đoạn." },
+        { id: "b", text: "`H { D D } { { V }₁³ C } E`", why: "Sai: bắt mọi đoạn dữ liệu đứng trước đoạn thoại, mất `H V C D D E`." },
+        { id: "c", text: "`H { { D } | { V }₁³ C } E`", why: "Sai: số `D` lẻ cũng được, nhận `H D E`." },
+        { id: "d", text: "`H { D D | { V C }₁³ } E`", why: "Sai: `C` nằm trong phần lặp nên mỗi `V` kèm một `C`, mất `H V V C E`." }
+      ],
+      answer: ["a"],
+      explanation: "\"Thứ tự bất kỳ\" nghĩa là lựa chọn `|` nằm **trong** vòng lặp, không phải hai vòng lặp nối tiếp."
+    }, {
+      type: "single",
+      stem: "(c) **Mở rộng (kiến thức Bài 3).** Yêu cầu nào **không** văn phạm BNF hay EBNF nào mô tả được, kể cả khi dùng đệ quy? (`n` là số nguyên dương tùy ý.)",
+      options: [
+        { id: "a", text: "Khung gồm `H`, rồi `n` ký hiệu `D`, `n` ký hiệu `V`, `n` ký hiệu `C`, rồi `E`", why: "Đúng: phải so ba số đếm không bị chặn. Đây là dạng aⁿbⁿcⁿ, không phi ngữ cảnh." },
+        { id: "b", text: "Khung gồm `H`, rồi `n` ký hiệu `D`, `n` ký hiệu `C`, rồi `E`", why: "Sai: mô tả được bằng đệ quy `<X> ::= D <X> C | D C`." },
+        { id: "c", text: "Khung chỉ có ký hiệu `D` ở giữa, và số `D` chia hết cho 3", why: "Sai: mô tả được bằng `H { D D D } E`." },
+        { id: "d", text: "Khung có tối đa 5 đoạn", why: "Sai: mô tả được bằng cận lặp `{ … }₀⁵`." }
+      ],
+      answer: ["a"],
+      explanation: "BNF và EBNF mô tả đúng lớp ngôn ngữ phi ngữ cảnh: đệ quy ghép được **hai** số đếm bằng nhau, không ghép được ba."
+    }],
+    explanation: "Khi thiết kế từ mô tả, tách từng ràng buộc: \"đúng hai\" thành viết liền `D D`, \"1 đến 3\" thành cận lặp, \"thứ tự bất kỳ\" thành lựa chọn trong vòng lặp. Ràng buộc so nhiều số đếm thì phải để lại cho phần kiểm tra sau pha cú pháp.\n\n(a), (b) theo dạng bài trong chương EBNF của Pattis (UC Irvine), ngữ cảnh mới; (c) do Claude soạn, **mở rộng ngoài slide Bài 4**.",
+    ref: "Bài 4 tr.6–7"
+  }, {
+    id: "ch4-q30", type: "scenario", level: 4, tags: ["nang-cao", "ebnf", "bnf", "sieu-ky-hieu", "chuyen-doi-bnf-ebnf", "nhap-nhang"],
+    stem: "EBNF mô tả được chính nó. Các luật sau mô tả **vế phải** của một luật EBNF; `ten` và `chuoi` là từ tố (ví dụ `<A>` là một `ten`, `'x'` là một `chuoi`):\n```\n<Ve>   ::= <Day> { '|' <Day> }\n<Day>  ::= <Phan> { <Phan> }\n<Phan> ::= ten | chuoi | '[' <Ve> ']' | '{' <Ve> '}'\n```",
+    parts: [{
+      type: "single",
+      stem: "(a) Nếu bỏ hết dấu nháy ở luật `<Phan>`, thành `<Phan> ::= ten | chuoi | [ <Ve> ] | { <Ve> }`, thì điều gì xảy ra?",
+      options: [
+        { id: "a", text: "Ngoặc trở thành siêu ký hiệu: `<Phan>` sinh được `ε`, và không xâu nào của ngôn ngữ còn chứa ngoặc", why: "Đúng: `[ <Ve> ]` nay nghĩa là \"có hoặc không có `<Ve>`\", không còn là cặp ngoặc trong xâu được mô tả." },
+        { id: "b", text: "Không có gì đổi, vì tr.6 nói EBNF không cần dùng nháy cho ký hiệu kết thúc", why: "Sai: chỉ bỏ nháy được khi ký hiệu kết thúc không trùng với siêu ký hiệu." },
+        { id: "c", text: "Luật trở nên sai cú pháp nên không sinh được xâu nào", why: "Sai: luật vẫn đúng cú pháp EBNF, nhưng mang nghĩa khác." },
+        { id: "d", text: "Chỉ mất các xâu có ngoặc lồng nhau, xâu có ngoặc một tầng vẫn sinh được", why: "Sai: không còn ngoặc nào là ký hiệu kết thúc, nên mất mọi xâu có ngoặc." }
+      ],
+      answer: ["a"],
+      explanation: "Dấu nháy phân biệt ngôn ngữ **được mô tả** với siêu ngữ **dùng để mô tả**."
+    }, {
+      type: "multi", partial: true,
+      stem: "(b) Theo ba luật gốc (có nháy), những vế phải nào đúng cú pháp?",
+      options: [
+        { id: "a", text: "`{ [ <A> ] 'x' }`", why: "Đúng: trong `{ }` là một dãy hai phần, phần đầu là `[ <A> ]`." },
+        { id: "b", text: "`<A> | [ 'x' | <B> ]`", why: "Đúng: hai dãy ngăn bởi `|`; trong ngoặc lại là một `<Ve>` có `|`." },
+        { id: "c", text: "`<A> |`", why: "Sai: sau `|` phải có `<Day>`, mà `<Day>` có ít nhất một `<Phan>`." },
+        { id: "d", text: "`[ ]`", why: "Sai: trong ngoặc phải là `<Ve>`, không được rỗng." },
+        { id: "e", text: "`{ <A> ]`", why: "Sai: hai ngoặc không cùng loại." }
+      ],
+      answer: ["a", "b"],
+      explanation: "Không ký hiệu nào trong ba luật sinh được `ε`, nên mọi chỗ trống đều sai."
+    }, {
+      type: "single",
+      stem: "(c) Bộ luật **BNF thuần** nào **cùng ngôn ngữ** với bản gốc và **không nhập nhằng**? (Luật `<Phan>` giữ nguyên nếu không nói gì.)",
+      options: [
+        { id: "a", text: "`<Ve> ::= <Day> '|' <Ve> | <Day>` và `<Day> ::= <Phan> <Day> | <Phan>`", why: "Đúng: hai vòng lặp đổi thành đệ quy phải, mỗi mức có ít nhất một phần tử." },
+        { id: "b", text: "`<Ve> ::= <Day> '|' <Ve> | <Day>` và `<Day> ::= <Phan> <Day> | ε`", why: "Sai: `<Day>` rỗng được nên nhận cả vế trống, như `<A> |`." },
+        { id: "c", text: "`<Ve> ::= <Day> '|' <Ve> | <Day>`, `<Day> ::= <Phan> <Day> | <Phan>` và `<Phan> ::= ten | chuoi | <Ve> | ε`", why: "Sai: nhầm ngoặc được mô tả với siêu ký hiệu. Ngoặc biến mất nên không sinh được `[ <A> ]`." },
+        { id: "d", text: "`<Ve> ::= <Ve> '|' <Ve> | <Day>` và `<Day> ::= <Phan> <Day> | <Phan>`", why: "Sai: cùng ngôn ngữ nhưng nhập nhằng, `<A> | <A> | <A>` có 2 cây." }
+      ],
+      answer: ["a"],
+      explanation: "`'[' <Ve> ']'` đã là BNF thuần vì hai ngoặc là ký hiệu kết thúc; chỉ có hai cặp `{ }` không nháy ở `<Ve>` và `<Day>` là cần đổi."
+    }],
+    explanation: "Luôn tách hai tầng: siêu ký hiệu (không nháy) và ký hiệu kết thúc (có nháy). Đổi sang BNF nghĩa là bỏ các **siêu ký hiệu** `[ ]`, `{ }`, còn ngoặc có nháy thì giữ.\n\nTheo dạng câu A3, đề Rhodes CS301 tháng 11/2004, văn phạm viết lại. Phần đếm cây ở (c) dùng khái niệm nhập nhằng của Bài 3, **mở rộng ngoài slide Bài 4**.",
+    ref: "Bài 4 tr.3–4, 6"
+  }, {
+    id: "ch4-q31", type: "multi", level: 3, partial: true, tags: ["nang-cao", "kpl-bnf", "epsilon"],
+    stem: "Chỉ xét **cú pháp** theo BNF KPL (không xét kiểu hay khai báo). Những lệnh nào hợp lệ?",
+    options: [
+      { id: "a", text: "`WHILE n > 0 DO BEGIN n := n - 1; ; END`", why: "Đúng: giữa hai dấu `;` và trước `END` là các lệnh rỗng (luật 47, 55)." },
+      { id: "b", text: "`m(. i .)(. j + 1 .) := -k * 2`", why: "Đúng: luật 92 cho nhiều cặp `(. .)` nối tiếp; dấu `-` đứng ở đầu biểu thức (luật 76)." },
+      { id: "c", text: "`IF a = b THEN ELSE x := 2`", why: "Đúng: sau `THEN` là lệnh rỗng (luật 55), rồi tới `<ElseSt>`." },
+      { id: "d", text: "`x := a * -1`", why: "Sai: sau `*` phải là `<Factor>` (luật 83), mà `<Factor>` không bắt đầu bằng dấu `-`." },
+      { id: "e", text: "`m(. 1, 2 .) := 0`", why: "Sai: mỗi cặp `(. .)` chỉ chứa một biểu thức (luật 92)." },
+      { id: "f", text: "`WHILE n DO n := n - 1`", why: "Sai: `<Condition>` bắt buộc có phép so sánh giữa hai biểu thức (luật 69–74)." }
+    ],
+    answer: ["a", "b", "c"],
+    explanation: "Ba điểm dễ sai: `;` trong KPL **ngăn cách** lệnh, và lệnh rỗng đứng được ở mọi chỗ cần `<Statement>`; dấu một ngôi chỉ đứng đầu `<Expression>` (muốn nhân với số âm thì viết `a * (-1)`); điều kiện không phải là biểu thức.\n\nCâu do Claude soạn.",
+    ref: "Bài 4 tr.11–14"
+  }, {
+    id: "ch4-q32", type: "scenario", level: 4, tags: ["nang-cao", "kpl-bnf", "nhap-nhang"],
+    stem: "Trích BNF KPL (đã sửa lỗi gõ ở luật 88):\n```\n38) <UnsignedConstant>    ::= TK_IDENT\n56) <AssignSt>            ::= <Variable> SB_ASSIGN <Expression>\n57) <AssignSt>            ::= TK_IDENT SB_ASSIGN <Expression>\n58) <CallSt>              ::= KW_CALL TK_IDENT <Arguments>\n65) <Arguments>           ::= SB_LPAR <Expression> <Arguments2> SB_RPAR\n66) <Arguments>           ::= ε\n86) <Factor>              ::= <UnsignedConstant>\n87) <Factor>              ::= <Variable>\n88) <Factor>              ::= <FunctionApplication>\n89) <Factor>              ::= SB_LPAR <Expression> SB_RPAR\n90) <Variable>            ::= TK_IDENT <Indexes>\n91) <FunctionApplication> ::= TK_IDENT <Arguments>\n92) <Indexes>             ::= SB_LSEL <Expression> SB_RSEL <Indexes>\n93) <Indexes>             ::= ε\n```\nCác luật 75–85 của `<Expression>` và `<Term>` cho đúng một cách đi từ `<Expression>` tới một `<Factor>` đứng riêng.",
+    parts: [{
+      type: "single",
+      stem: "(a) Lệnh `x := y` có bao nhiêu cây suy dẫn tính từ `<AssignSt>`?",
+      options: [
+        { id: "a", text: "6", why: "Đúng: vế trái có 2 cách (56 rồi 93, hoặc 57), vế phải có 3 cách (86–38, 87–90–93, 88–91–66), 2 × 3 = 6." },
+        { id: "b", text: "1", why: "Sai: `x` và `y` đều có nhiều đường suy dẫn." },
+        { id: "c", text: "2", why: "Sai: mới tính vế trái." },
+        { id: "d", text: "3", why: "Sai: mới tính vế phải." }
+      ],
+      answer: ["a"],
+      explanation: "Hai vế độc lập nên nhân số cách."
+    }, {
+      type: "single",
+      stem: "(b) Cách sửa nào giữ nguyên ngôn ngữ của `<AssignSt>` và `<CallSt>`, đồng thời để `x := y` chỉ còn **một** cây?",
+      options: [
+        { id: "a", text: "Bỏ luật 57 và 38; đổi luật 91 thành `<FunctionApplication> ::= TK_IDENT SB_LPAR <Expression> <Arguments2> SB_RPAR`", why: "Đúng: định danh đứng một mình chỉ còn là `<Variable>`; luật 66 vẫn giữ cho `<CallSt>`." },
+        { id: "b", text: "Bỏ luật 57 và 38, không sửa gì thêm", why: "Sai: `y` vẫn vừa là `<Variable>` vừa là `<FunctionApplication>` không đối số, còn 2 cây." },
+        { id: "c", text: "Bỏ luật 57, 38 và 66", why: "Sai: `<CallSt>` cũng dùng `<Arguments>`, nên mất `CALL WRITELN`." },
+        { id: "d", text: "Bỏ luật 56 và 38", why: "Sai: mất phép gán cho phần tử mảng, như `a(. 1 .) := 0`; ngoài ra `y` vẫn còn 2 cách." }
+      ],
+      answer: ["a"],
+      explanation: "Trước khi bỏ một luật `ε`, xem còn chỗ nào khác dùng ký hiệu đó."
+    }, {
+      type: "single",
+      stem: "(c) **Mở rộng (liên hệ Bài 10).** Sau khi sửa như vậy, chương trình dịch gặp `x := y` thì biết `y` là hằng, biến hay hàm không tham số bằng cách nào?",
+      options: [
+        { id: "a", text: "Tra bảng ký hiệu ở phần phân tích ngữ nghĩa", why: "Đúng: cả ba đều là `TK_IDENT`; chỉ khai báo của `y` mới phân biệt được." },
+        { id: "b", text: "Nhìn thêm một từ tố đứng sau `y`", why: "Sai: từ tố đứng sau (ví dụ `;`) giống nhau trong cả ba trường hợp." },
+        { id: "c", text: "Dựa vào loại từ tố mà bộ phân tích từ vựng trả về", why: "Sai: từ vựng KPL chỉ có một loại `TK_IDENT` cho mọi định danh." },
+        { id: "d", text: "Không thể biết, nên KPL cấm hàm không tham số", why: "Sai: KPL có `READI`, `READC` là hàm không tham số (tr.15)." }
+      ],
+      answer: ["a"],
+      explanation: "Văn phạm gốc cố ghi sự khác nhau về **ngữ nghĩa** vào cú pháp nên mới nhập nhằng."
+    }],
+    explanation: "Luật 38, 57 và 91 (với 66) mô tả cùng một xâu là một `TK_IDENT`. Chúng giúp người đọc hiểu ý nghĩa, nhưng làm văn phạm nhập nhằng ở mức từ tố. Cách gỡ là để cú pháp chỉ có một đường, rồi phân loại định danh bằng bảng ký hiệu.\n\nCâu do Claude soạn. Khái niệm cây suy dẫn và nhập nhằng thuộc Bài 3, bảng ký hiệu thuộc Bài 10, **mở rộng ngoài slide Bài 4**.",
+    ref: "Bài 4 tr.11–15"
+  }, {
+    id: "ch4-q33", type: "scenario", level: 4, tags: ["nang-cao", "kpl-bnf", "mo-rong-kpl", "so-do-cu-phap-bnf"],
+    stem: "**Mở rộng KPL** (giả định, KPL gốc không có). Các luật gốc liên quan:\n```\n06) <Block3>   ::= KW_VAR <VarDecl> <VarDecls> <Block4>\n17) <VarDecls> ::= <VarDecl> <VarDecls>\n18) <VarDecls> ::= ε\n19) <VarDecl>  ::= TK_IDENT SB_COLON <Type> SB_SEMICOLON\n```",
+    parts: [{
+      type: "multi", partial: true,
+      stem: "(a) Muốn một khai báo nêu được nhiều tên, ví dụ `VAR a, b: INTEGER; c: CHAR;`. Những cách sửa nào đúng? (Luật không nhắc tới thì giữ nguyên.)",
+      options: [
+        { id: "a", text: "Thay luật 19 bằng `<VarDecl> ::= TK_IDENT <Idents> SB_COLON <Type> SB_SEMICOLON`, thêm `<Idents> ::= SB_COMMA TK_IDENT <Idents> | ε`", why: "Đúng: danh sách tên viết bằng đệ quy phải." },
+        { id: "b", text: "Thay luật 19 bằng `<VarDecl> ::= TK_IDENT SB_COMMA <VarDecl> | TK_IDENT SB_COLON <Type> SB_SEMICOLON`", why: "Đúng: mỗi tên hoặc theo sau bởi `,` và phần còn lại, hoặc là tên cuối kèm kiểu." },
+        { id: "c", text: "Thay luật 19 bằng `<VarDecl> ::= TK_IDENT <Idents> SB_COLON <Type> SB_SEMICOLON`, thêm `<Idents> ::= SB_COMMA <Idents> | ε`", why: "Sai: quên `TK_IDENT` sau dấu phẩy, nhận `VAR a , : INTEGER ;`." },
+        { id: "d", text: "Thay luật 19 bằng `<VarDecl> ::= TK_IDENT <Idents> SB_COLON <Type> SB_SEMICOLON`, thêm `<Idents> ::= SB_COMMA TK_IDENT | ε`", why: "Sai: không đệ quy nên tối đa hai tên." },
+        { id: "e", text: "Giữ luật 19, thêm `<VarDecls> ::= SB_COMMA <VarDecl> <VarDecls>`", why: "Sai: dấu `,` rơi vào sau `;` của khai báo trước, không có `VAR a, b: INTEGER;`." }
+      ],
+      answer: ["a", "b"],
+      explanation: "Một yêu cầu có thể có nhiều bản BNF đúng. Kiểm mỗi bản bằng 1, 2 và 3 tên."
+    }, {
+      type: "single",
+      stem: "(b) Trên nhánh `vardcl` của sơ đồ `block` (tr.20), nút `( , )` phải nằm trên đường nào?",
+      options: [
+        { id: "a", text: "Từ ngay sau `IDENTIFIER` quay về ngay trước `IDENTIFIER`", why: "Đúng: vòng lặp chỉ bao lấy tên biến." },
+        { id: "b", text: "Từ ngay sau `type` quay về ngay trước `IDENTIFIER`", why: "Sai: cho `a: INTEGER, b: CHAR;`, mỗi tên lại phải kèm kiểu." },
+        { id: "c", text: "Từ ngay sau `;` quay về ngay trước `IDENTIFIER`", why: "Sai: dấu `,` đứng sau `;`." },
+        { id: "d", text: "Từ ngay sau `IDENTIFIER` tới ngay sau nút `( : )`", why: "Sai: cho `a , INTEGER ;`, dấu `,` thay cho `:` chứ không thêm tên." }
+      ],
+      answer: ["a"],
+      explanation: "Vòng cũ (sau `;` về trước `IDENTIFIER`) vẫn giữ để có nhiều khai báo; vòng mới nằm trong vòng cũ."
+    }, {
+      type: "single",
+      stem: "(c) Thêm lệnh `REPEAT <Statements> UNTIL <Condition>`. Nhận xét nào đúng?",
+      options: [
+        { id: "a", text: "`REPEAT UNTIL x > 0` hợp lệ, và thân có nhiều lệnh thì không cần `BEGIN … END`", why: "Đúng: `<Statements>` đã là dãy lệnh ngăn bởi `;`, và mỗi lệnh có thể rỗng (luật 46–48, 55)." },
+        { id: "b", text: "Thân có nhiều lệnh thì phải bọc trong `BEGIN … END`, giống `WHILE`", why: "Sai: `WHILE` cần vì thân là **một** `<Statement>`; ở đây thân là `<Statements>`." },
+        { id: "c", text: "Bắt buộc phải có dấu `;` ngay trước `UNTIL`", why: "Sai: `;` ở đó được phép (sau nó là lệnh rỗng) nhưng không bắt buộc." },
+        { id: "d", text: "Thân phải có ít nhất một lệnh khác rỗng", why: "Sai: `<Statements>` sinh được `ε`." }
+      ],
+      answer: ["a"],
+      explanation: "Chọn `<Statement>` hay `<Statements>` trong luật mới quyết định người viết có phải bọc `BEGIN … END` hay không."
+    }],
+    explanation: "Khi mở rộng cú pháp, sửa đồng thời BNF và sơ đồ, rồi thử các trường hợp biên: một phần tử, nhiều phần tử, phần rỗng.\n\nCâu do Claude soạn.",
+    ref: "Bài 4 tr.9–12, 20"
+  }, {
+    id: "ch4-q34", type: "single", level: 3, tags: ["nang-cao", "ebnf"],
+    stem: "Số tiền viết có dấu chấm ngăn từng nhóm ba chữ số tính từ phải sang, không có số 0 thừa ở đầu. Đúng: `0`, `75`, `1.000`, `12.345.678`. Sai: `1000`, `012`, `1.00`. Gọi `<K>` là một chữ số `1`–`9`, `<C>` là một chữ số `0`–`9`. Vế phải nào đúng?",
+    options: [
+      { id: "a", text: "`0 | <K> [ <C> ] [ <C> ] { '.' <C> <C> <C> }`", why: "Đúng: nhóm đầu có 1 đến 3 chữ số và không bắt đầu bằng 0, mỗi nhóm sau có đúng 3 chữ số." },
+      { id: "b", text: "`0 | <K> { <C> } { '.' <C> <C> <C> }`", why: "Sai: nhóm đầu dài tùy ý nên nhận `1000`." },
+      { id: "c", text: "`<C> [ <C> ] [ <C> ] { '.' <C> <C> <C> }`", why: "Sai: chữ số đầu có thể là 0 nên nhận `012`." },
+      { id: "d", text: "`0 | <K> [ <C> ] [ <C> ] { '.' <K> <C> <C> }`", why: "Sai: các nhóm sau không được bắt đầu bằng 0 nên không nhận `1.000`." }
+    ],
+    answer: ["a"],
+    explanation: "Tách ba ràng buộc: số 0 là trường hợp riêng; nhóm đầu có 1–3 chữ số, bắt đầu khác 0; các nhóm sau có đúng 3 chữ số bất kỳ.\n\nTheo dạng bài trong chương EBNF của Pattis (UC Irvine).",
+    ref: "Bài 4 tr.6"
+  }, {
+    id: "ch4-tl3", type: "scenario", level: 4, essay: true, tags: ["nang-cao", "ebnf", "bnf", "so-do-cu-phap-bnf", "chuyen-doi-bnf-ebnf"],
+    stem: "**Tự luận.** Một ngôn ngữ mới có lệnh nạp thư viện:\n- `import` nạp một hay nhiều **mục**, cách nhau bởi `,`. Mỗi mục là một tên, có thể kèm `as` và một tên mới.\n- Trước `import` có thể có `from` và tên thư viện.\n- Riêng khi có `from`, thay cho danh sách mục được viết `*` (nạp tất cả), và khi đó không kèm mục nào khác.\n\nTên là từ tố `id`. Hãy làm ra giấy **trước khi đọc các câu kiểm tra bên dưới**:\n1. Viết EBNF.\n2. Đổi sang BNF thuần đệ quy phải.\n3. Vẽ sơ đồ cú pháp.\n4. Một bạn viết `[ from id ] import ( '*' | <Ds> )`, với `<Ds>` là danh sách mục. Bản này sai ở đâu? Còn chỗ sai nào khác không?",
+    parts: [{
+      type: "multi", partial: true,
+      stem: "Những câu lệnh nào hợp lệ?",
+      options: [
+        { id: "a", text: "`import a as x, b`", why: "Đúng: hai mục, mục đầu có tên mới." },
+        { id: "b", text: "`from m import a, b`", why: "Đúng: có `from`, danh sách hai mục." },
+        { id: "c", text: "`from m import *`", why: "Đúng: có `from` nên dùng được `*`." },
+        { id: "d", text: "`from m import *, a`", why: "Sai: `*` không đi kèm mục khác." },
+        { id: "e", text: "`import a as`", why: "Sai: sau `as` phải có tên mới." },
+        { id: "f", text: "`from m a`", why: "Sai: thiếu `import`." }
+      ],
+      answer: ["a", "b", "c"],
+      explanation: "Đối chiếu từng câu với ba gạch đầu dòng của mô tả."
+    }, {
+      type: "single",
+      stem: "EBNF nào đúng? (`<Ds> ::= <Muc> { , <Muc> }`, `<Muc> ::= id [ as id ]`)",
+      options: [
+        { id: "a", text: "`[ from id ] import <Ds> | from id import '*'`", why: "Đúng: `*` chỉ xuất hiện trong nhánh có `from`." },
+        { id: "b", text: "`[ from id ] import <Ds> [ '*' ]`", why: "Sai: `*` đứng sau danh sách, nhận `import a *` và không nhận `from m import *`." },
+        { id: "c", text: "`from id import ( '*' | <Ds> )`", why: "Sai: bắt buộc có `from`, không nhận `import a`." },
+        { id: "d", text: "`[ from id import '*' ] | import <Ds>`", why: "Sai: nhận xâu rỗng và không nhận `from m import a`." }
+      ],
+      answer: ["a"],
+      explanation: "Ràng buộc \"`*` chỉ đi với `from`\" nối hai phần cách xa nhau, nên phải tách nhánh."
+    }, {
+      type: "single",
+      stem: "Kết luận nào đúng về bản `[ from id ] import ( '*' | <Ds> )` của bạn đó?",
+      options: [
+        { id: "a", text: "Nhận thừa đúng một dạng câu: câu có `*` mà không có `from`", why: "Đúng: chỉ thừa `import *`, mọi câu khác trùng với bản đúng." },
+        { id: "b", text: "Không nhận `import a`", why: "Sai: bỏ qua `[ from id ]` rồi chọn `<Ds>` là được." },
+        { id: "c", text: "Nhận thừa `from m import *, a`", why: "Sai: `'*'` và `<Ds>` là hai lựa chọn loại trừ nhau." },
+        { id: "d", text: "Đúng hoàn toàn, chỉ là cách viết gọn hơn", why: "Sai: hai lựa chọn `[ from id ]` và `'*'` độc lập nhau nên lọt một tổ hợp bị cấm." }
+      ],
+      answer: ["a"],
+      explanation: "Bản này có 2 × 2 = 4 tổ hợp (có hoặc không `from`; `*` hoặc `<Ds>`). Ba tổ hợp hợp lệ, một tổ hợp bị cấm."
+    }],
+    explanation: "**Lời giải.**\n\n**1. EBNF**\n```\n<Nap> ::= [ from id ] import <Ds> | from id import '*'\n<Ds>  ::= <Muc> { , <Muc> }\n<Muc> ::= id [ as id ]\n```\n**2. BNF thuần đệ quy phải**\n```\n<Nap>  ::= 'import' <Ds> | 'from' id 'import' <Dich>\n<Dich> ::= '*' | <Ds>\n<Ds>   ::= <Muc> <Duoi>\n<Duoi> ::= ',' <Muc> <Duoi> | ε\n<Muc>  ::= id <As>\n<As>   ::= 'as' id | ε\n```\n**3. Sơ đồ cú pháp**\n```\nNap: ──►┬──► (import) ──► [Ds] ─────────────────────────►┬──►\n        │                                                ▲\n        └──► (from) ──► (id) ──► (import) ──►┬──► [Ds] ─►┤\n                                             └──► (*) ──►┘\n\nDs:  ──►┬──► (id) ──►┬──► (as) ──► (id) ──►┬──►┬──►\n        ▲            └──── (bỏ qua) ──────►┘   │\n        └───────────────── ( , ) ◄─────────────┘\n```\n**4.** Bản của bạn đó nhận thừa `import *`. Không còn chỗ sai nào khác, vì ba tổ hợp còn lại đều hợp lệ.\n\n**Thang điểm (10đ)**\n- Ý 1 (3đ): danh sách ít nhất một mục; `as` tùy chọn; `*` chỉ đi với `from`. Mỗi ý 1đ.\n- Ý 2 (3đ): không còn `[ ]`, `{ }`; đủ nhánh `ε`; đệ quy phải.\n- Ý 3 (2đ): đường quay lui qua `,`, đường tắt qua `as`; `*` không tới được từ nhánh không có `from`.\n- Ý 4 (2đ): nêu `import *` (1đ); lập luận không còn chỗ khác (1đ).\n\n**Cũng chấp nhận:** `import <Ds> | from id import ( '*' | <Ds> )`; tách nhánh thay cho ký hiệu phụ; tên ký hiệu khác; gộp `Ds` vào sơ đồ chính.\n\n**Lỗi hay gặp:** viết `{ <Muc> , }` (nhận `import` trống và bắt mục cuối có dấu phẩy); quên nhánh `ε` của `<As>`.\n\nĐề do Claude soạn, gợi ý từ dạng bài thiết kế cú pháp trong sách của Terry.",
+    ref: "Bài 4 tr.6–8, 17–18"
+  }, {
+    id: "ch4-tl4", type: "scenario", level: 3, essay: true, tags: ["nang-cao", "kpl-bnf", "mo-rong-kpl"],
+    stem: "**Tự luận.** Bản nháp sau đếm số âm trong 5 số nguyên nhập từ bàn phím, nhưng còn lỗi **cú pháp**:\n```\nPROGRAM DemAm;\nCONST N = 5;\nTYPE Day = ARRAY (. N .) OF INTEGER;\nVAR a: Day; i: INTEGER; d: INTEGER;\nFUNCTION laAm(x: INTEGER): INTEGER;\nBEGIN\n  IF (x < 0) THEN laAm := 1; ELSE laAm := 0\nEND;\nBEGIN\n  FOR i := 1 TO N DO a(. i .) := READI;\n  d := 0\n  FOR i := 1 TO N DO d := d + laAm(a[i]);\n  CALL WRITEI(d)\nEND.\n```\nHãy làm ra giấy **trước khi đọc các câu kiểm tra bên dưới**:\n1. Tìm mọi lỗi cú pháp, ghi số luật BNF bị vi phạm.\n2. Viết lại chương trình đúng.\n3. Muốn KPL chấp nhận `ARRAY (. N .)` thì sửa luật nào, và phép kiểm nào phải chuyển sang ngữ nghĩa?",
+    parts: [{
+      type: "multi", partial: true,
+      stem: "Những chỗ nào **có** lỗi cú pháp?",
+      options: [
+        { id: "a", text: "Kích thước mảng ở dòng `TYPE`", why: "Đúng: luật 34 đòi `TK_NUMBER`, còn `N` là `TK_IDENT`." },
+        { id: "b", text: "Phần điều kiện của lệnh `IF`", why: "Đúng: trong ngoặc phải là `<Expression>` (luật 89), mà `x < 0` là `<Condition>`." },
+        { id: "c", text: "Chỗ ngay trước `ELSE`", why: "Đúng: `<ElseSt>` đứng liền sau `<Statement>` (luật 60), không có `;`." },
+        { id: "d", text: "Chỗ ngay sau `d := 0`", why: "Đúng: thiếu `;` ngăn cách với lệnh `FOR` (luật 47)." },
+        { id: "e", text: "Chỉ số mảng ở lời gọi `laAm`", why: "Đúng: KPL dùng `(. .)` (luật 92), không dùng ngoặc vuông." },
+        { id: "f", text: "Cận trên `N` của hai lệnh `FOR`", why: "Sai: luật 64 cho một `<Expression>` bất kỳ, định danh `N` hợp lệ." },
+        { id: "g", text: "Chỗ ngay trước `END.` cuối chương trình", why: "Sai: `;` chỉ ngăn cách lệnh, lệnh cuối không cần." },
+        { id: "h", text: "Cách gọi `READI`", why: "Sai: `READI` là hàm không tham số, dùng trong biểu thức, không có `CALL` hay `()`." }
+      ],
+      answer: ["a", "b", "c", "d", "e"],
+      explanation: "Có đúng năm lỗi. Để nguyên bất kỳ lỗi nào thì chương trình vẫn sai cú pháp."
+    }, {
+      type: "single",
+      stem: "Dòng `IF` nào đúng cú pháp KPL?",
+      options: [
+        { id: "a", text: "`IF x < 0 THEN laAm := 1 ELSE laAm := 0`", why: "Đúng." },
+        { id: "b", text: "`IF (x < 0) THEN laAm := 1 ELSE laAm := 0`", why: "Sai: điều kiện không được bọc ngoặc." },
+        { id: "c", text: "`IF x < 0 THEN laAm := 1; ELSE laAm := 0`", why: "Sai: dấu `;` kết thúc sớm lệnh `IF`, nên `ELSE` không thuộc lệnh nào." },
+        { id: "d", text: "`IF x < 0 THEN return 1 ELSE return 0`", why: "Sai: KPL không có `return` (tr.16)." }
+      ],
+      answer: ["a"],
+      explanation: "`(x) < 0` cũng hợp lệ, vì khi đó trong ngoặc là một biểu thức."
+    }, {
+      type: "single",
+      stem: "Sửa thế nào để KPL chấp nhận cả `ARRAY (. 5 .)` lẫn `ARRAY (. N .)`?",
+      options: [
+        { id: "a", text: "Luật 34: thay `TK_NUMBER` bằng `<Constant2>`", why: "Đúng: `<Constant2>` là `TK_IDENT` hoặc `TK_NUMBER` (luật 44, 45)." },
+        { id: "b", text: "Luật 33: thay `TK_IDENT` bằng `<Constant2>`", why: "Sai: luật 33 là tên kiểu, sửa như vậy cho phép `VAR a: 5;`." },
+        { id: "c", text: "Luật 45: thay `TK_NUMBER` bằng `TK_IDENT`", why: "Sai: luật 34 không dùng luật 45; sửa như vậy còn làm mất hằng số `CONST N = 5;`." },
+        { id: "d", text: "Luật 02: bắt buộc có phần `CONST`", why: "Sai: có khai báo hằng hay không thì luật 34 vẫn đòi `TK_NUMBER`." }
+      ],
+      answer: ["a"],
+      explanation: "Cú pháp chỉ biết đó là một định danh. Ngữ nghĩa phải kiểm định danh đó là hằng nguyên dương."
+    }],
+    explanation: "**Lời giải.**\n\n**1. Năm lỗi cú pháp**\n- `ARRAY (. N .)`: luật 34 đòi `TK_NUMBER`.\n- `(x < 0)`: luật 89, trong ngoặc phải là biểu thức, không phải điều kiện.\n- `;` trước `ELSE`: luật 60.\n- Thiếu `;` giữa `d := 0` và `FOR`: luật 47.\n- `a[i]`: luật 92 dùng `(. .)`.\n\n**2. Chương trình đúng**\n```\nPROGRAM DemAm;\nCONST N = 5;\nTYPE Day = ARRAY (. 5 .) OF INTEGER;\nVAR a: Day; i: INTEGER; d: INTEGER;\nFUNCTION laAm(x: INTEGER): INTEGER;\nBEGIN\n  IF x < 0 THEN laAm := 1 ELSE laAm := 0\nEND;\nBEGIN\n  FOR i := 1 TO N DO a(. i .) := READI;\n  d := 0;\n  FOR i := 1 TO N DO d := d + laAm(a(. i .));\n  CALL WRITEI(d)\nEND.\n```\n**3.** Đổi luật 34 thành `<Type> ::= KW_ARRAY SB_LSEL <Constant2> SB_RSEL KW_OF <Type>`. Ngữ nghĩa phải kiểm định danh đó đã khai báo là **hằng nguyên dương**.\n\n**Thang điểm (10đ)**\n- Ý 1 (5đ): mỗi lỗi 1đ (0,5đ chỉ đúng chỗ, 0,5đ nêu đúng luật); mỗi chỗ đúng bị coi là lỗi trừ 0,5đ.\n- Ý 2 (3đ): chương trình đúng cú pháp.\n- Ý 3 (2đ): sửa đúng luật (1đ), nêu phép kiểm ngữ nghĩa (1đ).\n\n**Cũng chấp nhận:** `(x) < 0`; bọc `BEGIN laAm := 1; END` trước `ELSE`; thêm `;` trước `END`; ở ý 3, thêm một luật dùng `TK_IDENT` bên cạnh luật 34.\n\nĐề do Claude soạn.",
+    ref: "Bài 4 tr.9–16"
   }]
 });

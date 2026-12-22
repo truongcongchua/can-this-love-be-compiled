@@ -569,9 +569,9 @@ console.log('Kiểm tĩnh web/data/ch04.js');
   ok(captured.length === 1 && captured[0].id === 4, 'ch04.js gọi DATA.add với id=4');
   const ch = captured[0];
   ok(ch.notes.length === 5, 'đủ 5 thẻ kiến thức K1–K5');
-  ok(ch.questions.length === 23, 'đủ 23 câu (21 trắc nghiệm + 2 tự luận)');
+  ok(ch.questions.length === 38, 'đủ 38 câu (34 trắc nghiệm + 4 tự luận)');
   const essays = ch.questions.filter(q => q.essay);
-  ok(essays.length === 2 && essays.map(q => q.id).join(',') === 'ch4-tl1,ch4-tl2', 'đúng 2 tự luận ch4-tl1, ch4-tl2');
+  ok(essays.map(q => q.id).join(',') === 'ch4-tl1,ch4-tl2,ch4-tl3,ch4-tl4', 'đúng 4 tự luận ch4-tl1 … ch4-tl4');
 
   // Kiểm mọi chuỗi text không chứa **...*...** (lỗi mini-markdown util.js)
   let badBold = 0;
