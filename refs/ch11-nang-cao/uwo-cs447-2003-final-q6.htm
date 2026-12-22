@@ -1,0 +1,290 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+
+<!--Converted with jLaTeX2HTML 2002 (1.62) JA patch-1.4
+patched version by:  Kenshi Muto, Debian Project.
+LaTeX2HTML 2002 (1.62),
+original version by:  Nikos Drakos, CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippmann, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Exercise 6.</TITLE>
+<META NAME="description" CONTENT="Exercise 6.">
+<META NAME="keywords" CONTENT="Final-2003">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="Generator" CONTENT="jLaTeX2HTML v2002 JA patch-1.4">
+<META HTTP-EQUIV="Content-Style-Type" CONTENT="text/css">
+
+<LINK REL="STYLESHEET" HREF="Final-2003.css">
+
+<LINK REL="next" HREF="node8.html">
+<LINK REL="previous" HREF="node6.html">
+<LINK REL="up" HREF="Final-2003.html">
+<LINK REL="next" HREF="node8.html">
+</HEAD>
+
+<BODY >
+
+<A NAME="tex2html83"
+  HREF="node8.html">
+<IMG WIDTH="37" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="next" SRC="next.png"></A> 
+<A NAME="tex2html81"
+  HREF="Final-2003.html">
+<IMG WIDTH="26" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="up" SRC="up.png"></A> 
+<A NAME="tex2html75"
+  HREF="node6.html">
+<IMG WIDTH="63" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="previous" SRC="prev.png"></A>   <BR>
+<B> Next:</B> <A NAME="tex2html84"
+  HREF="node8.html">Exercise 7.</A>
+<B>Up:</B> <A NAME="tex2html82"
+  HREF="Final-2003.html">Final-2003</A>
+<B> Previous:</B> <A NAME="tex2html76"
+  HREF="node6.html">Exercise 5.</A>
+<BR> <P>
+
+<!--End of Navigation Panel-->
+
+<H4><A NAME="SECTION00000070000000000000">
+Exercise 6.</A>
+</H4>   We recall the syntax-directed definition for the translation
+of flow of control statements into three-address code, using the jump method
+with symbolic labels.
+In each of the above productions, <I>E</I> is a boolean expression to be translated.
+This boolean expression <I>E</I> is associated with two labels (which are inherited attributes)
+
+<UL>
+<LI><I>E</I>.<I>true</I> the label to which control flows if <I>E</I> is <B>true</B>,
+</LI>
+<LI><I>E</I>.<I>false</I> the label to which control flows if <I>E</I> is <B>false</B>.
+</LI>
+</UL>
+Similarly, <I>S</I> is a flow of control statement associated with
+2 or 3 attributes among
+
+<UL>
+<LI><I>S</I>.<I>begin</I> which is a label attached to the first 3-address code in the tranalation of <I>S</I>,
+      <I>S</I>.<I>begin</I> is a synthesized attribute,
+</LI>
+<LI><I>S</I>.<I>next</I> which is a label attached to the first 3-address code statement to be 
+      executed after the code for <I>S</I> , <I>S</I>.<I>next</I> is an <B>inherited</B> attribute,
+</LI>
+<LI><I>S</I>.<I>code</I> is the translation code for <I>S</I>, as usual it is a <B>synthesized</B> attribute.
+</LI>
+</UL>
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3 BORDER="1">
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">Production</TD>
+<TD ALIGN="LEFT">Semantic Rule</TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT"><!-- MATH
+ $S  \ \longmapsto \ {\bf if} \ E \ {\bf then} \ S_1$
+ -->
+<I>S</I>&nbsp; <IMG
+ WIDTH="68" HEIGHT="38" ALIGN="BOTTOM" BORDER="0"
+ SRC="img15.png"
+ ALT="$ \longmapsto$"> &nbsp;<IMG
+ WIDTH="37" HEIGHT="38" ALIGN="BOTTOM" BORDER="0"
+ SRC="img34.png"
+ ALT="$ \bf if$">&nbsp;<I>E</I>&nbsp;<IMG
+ WIDTH="89" HEIGHT="38" ALIGN="BOTTOM" BORDER="0"
+ SRC="img35.png"
+ ALT="$ \bf then$">&nbsp;<I>S</I><SUB>1</SUB></TD>
+<TD ALIGN="LEFT"><I>E</I>.<I>true</I> := <I>newlabel</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>E</I>.<I>false</I> := <I>S</I>.<I>next</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>S</I><SUB>1</SUB>.<I>next</I> := <I>S</I>.<I>next</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>S</I>.<I>code</I> := <!-- MATH
+ $E.code \mid \mid$
+ -->
+<I>E</I>.<I>code</I> | |
+                                             <I>generate</I>(<I>E</I>.<I>true</I> '<B>:</B>') | |
+                                              <I>S</I><SUB>1</SUB>.<I>code</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT"><!-- MATH
+ $S  \ \longmapsto \ {\bf if} \ E \ {\bf then} \ S_1 \
+{\bf else} \ S_2$
+ -->
+<I>S</I>&nbsp; <IMG
+ WIDTH="68" HEIGHT="38" ALIGN="BOTTOM" BORDER="0"
+ SRC="img15.png"
+ ALT="$ \longmapsto$"> &nbsp;<IMG
+ WIDTH="37" HEIGHT="38" ALIGN="BOTTOM" BORDER="0"
+ SRC="img34.png"
+ ALT="$ \bf if$">&nbsp;<I>E</I>&nbsp;<IMG
+ WIDTH="89" HEIGHT="38" ALIGN="BOTTOM" BORDER="0"
+ SRC="img35.png"
+ ALT="$ \bf then$">&nbsp;<I>S</I><SUB>1</SUB>&nbsp;<IMG
+ WIDTH="74" HEIGHT="38" ALIGN="BOTTOM" BORDER="0"
+ SRC="img36.png"
+ ALT="$ \bf else$">&nbsp;<I>S</I><SUB>2</SUB></TD>
+<TD ALIGN="LEFT"><I>E</I>.<I>true</I> := <I>newlabel</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>E</I>.<I>false</I> := <I>newlabel</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>S</I><SUB>1</SUB>.<I>next</I> := <I>S</I>.<I>next</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>S</I><SUB>2</SUB>.<I>next</I> := <I>S</I>.<I>next</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>code</I><SUB>1</SUB> := <!-- MATH
+ $E.code \mid \mid$
+ -->
+<I>E</I>.<I>code</I> | |
+                                             <I>generate</I>(<I>E</I>.<I>true</I> '<B>:</B>') | | 
+                                              <I>S</I><SUB>1</SUB>.<I>code</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>code</I><SUB>2</SUB> := <I>generate</I>('<B>goto</B>' <I>S</I>.<I>next</I>) 
+                                              | |</TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>code</I><SUB>3</SUB> := 
+                                              <I>generate</I>(<I>E</I>.<I>false</I> '<B>:</B>') | | 
+                                              <I>S</I><SUB>2</SUB>.<I>code</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>S</I>.<I>code</I> := <I>code</I><SUB>1</SUB> | | <I>code</I><SUB>2</SUB> | | <I>code</I><SUB>3</SUB></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT"><!-- MATH
+ $S  \ \longmapsto \ {\bf while} \ E
+\ {\bf repeat} \ S_1$
+ -->
+<I>S</I>&nbsp; <IMG
+ WIDTH="68" HEIGHT="38" ALIGN="BOTTOM" BORDER="0"
+ SRC="img15.png"
+ ALT="$ \longmapsto$"> &nbsp;<IMG
+ WIDTH="102" HEIGHT="38" ALIGN="BOTTOM" BORDER="0"
+ SRC="img37.png"
+ ALT="$ \bf while$">&nbsp;<I>E</I>&nbsp;<IMG
+ WIDTH="122" HEIGHT="68" ALIGN="MIDDLE" BORDER="0"
+ SRC="img38.png"
+ ALT="$ \bf repeat$">&nbsp;<I>S</I><SUB>1</SUB></TD>
+<TD ALIGN="LEFT"><I>S</I>.<I>begin</I> := <I>newlabel</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>E</I>.<I>true</I> := <I>newlabel</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>E</I>.<I>false</I> := <I>S</I>.<I>next</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>S</I><SUB>1</SUB>.<I>next</I> := <I>S</I>.<I>begin</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>code</I><SUB>1</SUB> := 
+                                                <I>generate</I>(<I>S</I>.<I>begin</I> '<B>:</B>') | | 
+                                                        <I>E</I>.<I>code</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>code</I><SUB>2</SUB> := <I>generate</I>(<I>E</I>.<I>true</I> '<B>:</B>') | |
+                                                        <I>S</I><SUB>1</SUB>.<I>code</I></TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>code</I><SUB>3</SUB> := <I>generate</I>('<B>goto</B>' <I>S</I>.<I>begin</I>)</TD>
+</TR>
+<TR VALIGN="BASELINE"><TD ALIGN="LEFT">&nbsp;</TD>
+<TD ALIGN="LEFT"><I>S</I>.<I>code</I> := <I>code</I><SUB>1</SUB> | | <I>code</I><SUB>2</SUB> | | <I>code</I><SUB>3</SUB></TD>
+</TR>
+</TABLE>
+</DIV>
+In C, the <B>for</B>-statement has the following form.
+<PRE>
+    for ( s1 ; e ; s2 ) s3
+</PRE>
+Taking its meaning to be
+<PRE>
+    s1;
+    while ( e ) {
+         s3 ;
+         s2 ;
+    }
+</PRE>
+construct a syntax-directed definition to translate C-style <B>for</B>-statements
+into three-address code.
+<P>
+<DIV><B>Answer  6</B> &nbsp; 
+<EM><A NAME="answer:6"></A>
+  
+<BR><!-- MATH
+ $\fbox{
+\begin{minipage}{12 cm}
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\end{minipage}
+}$
+ -->
+<IMG
+ WIDTH="1069" HEIGHT="1011" ALIGN="MIDDLE" BORDER="0"
+ SRC="img10.png"
+ ALT="\fbox{
+\begin{minipage}{12 cm}
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \...
+...\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\mbox{ } \\
+\end{minipage}}"></EM></DIV><P></P>
+
+<P>
+
+<P>
+<HR>
+<A NAME="tex2html83"
+  HREF="node8.html">
+<IMG WIDTH="37" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="next" SRC="next.png"></A> 
+<A NAME="tex2html81"
+  HREF="Final-2003.html">
+<IMG WIDTH="26" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="up" SRC="up.png"></A> 
+<A NAME="tex2html75"
+  HREF="node6.html">
+<IMG WIDTH="63" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="previous" SRC="prev.png"></A>   <BR>
+<B> Next:</B> <A NAME="tex2html84"
+  HREF="node8.html">Exercise 7.</A>
+<B>Up:</B> <A NAME="tex2html82"
+  HREF="Final-2003.html">Final-2003</A>
+<B> Previous:</B> <A NAME="tex2html76"
+  HREF="node6.html">Exercise 5.</A>
+
+<!--End of Navigation Panel-->
+<ADDRESS>
+<I>Marc Moreno Maza <BR>
+2004-12-02</I>
+</ADDRESS>
+</BODY>
+</HTML>
