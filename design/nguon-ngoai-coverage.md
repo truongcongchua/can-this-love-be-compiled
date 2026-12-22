@@ -137,6 +137,30 @@ Cách làm như đợt 1, 2 (skill **coverage-audit**). Nguồn: 8 nguồn trong
 
 ---
 
+## Đợt 4: nguồn đệ quy trên xuống cho đề nâng cao Bài 9 (22/12/2026)
+Cách làm như đợt 1–3 (skill **coverage-audit**). Đối chiếu với blueprint `ch03-nang-cao`, `ch06`–`ch10` và nội dung câu thật trong `web/data/ch09.js`. Cột "Mức phủ" ghi mức **khi chưa có** [ch09-nang-cao.md](ch09-nang-cao.md) (đã duyệt 22/12/2026). Danh mục nguồn, link và phần không đọc được: mục 0 của blueprint đó. Các nguồn mới đã tải vào [refs/ch09-nang-cao/](../refs/ch09-nang-cao/README.md).
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| R67 | Viết parser đệ quy xuống cho văn phạm có `if-then-else` và đệ quy trái, nêu cách xử lý (Cambridge 2003 P4 Q1a) | ch09 q23, q28, q30, tl2 | trực tiếp | trong slide | |
+| R68 | Cấu trúc hậu tố `C repeatwhile E` tranh nhau với `if`: chọn gắn gần nhất hoặc xa nhất bằng cách sửa parser (Cambridge 1997 P3 Q4) | ch09 q28 (chỉ `ELSE`, chỉ một cách gắn) | một phần | trong slide (chu trình tr.6, 17) | ch09-nang-cao tl6 |
+| R69 | Parser cho `-` kết hợp trái, `**` kết hợp phải, dựng cây (Cambridge 1997 P3 Q4) | ch03-nang-cao q44, tl6 (chỉ ở mức văn phạm) | một phần | mở rộng | Chưa có phần code. ch09-nang-cao q38 |
+| R70 | Parser tính một giá trị, chỉ dùng biến cục bộ và giá trị trả về (Berkeley CS164 1997 #4) | ch10 MT5 (SDD, không có code) | gián tiếp | mở rộng, giáp Bài 10 | ch09-nang-cao q38(2) |
+| R71 | Parser cho EBNF, được bỏ bớt phép kiểm thừa (UPC #9; cùng nguồn với R39) | ch09 q14, q20, q26 | một phần | trong slide | ch09-nang-cao q31, q34, q37 |
+| R72 | Parser cho biểu thức `switch`: danh sách nhãn và danh sách nhánh cùng dùng dấu phẩy, nhãn rỗng là mặc định (Toronto 2010 #8b) | ch09 q20, tl4 (một tầng danh sách) | một phần | trong slide | ch09-nang-cao tl5 |
+| R73 | Phục hồi lỗi bằng điểm đồng bộ; thiếu ký hiệu so với sai ký hiệu (Wirth 2005, tr.34–35) | — | không | mở rộng | Slide chỉ báo lỗi, không phục hồi. ch09-nang-cao q39 |
+| R74 | Lặp **không có** dấu phân cách, điều kiện lặp là tập FIRST; so với điều kiện "khác ký hiệu theo sau" (Rhodes, practical 10) | ch09 q20, q23 (vòng lặp luôn có dấu phân cách) | một phần | trong slide | ch09-nang-cao q31, q33 |
+| R75 | Cài đặt thuật toán phục hồi lỗi của Wirth (Rochester CSC254, bài 2) | — | không | mở rộng | Cùng ý R73. FOLLOW theo ngữ cảnh: bỏ |
+| R76 | Thứ tự thử vế phải làm parser quay lui từ chối xâu đúng, `A → a \| ab` (comp.compilers 94-10-151) | ch06 (giải thuật quay lui) | một phần | thuộc Bài 6 | Không đưa vào Bài 9; ứng viên nếu làm đề nâng cao Bài 6 |
+
+**Thống kê đợt 4 (10 dạng):** 1 trực tiếp, 6 một phần, 1 gián tiếp, 2 không (R73, R75, đều mở rộng). Nếu duyệt ch09-nang-cao: R68, R71, R72, R74 lên trực tiếp; R69, R70, R73 được phủ ở mức mở rộng; R39 (đợt 2) lên trực tiếp.
+
+**Khoảng trống còn lại:** R76 (thuộc Bài 6); phần cài đặt đầy đủ của R75 (bài lập trình, bỏ).
+
+**Giới hạn:** như các đợt trước. Berkeley 1997 #4: văn phạm trong PDF bị mất hình nên chỉ biết yêu cầu, không biết văn phạm. Mức phủ của R76 dựa trên blueprint `ch06.md`, chưa đọc lại từng câu trong `web/data/ch06.js`.
+
+---
+
 ## Đợt Bài 10: nguồn phân tích ngữ nghĩa cho đề nâng cao Bài 10 (22/12/2026)
 Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng tiền tố `B10-` để không đụng số với đợt khác đang làm song song. Nguồn và link: mục 0 của [ch10-nang-cao.md](ch10-nang-cao.md) (đã tải vào `refs/ch10-nang-cao/`). Đối chiếu với `ch10`, `ch11`–`ch13` và nội dung câu trong `web/data/ch10.js`. "Mức phủ" là mức **khi chưa có** bản nâng cao.
 
