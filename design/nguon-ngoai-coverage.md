@@ -188,3 +188,31 @@ Cách làm như các đợt trước (skill **coverage-audit**). Nguồn, link v
 **Khoảng trống còn lại trong slide:** B11-14 (dựng cây cú pháp thu gọn).
 
 **Giới hạn:** như các đợt trước. Chỉ Toronto 2012 có lời giải đọc được; đáp án mọi câu lấy từ script. Không đọc được trang GATE về mã trung gian (403), nên dạng "số biến tạm ít nhất" của GATE chưa được đối chiếu.
+
+## Đợt Bài 13: nguồn máy ngăn xếp cho đề nâng cao Bài 13 (22/12/2026)
+Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng tiền tố `B13-`. Nguồn, link và phần không đọc được: mục 0 của [ch13-nang-cao.md](ch13-nang-cao.md) (4 nguồn đã dùng lưu ở `refs/ch13-nang-cao/`). Đối chiếu với `ch10`–`ch13` và nội dung câu trong `web/data/ch13.js`. "Mức phủ" là mức **khi chưa có** bản nâng cao.
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| B13-01 | Static link giải quyết vấn đề gì, truy cập biến của hàm bao ngoài (Cambridge 2006 6d, 2011 4a, 2014 4c) | ch13 q06, q15 | trực tiếp | trong slide | |
+| B13-02 | Vẽ ngăn xếp có static link khi hàm lồng nhau gọi nhau (Cambridge 2014 4d, Oslo 2012 #15; cùng loại R22) | ch13 q06, tl4 | một phần | trong slide | Chưa có chương trình lồng mới. ch13-nang-cao q32, q38, tl5 |
+| B13-03 | Static link có đủ cho hàm bậc nhất không (Cambridge 2011 4b) | — | không | ngoài slide | Bỏ |
+| B13-04 | Cài đặt ngoại lệ trên máy ngăn xếp (Cambridge 2011 4c–d) | — | không | ngoài slide | Bỏ |
+| B13-05 | Mã cho lời gọi lồng trong đối số và trong biểu thức (Cambridge 2006 6e) | ch13 q21, tl4 (một lời gọi mỗi lần) | một phần | trong slide | q34 |
+| B13-06 | Tự nghĩ bộ lệnh; cặp giá trị trên ngăn xếp không có heap (Cambridge 2016 4b, 2018 4) | — | không | ngoài slide | Bỏ |
+| B13-07 | Vai trò con trỏ đỉnh và con trỏ khung (Cambridge 2014 4b) | ch13 q02 | trực tiếp | trong slide | |
+| B13-08 | Đệ quy qua thủ tục lồng, gọi ngược lên cấp ngoài nên thủ tục ngoài có nhiều bản hoạt động (UTA notes 10) | ch13 q24, tl4 (đệ quy trực tiếp, một cấp) | gián tiếp | trong slide (tr.8, 24, 29) | q32 |
+| B13-09 | Bảng display thay cho chuỗi static link (UTA notes 10) | — | không | ngoài slide | Bỏ |
+| B13-10 | Lần vết mã PL/0 có gọi thủ tục và đệ quy (UCF recitation 2, UTA notes 10) | ch13 q16, tl3, tl4 | trực tiếp | trong slide | |
+| B13-11 | Từ mã đích suy ra cấu trúc nguồn (Stanford CS143 2025 2a) | — | không | trong slide (tr.21–23) | q27 |
+| B13-12 | Khuôn sinh mã cho `for v := e1, e2, …, en` (Toronto 2010 #1b) | ch13 q26(a) (chỉ `downto`) | một phần | mở rộng | tl6 |
+| B13-13 | Mã rẽ nhánh cho biểu thức `and`, `or`, `not` (Toronto 2010 #6) | ch11 (nhảy tắt trên mã ba địa chỉ) | một phần | mở rộng | Chưa có trên máy ngăn xếp chỉ có `FJ`. q35 |
+| B13-14 | Bộ kiểm tra tính hợp lệ của đoạn P-code (Oslo 2011 #13a; thuộc R27) | ch13 q11, q19 (chỉ `DCT 1`) | gián tiếp | trong slide (bảng lệnh tr.11–15) | q31, q37 |
+| B13-15 | Dịch P-code sang máy thanh ghi, bộ mô tả (Oslo 2011 #13b–d; như R26) | — | không | ngoài slide | Bỏ |
+| B13-16 | `return from name` nhảy qua nhiều khung (Toronto 2010 #5) | — | không | ngoài slide | Bỏ |
+
+**Thống kê (16 dạng):** 3 trực tiếp, 4 một phần, 2 gián tiếp, 7 không (6 ngoài slide, riêng B13-11 trong slide). Sau khi thêm ch13-nang-cao (đã duyệt 22/12/2026): B13-02, 05, 08, 11, 14 lên trực tiếp (R22 cũng vậy); B13-12, 13 lên trực tiếp ở mức mở rộng.
+
+**Khoảng trống còn lại trong slide:** không còn dạng nào của các nguồn này.
+
+**Giới hạn:** như các đợt trước. Không nguồn nào ở đợt này kèm lời giải (UTA, UCF chỉ có vết chạy mẫu), nên mọi đáp án lấy từ script.
