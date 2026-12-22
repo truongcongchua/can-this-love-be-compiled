@@ -578,7 +578,189 @@ DATA.add({
     ref: "Bài 5 tr.12–13, 33–34"
   },
 
-  /* ======================= 4 BÀI TỰ LUẬN TỪNG BƯỚC ======================= */
+  /* ======================= CÂU NÂNG CAO q29–q39 =======================
+     Thiết kế: design/ch05-nang-cao.md (đã duyệt 22/12/2026). Câu do Claude soạn, một phần theo dạng đề các trường;
+     chỗ vượt slide ghi "mở rộng ngoài slide". Kiểm đáp án: web/tools/check-ch05.js mục 6. */
+  {
+    id: "ch5-q29", type: "table", level: 3, mode: "text", tags: ["nang-cao", "otomat-huu-han", "ohd"],
+    stem: "Một ÔHĐ đọc số nhị phân **từ trái sang phải** và chấp nhận khi số đó chia 5 dư 2. Trạng thái `ri` (`r0` đến `r4`) nghĩa là: phần đã đọc có giá trị chia 5 dư `i`; chưa đọc gì thì coi giá trị là 0. Trạng thái đầu là `r0`, `F = {r2}`.\n\nĐiền hàm chuyển `δ(q, a)` bằng các mã `r0` … `r4`.",
+    corner: "δ(q, a)", cols: ["0", "1"],
+    rows: ["r0", "r1", "r2", "r3", "r4"],
+    answer: { "0|0": "r0", "0|1": "r1", "1|0": "r2", "1|1": "r3", "2|0": "r4", "2|1": "r0", "3|0": "r1", "3|1": "r2", "4|0": "r3", "4|1": "r4" },
+    explanation: "Đọc thêm bit `b` thì giá trị `v` thành `2v + b`, nên từ `ri` sang trạng thái ứng với `(2i + b) mod 5`. Ví dụ `δ(r3, 1)`: `2*3 + 1 = 7`, dư 2, nên là `r2`.\n\nThử `111` (= 7): `r0 → r1 → r3 → r2`, chấp nhận.\n\n**Sai hay gặp:** cộng chữ số (`δ(r1, 0) = r1`). Cách đó sai ngay với `10`, tức số 2.\n\nMẹo thiết kế: viết **ý nghĩa của từng trạng thái** trước, rồi mới suy ra các cung. Câu do Claude soạn.",
+    ref: "Bài 5 tr.12–13"
+  }, {
+    id: "ch5-q30", type: "multi", level: 3, partial: true, tags: ["nang-cao", "otomat-huu-han", "ohd", "tap-con"],
+    stem: "**(Mở rộng ngoài slide: so sánh ÔHK và ÔHĐ)** Chọn **tất cả** phát biểu đúng.",
+    options: [
+      { id: "a", text: "Dựng tập con từ một ÔHK có `n` trạng thái cho ÔHĐ có nhiều nhất `2ⁿ` trạng thái (kể cả tập rỗng)", why: "Đúng: mỗi trạng thái của ÔHĐ là một tập con của `n` trạng thái." },
+      { id: "b", text: "Dựng tập con từ một ÔHK có `n` trạng thái luôn cho ÔHĐ có **nhiều hơn** `n` trạng thái", why: "Sai: ÔHK có hai trạng thái `0`, `1` với `δ(0, a) = {0, 1}`, `F = {1}` chỉ cho hai tập đến được là `{0}` và `{0, 1}`." },
+      { id: "c", text: "Mọi ÔHK có nhiều trạng thái kết thúc đều đổi được thành ε-ÔHK tương đương có đúng **một** trạng thái kết thúc", why: "Đúng: thêm một trạng thái kết thúc mới và nối cung `ε` từ mọi trạng thái kết thúc cũ tới nó." },
+      { id: "d", text: "Mọi ngôn ngữ chính quy khác rỗng đều có ÔHĐ với đúng **một** trạng thái kết thúc", why: "Sai: xét `{ε, a}`. Trạng thái đầu phải kết thúc (nhận `ε`), `δ(q₀, a)` cũng phải kết thúc; nếu chỉ có một thì `δ(q₀, a) = q₀` và ôtômat nhận cả `aa`." },
+      { id: "e", text: "Đổi mọi trạng thái kết thúc thành không kết thúc và ngược lại trong một ÔHK luôn cho ôtômat nhận **ngôn ngữ bù**", why: "Sai: chỉ đúng với ÔHĐ đầy đủ. Với ÔHK có `δ(0, a) = {0, 1}`, `F = {1}`, xâu `a` được nhận cả trước lẫn sau khi đổi." }
+    ],
+    answer: ["a", "c"],
+    explanation: "ÔHĐ và ÔHK nhận cùng một lớp ngôn ngữ, nhưng ÔHĐ có thể cần nhiều trạng thái hơn (tối đa `2ⁿ`) và có những phép biến đổi chỉ đúng cho một loại.\n\n**Mở rộng ngoài slide:** tr.11 và tr.30 chỉ nêu tên các loại ôtômat và các bước biến đổi. Theo dạng Stanford CS143 (giữa kỳ 2008 câu 4, giữa kỳ 2025 câu 1) và USF 2024 câu 5.",
+    ref: "Bài 5 tr.11, 30 (mở rộng ngoài slide)"
+  }, {
+    id: "ch5-q31", type: "table", level: 3, mode: "text", tags: ["nang-cao", "otomat-huu-han", "bo-sinh-pttv", "tap-con"],
+    stem: "**(Mở rộng ngoài slide: bước ε-ÔHK → ÔHĐ)** Cho ε-ÔHK có trạng thái đầu `0`, `F = {4}` và các cung:\n```\n0 --ε--> 1      0 --ε--> 2\n1 --a--> 1      1 --b--> 3\n2 --b--> 2      2 --a--> 4\n3 --ε--> 0\n```\nVới tập trạng thái `T`: **ε-bao đóng** của `T` gồm `T` và mọi trạng thái đến được từ `T` chỉ bằng cung `ε`; `δ(T, x)` là tập đến được khi đi **một** cung `x` từ `T`, rồi lấy ε-bao đóng.\n\nGhi mỗi tập bằng các chữ số tăng dần, viết liền (ví dụ `{0, 3}` ghi `03`).",
+    corner: "Tập", cols: ["Các trạng thái"],
+    rows: ["A = ε-bao đóng của {0}", "B = δ(A, a)", "C = δ(A, b)", "D = δ(B, a)", "δ(C, a)"],
+    answer: { "0|0": "012", "1|0": "14", "2|0": "0123", "3|0": "1", "4|0": "14" },
+    explanation: "- `A`: từ `0` theo `ε` tới `1` và `2`, kể cả chính `0`: `012`.\n- `B`: từ `1` theo `a` về `1`, từ `2` theo `a` tới `4`: `14`.\n- `C`: từ `1` theo `b` tới `3`, từ `2` theo `b` về `2`; rồi `3 → 0 → 1, 2` bằng `ε`: `0123`. Quên bao đóng sẽ ra `23`; chỉ lấy một bước `ε` sẽ ra `023`.\n- `D`: chỉ `1` có cung `a` (trạng thái `4` không có cung ra): `1`.\n- `δ(C, a)`: giống `B`, là `14`.\n\nÔHĐ thu được có 4 trạng thái, chỉ `14` là kết thúc. Ngôn ngữ là `(ε + (a + b)*b)a`: xâu `a`, hoặc xâu kết thúc bằng `ba`.\n\n**Mở rộng ngoài slide:** tr.30 chỉ nêu tên bước này. Theo dạng Stanford CS143 (2012, PS1 bài 1).",
+    ref: "Bài 5 tr.30 (mở rộng ngoài slide)"
+  }, {
+    id: "ch5-q32", type: "table", level: 4, mode: "text", tags: ["nang-cao", "otomat-huu-han", "ohd", "toi-thieu-hoa"],
+    stem: "**(Mở rộng ngoài slide: tối thiểu hóa ÔHĐ)** Cho ÔHĐ có trạng thái đầu `A`, `F = {E}` và hàm chuyển:\n```\n     a   b\nA    B   F\nB    D   B\nC    D   C\nD    E   C\nE    C   B\nF    C   A\n```\nXâu `w` **phân biệt** hai trạng thái nếu đọc `w` từ hai trạng thái đó thì đúng **một** bên dừng ở trạng thái kết thúc. Hai trạng thái **tương đương** nếu không có xâu nào phân biệt chúng; ÔHĐ tối thiểu gộp các trạng thái tương đương.\n\nVới mỗi cặp, ghi **độ dài** xâu phân biệt ngắn nhất (`ε` có độ dài 0), hoặc `TD` nếu tương đương. Hàng cuối ghi một số.",
+    corner: "Cặp", cols: ["Kết quả"],
+    rows: ["D, E", "B, D", "A, B", "B, C", "A, F", "Số trạng thái của ÔHĐ tối thiểu"],
+    answer: { "0|0": "0", "1|0": "1", "2|0": "2", "3|0": "TD", "4|0": "TD", "5|0": "4" },
+    explanation: "- `D, E`: `E` kết thúc, `D` không, nên `ε` đã phân biệt: `0`.\n- `B, D`: đọc `a` được `D` và `E`: `1`.\n- `A, B`: đọc `a` được `B` và `D`, chưa bên nào kết thúc; đọc `aa` được `D` và `E`: `2`.\n- `B, C`: đọc `a` cùng tới `D`; đọc `b` thì mỗi trạng thái về chính nó, tức lại là cặp `B, C`. Không bao giờ phân biệt được: `TD`.\n- `A, F`: đọc `a` tới cặp `B, C` (đã tương đương); đọc `b` tới cặp `F, A`, vẫn là cặp này: `TD`.\n\nCác lớp: `{A, F}`, `{B, C}`, `{D}`, `{E}`, nên tối thiểu có `4` trạng thái.\n\n**Sai hay gặp:** chỉ gộp hai trạng thái khi chúng có cùng đích đến với mọi ký hiệu. Ở đây không cặp nào thỏa điều đó, nên cách này dừng ở 6 trạng thái.\n\n**Mở rộng ngoài slide:** tr.30 chỉ nêu tên bước tối thiểu hóa. Lấy ý từ Saarland (Compiler Construction 2017, bài 1.3).",
+    ref: "Bài 5 tr.30 (mở rộng ngoài slide)"
+  }, {
+    id: "ch5-q33", type: "table", level: 3, mode: "text", tags: ["nang-cao", "flex", "khop-dai-nhat"],
+    stem: "Tệp FLEX có 4 luật theo đúng thứ tự sau:\n```\na*b     { printf(\"1\"); }\n(ba)+   { printf(\"2\"); }\n[ab]    { printf(\"3\"); }\nab*a    { printf(\"4\"); }\n```\nTrong FLEX, `*` là lặp từ 0 lần, `+` là lặp từ 1 lần. Ký tự không khớp luật nào thì FLEX in lại chính ký tự đó.\n\nVới mỗi đầu vào, ghi toàn bộ chuỗi được in ra (viết liền).",
+    corner: "Đầu vào", cols: ["In ra"],
+    rows: ["babab", "abbaab", "aabaa", "bbaac"],
+    answer: { "0|0": "21", "1|0": "41", "2|0": "14", "3|0": "123c" },
+    explanation: "Mỗi lần chọn luật khớp **dài nhất**; bằng nhau thì chọn luật đứng **trước**.\n- `babab`: `baba` (luật 2, dài 4), rồi `b`: luật 1 và luật 3 cùng dài 1, luật 1 đứng trước. In `21`.\n- `abbaab`: luật 1 khớp `ab` nhưng luật 4 khớp `abba` dài hơn; còn `ab` (luật 1). In `41`.\n- `aabaa`: `aab` (luật 1), rồi `aa` (luật 4, vì `b*` có thể rỗng). In `14`.\n- `bbaac`: `b` (luật 1), `ba` (luật 2), `a` (luật 3), `c` không khớp nên in lại. In `123c`.\n\nTheo dạng Stanford CS143 (giữa kỳ 2008 câu 1, PS1 2012 bài 2, giữa kỳ 2025 câu 2); bộ luật mới. Đáp án đã chạy bằng FLEX 2.6.4.",
+    ref: "Bài 5 tr.39, 43"
+  }, {
+    id: "ch5-q34", type: "multi", level: 3, partial: true, tags: ["nang-cao", "flex", "khop-dai-nhat"],
+    stem: "Tệp FLEX có 8 luật theo đúng thứ tự từ L1 đến L8 (cột trái chỉ là tên để gọi, không nằm trong tệp):\n```\nL1:  [0-9]+\nL2:  \"<\"\nL3:  [a-z]+\nL4:  \"while\"\nL5:  \"<=\"\nL6:  [a-z][a-z0-9]*\nL7:  [a-z0-9]\nL8:  .\n```\nChọn **tất cả** các luật **không bao giờ** được thực hiện, với bất kỳ đầu vào nào.",
+    options: [
+      { id: "a", text: "L2", why: "Vẫn dùng: khi `<` không có `=` theo ngay sau." },
+      { id: "b", text: "L4", why: "Đúng, bị che: `while` luôn khớp cả L3 với cùng độ dài, mà L3 đứng trước." },
+      { id: "c", text: "L5", why: "Vẫn dùng: `<=` dài hơn `<` nên L5 thắng dù đứng sau L2." },
+      { id: "d", text: "L6", why: "Vẫn dùng: ở `x1`, L3 chỉ khớp `x` còn L6 khớp cả hai ký tự." },
+      { id: "e", text: "L7", why: "Đúng, bị che bởi **hai** luật: một chữ số thì L1 khớp được và đứng trước, một chữ cái thì L3 khớp được và đứng trước." },
+      { id: "f", text: "L8", why: "Vẫn dùng: bắt các ký tự lạ như `+`." }
+    ],
+    answer: ["b", "e"],
+    explanation: "Một luật bị che khi **mọi** xâu nó khớp đều được các luật đứng trước khớp với độ dài ít nhất bằng nó. Chỉ đứng sau thì chưa đủ để bị che (L5, L6).\n\nSửa L4: đưa `\"while\"` lên trước L3. FLEX 2.6.4 cảnh báo `rule cannot be matched` đúng ở L4 và L7. Câu do Claude soạn.",
+    ref: "Bài 5 tr.39, 43, 46"
+  }, {
+    id: "ch5-q35", type: "multi", level: 3, partial: true, tags: ["nang-cao", "bieu-thuc-chinh-quy"],
+    stem: "Trong một ngôn ngữ (không phải KPL), định danh bắt đầu bằng chữ cái, chỉ gồm chữ cái, chữ số và gạch dưới; **không** kết thúc bằng gạch dưới và **không** có hai gạch dưới liền nhau.\n\nDùng `l` cho một chữ cái, `d` cho một chữ số, `_` cho gạch dưới; `+` là phép **hợp** như tr.33. Chọn **tất cả** biểu thức chính quy biểu diễn **đúng bằng** tập định danh này.",
+    options: [
+      { id: "a", text: "`l(l + d + _(l + d))*`", why: "Đúng: mỗi gạch dưới luôn đi kèm một chữ cái hoặc chữ số ngay sau nó." },
+      { id: "b", text: "`l(l + d)*(_(l + d)(l + d)*)*`", why: "Đúng: các nhóm chữ khác rỗng, ngăn cách bởi đúng một gạch dưới." },
+      { id: "c", text: "`l(l + d + _)*(l + d)`", why: "Sai hai phía: thiếu định danh một chữ `l`, lại nhận `l__d`." },
+      { id: "d", text: "`l(l + d)*(_(l + d))*`", why: "Sai: sau gạch dưới chỉ được đúng một chữ, nên thiếu `l_ld`." },
+      { id: "e", text: "`l((l + d)*_(l + d))*`", why: "Sai: muốn dài hơn một ký tự thì phải có gạch dưới, nên thiếu `ll`." }
+    ],
+    answer: ["a", "b"],
+    explanation: "Cách kiểm một biểu thức: thử xâu **ngắn nhất** (`l`), xâu không có gạch dưới (`ll`), xâu có nhiều chữ sau gạch dưới (`l_ld`) và xâu cấm (`l_`, `l__d`). Một ngôn ngữ có nhiều biểu thức chính quy khác nhau cùng biểu diễn đúng.\n\n**Lưu ý:** KPL không cho gạch dưới trong định danh (tr.15). Theo dạng Stanford CS143 (WA1 2010, bài 1); ngôn ngữ mới.",
+    ref: "Bài 5 tr.32–34"
+  }, {
+    id: "ch5-q36", type: "table", level: 3, mode: "text", tags: ["nang-cao", "token-kpl", "scanner", "trang-thai-vang"],
+    stem: "Scanner KPL (`1_Scanner`) đọc từng đầu vào dưới đây. Mỗi đầu vào chỉ có đúng các ký tự đã cho, sau đó hết tệp. Ghi dãy từ tố bằng các mã sau, viết liền; gặp lỗi từ vựng thì ghi `X` và dừng.\n- `D` định danh, `N` số nguyên\n- `A` là `:=`, `E` là `=`, `L` là `<`, `G` là `>`\n- `S` là `(.`, `T` là `.)`, `P` là `(`, `Q` là `)`\n- `C` là `.`, `M` là `*`, `X` là lỗi",
+    corner: "Đầu vào", cols: ["Dãy mã"],
+    rows: ["12ab", "x:==1", "a<>b", "(.)", "(..)", "(*)"],
+    answer: { "0|0": "ND", "1|0": "DAEN", "2|0": "DLGD", "3|0": "SQ", "4|0": "ST", "5|0": "X" },
+    explanation: "- `12ab`: hết chữ số thì kết thúc số `12`, rồi `ab` là định danh. Scanner không báo lỗi; hai từ tố đứng cạnh nhau là chuyện của bộ phân tích cú pháp.\n- `x:==1`: `:=` rồi `=`.\n- `a<>b`: KPL viết khác là `!=`, nên `<>` là hai từ tố `<` và `>`.\n- `(.)`: ghép từ **trái**: `(.` rồi `)`. Không phải `(` rồi `.)`.\n- `(..)`: `(.` rồi `.)`.\n- `(*)`: `(*` mở chú thích; dấu `*` đó đã dùng rồi, không ghép với `)` để đóng. Hết tệp nên báo `ERR_ENDOFCOMMENT`.\n\nCâu do Claude soạn; đáp án chạy bằng chính `1_Scanner`.",
+    ref: "Bài 5 tr.15–16, 21–23; 1_Scanner"
+  }, {
+    id: "ch5-q37", type: "table", level: 3, mode: "text", tags: ["nang-cao", "flex", "khop-dai-nhat"],
+    stem: "**(Mở rộng ngoài slide: chi phí của khớp dài nhất)** Bộ quét có 3 luật: `a*b`, `a`, `c`. Với mỗi từ tố, nó đọc từng ký tự kể từ đầu từ tố và dừng khi:\n- không luật nào còn có thể khớp dài hơn; hoặc\n- ký tự vừa đọc làm mọi luật thất bại (ký tự này **có tính** một lần đọc); hoặc\n- hết đầu vào (**không tính** là một lần đọc).\n\nSau đó nó quay lại ngay sau từ tố dài nhất đã khớp. Ký tự phải đọc lại thì tính thêm lần nữa. Điền **tổng số lần đọc ký tự**.",
+    corner: "Đầu vào", cols: ["Số lần đọc"],
+    rows: ["aaaaab", "aaaaaa", "aaac", "aabaa"],
+    answer: { "0|0": "6", "1|0": "21", "2|0": "10", "3|0": "6" },
+    explanation: "- `aaaaab`: một từ tố, đọc 6 ký tự.\n- `aaaaaa`: lần nào cũng đọc tới hết để tìm `b`, không thấy, đành trả một chữ `a`: `6+5+4+3+2+1 = 21`.\n- `aaac`: ba lần đầu đều đọc tới `c` rồi thất bại: `4+3+2`, cộng `1` cho chính `c`: `10`.\n- `aabaa`: `aab` mất 3, sau đó `2 + 1`: `6`.\n\nVới `n` chữ `a` liền nhau, số lần đọc là `n(n+1)/2`: khớp dài nhất có thể chạy trong thời gian bậc hai.\n\n**Mở rộng ngoài slide:** tr.43 chỉ nêu cách FLEX chọn luật. Theo dạng Stanford CS143 (2012, PS1 bài 6). Đây là cách đếm theo quy ước của đề; FLEX thật nạp tệp theo từng khối.",
+    ref: "Bài 5 tr.43 (mở rộng ngoài slide)"
+  }, {
+    id: "ch5-q38", type: "scenario", level: 4, tags: ["nang-cao", "flex", "trang-thai-vang", "khop-dai-nhat", "mo-rong-scanner"],
+    stem: "Ta muốn thêm **số thực** vào KPL. Tệp FLEX đã có luật cho định danh, `\"(.\"`, `\".)\"`, `\"(\"`, `\")\"`, `\".\"` và số nguyên. Hai luật số (cú pháp FLEX: `+` là lặp từ 1 lần, `*` là lặp từ 0 lần):\n```\nREAL     [0-9]+\".\"[0-9]*\nNUMBER   [0-9]+\n```",
+    parts: [{
+      type: "single",
+      stem: "(a) Với hai luật trên, `a(.12.)` được tách thành gì?",
+      options: [
+        { id: "a", text: "`a`, `(.`, `REAL(12.)`, `)`", why: "Đúng: từ chữ số `1`, REAL khớp `12.` (3 ký tự), dài hơn NUMBER (2 ký tự)." },
+        { id: "b", text: "`a`, `(.`, `NUMBER(12)`, `.)`", why: "Sai: đó là kết quả **trước** khi thêm REAL." },
+        { id: "c", text: "`a`, `(.`, `NUMBER(12)`, `.`, `)`", why: "Sai: REAL đã thắng NUMBER vì dài hơn." },
+        { id: "d", text: "FLEX thấy thiếu `.)` nên quay lại và tách `12` với `.)`", why: "Sai: FLEX không biết cú pháp và không xét lại từ tố đã trả." }
+      ],
+      answer: ["a"],
+      explanation: "Truy cập mảng đang viết đúng bỗng bị tách sai: thêm một luật có thể làm hỏng từ tố cũ."
+    }, {
+      type: "single",
+      stem: "(b) Cách sửa nào làm `a(.12.)` được tách đúng mà `1.5` vẫn là một số thực?",
+      options: [
+        { id: "a", text: "Đổi REAL thành `[0-9]+\".\"[0-9]+`", why: "Đúng: sau dấu chấm phải có chữ số, nên `12.` không còn là số thực." },
+        { id: "b", text: "Đặt luật NUMBER trước luật REAL", why: "Sai: thứ tự chỉ được xét khi hai luật khớp **dài bằng nhau**." },
+        { id: "c", text: "Đưa luật `\".)\"` lên đầu tệp", why: "Sai: lúc chọn luật, bộ quét đang đứng ở chữ số `1`; `.)` không khớp tại đó." },
+        { id: "d", text: "Bỏ luật `\".\"`", why: "Sai: dấu chấm đang nằm trong từ tố REAL, không liên quan tới luật `\".\"`." }
+      ],
+      answer: ["a"],
+      explanation: "Với luật mới, FLEX đọc `12.` rồi gặp `)`, REAL thất bại; nó lùi về lần khớp cuối cùng là `12`, và dấu chấm được đọc lại thành phần đầu của `.)`."
+    }, {
+      type: "single",
+      stem: "(c) Bạn A sửa tay hàm `readNumber()` của `1_Scanner`: đọc hết chữ số; nếu `currentChar` là `.` thì gọi `readChar()`, rồi nếu gặp chữ số thì đọc tiếp phần thập phân, nếu không thì trả `TK_NUMBER`. Với `a(.12.)`, scanner trả về gì?",
+      options: [
+        { id: "a", text: "`a`, `(.`, `TK_NUMBER(12)`, `SB_RPAR`", why: "Đúng: dấu chấm đã bị đọc qua và mất, nên `)` đứng một mình." },
+        { id: "b", text: "`a`, `(.`, `TK_NUMBER(12)`, `SB_RSEL`, vì đây là trạng thái màu vàng", why: "Sai: quy tắc màu vàng chỉ giữ lại **một** ký tự (`)`), không giữ được dấu chấm trước nó." },
+        { id: "c", text: "`a`, `(.`, `TK_NUMBER(12)`, rồi `ERR_INVALIDSYMBOL`", why: "Sai: dấu chấm đã bị bỏ qua nên không còn gì để báo lỗi; `)` hợp lệ." },
+        { id: "d", text: "`a`, `(.`, `TK_NUMBER(12)`, `SB_PERIOD`, `SB_RPAR`", why: "Sai: không còn lần gọi `getToken()` nào thấy dấu chấm." }
+      ],
+      answer: ["a"],
+      explanation: "Muốn sửa tay cho đúng thì phải nhìn trước **hai** ký tự, hoặc có cách trả lại ký tự đã đọc. `1_Scanner` chỉ nhìn trước một ký tự."
+    }],
+    explanation: "Khớp dài nhất chỉ xét từng từ tố, không xét cả câu, nên phải kiểm luật mới với mọi từ tố cũ có chung ký tự. FLEX nhớ vị trí khớp cuối cùng nên lùi được; scanner viết tay chỉ có một ký tự nhìn trước.\n\nLấy ý từ Stanford CS143 (2012, PS1 bài 3: giới hạn của khớp dài nhất), áp vào KPL. Phần (a), (b) chạy bằng FLEX 2.6.4, phần (c) chạy bằng `1_Scanner` đã sửa.",
+    ref: "Bài 5 tr.16, 22, 43, 46; 1_Scanner"
+  }, {
+    id: "ch5-q39", type: "scenario", level: 4, tags: ["nang-cao", "code-scanner", "luat-tu-vung-kpl", "mo-rong-scanner"],
+    stem: "Xét chú thích **lồng nhau** kiểu `(* a (* b *) c *)`. KPL gốc không hỗ trợ; ta viết lại `skipComment()` để hỗ trợ (hàm được gọi khi `currentChar` là dấu `*` của `(*`):\n```c\nint depth = 1;\nreadChar();\nwhile (currentChar != EOF) {\n  if (currentChar == '*') {\n    readChar();\n    if (currentChar == ')') {\n      readChar();\n      depth--;\n      if (depth == 0) return;\n    }\n  } else if (currentChar == '(') {\n    readChar();\n    if (currentChar == '*') {\n      depth++;\n      readChar();          /* dòng X */\n    }\n  } else readChar();\n}\nscannerError(ERR_ENDOFCOMMENT, lineNo, colNo);\n```",
+    parts: [{
+      type: "single",
+      stem: "(a) Với `1_Scanner` **gốc** (chưa sửa), `(* a (* b *) c *)` cho ra gì?",
+      options: [
+        { id: "a", text: "`TK_IDENT(c)`, `SB_TIMES`, `SB_RPAR`", why: "Đúng: chú thích đóng ngay ở `*)` đầu tiên, phần còn lại là chương trình." },
+        { id: "b", text: "Không có từ tố nào", why: "Sai: chỉ đúng nếu có đếm độ sâu." },
+        { id: "c", text: "`ERR_ENDOFCOMMENT`", why: "Sai: đã gặp `*)` nên không thiếu dấu đóng." },
+        { id: "d", text: "`TK_IDENT(c)`, rồi `ERR_INVALIDSYMBOL`", why: "Sai: `*` và `)` đều là từ tố hợp lệ." }
+      ],
+      answer: ["a"],
+      explanation: "Scanner không báo lỗi nào; lỗi chỉ lộ ra ở bộ phân tích cú pháp."
+    }, {
+      type: "single",
+      stem: "(b) Nếu quên `readChar()` ở **dòng X**, đầu vào nào cho kết quả **khác** với bản đúng?",
+      options: [
+        { id: "a", text: "`(* (*) *)`", why: "Đúng. Bản đúng: `(*` mở tầng 2, `)` là chữ thường, `*)` chỉ đóng tầng 2 nên báo lỗi. Bản quên: dấu `*` được dùng lại, `(*)` bị coi là một chú thích đủ, nên không báo lỗi." },
+        { id: "b", text: "`(* (* a *) *)`", why: "Giống nhau: dấu `*` được đọc lại nhưng sau nó là dấu cách, không phải `)`." },
+        { id: "c", text: "`(* a ( b *)`", why: "Giống nhau: sau `(` không phải `*` nên không tới dòng X." },
+        { id: "d", text: "`(* (** a *) *)`", why: "Giống nhau: sau dấu `*` được đọc lại là một dấu `*` khác, không phải `)`." }
+      ],
+      answer: ["a"],
+      explanation: "Một ký tự chỉ được thuộc về một dấu: `*` của `(*` không được dùng lại cho `*)`."
+    }, {
+      type: "single",
+      stem: "(c) Chú thích nào **hợp lệ trong KPL gốc** nhưng bị báo lỗi ở bản mới (đã viết đúng)?",
+      options: [
+        { id: "a", text: "`(* xem (* o tren *)`", why: "Đúng: hai lần mở, một lần đóng; bản mới còn ở tầng 1 khi hết tệp." },
+        { id: "b", text: "`(* a * b *)`", why: "Sai: dấu `*` đứng riêng không mở, không đóng." },
+        { id: "c", text: "`(* (a) *)`", why: "Sai: `(` đi với `a` không mở tầng mới." },
+        { id: "d", text: "`(***)`", why: "Sai: vẫn mở một lần, đóng một lần." }
+      ],
+      answer: ["a"],
+      explanation: "Cho phép lồng nhau làm một số chương trình cũ không còn hợp lệ, nên đây là thay đổi ngôn ngữ chứ không chỉ là thêm tính năng."
+    }, {
+      type: "single",
+      stem: "(d) Có viết được **một** biểu thức chính quy khớp đúng mọi chú thích lồng nhau, với độ sâu tùy ý, không?",
+      options: [
+        { id: "a", text: "Không: phải nhớ số tầng đang mở, mà số này không bị chặn. Trong FLEX phải dùng thêm biến đếm ở phần hành động", why: "Đúng: ôtômat hữu hạn chỉ có hữu hạn trạng thái nên không đếm được số tầng tùy ý." },
+        { id: "b", text: "Có, nhờ quy tắc khớp dài nhất", why: "Sai: quy tắc đó chỉ chọn giữa các xâu đã khớp, không thêm khả năng đếm." },
+        { id: "c", text: "Có, cho định nghĩa `COMMENT` gọi lại chính nó", why: "Sai: định nghĩa chính quy không được đệ quy." },
+        { id: "d", text: "Không, và FLEX cũng không có cách nào xử lý", why: "Sai: phần hành động là code C, có thể giữ biến đếm." }
+      ],
+      answer: ["a"],
+      explanation: "Biến `depth` ở hàm trên chính là phần mà ôtômat hữu hạn không có."
+    }],
+    explanation: "Thêm một biến đếm là đủ để nhận chú thích lồng nhau, nhưng scanner khi đó không còn là ôtômat hữu hạn thuần túy. Câu do Claude soạn; (a), (b), (c) chạy bằng `1_Scanner` gốc và hai bản đã sửa.",
+    ref: "Bài 5 tr.16, 24, 45; 1_Scanner"
+  },
+
+  /* ======================= CÁC BÀI TỰ LUẬN TỪNG BƯỚC ======================= */
   {
     id: "ch5-tl1", type: "scenario", level: 3, essay: true, tags: ["otomat-huu-han", "ohd", "bieu-thuc-chinh-quy"],
     stem: "**Tự luận.** Cho ngôn ngữ `L` gồm các xâu trên bảng chữ `Σ = {a, b}` **kết thúc bằng `ab`**.\n(1) Viết biểu thức chính quy biểu diễn `L`.\n(2) Xây dựng ÔHĐ đầy đủ `M = (Q, Σ, δ, q₀, F)` tối thiểu nhận `L` (nêu rõ `Q`, `q₀`, `F` và bảng chuyển `δ`).\n(3) Lần vết hoạt động của `M` trên hai xâu `baab` và `aaba`.\nHãy tự làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
@@ -725,5 +907,83 @@ DATA.add({
     }],
     explanation: "**Lời giải.**\n```c\n%option noyywrap\n%{\n#include <stdio.h>\nint lineNo = 1, colNo = 1;\nvoid yyloc(const char *s) {\n  for (; *s; s++) { if (*s == '\\n') { lineNo++; colNo = 1; } else colNo++; }\n}\n%}\n\nDIGIT     [0-9]\nLETTER    [a-zA-Z]\nIDENT     {LETTER}({LETTER}|{DIGIT})*\nNUMBER    {DIGIT}+\nDELIM     [ \\t\\r\\n]+\nCOMMENT   \\(\\*([^*]|(\\*+[^*)]))*\\*+\\)\n\n%%\n<<EOF>>     { return 0; }\n{DELIM}     { yyloc(yytext); }\n{COMMENT}   { yyloc(yytext); }\n\\(\\*        { printf(\"%d-%d:ERR_ENDOFCOMMENT\\n\", lineNo, colNo); return 1; }\n\n(?i:if)     { printf(\"%d-%d:KW_IF\\n\", lineNo, colNo); yyloc(yytext); }\n(?i:then)   { printf(\"%d-%d:KW_THEN\\n\", lineNo, colNo); yyloc(yytext); }\n(?i:else)   { printf(\"%d-%d:KW_ELSE\\n\", lineNo, colNo); yyloc(yytext); }\n\n{IDENT}     {\n              if (yyleng > 15) printf(\"%d-%d:ERR_IDENTTOOLONG\\n\", lineNo, colNo);\n              else printf(\"%d-%d:TK_IDENT(%s)\\n\", lineNo, colNo, yytext);\n              yyloc(yytext);\n            }\n{NUMBER}    { printf(\"%d-%d:TK_NUMBER(%s)\\n\", lineNo, colNo, yytext); yyloc(yytext); }\n\":=\"        { printf(\"%d-%d:SB_ASSIGN\\n\", lineNo, colNo); yyloc(yytext); }\n\":\"         { printf(\"%d-%d:SB_COLON\\n\", lineNo, colNo); yyloc(yytext); }\n\"<=\"        { printf(\"%d-%d:SB_LE\\n\", lineNo, colNo); yyloc(yytext); }\n\"<\"         { printf(\"%d-%d:SB_LT\\n\", lineNo, colNo); yyloc(yytext); }\n.           { printf(\"%d-%d:ERR_INVALIDSYMBOL\\n\", lineNo, colNo); yyloc(yytext); }\n%%\n\nint main(void) {\n  yylex();\n  return 0;\n}\n```\n**Giải thích thứ tự luật:**\n1. `{COMMENT}` đặt **trước** `\\(\\*`: chú thích đóng hợp lệ (dài hơn) khớp trọn vẹn; chỉ khi thiếu `*)` đến hết tệp thì `{COMMENT}` trượt và `\\(\\*` ở dưới mới bắt được để báo `ERR_ENDOFCOMMENT`.\n2. `(?i:if)`, `(?i:then)`, `(?i:else)` đặt **trước** `{IDENT}`: vì với `if`, cả hai luật khớp cùng độ dài 2 nên luật đứng trên thắng; còn với `if1` (độ dài 3), `{IDENT}` dài hơn vẫn thắng nhờ **longest match**.\n3. Luật `.` đặt **cuối cùng** để chỉ bắt những ký tự không khớp bất kỳ token hợp lệ nào phía trên.",
     ref: "Bài 5 tr.15, 38–47"
+  }, {
+    id: "ch5-tl5", type: "scenario", level: 3, essay: true, tags: ["nang-cao", "otomat-huu-han", "ohd", "bieu-thuc-chinh-quy", "toi-thieu-hoa"],
+    stem: "**Tự luận 5 (ÔHĐ theo ý nghĩa trạng thái).** Cho `L` gồm các xâu trên `Σ = {a, b}` có **số chữ `a` chẵn** (kể cả 0) và **kết thúc bằng `b`**.\n(1) Dựng ÔHĐ đầy đủ nhận `L`; ghi ý nghĩa của từng trạng thái.\n(2) Viết biểu thức chính quy cho `L`.\n(3) Giải thích vì sao không có ÔHĐ đầy đủ nào ít trạng thái hơn.\n(4) Từ ÔHĐ ở (1), suy ra ÔHĐ nhận phần bù của `L`.\nHãy tự làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.\n\n**Thang điểm (10):** (1) 4; (2) 3; (3) 2; (4) 1.",
+    parts: [{
+      type: "single",
+      stem: "(1) Gọi `q₂` là trạng thái \"đã đọc số lẻ chữ `a`\", `q₀` là \"số `a` chẵn, chưa kết thúc bằng `b`\", `q₁` là \"số `a` chẵn, kết thúc bằng `b`\". `δ(q₂, a)` và `δ(q₂, b)` là gì?",
+      options: [
+        { id: "a", text: "`q₀` và `q₂`", why: "Đúng: thêm `a` thì số `a` thành chẵn và xâu kết thúc bằng `a`; thêm `b` thì số `a` vẫn lẻ." },
+        { id: "b", text: "`q₁` và `q₂`", why: "Sai: sau khi đọc `a`, xâu kết thúc bằng `a`, không phải `b`." },
+        { id: "c", text: "`q₀` và `q₁`", why: "Sai: đọc `b` không làm số `a` thành chẵn." },
+        { id: "d", text: "`q₂` và `q₀`", why: "Sai: đọc `a` phải đổi tính chẵn lẻ, đọc `b` thì không." }
+      ],
+      answer: ["a"],
+      explanation: "Khi số `a` còn lẻ thì chưa cần nhớ ký tự cuối: kiểu gì cũng phải đọc thêm một `a` nữa."
+    }, {
+      type: "single",
+      stem: "(2) Biểu thức chính quy nào biểu diễn đúng `L`?",
+      options: [
+        { id: "a", text: "`(b + ab*a)*b`", why: "Đúng: mỗi khối là một `b` hoặc một cặp `a` (giữa có thể có `b`), cuối cùng là `b`." },
+        { id: "b", text: "`(b + aa)*b`", why: "Sai: hai chữ `a` phải đứng liền nhau, thiếu `abab`." },
+        { id: "c", text: "`(b*ab*a)*b`", why: "Sai: khi không có `a` thì chỉ nhận đúng `b`, thiếu `bb`." },
+        { id: "d", text: "`(b + ab*a)*`", why: "Sai: nhận cả `ε` và `aa`, không kết thúc bằng `b`." }
+      ],
+      answer: ["a"],
+      explanation: "`b*(ab*ab*)*b` cũng đúng."
+    }, {
+      type: "single",
+      stem: "(3) Xâu nào phân biệt `q₀` với `q₂` (đọc từ hai trạng thái đó thì đúng một bên tới trạng thái kết thúc)?",
+      options: [
+        { id: "a", text: "`b`", why: "Đúng: `δ(q₀, b) = q₁ ∈ F`, còn `δ(q₂, b) = q₂ ∉ F`." },
+        { id: "b", text: "`ε`", why: "Sai: cả hai đều không phải trạng thái kết thúc." },
+        { id: "c", text: "`a`", why: "Sai: tới `q₂` và `q₀`, cả hai đều không kết thúc." },
+        { id: "d", text: "Không có xâu nào", why: "Sai: nếu vậy thì gộp được hai trạng thái, nhưng `b` đã phân biệt chúng." }
+      ],
+      answer: ["a"],
+      explanation: "Ba trạng thái đôi một phân biệt được nên không gộp được cặp nào."
+    }],
+    explanation: "**Lời giải.**\n**(1)** (4 điểm: ý nghĩa 1, bảng chuyển 2, `q₀` và `F` 1)\n```\n                                  a    b\nq0  số a chẵn, chưa kết thúc b    q2   q1\nq1  số a chẵn, kết thúc b         q2   q1\nq2  số a lẻ                       q0   q2\n```\nTrạng thái đầu `q0`, `F = {q1}`.\n\n**(2)** (3 điểm) `(b + ab*a)*b`.\n\n**(3)** (2 điểm) `ε` phân biệt `q1` với `q0` và `q2`; `b` phân biệt `q0` với `q2`. Ba xâu `ε`, `b`, `a` đưa ôtômat tới ba trạng thái đôi một phân biệt được, nên ÔHĐ đầy đủ nào nhận `L` cũng cần ít nhất 3 trạng thái.\n\n**(4)** (1 điểm) Giữ nguyên `δ`, đổi `F` thành `{q0, q2}`. Làm được vì ÔHĐ **đầy đủ**: mỗi xâu dừng ở đúng một trạng thái.\n\n**Cũng chấp nhận:** (1) ÔHĐ 4 trạng thái (tách trạng thái lẻ theo ký tự cuối), miễn ở (3) nói rằng hai trạng thái lẻ gộp được; (2) `b*(ab*ab*)*b` hoặc biểu thức tương đương khác; (3) xâu phân biệt khác.\n\n**Sai hay gặp:** chỉ dùng 2 trạng thái chẵn/lẻ (nhận nhầm `ε`, `aa`); viết `(b + aa)*b` (thiếu `abab`).\n\n**Mở rộng ngoài slide:** lập luận tối thiểu ở (3) và phần bù ở (4). Theo dạng Stanford CS143 (WA1 2010, bài 1–2); ngôn ngữ mới.",
+    ref: "Bài 5 tr.12–13, 33–34"
+  }, {
+    id: "ch5-tl6", type: "scenario", level: 4, essay: true, tags: ["nang-cao", "flex", "code-scanner", "trang-thai-vang", "mo-rong-scanner"],
+    stem: "**Tự luận 6 (Thêm hằng xâu vào KPL).** Hằng xâu nằm giữa hai dấu `\"`, có thể rỗng, không được xuống dòng. Muốn có dấu `\"` trong nội dung thì viết hai dấu liền nhau `\"\"`. Ví dụ `\"a\"\"b\"` là **một** hằng có nội dung `a\"b` (dài 3).\n(1) Viết hai luật FLEX: một cho hằng xâu đúng, một để báo lỗi hằng xâu chưa đóng.\n(2) Vẽ ÔHĐ nhận hằng xâu và chỉ ra trạng thái màu vàng.\n(3) Viết phần thân hàm `readString()` theo kiểu `1_Scanner`; không cần lưu nội dung, chỉ đếm độ dài vào `n`.\n(4) Cho biết kết quả với `\"\"`, `\"a\"\"b\"`, `\"a\" \"b\"`, và `\"a\"\"` (sau đó hết tệp).\nHãy tự làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.\n\n**Thang điểm (10):** (1) 3; (2) 2; (3) 3; (4) 2.",
+    parts: [{
+      type: "single",
+      stem: "(1) Mẫu FLEX nào khớp đúng một hằng xâu?",
+      options: [
+        { id: "a", text: "`\\\"([^\"\\n]|\\\"\\\")*\\\"`", why: "Đúng: nội dung gồm ký tự thường hoặc cặp `\"\"`." },
+        { id: "b", text: "`\\\".*\\\"`", why: "Sai: khớp dài nhất sẽ nuốt `\"a\" \"b\"` thành một hằng." },
+        { id: "c", text: "`\\\"[^\"\\n]*\\\"`", why: "Sai: tách `\"a\"\"b\"` thành hai hằng `\"a\"` và `\"b\"`." },
+        { id: "d", text: "`\\\"([^\"]|\\\"\\\")*\\\"`", why: "Sai: `[^\"]` khớp cả ký tự xuống dòng." }
+      ],
+      answer: ["a"],
+      explanation: "Luật báo lỗi là chính mẫu đó bỏ dấu `\"` đóng: `\\\"([^\"\\n]|\\\"\\\")*`."
+    }, {
+      type: "single",
+      stem: "(3) Sau khi gặp dấu `\"` trong nội dung, hàm gọi `readChar()` và thấy ký tự kế tiếp **không phải** `\"`. Phải làm gì?",
+      options: [
+        { id: "a", text: "Trả từ tố ngay, không gọi thêm `readChar()`", why: "Đúng: đây là trạng thái màu vàng, `currentChar` đã là ký tự đầu của từ tố sau." },
+        { id: "b", text: "Gọi `readChar()` rồi trả từ tố", why: "Sai: với `\"a\";` sẽ mất dấu `;`." },
+        { id: "c", text: "Báo lỗi hằng xâu chưa đóng", why: "Sai: dấu `\"` vừa đọc chính là dấu đóng." },
+        { id: "d", text: "Tăng `n` rồi đọc tiếp nội dung", why: "Sai: đó là việc khi ký tự kế tiếp **là** `\"`." }
+      ],
+      answer: ["a"],
+      explanation: "Chỉ biết một dấu `\"` là dấu đóng sau khi nhìn thêm một ký tự."
+    }, {
+      type: "single",
+      stem: "(4) Kết quả với `\"a\"\"` (sau đó hết tệp)?",
+      options: [
+        { id: "a", text: "Lỗi hằng xâu chưa đóng", why: "Đúng: `\"\"` là một dấu nháy trong nội dung, sau đó hết tệp mà chưa có dấu đóng." },
+        { id: "b", text: "Hằng `\"a\"`, rồi lỗi ở dấu `\"` cuối", why: "Sai: hai dấu liền nhau luôn được ghép thành một dấu trong nội dung." },
+        { id: "c", text: "Một hằng dài 1", why: "Sai: còn dư một dấu nháy, không thể bỏ qua." },
+        { id: "d", text: "Một hằng dài 2", why: "Sai: nội dung `a\"` dài 2 nhưng thiếu dấu đóng." }
+      ],
+      answer: ["a"],
+      explanation: "Với FLEX: luật đúng khớp 3 ký tự `\"a\"`, luật báo lỗi khớp cả 4 ký tự nên thắng."
+    }],
+    explanation: "**Lời giải.**\n**(1)** (3 điểm: 2 + 1)\n```\n\\\"([^\"\\n]|\\\"\\\")*\\\"    { /* hằng xâu */ }\n\\\"([^\"\\n]|\\\"\\\")*      { /* lỗi: chưa đóng */ }\n```\nThứ tự hai luật không quan trọng: luật đầu khớp xâu có số dấu `\"` chẵn, luật sau khớp xâu có số dấu `\"` lẻ, nên không bao giờ dài bằng nhau.\n\n**(2)** (2 điểm)\n```\n0 --\"--> 1\n1 --ký tự khác--> 1\n1 --\"--> 2\n1 --xuống dòng, EOF--> 4   (lỗi)\n2 --\"--> 1                 (cặp \"\" trong nội dung)\n2 --ký tự khác, EOF--> 3   (màu vàng: trả hằng xâu)\n```\n**(3)** (3 điểm)\n```c\nint n = 0;\nreadChar();                          /* bỏ dấu \" mở */\nfor (;;) {\n  if (currentChar == EOF || currentChar == '\\n') {\n    /* báo lỗi chưa đóng */\n    return token;\n  }\n  if (currentChar == '\"') {\n    readChar();\n    if (currentChar != '\"') break;   /* hết hằng, không readChar() nữa */\n  }\n  n++;\n  readChar();\n}\n```\n**(4)** (0,5 điểm mỗi ca) hằng dài 0; một hằng dài 3; hai hằng dài 1; lỗi chưa đóng.\n\n**Cũng chấp nhận:** dùng start condition trong FLEX; gộp trạng thái 2 và 3 nếu nói rõ không gọi `readChar()` khi trả từ tố; vòng lặp viết khác nhưng đúng cả bốn ca.\n\n**Sai hay gặp:** `\\\".*\\\"` nuốt hai hằng thành một; gọi thừa `readChar()` trước khi trả; thấy dấu `\"` thứ hai là trả ngay.\n\nCâu do Claude soạn; mẫu FLEX chạy bằng FLEX 2.6.4, hàm chạy trong `1_Scanner` đã sửa.",
+    ref: "Bài 5 tr.15–16, 22, 39–46; 1_Scanner"
   }]
 });

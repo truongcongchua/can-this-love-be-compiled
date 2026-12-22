@@ -220,6 +220,69 @@ Cách làm như các đợt trước (skill **coverage-audit**). Nguồn, link v
 
 **Giới hạn:** như các đợt trước. Chỉ Toronto 2012 có lời giải đọc được; đáp án mọi câu lấy từ script. Không đọc được trang GATE về mã trung gian (403), nên dạng "số biến tạm ít nhất" của GATE chưa được đối chiếu.
 
+---
+
+## Đợt Bài 5: nguồn phân tích từ vựng cho đề nâng cao Bài 5 (22/12/2026)
+Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng tiền tố `B05-`. Nguồn và link: mục 0 của [ch05-nang-cao.md](ch05-nang-cao.md) (5 PDF lưu ở `refs/ch05-nang-cao/`). Đối chiếu với `ch03-nang-cao`, `ch05` và nội dung câu trong `web/data/ch05.js`. "Mức phủ" là mức **khi chưa có** bản nâng cao.
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| B05-01 | FLEX in ra gì, luật chồng nhau (Stanford 2008 #1, 2012 #2, 2025 #2) | ch05 q23 | một phần | trong slide (tr.39, 43) | q33 |
+| B05-02 | Ký tự không khớp được in lại (Stanford 2012 #2ii) | — | không | biên | q33 |
+| B05-03 | Khớp dài nhất không tách được dù có cách tách (Stanford 2012 #3, Saarland 1.2.2) | — | không | trong slide (hệ quả tr.43) | q38 áp vào KPL |
+| B05-04 | Bộ quét chạy bậc hai (Stanford 2012 #6, Saarland 1.2.1) | — | không | mở rộng | q37 |
+| B05-05 | Viết ít luật FLEX nhất cho một cách tách cho trước (Stanford 2010 #5) | ch05 tl4 (viết luật theo mô tả) | một phần | mở rộng | Nhiều đáp án đúng, khó chấm tự động; không làm |
+| B05-06 | Quét từ phải sang trái, đảo biểu thức (Stanford 2012 #5) | — | không | ngoài slide | Bỏ |
+| B05-07 | Biểu thức chính quy cho ngôn ngữ mô tả bằng lời (Stanford 2010 #1) | ch05 q22, q28, tl1 | trực tiếp | trong slide | q35, tl5 thêm ví dụ |
+| B05-08 | ÔHĐ có giới hạn số trạng thái (Stanford 2010 #2) | ch05 q28, tl1 | trực tiếp | trong slide | tl5 đòi lập luận tối thiểu |
+| B05-09 | Mô tả ngôn ngữ của một ÔHK (Stanford 2010 #3) | — | không | biên | Chỉ có trong `explanation` q31 |
+| B05-10 | Họ ngôn ngữ mà ÔHĐ lớn hơn ÔHK theo hàm mũ (Stanford 2010 #4, 2008 #4) | — | không | mở rộng | q30(a) chỉ chạm cận trên |
+| B05-11 | Dựng tập con (Stanford 2012 #1, Saarland 1.1; cùng loại R10) | ch05 q05 | gián tiếp | mở rộng (tr.30 chỉ nêu tên) | q31 |
+| B05-12 | Dựng ÔHK từ biểu thức chính quy (Saarland 1.1a, Stanford 2012 #4; cùng loại R10) | ch05 q05 | gián tiếp | mở rộng | Không làm |
+| B05-13 | ÔHĐ tối thiểu (Saarland 1.1c) | ch05 q28 (đếm trạng thái) | một phần | mở rộng | q32 |
+| B05-14 | Thuật toán tối thiểu hóa sai, tìm phản ví dụ (Saarland 1.3) | — | không | mở rộng | q32 |
+| B05-15 | ÔHĐ một trạng thái kết thúc; gộp trạng thái kết thúc của ÔHK (Stanford 2025 #1) | ch05 q03(d) | gián tiếp | mở rộng | q30(c)(d) |
+| B05-16 | Hai cách kiểm ÔHK nhận một xâu (Stanford 2008 #4) | — | không | mở rộng | Không làm |
+| B05-17 | Số trạng thái ÔHK, ÔHĐ (USF 5, R07) | ch05 q05 | gián tiếp | biên | q30(a)(b) |
+| B05-18 | Biểu thức chính quy cho số thực của C (Saarland 1.1.3) | — | không | trong slide (dạng) | q38 dùng số thực đơn giản |
+| B05-19 | Tính `nullable`, `first` của biểu thức chính quy bằng luật ngữ nghĩa (Stanford 2025 #3) | ch10 MT5 | một phần | thuộc Bài 10 | Không đưa vào Bài 5 |
+
+**Thống kê (19 dạng):** 2 trực tiếp, 4 một phần, 4 gián tiếp, 9 không. Sau khi có ch05-nang-cao (đã duyệt 22/12/2026): B05-01, 02, 03 lên trực tiếp; B05-04, 11, 13, 14, 15, 17 lên trực tiếp ở mức mở rộng; B05-10 và B05-18 lên một phần. R07 (đợt 1) lên trực tiếp; R10 lên một phần (chỉ tập con).
+
+**Khoảng trống còn lại:** B05-09, B05-12 (Thompson), B05-16 đều ở biên hoặc ngoài slide. Không còn dạng nào chắc chắn trong slide mà chưa phủ, trừ số thực đầy đủ kiểu C (B05-18).
+
+**Giới hạn:** như các đợt trước. WA1 2010 mất hình ôtômat; Saarland mất một phần ký hiệu và không có lời giải, nên phản ví dụ của q32 do script tìm. GATE 2018 không mở được trang nên không đưa vào bảng.
+
+---
+
+## Đợt Bài 13: nguồn máy ngăn xếp cho đề nâng cao Bài 13 (22/12/2026)
+Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng tiền tố `B13-`. Nguồn, link và phần không đọc được: mục 0 của [ch13-nang-cao.md](ch13-nang-cao.md) (4 nguồn đã dùng lưu ở `refs/ch13-nang-cao/`). Đối chiếu với `ch10`–`ch13` và nội dung câu trong `web/data/ch13.js`. "Mức phủ" là mức **khi chưa có** bản nâng cao.
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| B13-01 | Static link giải quyết vấn đề gì, truy cập biến của hàm bao ngoài (Cambridge 2006 6d, 2011 4a, 2014 4c) | ch13 q06, q15 | trực tiếp | trong slide | |
+| B13-02 | Vẽ ngăn xếp có static link khi hàm lồng nhau gọi nhau (Cambridge 2014 4d, Oslo 2012 #15; cùng loại R22) | ch13 q06, tl4 | một phần | trong slide | Chưa có chương trình lồng mới. ch13-nang-cao q32, q38, tl5 |
+| B13-03 | Static link có đủ cho hàm bậc nhất không (Cambridge 2011 4b) | — | không | ngoài slide | Bỏ |
+| B13-04 | Cài đặt ngoại lệ trên máy ngăn xếp (Cambridge 2011 4c–d) | — | không | ngoài slide | Bỏ |
+| B13-05 | Mã cho lời gọi lồng trong đối số và trong biểu thức (Cambridge 2006 6e) | ch13 q21, tl4 (một lời gọi mỗi lần) | một phần | trong slide | q34 |
+| B13-06 | Tự nghĩ bộ lệnh; cặp giá trị trên ngăn xếp không có heap (Cambridge 2016 4b, 2018 4) | — | không | ngoài slide | Bỏ |
+| B13-07 | Vai trò con trỏ đỉnh và con trỏ khung (Cambridge 2014 4b) | ch13 q02 | trực tiếp | trong slide | |
+| B13-08 | Đệ quy qua thủ tục lồng, gọi ngược lên cấp ngoài nên thủ tục ngoài có nhiều bản hoạt động (UTA notes 10) | ch13 q24, tl4 (đệ quy trực tiếp, một cấp) | gián tiếp | trong slide (tr.8, 24, 29) | q32 |
+| B13-09 | Bảng display thay cho chuỗi static link (UTA notes 10) | — | không | ngoài slide | Bỏ |
+| B13-10 | Lần vết mã PL/0 có gọi thủ tục và đệ quy (UCF recitation 2, UTA notes 10) | ch13 q16, tl3, tl4 | trực tiếp | trong slide | |
+| B13-11 | Từ mã đích suy ra cấu trúc nguồn (Stanford CS143 2025 2a) | — | không | trong slide (tr.21–23) | q27 |
+| B13-12 | Khuôn sinh mã cho `for v := e1, e2, …, en` (Toronto 2010 #1b) | ch13 q26(a) (chỉ `downto`) | một phần | mở rộng | tl6 |
+| B13-13 | Mã rẽ nhánh cho biểu thức `and`, `or`, `not` (Toronto 2010 #6) | ch11 (nhảy tắt trên mã ba địa chỉ) | một phần | mở rộng | Chưa có trên máy ngăn xếp chỉ có `FJ`. q35 |
+| B13-14 | Bộ kiểm tra tính hợp lệ của đoạn P-code (Oslo 2011 #13a; thuộc R27) | ch13 q11, q19 (chỉ `DCT 1`) | gián tiếp | trong slide (bảng lệnh tr.11–15) | q31, q37 |
+| B13-15 | Dịch P-code sang máy thanh ghi, bộ mô tả (Oslo 2011 #13b–d; như R26) | — | không | ngoài slide | Bỏ |
+| B13-16 | `return from name` nhảy qua nhiều khung (Toronto 2010 #5) | — | không | ngoài slide | Bỏ |
+
+**Thống kê (16 dạng):** 3 trực tiếp, 4 một phần, 2 gián tiếp, 7 không (6 ngoài slide, riêng B13-11 trong slide). Sau khi thêm ch13-nang-cao (đã duyệt 22/12/2026): B13-02, 05, 08, 11, 14 lên trực tiếp (R22 cũng vậy); B13-12, 13 lên trực tiếp ở mức mở rộng.
+
+**Khoảng trống còn lại trong slide:** không còn dạng nào của các nguồn này.
+
+**Giới hạn:** như các đợt trước. Không nguồn nào ở đợt này kèm lời giải (UTA, UCF chỉ có vết chạy mẫu), nên mọi đáp án lấy từ script.
+
 ## Đợt Bài 12: nguồn tối ưu mã cho đề nâng cao Bài 12 (22/12/2026)
 Cách làm như các đợt trước (skill **coverage-audit**). Nguồn, link và phần không đọc được: mục 0 của [ch12-nang-cao.md](ch12-nang-cao.md) (đã tải vào `refs/ch12-nang-cao/`). Đối chiếu với `ch11`–`ch13` và nội dung câu trong `web/data/ch12.js`; phạm vi đã đối chiếu với ảnh slide 12. "Mức phủ" là mức **khi chưa có** bản nâng cao (duyệt 22/12/2026).
 
