@@ -324,3 +324,33 @@ Cách làm như các đợt trước (skill **coverage-audit**). Đối chiếu 
 | `S → aSa \| aa` chỉ nhận `a` mũ lũy thừa của 2 khi quay lui cục bộ | bài tập Dragon Book (chỉ có đoạn trích tìm kiếm) | không | q26: trực tiếp | một phần ngoài slide |
 
 Khoảng trống R76 đã có câu phủ.
+
+---
+
+## Đợt Bài 4: nguồn BNF, EBNF, sơ đồ cú pháp cho đề nâng cao Bài 4 (22/12/2026)
+Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng tiền tố `B04-`. Nguồn, link và phần không đọc được: mục 0 của [ch04-nang-cao.md](ch04-nang-cao.md) (2 PDF lưu ở `refs/ch04-nang-cao/`). Đối chiếu với `ch03`, `ch04`, `ch08`, `ch09` và nội dung câu trong `web/data/ch04.js`. "Mức phủ" là mức **khi chưa có** bản nâng cao; bản nâng cao đã duyệt 22/12/2026.
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| B04-01 | Viết BNF, EBNF, sơ đồ cho danh sách đơn giản (CSCI 305 bài 1–3) | ch04 q13, q14, q16, tl1 | trực tiếp | trong slide | |
+| B04-02 | Tìm xâu ngắn nhất phân biệt hai biểu thức EBNF (Pattis 1) | ch04 q14 (chọn bản đúng) | một phần | trong slide (tr.6) | ch04-nang-cao q22, q23 |
+| B04-03 | Rút gọn biểu thức EBNF, giữ ngôn ngữ (Pattis 2) | — | không | trong slide (tr.6) | q22 |
+| B04-04 | Đổi `{ A [ B \| C ] }` sang BNF (Pattis, bài ôn 3) | ch04 q13 (lặp và tùy chọn không lồng nhau) | một phần | trong slide | q25, thêm cận lặp |
+| B04-05 | EBNF cho số điện thoại, số khoa học (Pattis 3, 4) | ch04 q19 (số thực) | trực tiếp | trong slide | |
+| B04-06 | Danh sách có từ nối trước phần tử cuối (Pattis 5) | — | không | trong slide | q28 |
+| B04-07 | Số có dấu ngăn hàng nghìn (Pattis 6) | — | không | trong slide | q34 |
+| B04-08 | Chuỗi có ràng buộc chẵn, tối đa, theo sau (Pattis 7) | ch04 q15 (một cận lặp) | gián tiếp | trong slide | q29 |
+| B04-09 | Cú pháp đúng nhưng nghĩa xấu khi ghép hai cấu trúc (Pattis 8, 9) | — | không | biên | Bỏ: cần bàn ngữ nghĩa tập hợp |
+| B04-10 | Luật đệ quy cho ngoặc khớp (Pattis 10) | ch03-nang-cao q47 | trực tiếp | trong slide | |
+| B04-11 | EBNF mô tả chính EBNF, viết lại không dùng siêu ký hiệu (Rhodes 2004 A3a, Rhodes prac 9 bài 3, Terry 5.12–5.13) | — | không | trong slide (tr.2–4, 6) | q30 |
+| B04-12 | Bộ dịch đổi ký pháp EBNF có thuộc tính (Rhodes 2004 A3b) | — | không | ngoài phạm vi (bài lập trình) | Bỏ |
+| B04-13 | Phân loại văn phạm Chomsky (Rhodes 2004 A4) | ch03 MT2 | trực tiếp | Bài 3 | |
+| B04-14 | Mở rộng văn phạm biểu thức, dấu và giai thừa (Rhodes prac 9 bài 2, Terry 5.10) | ch03-nang-cao q44, tl6 | một phần | Bài 3 | Không đưa vào Bài 4 |
+| B04-15 | Thiết kế cú pháp từ mô tả đời thường (Terry 5.11, 5.17–5.21) | ch04 q21, tl1 | một phần | trong slide | tl3 |
+| B04-16 | Vẽ lại lời giải bằng sơ đồ cú pháp (Terry 5.22) | ch04 q21, tl1 | trực tiếp | trong slide | tl3 |
+
+**Thống kê (16 dạng):** 5 trực tiếp, 4 một phần, 1 gián tiếp, 6 không. Sau khi thêm ch04-nang-cao: B04-02, 03, 04, 06, 07, 08, 11, 15 lên trực tiếp.
+
+**Khoảng trống còn lại trong slide:** không còn dạng nào của các nguồn này.
+
+**Giới hạn:** như các đợt trước. Bài 5.11–5.22 của Terry chỉ đọc qua tóm tắt. Glasgow PL3 (bài giải 1) đọc được một phần, có dạng EBNF cho định danh Cobol, chưa lập dòng riêng.
