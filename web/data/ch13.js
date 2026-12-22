@@ -271,7 +271,7 @@ DATA.add({
   {
     id: "ch13-q15", type: "table", level: 3, mode: "text",
     tags: ["ban-hoat-dong", "dl-sl", "tham-tri-tham-bien-vm"],
-    stem: "Cho chương trình KPL mới có cấu trúc lồng phạm vi 3 cấp:\n```\nProgram Main;\n  Var g1, g2 : Integer;\n  Procedure A(x : Integer; Var y : Integer);\n    Var a1 : Integer;\n    Function B(z : Integer) : Integer;\n      Var b1, b2 : Integer;\n      Begin ... End;\n    Procedure C;\n      Begin ... End;\n    Begin ... End;\n  Begin ... End.\n```\nĐiền: (1) giá trị `q` trong lệnh `INT q` cấp phát frame đầu thân mỗi chương trình con (chỉ gõ số nguyên); (2) cặp `p,q` (gõ dạng `p,q`, không dấu cách) khi từ bên trong thân **`B`** truy xuất các biến/tham số tương ứng.",
+    stem: "Cho chương trình KPL mới có cấu trúc lồng phạm vi 3 cấp:\n```\nProgram Main;\n  Var g1 : Integer; g2 : Integer;\n  Procedure A(x : Integer; Var y : Integer);\n    Var a1 : Integer;\n    Function B(z : Integer) : Integer;\n      Var b1 : Integer; b2 : Integer;\n      Begin ... End;\n    Procedure C;\n      Begin ... End;\n    Begin ... End;\n  Begin ... End.\n```\nĐiền: (1) giá trị `q` trong lệnh `INT q` cấp phát frame đầu thân mỗi chương trình con (chỉ gõ số nguyên); (2) cặp `p,q` (gõ dạng `p,q`, không dấu cách) khi từ bên trong thân **`B`** truy xuất các biến/tham số tương ứng.",
     corner: "Mục cần xác định",
     cols: ["Giá trị"],
     rows: [
@@ -497,7 +497,7 @@ ST`,
   }, {
     id: "ch13-q25", type: "multi", level: 4, partial: true,
     tags: ["tham-tri-tham-bien-vm", "goi-ham-call", "ep-ef"],
-    stem: "**Đánh giá / Bắt lỗi mã ASM.** Cho chương trình KPL:\n```\nProgram P;\n  Var a, b : Integer;                            (* a@4, b@5 *)\n  Procedure Swap(Var u : Integer; Var v : Integer); (* u@4, v@5, t@6 *)\n    Var t : Integer;\n    Begin t := u; u := v; v := t End;\nBegin\n  a := 3; b := 9; Call Swap(a, b)\nEnd.\n```\nMột sinh viên viết đoạn mã ASM (từ dòng `0` đến `28`), trong đó có một số chỗ nghi vấn liệt kê bên dưới. Hãy chọn **tất cả các mục thực sự là LỖI SAI**.",
+    stem: "**Đánh giá / Bắt lỗi mã ASM.** Cho chương trình KPL:\n```\nProgram P;\n  Var a : Integer; b : Integer;                  (* a@4, b@5 *)\n  Procedure Swap(Var u : Integer; Var v : Integer); (* u@4, v@5, t@6 *)\n    Var t : Integer;\n    Begin t := u; u := v; v := t End;\nBegin\n  a := 3; b := 9; Call Swap(a, b)\nEnd.\n```\nMột sinh viên viết đoạn mã ASM (từ dòng `0` đến `28`), trong đó có một số chỗ nghi vấn liệt kê bên dưới. Hãy chọn **tất cả các mục thực sự là LỖI SAI**.",
     options: [
       { id: "a", text: "Trong `Main`, trước `CALL` đẩy đối số cho `Swap(a, b)` bằng `LV 0,4; LV 0,5`", why: "LỖI SAI: `u, v` đều là tham biến (`Var`), caller phải đẩy địa chỉ `LA 0,4; LA 0,5`." },
       { id: "b", text: "Trong `Main`, sau khi đẩy 2 đối số viết `DCT 5` rồi `CALL 0,1`", why: "LỖI SAI: có `k = 2` tham số nên phải là `DCT (4 + 2) = DCT 6`; `DCT 5` làm lệch toàn bộ frame mới đi 1 ô." },
