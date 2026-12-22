@@ -1,0 +1,1434 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 11">
+<meta name=Originator content="Microsoft Word 11">
+<link rel=File-List
+href="IntermediateCodeGenerationControlFlow_file/filelist.xml">
+<link rel=Edit-Time-Data
+href="IntermediateCodeGenerationControlFlow_file/editdata.mso">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<title>Gradiance Online Accelerated Learning</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Silano Rivoira</o:Author>
+  <o:LastAuthor>Silano Rivoira</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>1</o:TotalTime>
+  <o:Created>2006-11-24T17:30:00Z</o:Created>
+  <o:LastSaved>2006-11-24T17:31:00Z</o:LastSaved>
+  <o:Pages>3</o:Pages>
+  <o:Words>1460</o:Words>
+  <o:Characters>8323</o:Characters>
+  <o:Company>Politecnico di Torino</o:Company>
+  <o:Lines>69</o:Lines>
+  <o:Paragraphs>19</o:Paragraphs>
+  <o:CharactersWithSpaces>9764</o:CharactersWithSpaces>
+  <o:Version>11.8107</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:FormsDesign/>
+  <w:HyphenationZone>14</w:HyphenationZone>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+ </w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState="false" LatentStyleCount="156">
+ </w:LatentStyles>
+</xml><![endif]-->
+<style>
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	mso-text-animation:none;
+	text-decoration:none;
+	text-underline:none;
+	text-decoration:none;
+	text-line-through:none;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:blue;
+	mso-text-animation:none;
+	text-decoration:none;
+	text-underline:none;
+	text-decoration:none;
+	text-line-through:none;}
+p
+	{font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+pre
+	{margin-top:0cm;
+	margin-bottom:0cm;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Courier New";
+	mso-fareast-font-family:"Times New Roman";}
+tt
+	{font-family:"Courier New";
+	mso-ascii-font-family:"Courier New";
+	mso-fareast-font-family:"Times New Roman";
+	mso-hansi-font-family:"Courier New";
+	mso-bidi-font-family:"Courier New";}
+p.tinyfont, li.tinyfont, div.tinyfont
+	{mso-style-name:tinyfont;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:7.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";}
+p.smallfont, li.smallfont, div.smallfont
+	{mso-style-name:smallfont;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:9.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";}
+p.normalfont, li.normalfont, div.normalfont
+	{mso-style-name:normalfont;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";}
+p.bigfont, li.bigfont, div.bigfont
+	{mso-style-name:bigfont;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:14.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";}
+p.hugefont, li.hugefont, div.hugefont
+	{mso-style-name:hugefont;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:18.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";}
+p.bodybackground, li.bodybackground, div.bodybackground
+	{mso-style-name:bodybackground;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	background:#BBDDFF;
+	font-size:11.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";
+	color:black;}
+p.darkbackgroundwithnormalfont, li.darkbackgroundwithnormalfont, div.darkbackgroundwithnormalfont
+	{mso-style-name:darkbackgroundwithnormalfont;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";
+	color:white;}
+p.darkbackgroundwithhugefont, li.darkbackgroundwithhugefont, div.darkbackgroundwithhugefont
+	{mso-style-name:darkbackgroundwithhugefont;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:15.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";
+	color:white;}
+p.bluebackgroundwithnormalfont, li.bluebackgroundwithnormalfont, div.bluebackgroundwithnormalfont
+	{mso-style-name:bluebackgroundwithnormalfont;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	background:#BBDDFF;
+	font-size:11.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";
+	color:black;}
+p.lightbackgroundwithnormalfont, li.lightbackgroundwithnormalfont, div.lightbackgroundwithnormalfont
+	{mso-style-name:lightbackgroundwithnormalfont;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";
+	color:black;}
+p.lightbackgroundwithtinyfont, li.lightbackgroundwithtinyfont, div.lightbackgroundwithtinyfont
+	{mso-style-name:lightbackgroundwithtinyfont;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:7.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";
+	color:black;}
+p.greenbackgroundwithnormalfont, li.greenbackgroundwithnormalfont, div.greenbackgroundwithnormalfont
+	{mso-style-name:greenbackgroundwithnormalfont;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";
+	color:white;}
+p.blackhr, li.blackhr, div.blackhr
+	{mso-style-name:blackhr;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	background:black;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	color:black;}
+p.bluehr, li.bluehr, div.bluehr
+	{mso-style-name:bluehr;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	background:blue;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	color:blue;}
+p.redhr, li.redhr, div.redhr
+	{mso-style-name:redhr;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	background:red;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	color:red;}
+p.normalfontwithred, li.normalfontwithred, div.normalfontwithred
+	{mso-style-name:normalfontwithred;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";
+	color:red;}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:70.85pt 2.0cm 2.0cm 2.0cm;
+	mso-header-margin:35.4pt;
+	mso-footer-margin:35.4pt;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Tabella normale";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+</style>
+<![endif]--><!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="1026"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body bgcolor="#BBDDFF" lang=IT link=blue vlink=blue style='tab-interval:35.4pt;
+margin-right:2.4pt;margin-bottom:2.4pt'>
+
+<div class=Section1>
+
+<table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0 width=875
+ style='width:525.0pt;mso-cellspacing:0cm;mso-padding-alt:0cm 0cm 0cm 0cm'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+  <td width=183 valign=top style='width:109.8pt;background:#BBDDFF;padding:
+  0cm 0cm 0cm 0cm'>
+  <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0 width="100%"
+   style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:0cm 0cm 0cm 0cm'>
+   <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;height:36.6pt'>
+    <td valign=top style='padding:0cm 0cm 0cm 0cm;height:36.6pt'>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial'><a
+    href="http://www.gradiance.com/" target="_top"><img border=0 width=183
+    height=61 id="_x0000_i1025"
+    src="IntermediateCodeGenerationControlFlow_file/gradiance.jpg"></a><o:p></o:p></span></p>
+    </td>
+   </tr>
+   <tr style='mso-yfti-irow:1;mso-yfti-lastrow:yes;height:12.0pt'>
+    <td style='padding:0cm 0cm 0cm 0cm;height:12.0pt'>
+    <p class=MsoNormal align=center style='text-align:center'><span
+    style='font-size:7.0pt;font-family:Arial;color:black'>Copyright ©
+    2006&nbsp;Gradiance Corporation. <o:p></o:p></span></p>
+    </td>
+   </tr>
+  </table>
+  <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+  color:black'><o:p></o:p></span></p>
+  </td>
+  <td width=12 valign=top style='width:7.2pt;background:black;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal>&nbsp;</p>
+  </td>
+  <td width=686 valign=top style='width:411.6pt;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+  color:black;display:none;mso-hide:all'><o:p>&nbsp;</o:p></span></p>
+  <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0 width="100%"
+   style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:0cm 0cm 0cm 0cm'>
+   <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+    <td style='padding:0cm 0cm 0cm 0cm'>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<o:p></o:p></span></p>
+    </td>
+    <td style='padding:0cm 0cm 0cm 0cm'>
+    <div align=center>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:0cm 0cm 0cm 0cm'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+      <td style='padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal align=center style='text-align:center'><b><span
+      style='font-size:14.0pt;font-family:Arial;color:#003399'>Intermediate-Code
+      Generation --- Control Flow </span></b><span style='font-size:14.0pt;
+      font-family:Arial;color:#003399'><o:p></o:p></span></p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:1;mso-yfti-lastrow:yes'>
+      <td style='padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal>&nbsp;</p>
+      </td>
+     </tr>
+    </table>
+    </div>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></p>
+    <div class=MsoNormal align=center style='text-align:center'><span
+    style='font-size:11.0pt;font-family:Arial'>
+    <hr size=2 width="100%" noshade color=black align=center>
+    </span></div>
+    <div class=MsoNormal align=center style='text-align:center'><span
+    style='font-size:11.0pt;font-family:Arial'>
+    <hr size=2 width="100%" noshade color=black align=center>
+    </span></div>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></p>
+    <div align=center>
+    <table class=MsoNormalTable border=0 cellpadding=0 width="100%"
+     style='width:100.0%;mso-cellspacing:1.2pt;mso-padding-alt:0cm 0cm 0cm 0cm'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+      <td nowrap style='padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>questions
+      on translation of loops and branches; backpatching. <o:p></o:p></span></p>
+      </td>
+     </tr>
+    </table>
+    </div>
+    <p class=MsoNormal><span lang=EN-GB style='font-size:11.0pt;font-family:
+    Arial;mso-ansi-language:EN-GB'><o:p>&nbsp;</o:p></span></p>
+    <div class=MsoNormal align=center style='text-align:center'><span
+    style='font-size:11.0pt;font-family:Arial'>
+    <hr size=2 width="100%" noshade color=black align=center>
+    </span></div>
+    <form name=otcForm>
+    <div align=center>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:0cm 0cm 0cm 0cm'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal align=right style='text-align:right'><b>1.&nbsp;&nbsp;
+      </b></p>
+      </td>
+      <td valign=top style='padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>A
+      certain boolean expression B has the form: <o:p></o:p></span></p>
+      <p><span lang=EN-GB style='color:purple;mso-ansi-language:EN-GB'>B1
+      &amp;&amp; (B2 || B3) &amp;&amp; !(B4 || B5) </span><span lang=EN-GB
+      style='mso-ansi-language:EN-GB'><o:p></o:p></span></p>
+      <p><span lang=EN-GB style='mso-ansi-language:EN-GB'>Here, B1 through B5
+      can be complex boolean expressions themselves. If we translate this
+      source code into intermediate code, the sequence of 3-address statements
+      will have the form: <o:p></o:p></span></p>
+      <p><span style='color:brown'>i1: Code(B1)<br>
+      i2: Code(B2)<br>
+      i3: Code(B3)<br>
+      i4: Code(B4)<br>
+      i5: Code(B5)</span></p>
+      <p><span lang=EN-GB style='mso-ansi-language:EN-GB'>Here, i1,...,i5 are
+      statement labels, and Code(...) represents the sequence of three-address
+      statements that comes from the corresponding source construct. For
+      example, Code(B1) represents the statements that are generated to
+      evaluate subexpression B1, and i1 is the label of the first of these
+      statements. <o:p></o:p></span></p>
+      <p><span lang=EN-GB style='mso-ansi-language:EN-GB'>When we implement
+      this translation using backpatching, we maintain, for each subexpression
+      B<i>i</i>, two lists of places in the code for B<i>i</i>, which we denote
+      by B<i>i</i>.true and B<i>i</i>.false. The places on list B<i>i</i>.true
+      are those places where we eventually put the label of the statement to
+      which control must flow whenever B<i>i</i> is true. B<i>i</i>.false
+      similarly lists the places where we put the label that control flows to
+      when B<i>i</i> is found to be false. <o:p></o:p></span></p>
+      <p><span lang=EN-GB style='mso-ansi-language:EN-GB'>Assume that the
+      expression B is translated to intermediate code in the normal
+      left-to-right manner, and that the &quot;lazy&quot; interpretation of
+      expression evaluation is used (do not evaluate a subexpression if
+      expressions to its left have already determined the truth or falsehood of
+      B). As we process expression B, some of these lists can be backpatched
+      --- that is, they are replaced by one of the labels i1,...,i5. Other
+      lists become part of the list B.true or B.false, that are places that
+      will eventually be backpatched when it is determined where control must
+      flow when B as a whole is found to be true, or false, respectively. For
+      each of the lists B<i>i</i>.true and B<i>i</i>.false, decide whether it
+      belongs on list B.true, on list B.false, or is backpatched to one of the
+      labels i1,...,i5. </span>Then, identify the true statement from the list
+      below. </p>
+      </td>
+      <td width="5%" valign=top style='width:5.0%;padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal>&nbsp; </p>
+      </td>
+     </tr>
+    </table>
+    </div>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+    display:none;mso-hide:all'><o:p>&nbsp;</o:p></span></p>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:1.8pt 1.8pt 1.8pt 1.8pt'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="1" VALUE="1"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;a)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>B3.false
+      is backpatched to i2 <o:p></o:p></span></p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:1'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>&nbsp;
+      <o:p></o:p></span></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="1" VALUE="2"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;b)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>B5.false
+      becomes part of B.false <o:p></o:p></span></p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:2'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>&nbsp;
+      <o:p></o:p></span></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="1" VALUE="3"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;c)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>B3.true
+      is backpatched to i4 <o:p></o:p></span></p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:3'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>&nbsp;
+      <o:p></o:p></span></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="1" VALUE="4"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;d)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>B4.false
+      becomes part of B.true <o:p></o:p></span></p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:4;mso-yfti-lastrow:yes'>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>&nbsp;<o:p></o:p></span></p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='font-size:10.0pt;mso-ansi-language:
+      EN-GB'><o:p>&nbsp;</o:p></span></p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='font-size:10.0pt;mso-ansi-language:
+      EN-GB'><o:p>&nbsp;</o:p></span></p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='font-size:10.0pt;mso-ansi-language:
+      EN-GB'><o:p>&nbsp;</o:p></span></p>
+      </td>
+     </tr>
+    </table>
+    <p class=MsoNormal><span lang=EN-GB style='font-size:11.0pt;font-family:
+    Arial;display:none;mso-hide:all;mso-ansi-language:EN-GB'><o:p>&nbsp;</o:p></span></p>
+    <div align=center>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:0cm 0cm 0cm 0cm'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal align=right style='text-align:right'><b>2.&nbsp;&nbsp;
+      </b></p>
+      </td>
+      <td valign=top style='padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>This
+      question concerns the processing of the boolean expression below, using
+      backpatching. Assume that the expression is translated to intermediate
+      code in the normal left-to-right manner, and that the &quot;lazy&quot;
+      interpretation of expression evaluation is used (do not evaluate a
+      subexpression if expressions to its left have already determined its
+      truth or falsehood). <o:p></o:p></span></p>
+      <pre><span lang=EN-GB style='color:blue;mso-ansi-language:EN-GB'><o:p>&nbsp;</o:p></span></pre><pre><span
+      lang=EN-GB style='color:blue;mso-ansi-language:EN-GB'>-------------B6--------------<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:blue;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>          </span>---------B5--------<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:blue;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>           </span>--------B4--------<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:blue;mso-ansi-language:EN-GB'>--B1--<span style='mso-spacerun:yes'>      </span>--B2--<span style='mso-spacerun:yes'>    </span>--B3--<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:blue;mso-ansi-language:EN-GB'>a == b &amp;&amp; !(c == d || e == f)<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='mso-ansi-language:EN-GB'><o:p>&nbsp;</o:p></span></pre>
+      <p><span lang=EN-GB style='mso-ansi-language:EN-GB'>The elementary
+      boolean conditions are represented by B1, B2, and B3. Subexpression B4 is
+      the OR of B2 and B3; B5 is the negation of B4, and B6 is the entire
+      expression. When we implement this translation using backpatching, we
+      maintain, for each boolean expression B, two lists of places in the code
+      for B, which we denote by B.true and B.false. The places on list B.true
+      are those places where we eventually put the label of the statement to
+      which control must flow whenever B is true; B.false similarly lists the
+      places where we put the label that control flows to when B is found to be
+      false. <o:p></o:p></span></p>
+      <p><span lang=EN-GB style='mso-ansi-language:EN-GB'>There are rules for
+      how the lists for B4, B5, and B6 are derived from the the lists for their
+      subexpressions. You should look up or derive these rules, and write each
+      of them down. </span>Then, identify the correct rule from the list below.
+      </p>
+      </td>
+      <td width="5%" valign=top style='width:5.0%;padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal>&nbsp; </p>
+      </td>
+     </tr>
+    </table>
+    </div>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+    display:none;mso-hide:all'><o:p>&nbsp;</o:p></span></p>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:1.8pt 1.8pt 1.8pt 1.8pt'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="2" VALUE="1"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;a)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>B6.true
+      = B1.true [union] B5.true <o:p></o:p></span></p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:1'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>&nbsp;
+      <o:p></o:p></span></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="2" VALUE="2"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;b)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>B6.false
+      = B1.false [union] B5.false <o:p></o:p></span></p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:2'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>&nbsp;
+      <o:p></o:p></span></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="2" VALUE="3"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;c)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>B5.false = B4.false </p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:3'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="2" VALUE="4"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;d)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>B6.false = B1.false </p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:4;mso-yfti-lastrow:yes'>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;</p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+     </tr>
+    </table>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+    display:none;mso-hide:all'><o:p>&nbsp;</o:p></span></p>
+    <div align=center>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:0cm 0cm 0cm 0cm'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal align=right style='text-align:right'><b>3.&nbsp;&nbsp;
+      </b></p>
+      </td>
+      <td valign=top style='padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>Consider
+      the following sketch of C code, where E<i>i</i> represents some boolean
+      expression and S1, S2, and S3 represent some statement that does not
+      involve control-flow, e.g., assignment statements. We also show
+      statements S4 through S8 representing the higher-level control-flow
+      constructs. For example, S4 represents the while-statement while(E3)S1,
+      and S7 represents the if-then-else statement. <o:p></o:p></span></p>
+      <pre><span lang=EN-GB style='color:green;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>     </span>S8|<span style='mso-spacerun:yes'>             </span>while (E1) {<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:green;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>       </span>| S7|<span style='mso-spacerun:yes'>             </span>if (E2)<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:green;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>       </span>|<span style='mso-spacerun:yes'>   </span>|<span style='mso-spacerun:yes'>     </span>S4|<span style='mso-spacerun:yes'>         </span>while (E3)<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:green;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>       </span>|<span style='mso-spacerun:yes'>   </span>|<span style='mso-spacerun:yes'>       </span>|<span style='mso-spacerun:yes'>             </span>S1;<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:green;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>       </span>|<span style='mso-spacerun:yes'>   </span>|<span style='mso-spacerun:yes'>             </span>else {<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:green;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>       </span>|<span style='mso-spacerun:yes'>   </span>| S6| S5|<span style='mso-spacerun:yes'>         </span>if (E4)<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:green;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>       </span>|<span style='mso-spacerun:yes'>   </span>|<span style='mso-spacerun:yes'>   </span>|<span style='mso-spacerun:yes'>   </span>|<span style='mso-spacerun:yes'>             </span>S2;<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:green;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>       </span>|<span style='mso-spacerun:yes'>   </span>|<span style='mso-spacerun:yes'>   </span>|<span style='mso-spacerun:yes'>             </span>S3<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:green;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>       </span>|<span style='mso-spacerun:yes'>   </span>|<span style='mso-spacerun:yes'>             </span>}<o:p></o:p></span></pre><pre><span
+      lang=EN-GB style='color:green;mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>       </span>|<span style='mso-spacerun:yes'>             </span>}<o:p></o:p></span></pre>
+      <p><span lang=EN-GB style='mso-ansi-language:EN-GB'>When we implement
+      this translation using backpatching, we maintain, for each boolean
+      expression E, two lists of places in the code for E, which we denote by
+      E.true and E.false. The places on list E.true are those places where we
+      eventually put the label of the statement to which control must flow whenever
+      E is true; E.false similarly lists the places where we put the label that
+      control flows to when E is found to be false. Also, we maintain for each
+      statement S, a list of places where we must put the label to which
+      control flows when S is finished. <o:p></o:p></span></p>
+      <p>There are rules for how S.next is computed from components of the
+      statement S. You should look up or derive the rules for the case when S
+      is a while-statement, an if-statement, an if-then-else statement, and a
+      block of statements. Apply these rules to the higher-level statements S4
+      through S8. Then identify the correct formula for one of the S.next's
+      from the list below. </p>
+      </td>
+      <td width="5%" valign=top style='width:5.0%;padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal>&nbsp; </p>
+      </td>
+     </tr>
+    </table>
+    </div>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+    display:none;mso-hide:all'><o:p>&nbsp;</o:p></span></p>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:1.8pt 1.8pt 1.8pt 1.8pt'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="3" VALUE="1"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;a)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>S5.next = S2.next </p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:1'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="3" VALUE="2"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;b)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>S7.next = S4.next [union] E4.false </p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:2'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="3" VALUE="3"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;c)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>S8.next = E1.false </p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:3'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="3" VALUE="4"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;d)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>S5.next = E4.false </p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:4;mso-yfti-lastrow:yes'>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;</p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+     </tr>
+    </table>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+    display:none;mso-hide:all'><o:p>&nbsp;</o:p></span></p>
+    <div align=center>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:0cm 0cm 0cm 0cm'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal align=right style='text-align:right'><b>4.&nbsp;&nbsp;
+      </b></p>
+      </td>
+      <td valign=top style='padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal>In the following expression: <o:p></o:p></p>
+      <p>C1 &amp;&amp; C2 || C3 &amp;&amp; C4 </p>
+      <p>C1, C2, C3, and C4 are simple conditions like <tt><span
+      style='font-size:10.0pt'>x&lt;y</span></tt> that can appear in a single
+      3-address branching statement. Assume the semantics of AND and OR are the
+      usual &quot;lazy&quot; semantics: evaluate the first argument, and only
+      evaluate the second argument if the result is still in doubt. </p>
+      <p>Our goal is to generate a jump to label <tt><span style='font-size:
+      10.0pt'>Ltrue</span></tt> whenever the expression is true and generate a
+      jump to <tt><span style='font-size:10.0pt'>Lfalse</span></tt> whenever
+      the expression is false. There are several translations to intermediate
+      code that we could use. Identify a correct translation from the list of
+      choices below. </p>
+      </td>
+      <td width="5%" valign=top style='width:5.0%;padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal>&nbsp; </p>
+      </td>
+     </tr>
+    </table>
+    </div>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+    display:none;mso-hide:all'><o:p>&nbsp;</o:p></span></p>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:1.8pt 1.8pt 1.8pt 1.8pt'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="4" VALUE="1"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;a)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0
+       style='mso-cellspacing:1.5pt'>
+       <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>1)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C1 goto L1</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:1'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>2)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>L3: </p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C3 goto L2</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:2'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>3)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>goto Lfalse</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:3'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>4)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>L1: </p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C2 goto L3</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:4'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>5)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>goto Lfalse</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:5'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>6)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>L2: </p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C4 goto
+        Ltrue</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:6;mso-yfti-lastrow:yes'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>7)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>goto Lfalse</span></tt></p>
+        </td>
+       </tr>
+      </table>
+      <p class=MsoNormal><o:p></o:p></p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:1'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="4" VALUE="2"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;b)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0
+       style='mso-cellspacing:1.5pt'>
+       <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>1)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C1 goto L1</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:1'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>2)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>L3: </p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C3 goto L2</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:2'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>3)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>goto Lfalse</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:3'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>4)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>L1: </p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C2 goto
+        Ltrue</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:4'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>5)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>goto L3</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:5'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>6)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>L2: </p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C4 goto
+        Ltrue</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:6;mso-yfti-lastrow:yes'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>7)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>goto Lfalse</span></tt></p>
+        </td>
+       </tr>
+      </table>
+      <p class=MsoNormal><o:p></o:p></p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:2'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="4" VALUE="3"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;c)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0
+       style='mso-cellspacing:1.5pt'>
+       <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>1)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifFalse C1 goto
+        L1</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:1'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>2)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C2 goto
+        Ltrue</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:2'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>3)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifFalse C3 goto
+        Lfalse</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:3'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>4)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>L1: </p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C4 goto
+        Ltrue</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:4;mso-yfti-lastrow:yes'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>5)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>goto Lfalse</span></tt></p>
+        </td>
+       </tr>
+      </table>
+      <p class=MsoNormal><o:p></o:p></p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:3'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="4" VALUE="4"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;d)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0
+       style='mso-cellspacing:1.5pt'>
+       <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>1)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C3 goto L1</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:1'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>2)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>L3: </p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C1 goto L2</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:2'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>3)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>goto Lfalse</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:3'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>4)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>L1: </p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C4 goto
+        Ltrue</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:4'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>5)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>goto L3</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:5'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>6)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>L2: </p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>ifTrue C2 goto
+        Ltrue</span></tt></p>
+        </td>
+       </tr>
+       <tr style='mso-yfti-irow:6;mso-yfti-lastrow:yes'>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal>7)</p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><o:p>&nbsp;</o:p></p>
+        </td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+        <p class=MsoNormal><tt><span style='font-size:10.0pt'>goto Lfalse</span></tt></p>
+        </td>
+       </tr>
+      </table>
+      <p class=MsoNormal><o:p></o:p></p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:4;mso-yfti-lastrow:yes'>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;</p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+     </tr>
+    </table>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+    display:none;mso-hide:all'><o:p>&nbsp;</o:p></span></p>
+    <div align=center>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:0cm 0cm 0cm 0cm'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal align=right style='text-align:right'><b>5.&nbsp;&nbsp;
+      </b></p>
+      </td>
+      <td valign=top style='padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal>Consider the following sketch of C code, where E<i>i</i>
+      represents some boolean expression and S<i>j</i> represents some
+      statement or sequence of statements that does not involve control-flow,
+      e.g., assignment statements. </p>
+      <pre><span style='color:blue'><span style='mso-spacerun:yes'>  </span><span style='mso-spacerun:yes'>   </span>while (E1) {<o:p></o:p></span></pre><pre><span
+      style='color:blue'><span style='mso-spacerun:yes'>         </span>if (E2)<o:p></o:p></span></pre><pre><span
+      style='color:blue'><span style='mso-spacerun:yes'>              </span>while (E3)<o:p></o:p></span></pre><pre><span
+      style='color:blue'><span style='mso-spacerun:yes'>                  </span>S1;<o:p></o:p></span></pre><pre><span
+      style='color:blue'><span style='mso-spacerun:yes'>         </span>else {<o:p></o:p></span></pre><pre><span
+      style='color:blue'><span style='mso-spacerun:yes'>             </span>if (E4)<o:p></o:p></span></pre><pre><span
+      style='color:blue'><span style='mso-spacerun:yes'>                 </span>S2;<o:p></o:p></span></pre><pre><span
+      style='color:blue'><span style='mso-spacerun:yes'>             </span>S3<o:p></o:p></span></pre><pre><span
+      style='color:blue'><span style='mso-spacerun:yes'>         </span>}<o:p></o:p></span></pre><pre><span
+      style='color:blue'><span style='mso-spacerun:yes'>     </span>}<o:p></o:p></span></pre>
+      <p>If we translate this source code into intermediate code, the sequence
+      of 3-address statements will have the form: </p>
+      <pre><span style='color:red'>i1: Code(E1)<o:p></o:p></span></pre><pre><span
+      style='color:red'>i2: Code(E2)<o:p></o:p></span></pre><pre><span
+      style='color:red'>i3: Code(E3)<o:p></o:p></span></pre><pre><span
+      style='color:red'>i4: Code(S1)<o:p></o:p></span></pre><pre><span
+      style='color:red'>i5: Code(E4)<o:p></o:p></span></pre><pre><span
+      style='color:red'>i6: Code(S2)<o:p></o:p></span></pre><pre><span
+      style='color:red'>i7: Code(S3)<o:p></o:p></span></pre><pre><span
+      style='color:red'>i8:<o:p></o:p></span></pre>
+      <p>Here, i1,...,i8 are statement labels, and Code(...) represents the
+      sequence of three-address statements that comes from the corresponding
+      source construct. For example, Code(S1) represents the statements that
+      come from the source code statement(s) represented by S1, and i4 is the
+      label of the first of these statements. </p>
+      <p><span lang=EN-GB style='mso-ansi-language:EN-GB'>When we implement
+      this translation using backpatching, we maintain, for each boolean
+      expression E, two lists of places in the code for E, which we denote by
+      E.true and E.false. The places on list E.true are those places where we
+      eventually put the label of the statement to which control must flow
+      whenever E is true; E.false similarly lists the places where we put the
+      label that control flows to when E is found to be false. Also, we
+      maintain for each statement S, a list of places where we must put the
+      label to which control flows when S is finished. <o:p></o:p></span></p>
+      <p><span lang=EN-GB style='mso-ansi-language:EN-GB'>For each of the four
+      expressions E, determine what label eventually becomes the value of the
+      places on lists E.true and do the same for E.false. For each of the three
+      statements S, determine the eventual value of the places on list S.next.
+      Then, identify from the choices below the statement that is NOT true. <o:p></o:p></span></p>
+      </td>
+      <td width="5%" valign=top style='width:5.0%;padding:0cm 0cm 0cm 0cm'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>&nbsp;
+      <o:p></o:p></span></p>
+      </td>
+     </tr>
+    </table>
+    </div>
+    <p class=MsoNormal><span lang=EN-GB style='font-size:11.0pt;font-family:
+    Arial;display:none;mso-hide:all;mso-ansi-language:EN-GB'><o:p>&nbsp;</o:p></span></p>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:1.8pt 1.8pt 1.8pt 1.8pt'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span lang=EN-GB style='mso-ansi-language:EN-GB'>&nbsp;
+      <o:p></o:p></span></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="5" VALUE="1"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;a)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>E4.false &#8594; i1 </p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:1'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="5" VALUE="2"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;b)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>E2.false &#8594; i5 </p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:2'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="5" VALUE="3"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;c)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>S2.next &#8594; i7 </p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:3'>
+      <td width="5%" valign=top style='width:5.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp; <o:p></o:p></p>
+      </td>
+      <td width="1%" nowrap valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><INPUT TYPE="radio" NAME="5" VALUE="4"
+      onkeypress="return false;" ondblclick="this.checked=false;"
+      onfocus="this.blur();"></p>
+      </td>
+      <td width="1%" valign=top style='width:1.0%;padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;d)&nbsp; </p>
+      </td>
+      <td valign=top style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>S1.next &#8594; i3 </p>
+      </td>
+     </tr>
+     <tr style='mso-yfti-irow:4;mso-yfti-lastrow:yes'>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal>&nbsp;</p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+      <td style='padding:1.8pt 1.8pt 1.8pt 1.8pt'>
+      <p class=MsoNormal><span style='font-size:10.0pt'><o:p>&nbsp;</o:p></span></p>
+      </td>
+     </tr>
+    </table>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></p>
+    </form>
+    <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+     width="100%" style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:1.2pt 1.2pt 1.2pt 1.2pt'>
+     <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes;
+      height:3.0pt'>
+      <td style='padding:1.2pt 1.2pt 1.2pt 1.2pt;height:3.0pt'>
+      <p class=MsoNormal style='mso-line-height-alt:3.0pt'>&nbsp;</p>
+      </td>
+     </tr>
+    </table>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial'><o:p></o:p></span></p>
+    </td>
+    <td style='padding:0cm 0cm 0cm 0cm'>
+    <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<o:p></o:p></span></p>
+    </td>
+   </tr>
+  </table>
+  <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+  color:black;display:none;mso-hide:all'><o:p>&nbsp;</o:p></span></p>
+  <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0 width="100%"
+   style='width:100.0%;mso-cellspacing:0cm;mso-padding-alt:1.2pt 1.2pt 1.2pt 1.2pt'>
+   <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes;
+    height:3.0pt'>
+    <td style='padding:1.2pt 1.2pt 1.2pt 1.2pt;height:3.0pt'>
+    <p class=MsoNormal style='mso-line-height-alt:3.0pt'>&nbsp; </p>
+    </td>
+   </tr>
+  </table>
+  <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+  color:black'><o:p></o:p></span></p>
+  </td>
+  <td width=12 valign=top style='width:7.2pt;background:black;padding:0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal>&nbsp;</p>
+  </td>
+  <td width=183 valign=top style='width:109.8pt;background:#BBDDFF;padding:
+  0cm 0cm 0cm 0cm'>
+  <p class=MsoNormal><span style='font-size:11.0pt;font-family:Arial;
+  color:black'>&nbsp; <o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><o:p>&nbsp;</o:p></p>
+
+</div>
+
+</body>
+
+</html>

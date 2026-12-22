@@ -158,3 +158,33 @@ Cách làm như đợt 1–3 (skill **coverage-audit**). Đối chiếu với bl
 **Giới hạn:** như các đợt trước. Berkeley 1997 #4: văn phạm trong PDF bị mất hình nên chỉ biết yêu cầu, không biết văn phạm. Mức phủ của R76 dựa trên blueprint `ch06.md`, chưa đọc lại từng câu trong `web/data/ch06.js`.
 
 ---
+
+---
+
+## Đợt Bài 11: nguồn sinh mã trung gian cho đề nâng cao Bài 11 (22/12/2026)
+Cách làm như các đợt trước (skill **coverage-audit**). Nguồn, link và phần không đọc được: mục 0 của [ch11-nang-cao.md](ch11-nang-cao.md); file ở [refs/ch11-nang-cao/](../refs/ch11-nang-cao/README.md). Đối chiếu với `ch11`, `ch12`, `ch13` và nội dung câu trong `web/data/ch11.js`. "Mức phủ" là mức **khi chưa có** bản nâng cao.
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| B11-01 | Mã rẽ nhánh cho biểu thức logic nhiều tầng (Toronto 2010 #6, 2012 #2) | ch11 q21, tl2 | một phần | trong slide | ch11-nang-cao q31, q32 |
+| B11-02 | Đích nhảy của từng điều kiện con (Polito 1) | ch11 q22 | một phần | trong slide | q31 thêm `not` lồng nhau |
+| B11-03 | Danh sách true/false và vá nhãn (backpatching) (Polito 1–3) | — | không | ngoài slide | Bỏ phần vá nhãn; chỉ lấy dạng hỏi đích nhảy |
+| B11-04 | Chọn mã nhảy đúng cho `C1 and C2 or C3 and C4` (Polito 4) | ch11 q21 | trực tiếp | trong slide | |
+| B11-05 | Đích nhảy trong `while` lồng `if` (Polito 3, 5) | ch11 q15, q29, tl3 | trực tiếp | trong slide | q36 hỏi chiều ngược lại |
+| B11-06 | ĐNTCP cho `for (s1; e; s2) s3` (Western Ontario 2003 #6) | ch11 q30 (`repeat`) | gián tiếp | mở rộng | q38 |
+| B11-07 | ĐNTCP cho `repeat … until` (Western Ontario 2004 #5) | ch11 q30 | trực tiếp | mở rộng | |
+| B11-08 | `for` với danh sách giá trị hoặc nhiều dạng `forSpec` (Toronto 2010 #1b, 2012 #3) | — | không | mở rộng | Cần gọi thân như thủ tục con; không làm, q38 lấy ý chọn thứ tự khối mã |
+| B11-09 | Kiểm tra ngữ nghĩa của `for` danh sách (Toronto 2010 #1a) | ch10 | một phần | thuộc Bài 10 | Không đưa vào Bài 11 |
+| B11-10 | Bộ bốn cho lệnh gán biến logic, có mảng (Toronto 2015 #6) | ch11 q20 (chỉ cách dùng số) | một phần | mở rộng | q39 |
+| B11-11 | Địa chỉ phần tử mảng nhiều chiều (Toronto 2012 #5) | ch13 (`compileIndexes`) | gián tiếp | mở rộng | q35, hai chiều |
+| B11-12 | Tối ưu vòng lặp có mảng (Toronto 2010 #7, 2012 #5, 2015 #2) | ch12 q19, q24 | một phần | thuộc Bài 12 | Không đưa vào Bài 11 |
+| B11-13 | Kiểm tra chỉ số mảng lúc chạy, tính chỉ số một lần (Toronto 2012 #6) | — | không | ngoài slide | Bỏ |
+| B11-14 | Dựng cây cú pháp thu gọn cho đoạn chương trình (Toronto 2010 #3) | ch11 q02 (mức nhớ) | gián tiếp | trong slide (tr.4) | Chưa làm: web chưa có loại câu vẽ cây |
+| B11-15 | Đổi biểu thức sang hậu tố (Oslo s5 #1; chính là B10-06) | ch11 q02 (mức nhớ) | gián tiếp | biên (slide chỉ nêu tên) | q37 |
+| B11-16 | `break` cần nhãn thoát vòng lặp (EPFL, chỉ đọc đoạn trích của kết quả tìm kiếm) | — | không | mở rộng | tl5 |
+
+**Thống kê (16 dạng):** 3 trực tiếp, 5 một phần, 4 gián tiếp, 4 không. Bản nâng cao đã duyệt 22/12/2026: B11-01, 02 lên trực tiếp; B11-06, 10, 11, 15, 16 lên trực tiếp ở mức mở rộng.
+
+**Khoảng trống còn lại trong slide:** B11-14 (dựng cây cú pháp thu gọn).
+
+**Giới hạn:** như các đợt trước. Chỉ Toronto 2012 có lời giải đọc được; đáp án mọi câu lấy từ script. Không đọc được trang GATE về mã trung gian (403), nên dạng "số biến tạm ít nhất" của GATE chưa được đối chiếu.
