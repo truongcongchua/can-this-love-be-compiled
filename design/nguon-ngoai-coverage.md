@@ -283,6 +283,8 @@ Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng
 
 **Giới hạn:** như các đợt trước. Không nguồn nào ở đợt này kèm lời giải (UTA, UCF chỉ có vết chạy mẫu), nên mọi đáp án lấy từ script.
 
+---
+
 ## Đợt Bài 12: nguồn tối ưu mã cho đề nâng cao Bài 12 (22/12/2026)
 Cách làm như các đợt trước (skill **coverage-audit**). Nguồn, link và phần không đọc được: mục 0 của [ch12-nang-cao.md](ch12-nang-cao.md) (đã tải vào `refs/ch12-nang-cao/`). Đối chiếu với `ch11`–`ch13` và nội dung câu trong `web/data/ch12.js`; phạm vi đã đối chiếu với ảnh slide 12. "Mức phủ" là mức **khi chưa có** bản nâng cao (duyệt 22/12/2026).
 
@@ -312,3 +314,13 @@ Cách làm như các đợt trước (skill **coverage-audit**). Nguồn, link v
 **Khoảng trống còn lại trong slide:** B12-13 (phủ một phần). B12-10 và B12-12 cần thuật toán biến sống, slide không dạy.
 
 **Giới hạn:** như các đợt trước. IITM và Michigan không có lời giải. Hình trong UPC và Purdue trích ra bị xáo trộn nên chỉ dùng dạng đề, không chép đáp án.
+
+## Đợt bổ sung cho Bài 6 nâng cao (22/12/2026)
+Cách làm như các đợt trước (skill **coverage-audit**). Đối chiếu với `ch06.md`, nội dung câu trong `web/data/ch06.js` và [ch06-nang-cao.md](ch06-nang-cao.md) (đã duyệt 22/12/2026). Không tải file.
+
+| Dạng | Nguồn | Trước nâng cao | Sau nâng cao | Phạm vi |
+|---|---|---|---|---|
+| Thứ tự vế phải làm quay lui từ chối xâu đúng (R76, `A → a \| ab`) | [comp.compilers 94-10-151](https://compilers.iecc.com/comparch/article/94-10-151) | một phần (q21, q23) | q25, q26: trực tiếp | giải thuật slide trong slide; quay lui cục bộ ngoài slide |
+| `S → aSa \| aa` chỉ nhận `a` mũ lũy thừa của 2 khi quay lui cục bộ | bài tập Dragon Book (chỉ có đoạn trích tìm kiếm) | không | q26: trực tiếp | một phần ngoài slide |
+
+Khoảng trống R76 đã có câu phủ.

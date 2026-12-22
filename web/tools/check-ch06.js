@@ -175,8 +175,10 @@ load('data/ch06.js');
 const ch6 = DATA.chapters[6];
 ok(!!ch6, 'ch06 nạp thành công');
 ok(ch6.notes.length === 7, 'đủ 7 thẻ kiến thức (K1–K7)');
-const nonEssay = ch6.questions.filter(q => !q.essay);
-const essays = ch6.questions.filter(q => q.essay);
+// Chỉ đếm bộ gốc; bộ nâng cao (q25+, tl4+) do check-ch06-nang-cao.js kiểm.
+const isBase = q => /-(q(0\d|1\d|2[0-4])|tl[1-3])$/.test(q.id);
+const nonEssay = ch6.questions.filter(q => isBase(q) && !q.essay);
+const essays = ch6.questions.filter(q => isBase(q) && q.essay);
 ok(nonEssay.length === 24, 'đủ 24 câu trắc nghiệm (q01–q24)');
 ok(essays.length === 3, 'đủ 3 bài tự luận (tl1–tl3)');
 const qById = id => ch6.questions.find(q => q.id === id);
