@@ -328,7 +328,7 @@ DATA.add({
     ref: "Bài 10 tr.6–7"
   }, {
     id: "ch10-q20", type: "table", level: 3, mode: "text", tags: ["bang-ky-hieu", "kpl-symtab", "cau-truc-khoi"],
-    stem: "Cho chương trình KPL mới với 3 cấp phạm vi lồng nhau:\n```pascal\nPROGRAM Matrix;\n  CONST N = 5;\n  TYPE Row = ARRAY (. 5 .) OF INTEGER;\n  VAR a : Row; k : INTEGER;\n  PROCEDURE Init(VAR a : Row; v : INTEGER);\n    VAR i : INTEGER;\n    FUNCTION Clamp(v : INTEGER) : INTEGER;\n      VAR k : INTEGER;\n      BEGIN (* điểm (1) *) END;\n    BEGIN END;\nBEGIN END.\n```\nTại **điểm (1)** trong thân hàm `Clamp`, `lookupObject` sẽ tìm thấy các định danh dưới đây ở phạm vi nào? Điền mã: `CLAMP`, `INIT`, `MATRIX`, `GLOBAL`.",
+    stem: "Cho chương trình KPL mới với 3 cấp phạm vi lồng nhau:\n```pascal\nPROGRAM Matrix;\n  CONST N = 5;\n  TYPE Row = ARRAY (. 5 .) OF INTEGER;\n  VAR a : Row; k : INTEGER;\n  PROCEDURE Init(VAR a : INTEGER; v : INTEGER);\n    VAR i : INTEGER;\n    FUNCTION Clamp(v : INTEGER) : INTEGER;\n      VAR k : INTEGER;\n      BEGIN (* điểm (1) *) END;\n    BEGIN END;\nBEGIN END.\n```\nTại **điểm (1)** trong thân hàm `Clamp`, `lookupObject` sẽ tìm thấy các định danh dưới đây ở phạm vi nào? Điền mã: `CLAMP`, `INIT`, `MATRIX`, `GLOBAL`.",
     corner: "Định danh", cols: ["Phạm vi tìm thấy"],
     rows: ["k", "v", "a", "N", "WRITEI"],
     answer: {
