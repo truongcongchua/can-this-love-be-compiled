@@ -219,3 +219,36 @@ Cách làm như các đợt trước (skill **coverage-audit**). Nguồn, link v
 **Khoảng trống còn lại trong slide:** B11-14 (dựng cây cú pháp thu gọn).
 
 **Giới hạn:** như các đợt trước. Chỉ Toronto 2012 có lời giải đọc được; đáp án mọi câu lấy từ script. Không đọc được trang GATE về mã trung gian (403), nên dạng "số biến tạm ít nhất" của GATE chưa được đối chiếu.
+
+---
+
+## Đợt Bài 5: nguồn phân tích từ vựng cho đề nâng cao Bài 5 (22/12/2026)
+Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng tiền tố `B05-`. Nguồn và link: mục 0 của [ch05-nang-cao.md](ch05-nang-cao.md) (5 PDF lưu ở `refs/ch05-nang-cao/`). Đối chiếu với `ch03-nang-cao`, `ch05` và nội dung câu trong `web/data/ch05.js`. "Mức phủ" là mức **khi chưa có** bản nâng cao.
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| B05-01 | FLEX in ra gì, luật chồng nhau (Stanford 2008 #1, 2012 #2, 2025 #2) | ch05 q23 | một phần | trong slide (tr.39, 43) | q33 |
+| B05-02 | Ký tự không khớp được in lại (Stanford 2012 #2ii) | — | không | biên | q33 |
+| B05-03 | Khớp dài nhất không tách được dù có cách tách (Stanford 2012 #3, Saarland 1.2.2) | — | không | trong slide (hệ quả tr.43) | q38 áp vào KPL |
+| B05-04 | Bộ quét chạy bậc hai (Stanford 2012 #6, Saarland 1.2.1) | — | không | mở rộng | q37 |
+| B05-05 | Viết ít luật FLEX nhất cho một cách tách cho trước (Stanford 2010 #5) | ch05 tl4 (viết luật theo mô tả) | một phần | mở rộng | Nhiều đáp án đúng, khó chấm tự động; không làm |
+| B05-06 | Quét từ phải sang trái, đảo biểu thức (Stanford 2012 #5) | — | không | ngoài slide | Bỏ |
+| B05-07 | Biểu thức chính quy cho ngôn ngữ mô tả bằng lời (Stanford 2010 #1) | ch05 q22, q28, tl1 | trực tiếp | trong slide | q35, tl5 thêm ví dụ |
+| B05-08 | ÔHĐ có giới hạn số trạng thái (Stanford 2010 #2) | ch05 q28, tl1 | trực tiếp | trong slide | tl5 đòi lập luận tối thiểu |
+| B05-09 | Mô tả ngôn ngữ của một ÔHK (Stanford 2010 #3) | — | không | biên | Chỉ có trong `explanation` q31 |
+| B05-10 | Họ ngôn ngữ mà ÔHĐ lớn hơn ÔHK theo hàm mũ (Stanford 2010 #4, 2008 #4) | — | không | mở rộng | q30(a) chỉ chạm cận trên |
+| B05-11 | Dựng tập con (Stanford 2012 #1, Saarland 1.1; cùng loại R10) | ch05 q05 | gián tiếp | mở rộng (tr.30 chỉ nêu tên) | q31 |
+| B05-12 | Dựng ÔHK từ biểu thức chính quy (Saarland 1.1a, Stanford 2012 #4; cùng loại R10) | ch05 q05 | gián tiếp | mở rộng | Không làm |
+| B05-13 | ÔHĐ tối thiểu (Saarland 1.1c) | ch05 q28 (đếm trạng thái) | một phần | mở rộng | q32 |
+| B05-14 | Thuật toán tối thiểu hóa sai, tìm phản ví dụ (Saarland 1.3) | — | không | mở rộng | q32 |
+| B05-15 | ÔHĐ một trạng thái kết thúc; gộp trạng thái kết thúc của ÔHK (Stanford 2025 #1) | ch05 q03(d) | gián tiếp | mở rộng | q30(c)(d) |
+| B05-16 | Hai cách kiểm ÔHK nhận một xâu (Stanford 2008 #4) | — | không | mở rộng | Không làm |
+| B05-17 | Số trạng thái ÔHK, ÔHĐ (USF 5, R07) | ch05 q05 | gián tiếp | biên | q30(a)(b) |
+| B05-18 | Biểu thức chính quy cho số thực của C (Saarland 1.1.3) | — | không | trong slide (dạng) | q38 dùng số thực đơn giản |
+| B05-19 | Tính `nullable`, `first` của biểu thức chính quy bằng luật ngữ nghĩa (Stanford 2025 #3) | ch10 MT5 | một phần | thuộc Bài 10 | Không đưa vào Bài 5 |
+
+**Thống kê (19 dạng):** 2 trực tiếp, 4 một phần, 4 gián tiếp, 9 không. Sau khi có ch05-nang-cao (đã duyệt 22/12/2026): B05-01, 02, 03 lên trực tiếp; B05-04, 11, 13, 14, 15, 17 lên trực tiếp ở mức mở rộng; B05-10 và B05-18 lên một phần. R07 (đợt 1) lên trực tiếp; R10 lên một phần (chỉ tập con).
+
+**Khoảng trống còn lại:** B05-09, B05-12 (Thompson), B05-16 đều ở biên hoặc ngoài slide. Không còn dạng nào chắc chắn trong slide mà chưa phủ, trừ số thực đầy đủ kiểu C (B05-18).
+
+**Giới hạn:** như các đợt trước. WA1 2010 mất hình ôtômat; Saarland mất một phần ký hiệu và không có lời giải, nên phản ví dụ của q32 do script tìm. GATE 2018 không mở được trang nên không đưa vào bảng.
