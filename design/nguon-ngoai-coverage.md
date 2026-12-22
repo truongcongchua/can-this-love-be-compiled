@@ -282,3 +282,33 @@ Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng
 **Khoảng trống còn lại trong slide:** không còn dạng nào của các nguồn này.
 
 **Giới hạn:** như các đợt trước. Không nguồn nào ở đợt này kèm lời giải (UTA, UCF chỉ có vết chạy mẫu), nên mọi đáp án lấy từ script.
+
+## Đợt Bài 12: nguồn tối ưu mã cho đề nâng cao Bài 12 (22/12/2026)
+Cách làm như các đợt trước (skill **coverage-audit**). Nguồn, link và phần không đọc được: mục 0 của [ch12-nang-cao.md](ch12-nang-cao.md) (đã tải vào `refs/ch12-nang-cao/`). Đối chiếu với `ch11`–`ch13` và nội dung câu trong `web/data/ch12.js`; phạm vi đã đối chiếu với ảnh slide 12. "Mức phủ" là mức **khi chưa có** bản nâng cao (duyệt 22/12/2026).
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| B12-01 | Chia khối cơ bản, vẽ CFG (UPC 2, Purdue 1–2, Michigan 2a–b, Oslo 2009 #8a–b) | ch12 q13, tl1 | trực tiếp | trong slide | tl4 thêm CFG 7 khối |
+| B12-02 | Đếm khối khi có mã không đến được (IITM câu 17) | ch12 q13 | một phần | trong slide | ch12-nang-cao q25 |
+| B12-03 | Áp dụng từng phép theo thứ tự cho sẵn, rồi lặp (Stanford WA4 #3) | ch12 q15, tl2 | một phần | trong slide (tr.4) | q32 |
+| B12-04 | DAG của khối cơ bản, số nút và cung ít nhất (UPC 1, GATE 2014 đợt 3) | ch12 q16 (CSE theo chữ) | gián tiếp | DAG ngoài slide | q28 lấy ý "cùng giá trị", không vẽ DAG |
+| B12-05 | Sinh lại mã của khối khi biết tập biến sống (UPC 1) | ch12 tl2 | một phần | trong slide | q26, q32 |
+| B12-06 | Cây bao trùm (dominator), cung lùi, vòng lặp tự nhiên (UPC 2, Purdue 3, IITM câu 1, Oslo 2013 #17b) | — | không | ngoài slide | Bỏ |
+| B12-07 | Lệnh bất biến và điều kiện chuyển ra ngoài vòng lặp (UPC 2–3, Purdue 4–5, Oslo 2013 #17c) | — | không | mở rộng | q31, tl4; phủ phần còn lại của R25 |
+| B12-08 | Giảm chi phí, đổi điều kiện thoát (UPC 2–3, Purdue 6–8) | ch12 q19, q20, tl3 | trực tiếp | trong slide | q30 thêm bước khác 1 và chiều ngược |
+| B12-09 | Áp dụng mọi phép tối ưu có thể cho một vòng lặp (UPC 3) | ch12 q24, tl3 | trực tiếp | trong slide | tl4 |
+| B12-10 | Tính tập biến sống `in`/`out` (Stanford WA4 #4, Michigan 2c, Oslo 2009 #8e, IITM câu 5) | ch12 (mã chết) | gián tiếp | ngoài slide | Slide không có thuật toán; q34 chỉ hỏi lệnh nào xóa được |
+| B12-11 | Lệnh không ảnh hưởng kết quả trên CFG (Oslo 2009 #8e, 2013 #17a) | ch12 q10, q14 (trong một khối) | một phần | trong slide (tr.7, 15) | q34; phủ phần chính của R24 |
+| B12-12 | Biến dùng trước khi gán (Oslo 2009 #8e, 2013 #17a) | — | không | biên | Chỉ nhắc trong nhiễu của q33(c) |
+| B12-13 | Phép tối ưu nào không có tác dụng với đoạn mã (IITM câu 4) | ch12 q08, q14 | một phần | trong slide | Không làm câu riêng |
+| B12-14 | Cặp lệnh nạp và ghi lại có bỏ được không (IITM câu 14) | ch12 q07, q14 (loại lệnh dư thừa kiểu khác) | gián tiếp | trong slide (loại lệnh dư thừa, tr.5) | q26 hàng 1 |
+| B12-15 | Gọi tên phép tối ưu đã dùng (IITM câu 20, 23) | ch12 q08 | trực tiếp | trong slide | |
+| B12-16 | Quy tắc truyền hằng dạng luồng dữ liệu, tính dừng (Michigan 1) | — | không | ngoài slide | Bỏ |
+| B12-17 | Đồ thị xung đột thanh ghi, tô màu (Stanford WA4 #4, IITM câu 16) | — | không | ngoài slide | Bỏ |
+| B12-18 | Suy ra khai báo mảng từ mã tính địa chỉ (GATE 2014 đợt 2) | ch11, ch13 (`compileIndexes`) | gián tiếp | thuộc Bài 11 | Không đưa vào Bài 12 |
+
+**Thống kê (18 dạng):** 4 trực tiếp, 5 một phần, 4 gián tiếp, 5 không. Sau khi có ch12-nang-cao: B12-02, 03, 05, 11, 14 lên trực tiếp; B12-04 lên một phần; B12-07 lên trực tiếp ở mức mở rộng.
+
+**Khoảng trống còn lại trong slide:** B12-13 (phủ một phần). B12-10 và B12-12 cần thuật toán biến sống, slide không dạy.
+
+**Giới hạn:** như các đợt trước. IITM và Michigan không có lời giải. Hình trong UPC và Purdue trích ra bị xáo trộn nên chỉ dùng dạng đề, không chép đáp án.
