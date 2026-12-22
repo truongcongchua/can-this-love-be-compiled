@@ -188,8 +188,8 @@ ok(ch12.notes.length === 6, 'Có đúng 6 thẻ kiến thức (K1..K6)');
 const allQs = ch12.questions;
 const nonEssay = allQs.filter(q => !q.essay);
 const essays = allQs.filter(q => q.essay);
-ok(nonEssay.length === 24, 'Có đúng 24 câu trắc nghiệm');
-ok(essays.length === 3, 'Có đúng 3 bài tự luận');
+ok(nonEssay.length === 34, 'Có đúng 34 câu trắc nghiệm');
+ok(essays.length === 5, 'Có đúng 5 bài tự luận');
 
 const byLevel = { 1: 0, 2: 0, 3: 0, 4: 0 };
 const byType = {};
@@ -197,10 +197,10 @@ for (const q of nonEssay) {
   byLevel[q.level]++;
   byType[q.type] = (byType[q.type] || 0) + 1;
 }
-ok(byLevel[1] === 5 && byLevel[2] === 7 && byLevel[3] === 7 && byLevel[4] === 5,
-  'Phân bố mức 1/2/3/4 = 5/7/7/5 (hiện: ' + JSON.stringify(byLevel) + ')');
-ok(byType.single === 10 && byType.multi === 4 && byType.table === 4 && byType.order === 1 && byType.cloze === 2 && byType.scenario === 3,
-  'Phân bố loại = 10 single, 4 multi, 4 table, 1 order, 2 cloze, 3 scenario');
+ok(byLevel[1] === 5 && byLevel[2] === 7 && byLevel[3] === 14 && byLevel[4] === 8,
+  'Phân bố mức 1/2/3/4 = 5/7/14/8 (hiện: ' + JSON.stringify(byLevel) + ')');
+ok(byType.single === 10 && byType.multi === 5 && byType.table === 10 && byType.order === 2 && byType.cloze === 3 && byType.scenario === 4,
+  'Phân bố loại = 10 single, 5 multi, 10 table, 2 order, 3 cloze, 4 scenario');
 
 // Kiểm tra ID tự kiểm tra và lỗi **...*...** bằng đúng hàm U.md của web/js/util.js
 vm.runInThisContext(fs.readFileSync(path.join(root, 'js/util.js'), 'utf8'), { filename: 'util.js' });
@@ -553,6 +553,254 @@ console.log('\n=== KIỂM CHỨNG MÔ PHỎNG TỐI ƯU MÃ ===');
   ok(tl3Orig.env.c[0] === 4 && tl3Orig.env.c[4] === 0 && tl3Orig.env.res === 4 &&
      tl3Opt.env.c[0] === 4 && tl3Opt.env.c[4] === 0 && tl3Opt.env.res === 4 && tl3Inf,
     'ch12-tl3: CFG 5 khối (c[0]=4, c[4]=0, res=4) và bản quên sửa if i<n lặp vô hạn');
+}
+
+/* ---------- 6. Đề nâng cao q25–q34, tl4, tl5 (design/ch12-nang-cao.md) ---------- */
+console.log('\n=== ĐỀ NÂNG CAO q25–q34, tl4, tl5 ===');
+{
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m}: ${JSON.stringify(a)}`);
+
+/* ---------- Máy chạy mã ba địa chỉ ---------- */
+let seed = 12;
+const rnd = (lo, hi) => { seed = (seed * 1103515245 + 12345) % 2147483648; return lo + Math.floor(seed / 2147483648 * (hi - lo + 1)); };
+const lines = src => src.trim().split(/\n|;/).map(s => s.trim()).filter(Boolean);
+const cache = new Map();
+function compile(src) {
+  if (cache.has(src)) return cache.get(src);
+  const label = {}, code = [];
+  for (let s of lines(src)) {
+    let m;
+    while ((m = s.match(/^(\w+):(?!=)\s*/))) { label[m[1]] = code.length; s = s.slice(m[0].length); }
+    if (s) code.push(s);
+  }
+  cache.set(src, { label, code });
+  return cache.get(src);
+}
+const val = (e, x) => /^-?\d+$/.test(x) ? +x : (x in e ? e[x] : (() => { throw Error('chưa có giá trị: ' + x); })());
+const OPS = { '+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '<<': (a, b) => a << b,
+  '<': (a, b) => a < b, '>': (a, b) => a > b, '<=': (a, b) => a <= b, '>=': (a, b) => a >= b, '=': (a, b) => a === b, '<>': (a, b) => a !== b };
+function run(src, env0, arr0 = {}, max = 4000) {
+  const { label, code } = compile(src), e = { ...env0 }, A = {};
+  for (const k in arr0) A[k] = { ...arr0[k] };
+  let pc = 0, steps = 0, mul = 0;
+  while (pc < code.length) {
+    if (++steps > max) return { loop: true, e, A, steps, mul };
+    const s = code[pc++]; let m;
+    if ((m = s.match(/^goto (\w+)$/))) pc = label[m[1]];
+    else if ((m = s.match(/^if (\S+) (\S+) (\S+) goto (\w+)$/))) { if (OPS[m[2]](val(e, m[1]), val(e, m[3]))) pc = label[m[4]]; }
+    else if ((m = s.match(/^(\w+)\[(\w+)\] := (\S+)$/))) A[m[1]][val(e, m[2])] = val(e, m[3]);
+    else if ((m = s.match(/^(\w+) := (\w+)\[(\w+)\]$/))) { const i = val(e, m[3]); if (!(i in A[m[2]])) return { bad: `${m[2]}[${i}]`, e, A, steps, mul }; e[m[1]] = A[m[2]][i]; }
+    else if ((m = s.match(/^(\w+) := (\S+) (\S+) (\S+)$/))) { if (m[3] === '*') mul++; e[m[1]] = OPS[m[3]](val(e, m[2]), val(e, m[4])); }
+    else if ((m = s.match(/^(\w+) := (\S+)$/))) e[m[1]] = val(e, m[2]);
+    else throw Error('không hiểu lệnh: ' + s);
+    if (pc === undefined) throw Error('nhãn lạ: ' + s);
+  }
+  return { e, A, steps, mul };
+}
+const view = (r, vars, arrs = []) => JSON.stringify([r.loop || 0, r.bad || 0, vars.map(v => r.e[v]), arrs.map(a => r.A[a])]);
+/* Trả về null nếu không thấy khác biệt sau N lần thử, ngược lại trả về đầu vào làm sai */
+function differs(p, q, gen, vars, arrs, N = 1500) {
+  for (let i = 0; i < N; i++) { const [e, a] = gen(); if (view(run(p, e, a), vars, arrs) !== view(run(q, e, a), vars, arrs)) return [e, a]; }
+  return null;
+}
+const ints = (names, lo = -6, hi = 6) => () => [Object.fromEntries(names.split(' ').map(n => [n, rnd(lo, hi)])), {}];
+
+/* ---------- Khối cơ bản và CFG (nhảy theo số dòng) ---------- */
+function cfg(rows) { // rows: [số dòng, lệnh]
+  const nums = rows.map(r => r[0]), why = {}, add = (n, k) => (why[n] = why[n] || new Set()).add(k);
+  const tgt = s => { const m = s.match(/goto \((\d+)\)$/); return m && +m[1]; };
+  add(nums[0], 'I');
+  rows.forEach(([, s], i) => { const t = tgt(s); if (t) { add(t, 'II'); if (i + 1 < rows.length) add(nums[i + 1], 'III'); } });
+  const lead = nums.filter(n => why[n]), of = n => lead.filter(l => l <= n).pop(), edges = new Set();
+  lead.forEach((l, k) => {
+    const last = rows.filter(r => of(r[0]) === l).pop()[1], t = tgt(last);
+    if (t) edges.add(l + '>' + t);
+    if (!/^goto/.test(last) && k + 1 < lead.length) edges.add(l + '>' + lead[k + 1]);
+  });
+  const seen = new Set([lead[0]]), st = [lead[0]];
+  while (st.length) { const x = st.pop(); for (const ed of edges) { const [a, b] = ed.split('>').map(Number); if (a === x && !seen.has(b)) { seen.add(b); st.push(b); } } }
+  return { lead, why, edges: [...edges], dead: lead.filter(l => !seen.has(l)), of };
+}
+
+console.log('q25');
+{
+  const P = ['i := n', 'if i <= 0 goto (10)', 'i := i - 2', 'if i > 5 goto (3)', 'goto (8)', 'i := i + 1', 'goto (2)', 'if i > 0 goto (2)', 'goto (10)', 'm := i'].map((s, i) => [i + 1, s]);
+  const g1 = cfg(P); eq([g1.lead.length, g1.edges.length], [8, 10], 'gốc: khối, cung'); eq(g1.dead, [6], 'khối không đến được bắt đầu ở dòng');
+  const P2 = P.filter(r => g1.of(r[0]) !== 6), g2 = cfg(P2); eq([g2.lead.length, g2.edges.length], [7, 9], 'sau khi bỏ mã không đến được');
+  let P3 = P2, ch = true;
+  while (ch) { ch = false; P3.forEach((r, i) => { const m = r[1].match(/^goto \((\d+)\)$/); if (!ch && m && P3[i + 1] && P3[i + 1][0] === +m[1]) { P3 = P3.filter(x => x !== r); ch = true; } }); }
+  eq(P3.map(r => r[0]), [1, 2, 3, 4, 8, 10], 'còn các dòng'); const g3 = cfg(P3); eq([g3.lead.length, g3.edges.length], [5, 7], 'sau khi bỏ goto tới lệnh kế');
+}
+
+console.log('q26');
+{
+  const T = [
+    ['LUON', 'x := y; y := x', 'x := y', 'x y'],
+    ['TAM', 't := a + b; x := t', 'x := a + b', 'a b x t'],
+    ['SAI', 't := x; x := y; y := t', 'x := y; y := x', 'x y t'],
+    ['LUON', 'x := x + 1; x := x + 2', 'x := x + 3', 'x'],
+    ['SAI', 'if a < b goto L1; goto L2; L1: r := 1; goto E; L2: r := 2; E: z := 0', 'if a > b goto L2; L1: r := 1; goto E; L2: r := 2; E: z := 0', 'a b r'],
+    ['TAM', 't := x * 2; y := t + t', 'y := x << 2', 'x y t']];
+  for (const [k, p, q, vs] of T) {
+    const all = vs.split(' '), noT = all.filter(v => v !== 't'), d = differs(p, q, ints(vs), all, []), d2 = differs(p, q, ints(vs), noT, []);
+    eq(!d ? 'LUON' : !d2 ? 'TAM' : 'SAI', k, `${p.slice(0, 34)} => ${q.slice(0, 22)}`);
+  }
+}
+
+console.log('q27');
+{
+  const step = { // [điều kiện, tác dụng] trên trạng thái chương trình
+    s1: [s => !s.fold, s => ({ ...s, fold: 1 })],
+    s2: [s => s.fold && !s.prop, s => ({ ...s, prop: 1 })],
+    s3: [s => s.prop && s.iff, s => ({ ...s, iff: 0 })],
+    s4: [s => !s.iff && s.L1, s => ({ ...s, L1: 0 })],
+    s5: [s => !s.L1 && s.go, s => ({ ...s, go: 0 })] };
+  const found = [], go = (s, path) => { if (path.length === 5) found.push(path.join(' ')); for (const k in step) if (!path.includes(k) && step[k][0](s)) go(step[k][1](s), [...path, k]); };
+  go({ iff: 1, L1: 1, go: 1 }, []); eq(found, ['s1 s2 s3 s4 s5'], 'thứ tự duy nhất');
+  const p = 'flag := 3 - 3; n := a; if flag <> 0 goto L1; goto L2; L1: n := n + b; L2: r := n * 2';
+  ok(!differs(p, 'flag := 0; n := a; L2: r := n * 2', ints('a b'), ['flag', 'n', 'r'], []), 'mã cuối tương đương');
+}
+
+console.log('q28');
+{
+  const p = 'd := b; t1 := b * c; t2 := d * c; b := t1 - a; t3 := b * c; t4 := d * c; e := b; t5 := c * e; b := d; t6 := b * c';
+  const want = { t2: 'T1', t3: 'MOI', t4: 'T1', t5: 'T3', t6: 'T1' }, order = ['t1', 't2', 't3', 't4', 't5', 't6'];
+  const R = Array.from({ length: 500 }, () => run(p, ints('a b c')()[0]).e);
+  for (const t in want) {
+    const same = order.slice(0, order.indexOf(t)).filter(u => R.every(e => e[u] === e[t])); // các biến tạm trước đó luôn bằng t
+    eq(same.length ? same[0].toUpperCase() : 'MOI', want[t], t);
+  }
+}
+
+console.log('q29');
+{
+  const p = 't1 := a[i]; b[j] := t1; t2 := a[i]; a[j] := x; t3 := a[i]; k := j + 1; a[k] := y; t4 := a[j]; t5 := a[k]';
+  const want = { t2: 'T1', t3: 'DOC', t4: 'X', t5: 'Y' }, R = [];
+  for (let n = 0; n < 800; n++) { const a = {}, b = {}; for (let i = 0; i < 6; i++) { a[i] = rnd(0, 9); b[i] = rnd(0, 9); } R.push(run(p, { i: rnd(0, 4), j: rnd(0, 4), x: rnd(0, 9), y: rnd(0, 9) }, { a, b }).e); }
+  for (const t in want) eq((['t1', 'x', 'y'].filter(u => R.every(e => e[u] === e[t]))[0] || 'DOC').toUpperCase(), want[t], t);
+}
+
+console.log('q30');
+{
+  const gen = () => { const a = {}; for (let i = -400; i <= 400; i += 4) a[i] = rnd(-9, 9); return [{}, { a }]; };
+  const p = 'i := 2; s := 0; B2: t1 := 4 * i; t2 := 60 - t1; t3 := a[t2]; s := s + t3; i := i + 3; if i < 14 goto B2';
+  const good = [];
+  for (const b1 of ['52', '60', '8', '58']) for (const b2 of ['t2 - 12', 't2 + 12', 't2 - 4', 't2 - 3']) for (const b3 of ['t2 > 4', 't2 >= 4', 't2 < 4', 't2 < 56'])
+    if (!differs(p, `s := 0; t2 := ${b1}; B2: t3 := a[t2]; s := s + t3; t2 := ${b2}; if ${b3} goto B2`, gen, ['s'], [], 40)) good.push([b1, b2, b3].join(' | '));
+  eq(good, ['52 | t2 - 12 | t2 > 4'], 'tổ hợp đúng duy nhất trong 64');
+}
+
+console.log('q31');
+{
+  const L = { t1: 't1 := x * y', t2: 't2 := t1 + i', t3: 't3 := t1 - 2', k: 'k := x + 1', d: 'd := y - 1' };
+  const make = mv => { const has = k => mv.includes(k), at = k => has(k) ? '' : L[k];
+    return `i := 0; s := 0; k := 7; ${mv.map(k => L[k]).join(';')}; B2: if i >= n goto B6; ${at('t1')}; ${at('t2')}; ${at('t3')}; s := s + k; ${at('k')}; d := 0; if t2 > 20 goto B5; ${at('d')}; B5: s := s + d; s := s + t3; i := i + 1; goto B2; B6: res := s`; };
+  const gen = () => [{ x: rnd(-6, 6), y: rnd(-6, 6), n: rnd(0, 6) }, {}], bad = mv => differs(make([]), make(mv), gen, ['res'], []);
+  ok(!bad(['t1']), 't1 DUOC'); ok(!bad(['t1', 't3']), 't3 DUOC (sau t1)'); ok(bad(['k']), 'k CAM'); ok(bad(['d']), 'd CAM'); ok(bad(['t1', 't2']), 't2 DOI (chuyển lên thì sai)');
+}
+
+/* ---------- Bộ tối ưu theo lượt cho q32 ---------- */
+function optimize(src, live, rounds) {
+  let P = lines(src).map(s => { const [d, r] = s.split(' := '), t = r.split(' '); return { d, a: t[0], op: t[1], b: t[2] }; });
+  const num = x => /^-?\d+$/.test(x), copy = (d, a) => ({ d, a }), log = [];
+  const uses = (s, v) => s.a === v || s.b === v;
+  for (let r = 1; r <= rounds; r++) {
+    P = P.map(s => s.op === '-' && s.a === s.b ? copy(s.d, '0') : s.op === '+' && s.a === '0' ? copy(s.d, s.b) : (s.op === '+' || s.op === '-') && s.b === '0' ? copy(s.d, s.a) : s.op === '*' && s.b === '1' ? copy(s.d, s.a) : s);
+    P = P.map(s => s.op && num(s.a) && num(s.b) ? copy(s.d, String(OPS[s.op](+s.a, +s.b))) : s);
+    P = P.map((s, i) => { if (!s.op) return s; for (let j = i - 1; j >= 0; j--) { const q = P[j]; if (q.op === s.op && q.a === s.a && q.b === s.b && q.d !== s.a && q.d !== s.b && !P.slice(j + 1, i).some(z => z.d === q.d)) return copy(s.d, q.d); if (q.d === s.a || q.d === s.b) break; } return s; });
+    const env = {}; P = P.map(s => { const f = x => x in env ? env[x] : x, n = { ...s, a: f(s.a) }; if (s.op) n.b = f(s.b); for (const k in env) if (k === s.d || env[k] === s.d) delete env[k]; if (!n.op) env[n.d] = n.a; return n; });
+    for (let i = P.length - 1; i >= 0; i--) { const d = P[i].d, rest = P.slice(i + 1), kill = rest.findIndex(z => z.d === d), use = rest.findIndex(z => uses(z, d)); if (!(use >= 0 && (kill < 0 || use <= kill)) && !(kill < 0 && live.includes(d))) P.splice(i, 1); }
+    log.push([P.length, P.filter(s => s.op === '*').length, P.map(s => `${s.d} := ${s.a}${s.op ? ` ${s.op} ${s.b}` : ''}`).join('; ')]);
+  }
+  return log;
+}
+console.log('q32');
+{
+  const p = 'a := m - n; k := 1 + 1; b := m - n; c := b * k; d := a * 2; e := c - d; p := e + a', L = optimize(p, ['p'], 4);
+  L.forEach((x, i) => console.log(`       lượt ${i + 1}: ${x[2]}`));
+  eq(L.map(x => x.slice(0, 2)), [[5, 2], [4, 1], [2, 0], [2, 0]], 'số lệnh, số phép nhân');
+  L.forEach((x, i) => ok(!differs(p, x[2], ints('m n'), ['p'], []), `lượt ${i + 1} tương đương`));
+  const w = optimize('a := b + c; z := a * a; x := 0; y := b + c; w := y * y; u := x + 3; v := u + w', ['v', 'z'], 3);
+  eq(w[2][0], 3, 'thử bộ tối ưu trên bài Stanford WA4 #3 (lời giải: còn 3 lệnh)');
+}
+
+console.log('q33');
+{
+  const mk = (X, u = 'a * b', v = u) => `i := 0; s := 0; t := a * b; B2: if i >= n goto B5; u := ${u}; s := s + u; i := i + 1; if u > 20 goto B2; ${X}; goto B2; B5: v := ${v}; res := s + v`;
+  const gen = () => [{ a: rnd(-4, 5), b: rnd(-4, 5), n: rnd(0, 6) }, {}], D = (p, q) => differs(p, q, gen, ['res'], []);
+  const A = 'a := a + 1; t := a * b', B = 't := a * b; a := a + 1', C = 'a := a + 1; w := a * b';
+  ok(!D(mk(A), mk(A, 't')), '(a) thay cả hai bằng t: đúng');
+  const e = { a: 1, b: 2, n: 2 }; eq([run(mk(B), e).e.res, run(mk(B, 't'), e).e.res], [12, 8], '(b) gốc, bản thay');
+  ok(!D(mk(C), mk(C + '; t := w', 't')), '(c) thêm t := w: đúng'); ok(D(mk(C), mk(C, 't')), '(c) nhiễu: chỉ thay bằng t: sai');
+  ok((() => { try { run(mk(C, 'w'), e); return false; } catch (x) { return true; } })(), '(c) nhiễu: thay bằng w, w chưa có giá trị ở vòng đầu');
+  ok(D(mk(C), mk(C, 't', 'w').replace('i := 0;', 'i := 0; w := 0;')), '(c) nhiễu: w := 0 ở B1: sai');
+  const f = { a: 1, b: 2, n: 3 }; eq([run(mk(C), f).mul, run(mk(C + '; t := w', 't'), f).mul], [8, 4], '(d) số phép nhân');
+}
+
+console.log('q34');
+{
+  const S = { w1: 'w := x - i', c0: 'cnt := 0', c1: 'cnt := cnt + 1', p0: 'prev := 0', p1: 'prev := cur', w2: 'w := cur * 2' };
+  const mk = (del = []) => { const g = k => del.includes(k) ? '' : S[k]; return `i := 0; ${g('p0')}; ${g('c0')}; r := 0; B2: if i >= n goto B6; ${g('w1')}; cur := x + i; r := r + prev; ${g('c1')}; if cur > 8 goto B5; ${g('w2')}; r := r + w; B5: ${g('p1')}; i := i + 1; goto B2; B6: res := r`; };
+  const gen = () => [{ x: rnd(-3, 9), n: rnd(0, 6), prev: 77, w: 55, cnt: 33 }, {}], D = d => differs(mk(), mk(d), gen, ['res'], []);
+  ok(!D(['w1']), '(a) xóa w := x - i: được'); ok(!D(['c0', 'c1']), '(b) xóa cả hai lệnh cnt: được');
+  ok(D(['p1']), '(c) xóa prev := cur: sai'); ok(D(['p0']), '(d) xóa prev := 0: sai'); ok(D(['w2']), '(e) xóa w := cur * 2: sai');
+}
+
+const mem = (k, w) => { const a = {}; for (let i = 0; i < k; i++) a[i * w] = rnd(-9, 9); return a; };
+console.log('tl4');
+{
+  const P = ['i := 0', 's := 0', 'w := 2 * 4', 'if i >= n goto (18)', 't1 := w * i', 't2 := a[t1]', 't3 := x * y', 't4 := t2 - t3', 'if t4 < 0 goto (12)', 's := s + t4', 'goto (15)', 't5 := w * i', 't6 := x * y', 'a[t5] := t6', 't7 := i + 1', 'i := t7', 'goto (4)', 'res := s'];
+  const g = cfg(P.map((s, i) => [i + 1, s])); eq(g.lead.map(l => l + ':' + [...g.why[l]].join('+')), ['1:I', '4:II', '5:III', '10:III', '12:II+III', '15:II', '18:II+III'], 'leader');
+  const nm = l => 'B' + (g.lead.indexOf(+l) + 1); eq(g.edges.map(x => x.split('>').map(nm).join('→')), ['B1→B2', 'B2→B7', 'B2→B3', 'B3→B5', 'B3→B4', 'B4→B6', 'B5→B6', 'B6→B2'], 'cung');
+  const src = P.map((s, i) => `L${i + 1}: ` + s.replace(/goto \((\d+)\)/, 'goto L$1')).join('\n');
+  const opt = 's := 0; t3 := x * y; t1 := 0; lim := n << 3; B2: if t1 >= lim goto B7; t2 := a[t1]; t4 := t2 - t3; if t4 < 0 goto B5; s := s + t4; goto B6; B5: a[t1] := t3; B6: t1 := t1 + 8; goto B2; B7: res := s';
+  const gen = () => { const n = rnd(0, 6); return [{ n, x: rnd(-3, 3), y: rnd(-3, 3) }, { a: mem(n, 8) }]; };
+  ok(!differs(src, opt, gen, ['res'], ['a']), 'bản mẫu tương đương');
+  const e = { n: 3, x: 2, y: 3 }, a = { 0: 9, 8: 2, 16: 7 }, r = run(src, e, { a }), q = run(opt, e, { a });
+  eq([r.e.res, r.A.a, r.mul, q.mul], [4, { 0: 9, 8: 6, 16: 7 }, 9, 1], 'res, mảng, số phép nhân gốc và tối ưu (dùng n << 3)');
+  ok(differs(src, opt.replace('lim := n << 3', 'lim := n << 2'), gen, ['res'], ['a']), 'sai lầm: cận 4 * n');
+}
+console.log('tl5');
+{
+  const mk = o => { o = { b1: 'i := 1', c2: 'if i >= n goto B6', t1: 't1 := 4 * i', m: 'm := t2', t3: 't3 := 4 * i; a[t3] := c', add: '', t4: 't4 := 4 * i', ld: 't5 := a[t4]; b[t4] := t5', inc: 'i := i + 1', ...o };
+    return `c := 0; z := 0; m := a[z]; ${o.b1}; B2: ${o.c2}; ${o.t1}; t2 := a[t1]; if t2 <= m goto B5; ${o.m}; ${o.t3}; ${o.add}; c := c + 1; B5: ${o.t4}; ${o.ld}; ${o.inc}; goto B2; B6: res := m`; };
+  const gen = () => { const n = rnd(1, 6); return [{ n }, { a: mem(n, 4), b: mem(n, 4) }]; }, O = mk({}), D = q => differs(O, q, gen, ['res', 'c'], ['a', 'b']);
+  const see = (q, n, a) => { const e = { n }, f = Object.fromEntries(a.map((x, i) => [i * 4, x])), z = Object.fromEntries(a.map((_, i) => [i * 4, 0])); return [O, q].map(p => { const r = run(p, e, { a: f, b: z }); return { res: r.e.res, b: Object.values(r.A.b) }; }); };
+  ok(!D(mk({ t3: 'a[t1] := c' })), 'A đúng'); ok(!D(mk({ t4: '', ld: 't5 := a[t1]; b[t1] := t5' })), 'B đúng');
+  const C = mk({ ld: 't5 := t2; b[t4] := t5' }); ok(D(C), 'C sai'); eq(see(C, 2, [1, 5]), [{ res: 5, b: [0, 0] }, { res: 5, b: [0, 5] }], 'C phản ví dụ n=2, a=[1,5]');
+  ok(!D(mk({ ld: 't5 := t2; b[t4] := t5', add: 't2 := c' })), 'C sửa bằng t2 := c trong B4: đúng');
+  const ind = s => mk({ b1: `t1 := ${s}; lim := 4 * n`, c2: 'if t1 >= lim goto B6', t1: '', t3: 'a[t1] := c', t4: '', ld: 't5 := a[t1]; b[t1] := t5', inc: 't1 := t1 + 4' });
+  ok(D(ind(0)), 'D sai'); eq(see(ind(0), 1, [3]), [{ res: 3, b: [0] }, { res: 3, b: [3] }], 'D phản ví dụ n=1, a=[3]'); ok(!D(ind(4)), 'D sửa t1 := 4 = bản cuối: đúng');
+  const E = mk({ m: '' }); ok(D(E), 'E sai'); eq(see(E, 2, [1, 5]).map(x => x.res), [5, 1], 'E phản ví dụ n=2, a=[1,5]');
+}
+/* Đáp án ghi trong web/data/ch12.js phải khớp với các giá trị vừa kiểm ở trên */
+console.log('Đáp án trong ch12.js');
+{
+  const Q = Object.fromEntries(allQs.map(q => [q.id.slice(5), q]));
+  const cells = id => Object.keys(Q[id].answer).sort().map(k => Q[id].answer[k]);
+  eq(cells('q25'), ['8', '10', '7', '9', '5', '7'], 'q25 trong file'); eq(cells('q26'), ['LUON', 'TAM', 'SAI', 'LUON', 'SAI', 'TAM'], 'q26 trong file');
+  eq(Q.q27.answerOrder, ['s1', 's2', 's3', 's4', 's5'], 'q27 trong file'); eq(cells('q28'), ['T1', 'MOI', 'T1', 'T3', 'T1'], 'q28 trong file');
+  eq(cells('q29'), ['T1', 'DOC', 'X', 'Y'], 'q29 trong file'); eq(Q.q30.blanks.map(b => b.answer), ['52', 't2 - 12', 't2 > 4'], 'q30 trong file');
+  eq(cells('q31'), ['DUOC', 'DOI', 'DUOC', 'CAM', 'CAM'], 'q31 trong file'); eq(cells('q32'), ['5', '2', '4', '1', '2', '0'], 'q32 trong file');
+  eq(Q.q34.answer, ['a', 'b'], 'q34 trong file');
+  const right = p => p.options.find(o => o.id === p.answer[0]).text;
+  eq([1, 3].map(i => right(Q.q33.parts[i])), ['`12` và `8`', '`8` và `4`'], 'q33 (b), (d) trong file');
+  eq([Q.tl4.parts[0], Q.tl4.parts[2], Q.tl5.parts[0]].map(right), ['7 khối, 8 cung', '`res = 4`; `a` là `9, 6, 7`', 'C, D, E'], 'tl4, tl5 trong file');
+  /* Mã chép vào đề phải đúng là mã đã kiểm: chạy lại trực tiếp từ các khối ``` trong đề và lời giải */
+  const blk = (t, i = 0) => [...t.matchAll(/```\n([\s\S]*?)\n```/g)][i][1];
+  const num = t => t.split('\n').map(l => l.replace(/^\((\d+)\)\s*/, 'L$1: ').replace(/goto \((\d+)\)/, 'goto L$1')).join('\n');
+  const g4 = () => { const n = rnd(0, 6); return [{ n, x: rnd(-3, 3), y: rnd(-3, 3) }, { a: mem(n, 8) }]; };
+  ok(!differs(num(blk(Q.tl4.stem)), blk(Q.tl4.explanation), g4, ['res'], ['a']), 'tl4: mã trong đề và lời giải tương đương');
+  const z = s => s.replace('m := a[0]', 'z := 0\nm := a[z]'), g5 = () => { const n = rnd(1, 6); return [{ n }, { a: mem(n, 4), b: mem(n, 4) }]; };
+  ok(!differs(z(blk(Q.tl5.stem)), z(blk(Q.tl5.explanation)), g5, ['res', 'c'], ['a', 'b']), 'tl5: mã trong đề và lời giải tương đương');
+  const g30 = () => { const a = {}; for (let i = -400; i <= 400; i += 4) a[i] = rnd(-9, 9); return [{}, { a }]; };
+  ok(!differs(blk(Q.q30.stem), Q.q30.blanks.reduce((s, b) => s.replace(`{{${b.id}}}`, b.answer), Q.q30.code), g30, ['s'], [], 40), 'q30: mã trong đề và mã đã điền tương đương');
+  const s32 = blk(Q.q32.stem); eq(optimize(s32, ['p'], 3).map(x => x[2]), [0, 1, 2].map(i => blk(Q.q32.explanation, i).replace(/\n/g, '; ')), 'q32: ba khối trong lời giải');
+  ok(!differs(blk(Q.q34.stem), blk(Q.q34.stem).replace('w := x - i\n', '').replace(/ *cnt := .*\n/g, ''), () => [{ x: rnd(-3, 9), n: rnd(0, 6), w: 5 }, {}], ['res'], []), 'q34: xóa (a) và (b) trên mã trong đề');
+  const x33 = X => blk(Q.q33.stem).replace('[X]', X); eq([run(x33('t := a * b; a := a + 1'), { a: 1, b: 2, n: 2 }).e.res, run(x33('a := a + 1; w := a * b'), { a: 1, b: 2, n: 3 }).mul], [12, 8], 'q33: chạy mã trong đề');
+  const p25 = blk(Q.q25.stem).split('\n').map(l => { const m = l.match(/^\((\d+)\)\s*(.*)$/); return [+m[1], m[2]]; }), g25 = cfg(p25); eq([g25.lead.length, g25.edges.length], [8, 10], 'q25: mã trong đề');
+  ['q31', 'tl4'].forEach(id => ok(/mở rộng ngoài slide/i.test(Q[id].stem) && /mở rộng ngoài slide/.test(Q[id].ref), id + ': có nhãn mở rộng ngoài slide'));
+}
 }
 
 console.log('\nTổng kết:', fails.length ? ('CÓ ' + fails.length + ' LỖI') : 'ALL CHECKS PASSED.');
