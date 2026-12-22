@@ -600,3 +600,266 @@ setlaw[16, 1] = "{{b4}} {{b5}} {{b6}}";`,
     ref: "Bài 6 tr.17–22"
   }]
 });
+
+/* Đề nâng cao: design/ch06-nang-cao.md (đã duyệt 22/12/2026).
+   Kiểm chứng: web/tools/check-ch06-nang-cao.js. */
+DATA.add({
+  id: 6,
+  questions: [
+  {
+    id: "ch6-q25", type: "single", level: 3, tags: ["quay-lui"],
+    stem: "Cho văn phạm và xâu vào `w = cabd`:\n```\n1. S → c A d\n2. A → a\n3. A → a b\n```\nGiải thuật quay lui của slide (vế phải thử theo thứ tự đánh số) cho kết quả gì?",
+    options: [
+      { id: "a", text: "Đoán nhận, `h = 13`", why: "Đúng: thử `A → a`, khớp `a` rồi lệch `d ≠ b`; `LUI` lùi đầu đọc, `THU` sang `A → ab`, sau đó khớp hết." },
+      { id: "b", text: "Báo sai cú pháp, vì `A → a` đã khớp nên `A` không được thử lại", why: "Sai: đó là quay lui cục bộ. Giải thuật của slide lưu lựa chọn của `A` trong `D₁` nên quay lại được." },
+      { id: "c", text: "Đoán nhận, `h = 12`", why: "Sai: `h` chỉ ghi các lựa chọn còn lại trong `D₁`; lựa chọn `A → a` đã bị thay bằng `A → ab` (số 3)." },
+      { id: "d", text: "Chỉ đoán nhận được nếu viết `A → a b` trước `A → a`", why: "Sai: đổi thứ tự chỉ làm số bước ít đi, không đổi việc đoán nhận." }
+    ],
+    answer: ["a"],
+    explanation: "`(q,3,S₁cA₁a, d#)` gặp `b` → `b`; lùi `a`, đổi sang `A → ab`, khớp `a`, `b`, `d`. `h = 13`.\n\nTheo dạng câu hỏi trên comp.compilers 94-10-151 (với bộ phân tích đệ quy xuống không quay lại hàm đã trả về, xâu này bị từ chối).",
+    ref: "Bài 6 tr.9, 22"
+  }, {
+    id: "ch6-q26", type: "scenario", level: 4, tags: ["quay-lui", "quay-lui-cuc-bo"],
+    stem: "Cho văn phạm:\n```\n1. S → a S a\n2. S → a a\n```",
+    parts: [{
+      type: "single",
+      stem: "Chạy giải thuật quay lui của slide với xâu `aaaaaa`. Kết quả?",
+      options: [
+        { id: "a", text: "Đoán nhận, `h = 112`", why: "Đúng: hai lần dùng `S → aSa` rồi `S → aa`." },
+        { id: "b", text: "Báo sai cú pháp", why: "Sai: `aaaaaa ∈ L(G)` và giải thuật thử đủ mọi lựa chọn." },
+        { id: "c", text: "Đoán nhận, `h = 111`", why: "Sai: lựa chọn trong cùng phải là `S → aa` (số 2)." },
+        { id: "d", text: "Lặp vô hạn", why: "Sai: văn phạm không đệ quy trái nên giải thuật dừng." }
+      ],
+      answer: ["a"],
+      explanation: "Giải thuật đi sâu bằng `S → aSa`, rồi quay lui đổi sang `S → aa` ở đúng tầng cho đến khi khớp hết 6 ký hiệu."
+    }, {
+      type: "multi", partial: true,
+      stem: "**Mở rộng ngoài slide.** Xét một bộ phân tích khác: mỗi ký hiệu không kết thúc là một hàm; hàm thử các vế phải theo thứ tự, **trả về ngay** ở vế đầu tiên khớp, và nơi gọi **không được** yêu cầu hàm đó thử vế khác. Với những `n` nào dưới đây, xâu `aⁿ` được đoán nhận (đọc hết xâu)?",
+      options: [
+        { id: "a", text: "`n = 2`", why: "Đúng: `aSa` thất bại, `aa` khớp." },
+        { id: "b", text: "`n = 3`", why: "Sai: mọi xâu sinh ra đều có độ dài chẵn." },
+        { id: "c", text: "`n = 4`", why: "Đúng: `a` + `S` (khớp `aa`) + `a`." },
+        { id: "d", text: "`n = 6`", why: "Sai: lời gọi ngoài cùng chỉ khớp được 4 ký hiệu, vì lời gọi bên trong (trên 5 ký hiệu còn lại) trả về sau 2 ký hiệu và không được thử lại." },
+        { id: "e", text: "`n = 8`", why: "Đúng: các lời gọi bên trong tình cờ trả về đúng độ dài cần." },
+        { id: "f", text: "`n = 10`", why: "Sai: bộ này chỉ nhận độ dài là lũy thừa của 2 (2, 4, 8, 16, …)." }
+      ],
+      answer: ["a", "c", "e"],
+      explanation: "Mở rộng ngoài slide. Bộ cục bộ chỉ nhận `aⁿ` với `n = 2ᵏ`, trong khi ngôn ngữ của văn phạm là mọi độ dài chẵn từ 2."
+    }, {
+      type: "single",
+      stem: "Phát biểu nào nói đúng về khả năng thử lại của hai bộ phân tích?",
+      options: [
+        { id: "a", text: "Giải thuật của slide lưu mọi lựa chọn trong `D₁` nên quay lại được cả ký hiệu không kết thúc đã khớp xong; bộ cục bộ thì không", why: "Đúng: đó là khác biệt duy nhất làm hai bộ cho kết quả khác nhau." },
+        { id: "b", text: "Bộ cục bộ không bao giờ lùi đầu đọc", why: "Sai: khi một vế phải thất bại giữa chừng, nó vẫn quay về vị trí đầu để thử vế kế." },
+        { id: "c", text: "Hai bộ đánh số sản xuất khác nhau", why: "Sai: cách đánh số không ảnh hưởng việc đoán nhận." },
+        { id: "d", text: "Văn phạm này nhập nhằng nên hai bộ chọn hai cây khác nhau", why: "Sai: mỗi `aⁿ` (n chẵn) chỉ có một cây." }
+      ],
+      answer: ["a"],
+      explanation: "Theo dạng bài tập trong Dragon Book về `S → aSa | aa` (mở rộng ngoài slide)."
+    }],
+    explanation: "Quay lui đầy đủ (slide) đoán nhận đúng ngôn ngữ của văn phạm không đệ quy trái; quay lui cục bộ thì không bảo đảm điều đó.",
+    ref: "Bài 6 tr.9, 15, 22"
+  }, {
+    id: "ch6-q27", type: "cloze", level: 3, tags: ["hinh-trang", "bat-bien"],
+    stem: "Cho văn phạm `H` và xâu vào `w = abdc`:\n```\n1. S → a T b\n2. S → a T c\n3. T → b T\n4. T → d\n```\nMột hình trạng `q` trong vết có `D₁ = S₂aT₁bT₂`. Điền phần còn lại. Ở dòng cuối, giả sử từ đó giải thuật thành công mà không lùi qua hình trạng này.",
+    code: "i  = {{b1}}\nD2 = {{b2}}\nh  = {{b3}}",
+    blanks: [
+      { id: "b1", choices: ["2", "3", "4"], answer: "3" },
+      { id: "b2", choices: ["db#", "dc#", "Tc#"], answer: "dc#" },
+      { id: "b3", choices: ["134", "23", "234"], answer: "234" }
+    ],
+    explanation: "- `D₁` có 2 ký hiệu kết thúc (`a`, `b`) nên `i = 3`.\n- Dạng câu trái: `S ⇒(2) aTc ⇒(3) abTc ⇒(4) abdc`. Bỏ phần đã khớp `ab`, còn `dc`, nên `D₂ = dc#`.\n- `h(S₂aT₁bT₂) = 2, 3, 4` → `234`.",
+    ref: "Bài 6 tr.15, 17, 22"
+  }, {
+    id: "ch6-q28", type: "multi", level: 4, partial: true, tags: ["hinh-trang", "quay-lui"],
+    stem: "Cho văn phạm và xâu vào `w = abbdc`:\n```\n1. S → a T b\n2. S → a T c\n3. T → b T\n4. T → d\n```\nChọn **tất cả** hình trạng **có** xuất hiện trong vết của giải thuật quay lui.",
+    options: [
+      { id: "a", text: "`(b, 5, S₁aT₁bT₁bT₂d, b#)`", why: "Có: dưới `S₁`, đã khớp `abbd` rồi lệch `c ≠ b`." },
+      { id: "b", text: "`(q, 3, S₂aT₁bT₂, dc#)`", why: "Không: dưới `S₂`, ở vị trí 3 lựa chọn `T₁` thành công nên `T₂` không được thử ở đó." },
+      { id: "c", text: "`(b, 2, S₁a, Tb#)`", why: "Có: sau khi mọi lựa chọn của `T` ở vị trí 2 thất bại (`LEN`)." },
+      { id: "d", text: "`(q, 4, S₁aT₁bT₁bT₂, bTb#)`", why: "Không: đã đổi sang `T₂` thì `D₂` phải là `db#`." },
+      { id: "e", text: "`(q, 4, S₂aT₁bT₁b, Tc#)`", why: "Có: trên đường thành công, ngay trước khi mở rộng `T` lần thứ ba." },
+      { id: "f", text: "`(q, 1, S₂, aTb#)`", why: "Không: `aTb` là vế phải của `S₁`; với `S₂`, `D₂ = aTc#`." }
+    ],
+    answer: ["a", "c", "e"],
+    explanation: "Giải thuật thử hết nhánh `S → aTb` (thất bại ở ký hiệu cuối), lùi về vị trí 1, rồi thành công với `S → aTc`: 35 hình trạng, `h = 2334`.",
+    ref: "Bài 6 tr.17–21"
+  }, {
+    id: "ch6-q29", type: "multi", level: 4, partial: true, tags: ["hinh-trang", "bat-bien"],
+    stem: "Ở mọi hình trạng trạng thái `q` hoặc `b` của một vết bất kỳ, phát biểu nào **luôn đúng**?",
+    options: [
+      { id: "a", text: "Các ký hiệu kết thúc trong `D₁`, đọc từ đáy, là đúng `i − 1` ký hiệu đầu của `w`", why: "Đúng: chỉ `KHOP` thêm và chỉ `LUI` bớt một ký hiệu kết thúc, đồng thời đổi `i` một đơn vị." },
+      { id: "b", text: "Số phần tử của `D₁` bằng `i − 1`", why: "Sai: `D₁` còn chứa các lựa chọn `Aⱼ`." },
+      { id: "c", text: "Ghép các ký hiệu kết thúc trong `D₁` với `D₂` (bỏ `#`) được một dạng câu trái", why: "Đúng: đó là ý nghĩa của `D₂` (tr.15)." },
+      { id: "d", text: "Đỉnh `D₂` luôn là ký hiệu không kết thúc hoặc `#`", why: "Sai: đỉnh `D₂` thường là ký hiệu kết thúc đang chờ khớp." },
+      { id: "e", text: "`h(D₁)` là dãy sản xuất của một suy dẫn trái ra dạng câu trái đó", why: "Đúng: các `Aⱼ` trong `D₁` chính là các sản xuất đang được áp dụng, theo thứ tự trái nhất." },
+      { id: "f", text: "Ở trạng thái `b`, `D₁` không còn ký hiệu kết thúc nào", why: "Sai: ở `b`, các ký hiệu đã khớp vẫn nằm trong `D₁` cho tới khi được `LUI` từng cái." }
+    ],
+    answer: ["a", "c", "e"],
+    explanation: "Ba bất biến: `i − 1` bằng số ký hiệu đã khớp; phần đã khớp nối với `D₂` là dạng câu trái; `h(D₁)` sinh ra dạng câu đó. Dùng chúng để tự kiểm một vết viết tay.",
+    ref: "Bài 6 tr.15, 17"
+  }, {
+    id: "ch6-q30", type: "single", level: 3, tags: ["nhap-nhang", "phan-tich-trai-phai", "epsilon"],
+    stem: "Cho văn phạm và xâu vào `w = abab`:\n```\n1. S → a S b S\n2. S → b S a S\n3. S → ε\n```\nGiải thuật quay lui trả về `h` nào?",
+    options: [
+      { id: "a", text: "`12333`", why: "Đúng: cây đầu tiên tìm được cho `S` thứ nhất dùng `bSaS`." },
+      { id: "b", text: "`13133`", why: "Sai: đây là phân tích trái của cây còn lại; giải thuật thử `S → bSaS` trước `S → ε` nên không tới cây này trước." },
+      { id: "c", text: "`12313`", why: "Sai: dãy này không sinh ra `abab`." },
+      { id: "d", text: "Cả `12333` và `13133`, vì xâu có hai cây", why: "Sai: giải thuật dừng ở cây đầu tiên." }
+    ],
+    answer: ["a"],
+    explanation: "Sau `S → aSbS` và khớp `a`, ở `b` giải thuật thử `S₁` (lệch), rồi `S₂ → bSaS` trước `S → ε`, và nhánh này đi được tới cuối: `h = 12333`.",
+    ref: "Bài 6 tr.4, 8, 22"
+  }, {
+    id: "ch6-q31", type: "multi", level: 4, partial: true, tags: ["de-quy", "quay-lui", "epsilon"],
+    stem: "Vế phải được thử theo thứ tự viết. Văn phạm nào **có ít nhất một xâu vào** làm giải thuật quay lui **không dừng**?",
+    options: [
+      { id: "a", text: "`S → aSb | aS | ε`", why: "Dừng: mọi lần mở rộng đệ quy đều phải khớp thêm một `a` trước." },
+      { id: "b", text: "`S → A | a` và `A → S | b`", why: "Không dừng: `S ⇒ A ⇒ S`, mở rộng mãi mà không đọc ký hiệu nào." },
+      { id: "c", text: "`S → (S)S | ε`", why: "Dừng: trước mỗi lần đệ quy phải khớp `(` hoặc `)`." },
+      { id: "d", text: "`S → AB`, `A → ε`, `B → Sb | c`", why: "Không dừng: `S ⇒ AB ⇒ B ⇒ Sb`, đệ quy trái ẩn sau `A → ε`." },
+      { id: "e", text: "`S → aSS | b`", why: "Dừng: vế đệ quy bắt đầu bằng `a`." }
+    ],
+    answer: ["b", "d"],
+    explanation: "Giải thuật không dừng khi có `A ⇒⁺ Aα` trên đường thử, kể cả qua sản xuất đơn hoặc qua ký hiệu sinh `ε`.",
+    ref: "Bài 6 tr.10, 14"
+  }, {
+    id: "ch6-q32", type: "scenario", level: 4, tags: ["quay-lui", "hinh-trang"],
+    stem: "Cho văn phạm và xâu sai `w = i=v+;`:\n```\n1. S → i = E ;\n2. E → v + E\n3. E → v\n```",
+    parts: [{
+      type: "single",
+      stem: "Khi giải thuật báo sai, đầu đọc `i` bằng bao nhiêu?",
+      options: [
+        { id: "a", text: "`1`", why: "Đúng: phải quay lui hết về `S` ở vị trí đầu rồi mới kết luận." },
+        { id: "b", text: "`3`", why: "Sai: đó là nơi `E` bắt đầu; giải thuật còn lùi tiếp." },
+        { id: "c", text: "`5`", why: "Sai: đó là nơi lỗi thật lộ ra, không phải nơi giải thuật dừng." },
+        { id: "d", text: "`6`", why: "Sai: không bao giờ khớp được tới vị trí 6." }
+      ],
+      answer: ["a"],
+      explanation: "Hết lựa chọn của `E` thì lùi tiếp qua `=` và `i`, tới `S` không còn lựa chọn khác."
+    }, {
+      type: "single",
+      stem: "Giá trị `i` **lớn nhất** mà giải thuật từng ở trạng thái `b` là bao nhiêu?",
+      options: [
+        { id: "a", text: "`5`", why: "Đúng: sau `i=v+`, ở vị trí 5 gặp `;` trong khi cần `v`." },
+        { id: "b", text: "`3`", why: "Sai: đã khớp được `v` và `+`." },
+        { id: "c", text: "`4`", why: "Sai: `+` ở vị trí 4 khớp được, lỗi xảy ra sau đó." },
+        { id: "d", text: "`6`", why: "Sai: `;` ở vị trí 5 không bao giờ được khớp." }
+      ],
+      answer: ["a"],
+      explanation: "Vết có 21 hình trạng; chỗ tiến xa nhất là `i = 5`, đúng vị trí thiếu `v`."
+    }, {
+      type: "single",
+      stem: "**Mở rộng ngoài slide.** Muốn vẫn quay lui mà báo lỗi gần đúng chỗ, nên làm gì?",
+      options: [
+        { id: "a", text: "Ghi lại `i` lớn nhất từng gặp lỗi khớp, khi thất bại thì báo ở đó", why: "Đúng: vị trí xa nhất đã tới thường là chỗ sai." },
+        { id: "b", text: "Báo lỗi ngay ở lần `SAI` đầu tiên", why: "Sai: `SAI` là chuyện bình thường khi thử nhánh; xâu đúng cũng bị báo lỗi." },
+        { id: "c", text: "Báo ở giá trị `i` lúc giải thuật dừng", why: "Sai: khi dừng, `i` luôn là 1." },
+        { id: "d", text: "Đổi thứ tự hai vế của `E`", why: "Sai: đổi thứ tự không làm giải thuật dừng ở vị trí khác." }
+      ],
+      answer: ["a"],
+      explanation: "Mở rộng ngoài slide. Kỹ thuật “lỗi xa nhất” là cách làm gần đúng, không bảo đảm luôn chỉ đúng nguyên nhân."
+    }],
+    explanation: "Slide nhận xét quay lui không thông báo lỗi chi tiết: nơi dừng (`i = 1`) không phải nơi sai.",
+    ref: "Bài 6 tr.29"
+  }, {
+    id: "ch6-q33", type: "multi", level: 4, partial: true, tags: ["epsilon", "quay-lui", "do-phuc-tap"],
+    stem: "Hai cách xếp thứ tự vế phải:\n```\nP:  1. S → A b   2. A → ε     3. A → a A\nQ:  1. S → A b   2. A → a A   3. A → ε\n```\nĐếm mọi hình trạng kể cả hình trạng đầu; với xâu sai, đếm tới hình trạng `b` cuối cùng. Chọn các phát biểu **đúng**.",
+    options: [
+      { id: "a", text: "Với `aab`, `Q` tốn ít hình trạng hơn `P`", why: "Đúng: `Q` 11, `P` 13." },
+      { id: "b", text: "Với `aab`, hai bên tốn bằng nhau", why: "Sai: `P` thử `ε` trước ở mỗi tầng rồi phải quay lại, tốn 13 so với 11." },
+      { id: "c", text: "Với `b`, `P` tốn ít hình trạng hơn `Q`", why: "Đúng: `P` 5, `Q` 7." },
+      { id: "d", text: "Với `aa`, hai bên tốn bằng nhau", why: "Đúng: đều 19, vì xâu sai buộc thử hết mọi nhánh." },
+      { id: "e", text: "`Q` luôn tốn ít hơn `P` vì vế `ε` được thử sau cùng", why: "Sai: với `b`, `Q` tốn nhiều hơn." }
+    ],
+    answer: ["a", "c", "d"],
+    explanation: "Thứ tự tốt phụ thuộc xâu vào. Với xâu sai, giải thuật thử hết mọi nhánh nên thứ tự không đổi tổng số bước ở ví dụ này.",
+    ref: "Bài 6 tr.8, 22"
+  }, {
+    id: "ch6-q34", type: "table", level: 4, mode: "text", tags: ["quay-lui", "do-phuc-tap"],
+    stem: "`F` là `N` sau khi đặt nhân tử chung:\n```\nN:  1. S → a b c d   2. S → a b c e\nF:  1. S → a b c T   2. T → d   3. T → e\n```\nĐiền **số hình trạng** khi chạy giải thuật quay lui (kể cả hình trạng đầu và hình trạng `t`).",
+    corner: "Xâu", cols: ["N", "F"],
+    rows: ["abce", "abcd"],
+    answer: { "0|0": "15", "0|1": "10", "1|0": "7", "1|1": "8" },
+    explanation: "- `abce`: `N` khớp `abc`, lệch ở `d`, lùi ba ký hiệu rồi đọc lại (15). `F` chỉ quay lui ở `T` (10).\n- `abcd`: `N` đúng ngay (7). `F` thêm một bước mở rộng `T` (8).\n\nĐặt nhân tử chung bỏ việc đọc lại `abc`, nhưng không phải xâu nào cũng nhanh hơn.",
+    ref: "Bài 6 tr.9, 29"
+  }, {
+    id: "ch6-tl4", type: "scenario", level: 3, essay: true, tags: ["hinh-trang", "quay-lui", "epsilon"],
+    stem: "**Tự luận 4.** Cho văn phạm:\n```\n1. S → A c\n2. A → a A b\n3. A → a\n4. A → ε\n```\nGhi đầy đủ vết hình trạng của giải thuật quay lui cho xâu `aabc`, ghi mã quy tắc từng bước, tính `h` và kiểm lại bằng suy dẫn trái. Làm ra giấy trước, rồi trả lời các điểm kiểm tra.",
+    parts: [{
+      type: "single",
+      stem: "Lần đầu khớp được `b`, hình trạng ngay sau đó là gì?",
+      options: [
+        { id: "a", text: "`(q, 4, S₁A₁aA₁aA₃b, bc#)`", why: "Đúng: `A` thứ ba dùng `ε`, khớp `b` ở vị trí 3." },
+        { id: "b", text: "`(q, 4, S₁A₁aA₂ab, c#)`", why: "Sai: đây là hình trạng trên đường thành công, xảy ra sau đó." },
+        { id: "c", text: "`(q, 4, S₁A₁aA₁aεb, bc#)`", why: "Sai: `D₁` ghi lựa chọn `A₃`, không ghi ký hiệu `ε`." },
+        { id: "d", text: "`(q, 3, S₁A₁aA₁aA₃b, bc#)`", why: "Sai: khớp xong `b` thì đầu đọc đã sang 4." }
+      ],
+      answer: ["a"],
+      explanation: "Sau đó `b ≠ c` nên phải quay lui."
+    }, {
+      type: "single",
+      stem: "Kể từ lần `SAI` đầu tiên xảy ra tại `i = 4`, giải thuật dùng những quy tắc nào cho tới bước `THU` kế tiếp (kể cả `THU`)?",
+      options: [
+        { id: "a", text: "`LUI`, `LEN`, `LUI`, `THU`", why: "Đúng: lùi `b`, bỏ `A` trong cùng, lùi `a`, đổi tầng giữa." },
+        { id: "b", text: "`LEN`, `LUI`, `LEN`, `THU`", why: "Sai: đỉnh `D₁` lúc đầu là `b` nên phải `LUI` trước." },
+        { id: "c", text: "`LUI`, `THU`", why: "Sai: `A₃` là lựa chọn cuối nên không `THU` được ở tầng trong cùng." },
+        { id: "d", text: "`LUI`, `LEN`, `THU`", why: "Sai: còn chữ `a` nằm trên `A₁` của tầng giữa, phải `LUI` nốt." }
+      ],
+      answer: ["a"],
+      explanation: "Các bước 12–16 của vết."
+    }, {
+      type: "single",
+      stem: "Kết quả cuối cùng là gì?",
+      options: [
+        { id: "a", text: "21 hình trạng, `h = 123`", why: "Đúng." },
+        { id: "b", text: "21 hình trạng, `h = 1223`", why: "Sai: tầng giữa đã đổi từ `aAb` sang `a`." },
+        { id: "c", text: "17 hình trạng, `h = 123`", why: "Sai: `h` đúng nhưng vết còn thiếu các bước quay lui." },
+        { id: "d", text: "17 hình trạng, `h = 1223`", why: "Sai: bỏ sót phần quay lui nên tầng giữa vẫn dùng `aAb`." }
+      ],
+      answer: ["a"],
+      explanation: "`S ⇒(1) Ac ⇒(2) aAbc ⇒(3) aabc`."
+    }],
+    explanation: "**Lời giải (21 hình trạng):**\n```\nSTT | Quy tắc | Hình trạng\n  0 |         | (q,1, ε, S#)\n  1 | MR      | (q,1, S1, Ac#)\n  2 | MR      | (q,1, S1A1, aAbc#)\n  3 | KHOP    | (q,2, S1A1a, Abc#)\n  4 | MR      | (q,2, S1A1aA1, aAbbc#)\n  5 | KHOP    | (q,3, S1A1aA1a, Abbc#)\n  6 | MR      | (q,3, S1A1aA1aA1, aAbbbc#)\n  7 | SAI     | (b,3, S1A1aA1aA1, aAbbbc#)\n  8 | THU     | (q,3, S1A1aA1aA2, abbc#)\n  9 | SAI     | (b,3, S1A1aA1aA2, abbc#)\n 10 | THU     | (q,3, S1A1aA1aA3, bbc#)\n 11 | KHOP    | (q,4, S1A1aA1aA3b, bc#)\n 12 | SAI     | (b,4, S1A1aA1aA3b, bc#)\n 13 | LUI     | (b,3, S1A1aA1aA3, bbc#)\n 14 | LEN     | (b,3, S1A1aA1a, Abbc#)\n 15 | LUI     | (b,2, S1A1aA1, aAbbc#)\n 16 | THU     | (q,2, S1A1aA2, abc#)\n 17 | KHOP    | (q,3, S1A1aA2a, bc#)\n 18 | KHOP    | (q,4, S1A1aA2ab, c#)\n 19 | KHOP    | (q,5, S1A1aA2abc, #)\n 20 | NHAN    | (t,5, S1A1aA2abc, ε)\n```\n`h = 123` (S₁ = 1, A₁ = 2, A₂ = 3).\n\n**Thang điểm (10):** đi sâu `A₁` rồi thử tiếp `A₂`, `A₃` (3); hai `LUI`, một `LEN` đúng thứ tự khi đổi tầng giữa (3); hình trạng cuối đúng (2); `h` và suy dẫn kiểm lại (2).\n**Cũng chấp nhận:** ghi tên quy tắc bằng chữ; gộp `NHAN` vào hình trạng cuối.\n**Lỗi hay gặp:** coi `A → ε` là thất bại; quên `LUI` trước khi đổi lựa chọn nên `i` lớn hơn thật.\n\nDo Claude soạn.",
+    ref: "Bài 6 tr.17–22"
+  }, {
+    id: "ch6-tl5", type: "scenario", level: 4, essay: true, tags: ["de-quy", "khu-de-quy-trai", "phan-tich-trai-phai"],
+    stem: "**Tự luận 5.** Cho văn phạm và xâu `n−n`:\n```\n1. E → E − n\n2. E → n\n```\n(a) Vì sao không chạy được giải thuật quay lui? (b) Khử đệ quy trái, dùng ký hiệu mới `E'` và đánh số với vế đệ quy trước vế `ε`. (c) Ghi vết trên văn phạm mới và tính `h`. (d) So `h` với phân tích trái của `n−n` theo văn phạm gốc; muốn dùng kết quả cho văn phạm gốc thì cần làm gì?",
+    parts: [{
+      type: "single",
+      stem: "Văn phạm mới nào đúng yêu cầu của câu (b)?",
+      options: [
+        { id: "a", text: "`1. E → n E'`, `2. E' → − n E'`, `3. E' → ε`", why: "Đúng theo quy tắc khử đệ quy trái (Bài 3)." },
+        { id: "b", text: "`1. E → n E'`, `2. E' → ε`, `3. E' → − n E'`", why: "Sai: đề yêu cầu vế đệ quy đánh số trước vế `ε`." },
+        { id: "c", text: "`1. E → n E'`, `2. E' → − n`, `3. E' → ε`", why: "Sai: `E'` không lặp lại nên không sinh được `n−n−n`." },
+        { id: "d", text: "`1. E → − n E'`, `2. E' → n E'`, `3. E' → ε`", why: "Sai: đổi chỗ phần đệ quy và phần không đệ quy, xâu sinh ra bắt đầu bằng `−`." }
+      ],
+      answer: ["a"],
+      explanation: "Ở văn phạm gốc, `(q,1,E₁, E−n#) ⊢ (q,1,E₁E₁, E−n−n#) ⊢ …`: đầu đọc đứng yên."
+    }, {
+      type: "single",
+      stem: "Trên văn phạm mới, `h` của `n−n` là gì?",
+      options: [
+        { id: "a", text: "`123`", why: "Đúng: `E ⇒(1) nE' ⇒(2) n−nE' ⇒(3) n−n`." },
+        { id: "b", text: "`1233`", why: "Sai: chỉ có một `E'` kết thúc bằng `ε`, nên luật 3 dùng một lần." },
+        { id: "c", text: "`1223`", why: "Sai: chỉ có một dấu `−` nên dùng luật 2 một lần." },
+        { id: "d", text: "`13`", why: "Sai: `E' → ε` thử sau, chỉ dùng khi đã hết dấu `−`." }
+      ],
+      answer: ["a"],
+      explanation: "Vết có 10 hình trạng, kết thúc ở `(t, 4, E₁nE'₁−nE'₂, ε)`."
+    }, {
+      type: "single",
+      stem: "Phân tích trái của `n−n` theo văn phạm **gốc** là gì, và vì sao khác `h`?",
+      options: [
+        { id: "a", text: "`12`; hai dãy thuộc hai văn phạm với cây khác hình, phải dựng lại cây của văn phạm gốc", why: "Đúng: cây gốc lệch trái, cây mới lệch phải." },
+        { id: "b", text: "Trùng với `h`, vì khử đệ quy trái không đổi ngôn ngữ nên cũng không đổi phân tích trái", why: "Sai: cùng ngôn ngữ nhưng khác luật và khác cây; văn phạm gốc không có luật số 3." },
+        { id: "c", text: "`21`; vì ở văn phạm gốc, luật `E → n` được dùng trước trong suy dẫn trái", why: "Sai: suy dẫn trái của gốc là `E ⇒(1) E−n ⇒(2) n−n`." },
+        { id: "d", text: "Không có, vì văn phạm gốc đệ quy trái", why: "Sai: suy dẫn trái vẫn tồn tại; chỉ giải thuật quay lui không tìm được nó." }
+      ],
+      answer: ["a"],
+      explanation: "Khử đệ quy trái giữ ngôn ngữ, không giữ cây."
+    }],
+    explanation: "**Lời giải:**\n(a) `E → E − n` được thử đầu tiên, mở rộng `E` mãi, `i` luôn bằng 1.\n(b) `1. E → n E'`, `2. E' → − n E'`, `3. E' → ε`.\n(c)\n```\n0        (q,1, ε, E#)\n1 MR     (q,1, E1, nE'#)\n2 KHOP   (q,2, E1n, E'#)\n3 MR     (q,2, E1nE'1, -nE'#)\n4 KHOP   (q,3, E1nE'1-, nE'#)\n5 KHOP   (q,4, E1nE'1-n, E'#)\n6 MR     (q,4, E1nE'1-nE'1, -nE'#)\n7 SAI    (b,4, E1nE'1-nE'1, -nE'#)\n8 THU    (q,4, E1nE'1-nE'2, #)\n9 NHAN   (t,4, E1nE'1-nE'2, ε)\n```\n`h = 123`.\n(d) Theo gốc là `12`. Muốn dùng cho văn phạm gốc: mỗi lần dùng `E' → −nE'` ứng với một lần dùng `E → E−n`, cuối cùng một lần `E → n`, rồi dựng cây lệch trái.\n\n**Thang điểm (10):** (a) chỉ ra lặp, đầu đọc không tiến (2); (b) văn phạm và đánh số đúng (2); (c) vết và `h` (4); (d) `12` và giải thích khác cây (2).\n**Cũng chấp nhận:** tên khác cho `E'`. Đề đã cố định thứ tự đánh số nên chỉ có một `h`.\n\nDo Claude soạn.",
+    ref: "Bài 6 tr.4, 10, 14"
+  }]
+});
