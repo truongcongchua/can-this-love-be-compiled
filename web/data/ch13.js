@@ -1,5 +1,6 @@
 /* Bài 13 – Sinh mã đích (Slides/unit13.pdf, 34 trang).
    Thiết kế: design/ch13.md (đã duyệt 16/12/2026), độ phủ: design/ch13-coverage.md.
+   Câu khó bổ sung (q27–q38, tl5, tl6): design/ch13-nang-cao.md (đã duyệt 22/12/2026).
    Kiểm chứng tính toán & mô phỏng máy ngăn xếp: web/tools/check-ch13.js.
    Quy ước: lệnh viết HOA chuẩn KPL VM (LA, LV, LC, LI, INT, DCT, J, FJ, HL, ST, CALL, EP, EF,
    RC, RI, WRC, WRI, WLN, AD, SB, ML, DV, NEG, CV, EQ, NE, GT, LT, GE, LE);
@@ -551,7 +552,291 @@ ST`,
     ref: "Bài 13 tr.12, 15, 23, 34"
   },
 
-  /* ======================= 4 BÀI TỰ LUẬN TỪNG BƯỚC ======================= */
+  /* ======================= ĐỀ NÂNG CAO (q27–q38) =======================
+     Blueprint: design/ch13-nang-cao.md. Câu do Claude soạn theo dạng đề của nguồn ghi trong explanation. */
+  {
+    id: "ch13-q27", type: "single", level: 3,
+    tags: ["dich-nguoc", "sinh-ma-if-while-for"],
+    stem: "Biến cục bộ `a` ở offset `4`, `b` ở offset `5`. Đoạn mã dưới đây được sinh từ **một** câu lệnh KPL (ngay sau nó là lệnh ở địa chỉ `30`):\n```\n10: LV 0,4\n11: LV 0,5\n12: NE\n13: FJ 30\n14: LV 0,4\n15: LV 0,5\n16: GT\n17: FJ 24\n18: LA 0,4\n19: LV 0,4\n20: LV 0,5\n21: SB\n22: ST\n23: J 29\n24: LA 0,5\n25: LV 0,5\n26: LV 0,4\n27: SB\n28: ST\n29: J 10\n```\nĐó là câu lệnh nào?",
+    options: [
+      { id: "a", text: "`While a != b Do If a > b Then a := a - b Else b := b - a`", why: "Đúng: `29: J 10` cùng `13: FJ 30` là khuôn `While`; `17: FJ 24` cùng `23: J 29` là khuôn `If-Then-Else`." },
+      { id: "b", text: "`While a != b Do Begin If a > b Then a := a - b; b := b - a End`", why: "Sai: `If` không có `Else` thì sau `22: ST` không có lệnh `J`; ở đây có `23: J 29` nhảy qua phần gán `b`." },
+      { id: "c", text: "`If a != b Then If a > b Then a := a - b Else b := b - a`", why: "Sai: `If` không sinh lệnh nhảy lùi; `29: J 10` cho biết đây là vòng lặp." },
+      { id: "d", text: "`While a = b Do If a > b Then a := a - b Else b := b - a`", why: "Sai: mã so sánh bằng `NE`. `FJ` nhảy khi điều kiện **sai**, nên điều kiện trong mã giữ nguyên như trong nguồn." }
+    ],
+    answer: ["a"],
+    explanation: "Tìm các lệnh nhảy trước: nhảy lùi `29: J 10` về đầu phần tính điều kiện là dấu hiệu của `While` (tr.22); cặp `FJ` tới đầu nhánh hai và `J` qua nhánh hai là `If-Then-Else` (tr.21). Đây là thuật toán tìm ước chung lớn nhất: `a = 18, b = 12` kết thúc ở `a = b = 6`.\n\nTheo dạng Stanford CS143 final 2025, bài 2a.",
+    ref: "Bài 13 tr.16, 21–22"
+  }, {
+    id: "ch13-q28", type: "table", level: 3, mode: "text",
+    tags: ["tham-tri-tham-bien-vm", "goi-ham-call", "dl-sl"],
+    stem: "Cho chương trình KPL:\n```\nProgram Relay;\n  Var g : Integer;\n  Procedure Show(v : Integer);\n    Begin Call WriteI(v) End;\n  Procedure Reset(Var r : Integer);\n    Begin r := 0 End;\n  Procedure Outer(Var x : Integer; y : Integer);\n    Var w : Integer;\n    Procedure Inner(z : Integer);\n      Begin ... End;\n    Begin Call Inner(1) End;\n  Begin Call Outer(g, 2) End.\n```\nCác lời gọi dưới đây đều nằm trong thân **`Inner`**. Điền dãy lệnh sinh cho **đối số** (phần nằm giữa `INT 4` và `DCT 5`). Gõ như `LA 0,4`; nếu có hai lệnh thì gõ như `LV 0,4;LI` (**không có dấu cách sau `;`**). Hàng cuối gõ một số.",
+    corner: "Trong thân Inner",
+    cols: ["Đáp án"],
+    rows: ["Đối số của Call Reset(x)", "Đối số của Call Show(x)", "Đối số của Call Reset(y)", "Đối số của Call Show(z)", "Đối số của Call Reset(g)", "Giá trị p trong CALL p,q khi gọi Show"],
+    answer: { "0|0": "LV 1,4", "1|0": "LV 1,4;LI", "2|0": "LA 1,5", "3|0": "LV 0,4", "4|0": "LA 2,4", "5|0": "2" },
+    explanation: "Xét hai việc độc lập: tham số **hình thức** của chương trình được gọi cần địa chỉ hay giá trị, và đối số đang là loại biến gì.\n- `Reset(x)`: cần địa chỉ; `x` là tham biến nên ô của nó **đã chứa** địa chỉ biến gốc → `LV 1,4`. Dùng `LA 1,4` thì `Reset` xóa ô tham biến của `Outer`, không xóa `g`.\n- `Show(x)`: cần giá trị; `LV 1,4` mới ra địa chỉ nên phải thêm `LI`.\n- `Reset(y)`: cần địa chỉ; `y` là tham trị nên địa chỉ là chính ô của nó → `LA 1,5`.\n- `Show(z)`: `z` là tham trị của chính `Inner` → `LV 0,4`.\n- `Reset(g)`: `g` ở `Main`, cách `Inner` hai cấp → `LA 2,4`.\n- `Show` khai báo trong `Main` nên từ `Inner` phải đi hai bước `SL`: `p = 2`.\n\nDo Claude soạn.",
+    ref: "Bài 13 tr.24–26, 28–29"
+  }, {
+    id: "ch13-q29", type: "table", level: 3, mode: "text",
+    tags: ["sinh-ma-if-while-for"],
+    stem: "Ba đoạn lệnh sau được dịch **đúng theo khuôn `For` ở tr.23**. Trước mỗi đoạn, `d = 0`.\n```\nĐoạn 1:  n := 6;\n         For i := 1 To n Do\n           Begin d := d + 1; n := n - 1 End\n\nĐoạn 2:  n := 5;\n         For i := 1 To n Do\n           Begin d := d + 1; i := i + 1 End\n\nĐoạn 3:  n := 1;\n         For i := 1 To n Do\n           Begin d := d + 1; If n < 4 Then n := n + 2 End\n```\nĐiền giá trị của `d` (số lần thân được thực hiện) và của `i` ngay sau vòng lặp.",
+    corner: "Đoạn lệnh",
+    cols: ["d", "i"],
+    rows: ["Đoạn 1 (n giảm trong thân)", "Đoạn 2 (i tăng trong thân)", "Đoạn 3 (n tăng trong thân)"],
+    answer: { "0|0": "3", "0|1": "4", "1|0": "3", "1|1": "7", "2|0": "5", "2|1": "6" },
+    explanation: "Trong khuôn tr.23, `<code of exp2>` nằm **sau** nhãn `L1`, nên cận trên được tính lại ở mỗi vòng. `v` cũng được đọc lại từ bộ nhớ bằng `CV; LI`.\n- **Đoạn 1:** `(i, n)` khi so sánh: `(1, 6)`, `(2, 5)`, `(3, 4)`, `(4, 3)` → dừng. `d = 3`, `i = 4`.\n- **Đoạn 2:** thân tăng `i` một lần, khuôn tăng thêm một lần: `i` khi so sánh là 1, 3, 5, 7 → dừng. `d = 3`, `i = 7`.\n- **Đoạn 3:** `(1, 1)`, `(2, 3)`, `(3, 5)`, `(4, 5)`, `(5, 5)`, `(6, 5)` → dừng. `d = 5`, `i = 6`.\n\nNếu cận chỉ được tính một lần trước vòng lặp (như Pascal chuẩn) thì đoạn 1 cho `6` và `7`, đoạn 3 cho `1` và `2`.\n\nDo Claude soạn.",
+    ref: "Bài 13 tr.23"
+  }, {
+    id: "ch13-q30", type: "table", level: 3, mode: "text",
+    tags: ["sinh-ma-gan-bieu-thuc", "goi-ham-call"],
+    stem: "Cho chương trình KPL:\n```\nProgram Side;\n  Var g : Integer;\n  Function F(x : Integer) : Integer;\n    Begin g := g + x; F := g * 2 End;\nBegin\n  g := 5;\n  ...\nEnd.\n```\nMỗi hàng thay `...` bằng (các) lệnh đã cho và chạy riêng, bắt đầu từ `g = 5`. Mã được sinh đúng quy tắc tr.16 và tr.19. Chương trình in ra số nào?",
+    corner: "Lệnh thay vào chỗ ...",
+    cols: ["Số in ra"],
+    rows: ["Call WriteI(g + F(1))", "Call WriteI(F(1) + g)", "g := g - F(2); Call WriteI(g)", "Call WriteI(F(1) - F(1))"],
+    answer: { "0|0": "17", "1|0": "18", "2|0": "-9", "3|0": "-2" },
+    explanation: "Mã của toán hạng trái chạy trước và để lại **giá trị** trên ngăn xếp; lời gọi hàm sau đó có đổi `g` cũng không đổi giá trị đã đẩy.\n- `g + F(1)`: đẩy 5; `F(1)` đặt `g = 6`, trả 12 → 17.\n- `F(1) + g`: `F(1)` trả 12 và `g = 6`; đẩy 6 → 18.\n- `g := g - F(2)`: đẩy địa chỉ `g`, đẩy 5; `F(2)` đặt `g = 7`, trả 14; `5 - 14 = -9` ghi đè `g`.\n- `F(1) - F(1)`: lần đầu trả 12, lần sau trả 14 → `-2`.\n\nVì vậy trình biên dịch không được đổi chỗ hai toán hạng của `+` khi một bên là lời gọi hàm có tác dụng phụ.\n\nDo Claude soạn.",
+    ref: "Bài 13 tr.16, 19, 28"
+  }, {
+    id: "ch13-q31", type: "table", level: 3, mode: "text",
+    tags: ["can-bang-ngan-xep", "bo-lenh-stack"],
+    stem: "Mỗi đoạn mã dưới đây được cho là mã của **một câu lệnh**. Mã của một câu lệnh hợp lệ phải trả `T` về đúng giá trị trước nó. Địa chỉ đếm từ đầu đoạn; đoạn kết thúc ở địa chỉ ngay sau lệnh cuối.\n```\nĐoạn 1:  0: LA 0,4\n         1: LV 0,5\n         2: CV\n         3: ML\n         4: ST\n\nĐoạn 2:  0: LV 0,4\n         1: LC 1\n         2: AD\n         3: ST\n\nĐoạn 3:  0: LV 0,4\n         1: CV\n         2: FJ 4\n         3: WRI\n\nĐoạn 4:  0: INT 4\n         1: LV 0,4\n         2: DCT 5\n         3: CALL 0,1    (gọi một HÀM có một tham trị)\n\nĐoạn 5:  0: LV 0,4\n         1: FJ 5\n         2: LA 0,5\n         3: LC 1\n         4: ST\n```\nĐiền một mã cho mỗi đoạn:\n- `OK`: mọi đường đi đều trả `T` về giá trị cũ.\n- `DU`: mọi đường đi đều để thừa ô.\n- `THIEU`: mọi đường đi đều lấy nhiều ô hơn số đã đẩy.\n- `LECH`: hai đường đi tới cuối đoạn với `T` khác nhau.",
+    corner: "Đoạn mã",
+    cols: ["Mã"],
+    rows: ["Đoạn 1", "Đoạn 2", "Đoạn 3", "Đoạn 4", "Đoạn 5"],
+    answer: { "0|0": "OK", "1|0": "THIEU", "2|0": "LECH", "3|0": "DU", "4|0": "OK" },
+    explanation: "Cộng thay đổi của `T` theo từng đường đi (`+1` cho `LA, LV, LC, CV`; `-1` cho phép hai ngôi, `FJ`, `WRI`; `-2` cho `ST`).\n- **Đoạn 1:** `+1 +1 +1 -1 -2 = 0`; đây là `a := b * b` với `a` ở offset 4, `b` ở offset 5.\n- **Đoạn 2:** `+1 +1 -1 -2 = -1`; quên `LA 0,4` nên `ST` lấy lấn một ô.\n- **Đoạn 3:** giá trị khác 0 thì `+1 +1 -1 -1 = 0`; bằng 0 thì nhảy qua `WRI` và còn thừa 1 ô.\n- **Đoạn 4:** `EF` để lại giá trị trả về trên đỉnh mà không lệnh nào lấy: thừa 1 ô. Với thủ tục (`EP`) thì đoạn này đúng.\n- **Đoạn 5:** `FJ` lấy điều kiện ở **cả hai** nhánh nên cả hai đường đều về 0.\n\nTheo dạng Oslo INF5110 năm 2011, bài 13(a).",
+    ref: "Bài 13 tr.11–15, 31"
+  }, {
+    id: "ch13-q32", type: "table", level: 3, mode: "text",
+    tags: ["dl-sl", "ban-hoat-dong", "de-quy-stack"],
+    stem: "Cho chương trình KPL:\n```\nProgram Tree;\n  Var g : Integer;\n  Procedure P(n : Integer);\n    Var u : Integer;\n    Procedure Q(k : Integer);\n      Begin\n        u := u + k;\n        If k > 1 Then Call P(k - 1)\n      End;\n    Begin u := n; Call Q(n); Call WriteI(u) End;\nBegin Call P(2) End.\n```\nKhung (bản hoạt động) của `Main` bắt đầu ở `s[0]`. Tại thời điểm `Q(1)` đang chạy, trên ngăn xếp có thêm bốn khung. Điền địa chỉ ô đầu của mỗi khung và giá trị hai ô `DL`, `SL` của nó.",
+    corner: "Khung",
+    cols: ["Ô đầu khung", "DL", "SL"],
+    rows: ["P(2)", "Q(2)", "P(1)", "Q(1)"],
+    answer: { "0|0": "5", "0|1": "0", "0|2": "0", "1|0": "11", "1|1": "5", "1|2": "5", "2|0": "16", "2|1": "11", "2|2": "0", "3|0": "22", "3|1": "16", "3|2": "16" },
+    explanation: "Cỡ khung: `Main` 5, `P` là `4 + 1 + 1 = 6`, `Q` là `4 + 1 = 5`. Lúc gọi không có ô tạm nào nên các khung nằm sát nhau: 5, 11, 16, 22.\n- `DL` là khung của **nơi gọi**: 0, 5, 11, 16.\n- `SL` là khung của **nơi khai báo**. `P` khai báo trong `Main` nên `SL = 0`, kể cả khi `Q` gọi nó (`CALL 2,q`). `Q` khai báo trong `P`, và phải trỏ tới đúng bản hoạt động của `P` đã gọi nó: `Q(2)` trỏ 5, `Q(1)` trỏ 16.\n\nVì `SL` của `Q(1)` là 16, lệnh `u := u + k` trong `Q(1)` sửa `u` của `P(1)`. Chương trình in `2` rồi `4`. Nếu `SL` trỏ về `P` đầu tiên (5) thì `u` của `P(2)` bị sửa nhầm.\n\nTheo dạng ví dụ đệ quy lồng nhau của UTA CSE 3302, notes 10.",
+    ref: "Bài 13 tr.8–10, 24, 29"
+  }, {
+    id: "ch13-q33", type: "cloze", level: 3,
+    tags: ["dia-chi-mang", "sinh-ma-gan-bieu-thuc"],
+    stem: "Slide tr.18 gọi `compileIndexes` nhưng không ghi mã sinh ra. Giả sử quy tắc là:\n- Địa chỉ phần tử = địa chỉ đầu + (chỉ số − 1) × cỡ phần tử, áp dụng lần lượt cho từng chiều.\n- Cỡ phần tử của một chiều là số ô của những gì **một** chỉ số ở chiều đó chọn ra.\n\nBiến cục bộ `m : Array (. 3 .) Of Array (. 4 .) Of Integer` ở offset `4`, `i` ở `16`, `j` ở `17`, `x` ở `18`. Hoàn thành mã của `x := m(. i .)(. j .)`.",
+    code: `LA 0,18
+{{b1}}
+LV 0,16
+LC 1
+SB
+{{b2}}
+ML
+{{b3}}
+LV 0,17
+LC 1
+SB
+LC 1
+ML
+AD
+{{b4}}
+ST`,
+    blanks: [
+      { id: "b1", choices: ["LA 0,4", "LV 0,4", "LA 0,16"], answer: "LA 0,4" },
+      { id: "b2", choices: ["LC 4", "LC 3", "LC 12"], answer: "LC 4" },
+      { id: "b3", choices: ["AD", "ST", "LI"], answer: "AD" },
+      { id: "b4", choices: ["LI", "CV", "AD"], answer: "LI" }
+    ],
+    explanation: "**Mở rộng ngoài slide** (slide không ghi mã của `compileIndexes`).\n- [1] Địa chỉ đầu của `m` là `LA 0,4`; `LV 0,4` lấy giá trị phần tử đầu.\n- [2] Một chỉ số ở chiều thứ nhất chọn ra cả một hàng gồm 4 ô → `LC 4`. Số 3 là số hàng, 12 là cỡ cả mảng.\n- [3] Cộng độ dời vào địa chỉ đầu (`AD`), rồi mới tính chiều thứ hai.\n- [4] Trên đỉnh đang là **địa chỉ** phần tử; cần giá trị nên thêm `LI`. Nếu phần tử nằm ở vế trái phép gán thì không có `LI`.\n\nThử `i = 2, j = 3`: `4 + 1 * 4 + 2 * 1 = 10`, tức `s[10]`. Quy tắc trừ 1 là giả thiết của đề; trình biên dịch khác có thể đánh số từ 0.\n\nDo Claude soạn.",
+    ref: "Bài 13 tr.11, 14, 18"
+  }, {
+    id: "ch13-q34", type: "scenario", level: 4,
+    tags: ["loi-goi-long", "goi-ham-call", "ep-ef"],
+    stem: "Cho chương trình KPL:\n```\nProgram Nest;\n  Function F(a : Integer; b : Integer) : Integer;\n    Var z : Integer;\n    Begin z := a * b; F := a + z End;\nBegin\n  Call WriteI(F(1, 2) * F(3, F(4, 5)))\nEnd.\n```\n`Main` không có biến nên trước lệnh `WriteI` có `B = 0`, `T = 3`. Mã sinh đúng theo tr.19–20 và tr.28.",
+    parts: [{
+      type: "single",
+      stem: "(a) Khung của lời gọi `F(4, 5)` bắt đầu ở ô nào?",
+      options: [
+        { id: "a", text: "`10`", why: "Đúng: ô 4 giữ kết quả `F(1, 2)`; `INT 4` cho lời gọi ngoài chiếm ô 5–8; đối số 3 ở ô 9; khung của `F(4, 5)` bắt đầu ngay sau đó." },
+        { id: "b", text: "`4`", why: "Sai: ô 4 đang giữ kết quả của `F(1, 2)`, chờ phép nhân." },
+        { id: "c", text: "`9`", why: "Sai: đã quên ô 4 giữ kết quả `F(1, 2)`." },
+        { id: "d", text: "`12`", why: "Sai: lời gọi `F(3, …)` chưa thực hiện `CALL` và `INT 7`, mới có 4 ô quản trị và một đối số." }
+      ],
+      answer: ["a"],
+      explanation: "Các ô tạm và phần đang chuẩn bị của lời gọi ngoài đều nằm dưới khung mới."
+    }, {
+      type: "single",
+      stem: "(b) Ô `DL` trong khung của `F(4, 5)` trỏ tới đâu?",
+      options: [
+        { id: "a", text: "Khung của `Main`", why: "Đúng: đối số được tính bởi mã của `Main`, khi `B` vẫn là khung `Main`." },
+        { id: "b", text: "Khung của `F(3, …)`", why: "Sai: lời gọi đó còn đang chuẩn bị đối số, chưa `CALL` nên chưa có khung nào hoạt động." },
+        { id: "c", text: "Khung của `F(1, 2)`", why: "Sai: `F(1, 2)` đã kết thúc, khung đã được giải phóng." },
+        { id: "d", text: "Khung của chính nó, vì `F` gọi `F`", why: "Sai: `F` không gọi `F`. Cả ba lời gọi đều nằm trong `Main`." }
+      ],
+      answer: ["a"],
+      explanation: "`F(4, 5)` lồng trong **văn bản** của lời gọi `F(3, …)` nhưng không được `F` gọi."
+    }, {
+      type: "single",
+      stem: "(c) Ngay sau `EF` của `F(4, 5)`, kết quả của nó tới được tham số `b` của lời gọi ngoài bằng cách nào?",
+      options: [
+        { id: "a", text: "Không cần lệnh nào: ô `RV` của nó nằm đúng ở ô dành cho `b` trong khung sắp tạo", why: "Đúng: `EF` để `T` ở ô `RV`; ô đó là offset 5 tính từ đầu khung sắp tạo." },
+        { id: "b", text: "Phải sinh thêm `LV` để chép giá trị từ ô `RV` lên đỉnh", why: "Sai: ô `RV` đã là đỉnh ngăn xếp." },
+        { id: "c", text: "Phải sinh thêm `ST` để ghi vào offset 5 của khung mới", why: "Sai: đối số được **đẩy** vào chỗ, không phải gán." },
+        { id: "d", text: "`DCT 6` chép các đối số xuống khung mới", why: "Sai: `DCT` chỉ giảm `T`, không chép gì." }
+      ],
+      answer: ["a"],
+      explanation: "Lời gọi hàm có tác dụng như `LC` hay `LV`: đẩy đúng một giá trị. Nhờ vậy nó đứng được ở bất cứ đâu trong biểu thức."
+    }, {
+      type: "single",
+      stem: "(d) Chương trình in ra số nào?",
+      options: [
+        { id: "a", text: "`225`", why: "Đúng: `F(1, 2) = 3`, `F(4, 5) = 24`, `F(3, 24) = 75`, `3 * 75 = 225`." },
+        { id: "b", text: "`120`", why: "Sai: đã cho hàm trả về `z`; hàm trả `a + z`." },
+        { id: "c", text: "`78`", why: "Sai: đã cộng `3 + 75` thay vì nhân." },
+        { id: "d", text: "`75`", why: "Sai: đã bỏ mất kết quả `F(1, 2)` đang nằm chờ trên ngăn xếp." }
+      ],
+      answer: ["a"],
+      explanation: "`F(a, b) = a + a * b`."
+    }],
+    explanation: "Trạng thái `T` và đỉnh sau mỗi `EF`: `F(1, 2)` → `T = 4`, đỉnh 3; `F(4, 5)` → `T = 10`, đỉnh 24; `F(3, 24)` → `T = 5`, đỉnh 75. Sau đó `ML` cho 225 ở ô 4 và `WRI` lấy đi, `T` trở về 3.\n\nTheo dạng Cambridge Tripos 2006, Paper 6 Q6(e).",
+    ref: "Bài 13 tr.19–20, 28–31"
+  }, {
+    id: "ch13-q35", type: "scenario", level: 4,
+    tags: ["nhay-tat", "thiet-ke-khuon-ma", "sinh-ma-if-while-for"],
+    stem: "**Mở rộng ngoài slide.** KPL không có `And`, `Or`. Giả sử thêm chúng vào với quy tắc **nhảy tắt**: tính `E1` trước, và chỉ tính `E2` khi `E1` chưa quyết định được kết quả.\n\n`<E1>`, `<E2>` là đoạn mã để lại `0` hoặc `1` trên đỉnh ngăn xếp, `<S>` là mã của câu lệnh `S`. Máy chỉ có hai lệnh nhảy `J` và `FJ` (tr.12).",
+    parts: [{
+      type: "single",
+      stem: "(a) Khuôn nào đúng cho `If E1 And E2 Then S`?",
+      options: [
+        { id: "a", text: "`<E1>; FJ L; <E2>; FJ L; <S>; L:`", why: "Đúng: một trong hai sai là nhảy qua `S`; `E1` sai thì không tới `<E2>`." },
+        { id: "b", text: "`<E1>; <E2>; ML; FJ L; <S>; L:`", why: "Sai: kết quả logic đúng nhưng luôn tính `E2`. Với `(b != 0) And (a / b > 2)`, khi `b = 0` máy vẫn chia cho 0." },
+        { id: "c", text: "`<E1>; FJ L1; <E2>; L1: FJ L; <S>; L:`", why: "Sai: `FJ L1` đã lấy giá trị của `E1` khỏi ngăn xếp, nên khi nhảy tới `L1`, lệnh `FJ L` xét nhầm một ô khác." },
+        { id: "d", text: "`<E1>; FJ L1; J L; L1: <E2>; FJ L; <S>; L:`", why: "Sai: khuôn này tính `E2` khi `E1` **sai**, và bỏ qua `S` khi `E1` đúng." }
+      ],
+      answer: ["a"],
+      explanation: "Khuôn này giống hệt mã của `If E1 Then If E2 Then S`."
+    }, {
+      type: "single",
+      stem: "(b) Khuôn nào đúng cho `If E1 Or E2 Then S`?",
+      options: [
+        { id: "a", text: "`<E1>; FJ L1; J L2; L1: <E2>; FJ L3; L2: <S>; L3:`", why: "Đúng: `E1` đúng thì nhảy thẳng tới `S`; `E1` sai thì mới xét `E2`." },
+        { id: "b", text: "`<E1>; FJ L1; <E2>; FJ L3; L1: <S>; L3:`", why: "Sai: `E1` sai thì nhảy thẳng vào `S`." },
+        { id: "c", text: "`<E1>; FJ L3; J L2; <E2>; FJ L3; L2: <S>; L3:`", why: "Sai: không đường nào tới được `<E2>`, nên thành `If E1 Then S`." },
+        { id: "d", text: "`<E1>; FJ L1; <S>; L1: <E2>; FJ L3; <S>; L3:`", why: "Sai: khi cả hai điều kiện đúng, `S` chạy hai lần." }
+      ],
+      answer: ["a"],
+      explanation: "Máy không có lệnh nhảy khi **đúng**, nên phải ghép `FJ` với `J`."
+    }, {
+      type: "single",
+      stem: "(c) Muốn `E1 And E2` để lại **đúng một** ô chứa `0` hoặc `1` trên đỉnh ngăn xếp, vẫn theo quy tắc nhảy tắt, thì dùng khuôn nào?",
+      options: [
+        { id: "a", text: "`<E1>; FJ L1; <E2>; J L2; L1: LC 0; L2:`", why: "Đúng: `E1` đúng thì kết quả là giá trị của `E2`; `E1` sai thì đẩy 0. Cả hai đường đều để lại một ô." },
+        { id: "b", text: "`<E1>; CV; FJ L; <E2>; L:`", why: "Sai: khi `E1` đúng, bản sao của `E1` còn nằm dưới giá trị `E2`, thừa một ô." },
+        { id: "c", text: "`<E1>; FJ L; <E2>; L:`", why: "Sai: khi `E1` sai, `FJ` đã lấy giá trị đi nên không còn ô nào." },
+        { id: "d", text: "`<E1>; FJ L1; <E2>; L1: LC 0`", why: "Sai: thiếu `J` nên đỉnh luôn là 0, và khi `E1` đúng còn thừa một ô." }
+      ],
+      answer: ["a"],
+      explanation: "Phương án dùng `CV` sửa được bằng cách chèn `DCT 1` ngay sau `FJ L`."
+    }],
+    explanation: "**Mở rộng ngoài slide.** Khi thiết kế khuôn, đếm `T` trên **mọi** đường đi: `FJ` luôn lấy một ô, dù có nhảy hay không.\n\nTheo dạng Toronto CSC488 final 2010, bài 6 (mã rẽ nhánh cho `and`, `or`, `not`).",
+    ref: "Bài 13 tr.12, 15, 21"
+  }, {
+    id: "ch13-q36", type: "scenario", level: 4,
+    tags: ["dich-tu-3ac", "sinh-ma-gan-bieu-thuc"],
+    stem: "Sinh mã đích trực tiếp từ mã ba địa chỉ (tr.34). Biến cục bộ `s` ở offset `4`, `i` ở `5`, biến tạm `t1` ở `6`; ban đầu `s = 20`, `i = 3`. Dịch thẳng từng lệnh thì hai lệnh\n```\nt1 := i * i\ns := t1 - s\n```\ncần 10 lệnh máy ngăn xếp (`LA 0,6; LV 0,5; LV 0,5; ML; ST; LA 0,4; LV 0,6; LV 0,4; SB; ST`).",
+    parts: [{
+      type: "single",
+      stem: "(a) Biết `t1` không được dùng về sau. Dãy nào cho cùng giá trị `s` mà không cần `t1`?",
+      options: [
+        { id: "a", text: "`LA 0,4; LV 0,5; LV 0,5; ML; LV 0,4; SB; ST`", why: "Đúng: giá trị `i * i` nằm ngay trên ngăn xếp, không cần cất vào ô nhớ. `s = 9 - 20 = -11`." },
+        { id: "b", text: "`LA 0,4; LV 0,4; LV 0,5; LV 0,5; ML; SB; ST`", why: "Sai: tính `s - i * i = 11`, ngược thứ tự toán hạng." },
+        { id: "c", text: "`LV 0,5; LV 0,5; ML; LV 0,4; SB; LA 0,4; ST`", why: "Sai: `ST` cần địa chỉ ở dưới, giá trị ở trên; ở đây bị ngược nên `s` không đổi." },
+        { id: "d", text: "`LA 0,4; LV 0,5; LV 0,5; ML; ST; LV 0,4; SB; ST`", why: "Sai: `ST` thứ nhất đã ghi `i * i` vào `s` và lấy mất địa chỉ của `s`." }
+      ],
+      answer: ["a"],
+      explanation: "Còn 7 lệnh thay vì 10. Vẫn phải đẩy địa chỉ của `s` **trước** khi tính vế phải."
+    }, {
+      type: "single",
+      stem: "(b) Xét đoạn khác, vẫn từ `s = 20`, `i = 3`: `t1 := i * i; i := i + 1; s := s + t1`. Nếu bỏ lệnh gán `t1` và ở lệnh cuối thay `t1` bằng mã tính `i * i`, thì `s` bằng bao nhiêu, và giá trị đúng là bao nhiêu?",
+      options: [
+        { id: "a", text: "Ra `36`, đúng phải là `29`", why: "Đúng: lúc tính lại, `i` đã là 4 nên `20 + 16 = 36`; đúng là `20 + 9 = 29`." },
+        { id: "b", text: "Ra `29`, và đúng là `29`", why: "Sai: `i` đã bị gán lại trước khi tính `i * i`." },
+        { id: "c", text: "Ra `29`, đúng phải là `36`", why: "Sai: `t1` giữ `i * i` của `i` **cũ**, nên 29 mới là giá trị đúng." },
+        { id: "d", text: "Ra `36`, và đúng là `36`", why: "Sai: `t1` được tính trước khi `i` tăng." }
+      ],
+      answer: ["a"],
+      explanation: "Lệnh `i := i + 1` nằm giữa chỗ tính và chỗ dùng `t1`."
+    }, {
+      type: "single",
+      stem: "(c) Điều kiện nào **đủ** để thay các lần dùng biến tạm `t` bằng mã tính vế phải của nó rồi bỏ lệnh gán `t`?",
+      options: [
+        { id: "a", text: "Mọi lần dùng `t` đều được thay, và giữa lệnh gán với các lần dùng đó không toán hạng nào của vế phải bị gán lại", why: "Đúng: khi đó mã tính lại luôn cho cùng giá trị, và không còn ai đọc `t`." },
+        { id: "b", text: "Chỉ cần `t` là biến tạm do trình biên dịch sinh ra", why: "Sai: `t1` ở ý (b) cũng là biến tạm." },
+        { id: "c", text: "Chỉ cần `t` được dùng đúng một lần", why: "Sai: ở ý (b) `t1` cũng chỉ được dùng một lần." },
+        { id: "d", text: "Chỉ cần lệnh gán và lệnh dùng `t` nằm trong cùng một khối cơ bản", why: "Sai: ba lệnh ở ý (b) cùng một khối cơ bản." }
+      ],
+      answer: ["a"],
+      explanation: "Đúng chưa chắc đã lợi: nếu `t` được dùng nhiều lần thì vế phải bị tính lại nhiều lần."
+    }],
+    explanation: "Máy ngăn xếp giữ kết quả trung gian ngay trên ngăn xếp, nên nhiều biến tạm của mã ba địa chỉ trở nên thừa. Muốn bỏ thì phải chắc chắn giá trị không đổi giữa chỗ gán và chỗ dùng.\n\nDo Claude soạn.",
+    ref: "Bài 13 tr.16, 34"
+  }, {
+    id: "ch13-q37", type: "scenario", level: 4,
+    tags: ["can-bang-ngan-xep", "sinh-ma-if-while-for", "ep-ef"],
+    stem: "Một bộ sinh mã KPL có đúng một lỗi: ở cuối khuôn `For` (tr.23), sau nhãn `L2`, nó **quên sinh `DCT 1`**. Mọi khuôn khác đều đúng. Các biến đều là `Integer`.",
+    parts: [{
+      type: "single",
+      stem: "(a) Trong `Main`, với `s = 0`, `k = 0`, chạy:\n```\nWhile k < 5 Do\n  Begin\n    For i := 1 To 3 Do s := s + i;\n    k := k + 1\n  End\n```\nSau vòng `While`, `s` và `T` thế nào?",
+      options: [
+        { id: "a", text: "`s` đúng, `T` cao hơn mức đúng 5 ô", why: "Đúng: mỗi lần `For` kết thúc để lại một ô chứa địa chỉ của `i`; các lệnh sau vẫn làm việc đúng trên phần đỉnh mới." },
+        { id: "b", text: "`s` đúng, `T` cao hơn mức đúng 1 ô", why: "Sai: `For` được thực hiện 5 lần, mỗi lần thừa một ô." },
+        { id: "c", text: "`s` sai ngay từ lần `For` thứ hai", why: "Sai: mỗi lần `For` tự đẩy lại địa chỉ của `i` nên không dùng tới ô thừa." },
+        { id: "d", text: "`s` đúng, `T` đúng", why: "Sai: trong khuôn `While` không có lệnh nào khôi phục `T`." }
+      ],
+      answer: ["a"],
+      explanation: "Kết quả vẫn đúng (`s = 30`) nên lỗi dễ bị bỏ qua; lặp đủ nhiều lần thì tràn ngăn xếp."
+    }, {
+      type: "single",
+      stem: "(b) Chuyển lệnh `For` đó vào thủ tục `P` (`i` là biến cục bộ của `P`), còn thân `While` thành `Begin Call P; k := k + 1 End`. Sau vòng `While`, `T` thế nào?",
+      options: [
+        { id: "a", text: "`T` đúng, vì `EP` đặt `T := b - 1` bất kể trên khung còn gì", why: "Đúng: mỗi lần `P` kết thúc, ô thừa được giải phóng cùng khung." },
+        { id: "b", text: "`T` cao hơn mức đúng 5 ô", why: "Sai: ô thừa nằm trong phần ngăn xếp của `P`, mất đi khi `EP`." },
+        { id: "c", text: "`T` cao hơn mức đúng 1 ô", why: "Sai: `EP` tính `T` từ `b`, không từ giá trị `T` hiện tại." },
+        { id: "d", text: "Chương trình hỏng, vì `EP` lấy địa chỉ quay về ở đỉnh ngăn xếp", why: "Sai: `EP` lấy địa chỉ quay về ở `s[b+2]`." }
+      ],
+      answer: ["a"],
+      explanation: "`EP` và `EF` đều đặt `T` theo `b`, nên che được mọi ô thừa trong thân chương trình con."
+    }, {
+      type: "single",
+      stem: "(c) Trong `Main`, chạy:\n```\ns := 0;\nFor i := 1 To 2 Do\n  For j := 1 To 3 Do\n    s := s + 1\n```\nBản đúng kết thúc với `(s, i, j) = (6, 3, 4)`. Bản lỗi kết thúc với bộ giá trị nào?",
+      options: [
+        { id: "a", text: "`(3, 1, 5)`", why: "Đúng: sau `For` trong, đỉnh là địa chỉ của `j`; `For` ngoài tăng nhầm `j` từ 4 lên 5, thấy `5 <= 2` sai và dừng." },
+        { id: "b", text: "`(6, 3, 4)`", why: "Sai: `For` ngoài cần địa chỉ của `i` ở đỉnh, nhưng ô đó bị ô thừa che mất." },
+        { id: "c", text: "`(3, 2, 4)`", why: "Sai: `i` không được tăng, vì lệnh tăng dùng địa chỉ ở đỉnh là của `j`." },
+        { id: "d", text: "Lặp vô hạn", why: "Sai: `For` ngoài so `j = 5` với cận 2 nên dừng ngay." }
+      ],
+      answer: ["a"],
+      explanation: "Khuôn `For` giả định thân trả `T` về đúng chỗ. Đây là lúc ô thừa làm sai **kết quả**, không chỉ tốn bộ nhớ."
+    }],
+    explanation: "Cùng một lỗi: vô hại trong thủ tục, tốn ngăn xếp trong vòng lặp ở `Main`, và cho kết quả sai khi hai `For` lồng nhau. Vì vậy mã của mỗi câu lệnh phải tự cân bằng, không trông chờ vào ngữ cảnh.\n\nTheo tinh thần Oslo INF5110 năm 2011, bài 13(a).",
+    ref: "Bài 13 tr.12, 22–23, 31"
+  }, {
+    id: "ch13-q38", type: "table", level: 4, mode: "text",
+    tags: ["dl-sl", "ban-hoat-dong", "dich-nguoc"],
+    stem: "Chương trình `M` có bốn thủ tục `A`, `B`, `C`, `D`, đều không có tham số, chưa biết khai báo lồng nhau thế nào. Mỗi thủ tục được gọi đúng một lần, và cả bốn đang có khung trên ngăn xếp:\n```\nKhung   Ô đầu   DL   SL   Biến cục bộ\nM         0     -    -    s[4]\nA         5     0    0    s[9], s[10], s[11]\nC        12     5    5    s[16], s[17]\nD        18    12    5    s[22], s[23]\nB        24    18    0    s[28]\n```\nTrình biên dịch sinh mã đúng. Trả lời các câu trong bảng: hai hàng đầu gõ tên (`M`, `A`, `B`, `C`, `D`); hàng 3–5 gõ một số; hàng 6 gõ dạng `LV p,q`; hàng cuối gõ `CO` hoặc `KHONG`.",
+    corner: "Câu hỏi",
+    cols: ["Trả lời"],
+    rows: [
+      "D được khai báo trực tiếp trong",
+      "B được khai báo trực tiếp trong",
+      "p của lệnh CALL đã gọi C",
+      "p của lệnh CALL đã gọi D",
+      "p của lệnh CALL đã gọi B",
+      "Lệnh trong thân D để đọc biến ở s[10]",
+      "Thân B có thể đọc biến ở s[10] bằng một lệnh LV p,q không?"
+    ],
+    answer: { "0|0": "A", "1|0": "M", "2|0": "0", "3|0": "1", "4|0": "2", "5|0": "LV 1,5", "6|0": "KHONG" },
+    explanation: "`SL` cho biết nơi **khai báo**, `DL` cho biết nơi **gọi**.\n- `SL` của `C` và `D` là 5 → cả hai khai báo trong `A`. `SL` của `A` và `B` là 0 → khai báo trong `M`.\n- Thứ tự gọi theo `DL`: `M → A → C → D → B`.\n- `p` là số bước `SL` từ khung nơi gọi tới khung nơi khai báo: `A` gọi `C`: 5 → 5, `p = 0`; `C` gọi `D`: 12 → 5, `p = 1`; `D` gọi `B`: 18 → 5 → 0, `p = 2`.\n- `s[10]` là offset 5 của khung `A`; từ `D` đi một bước `SL` → `LV 1,5`.\n- Từ `B`, chuỗi `SL` chỉ tới `M`. Khung `A` vẫn nằm trên ngăn xếp nhưng `A` không bao ngoài `B`, nên biến của `A` không nhìn thấy được từ `B` (phạm vi tĩnh).\n\nTheo dạng Cambridge Tripos 2014, Paper 3 Q4(d), hỏi theo chiều ngược.",
+    ref: "Bài 13 tr.8–10, 24, 29"
+  },
+
+  /* ======================= 6 BÀI TỰ LUẬN TỪNG BƯỚC ======================= */
   {
     id: "ch13-tl1", type: "scenario", level: 3, essay: true,
     tags: ["sinh-ma-gan-bieu-thuc", "sinh-ma-if-while-for", "bo-lenh-stack"],
@@ -680,5 +965,107 @@ ST`,
     }],
     explanation: "**Lời giải từng bước.**\n**(1) Mã ASM đầy đủ (32 dòng, `0..31`):**\n```\n 0: J 22       ; vào Main\n 1: J 2        ; đầu Pow\n 2: INT 5      ; 4 ô quản trị + n@4\n 3: LV 0,4     ; If n = 0\n 4: LC 0\n 5: EQ\n 6: FJ 11\n 7: LA 0,0     ; Then: Pow := 1\n 8: LC 1\n 9: ST\n10: J 21\n11: LA 0,0     ; Else: Pow := b * Pow(n - 1)\n12: LV 1,4     ; đọc biến toàn cục b (p = 1, q = 4)\n13: INT 4\n14: LV 0,4\n15: LC 1\n16: SB\n17: DCT 5\n18: CALL 1,1   ; đệ quy: p = 1!\n19: ML\n20: ST\n21: EF         ; thoát hàm, giữ RV ở offset 0\n22: INT 5      ; Main: b@4\n23: LA 0,4     ; b := 2\n24: LC 2\n25: ST\n26: INT 4      ; gọi Pow(3)\n27: LC 3\n28: DCT 5\n29: CALL 0,1\n30: WRI\n31: HL\n```\n**(2) Trạng thái Stack ngay trước `21: EF` của `Pow(0)` (`B = 26, T = 30`):**\n```\nMain   [ 0.. 4]: RV=0, DL=0,  RA=0,  SL=0, b=2\nPow(3) [ 5..11]: RV=0, DL=0,  RA=30, SL=0, n=3  | tmp: addr(RV)=5,  b=2\nPow(2) [12..18]: RV=0, DL=5,  RA=19, SL=0, n=2  | tmp: addr(RV)=12, b=2\nPow(1) [19..25]: RV=0, DL=12, RA=19, SL=0, n=1  | tmp: addr(RV)=19, b=2\nPow(0) [26..30]: RV=1, DL=19, RA=19, SL=0, n=0  <- B=26, T=30\n```\n**(3) Vai trò `EF` và hậu quả lỗi `CALL 0, 1`:**\n- `Pow` là hàm nên dùng `EF` (`t := b`) để giữ lại giá trị trả về `RV` ngay trên đỉnh stack cho lệnh `19: ML` (trong `Pow`) hoặc `30: WRI` (trong `Main`).\n- Khi chạy đúng (`CALL 1, 1`): `2 * 2 * 2 * 1 = 8`.\n- Nếu sửa thành `CALL 0, 1`: `SL` của `Pow(2)` trỏ vào `Pow(3)` (đọc `LV 1, 4` ra `n = 3`) và `SL` của `Pow(1)` trỏ vào `Pow(2)` (đọc `LV 1, 4` ra `n = 2`) → kết quả sai thành `2 * 3 * 2 * 1 = 12`.",
     ref: "Bài 13 tr.12, 24, 27–33"
+  }, {
+    id: "ch13-tl5", type: "scenario", level: 4, essay: true,
+    tags: ["dl-sl", "de-quy-stack", "sinh-ma-if-while-for", "ban-hoat-dong"],
+    stem: "**Tự luận 5 (Ngăn xếp khi gọi hàm đệ quy trong vòng `For`).** Cho chương trình KPL:\n```\nProgram Report;\n  Var t : Integer;\n  Procedure Add(n : Integer);\n    Var i : Integer;\n    Function Tam(k : Integer) : Integer;\n      Begin\n        If k = 0 Then Tam := 0\n        Else Tam := n + Tam(k - 1)\n      End;\n    Begin\n      For i := 1 To 2 Do t := t + Tam(i)\n    End;\nBegin\n  t := 0; Call Add(3); Call WriteI(t)\nEnd.\n```\n(1) Sinh mã đầy đủ, đánh số từ `0` (`CALL p,q` nhảy thẳng tới `q` như tr.33). (2) Vẽ ngăn xếp ngay trước `EF` của `Tam(0)` **lần đầu tiên**: ghi `B`, `T`, mọi ô `DL`, `RA`, `SL` và các ô tạm. (3) Giải thích từng ô tạm nằm giữa khung của `Add` và khung của `Tam(1)`. (4) Thay cận `2` bằng một hằng `m ≥ 1`. Tính giá trị lớn nhất của `T` trong cả chương trình theo `m`.\n\n**Thang điểm (10):** (1) 4; (2) 3; (3) 1; (4) 2.",
+    parts: [{
+      type: "single",
+      stem: "(1) Trong thân `Tam`, lệnh đọc `n` và lệnh gọi đệ quy `Tam` (thân `Tam` ở địa chỉ `2`) là gì?",
+      options: [
+        { id: "a", text: "`LV 1,4` và `CALL 1,2`", why: "Đúng: `n` và khai báo của `Tam` đều nằm trong `Add`, bao ngoài `Tam` một cấp." },
+        { id: "b", text: "`LV 1,4` và `CALL 0,2`", why: "Sai ở `CALL`: `p = 0` làm `SL` của khung mới trỏ vào chính `Tam` đang gọi. `CALL 0,2` chỉ dùng khi gọi từ thân `Add`." },
+        { id: "c", text: "`LV 0,4` và `CALL 1,2`", why: "Sai ở `LV`: offset 4 của khung `Tam` là `k`, không phải `n`." },
+        { id: "d", text: "`LV 2,4` và `CALL 1,2`", why: "Sai ở `LV`: hai cấp là tới `Main`, đọc nhầm `t`." }
+      ],
+      answer: ["a"],
+      explanation: "Lời gọi `Tam(i)` từ thân `Add` dùng `CALL 0,2`; lời gọi đệ quy dùng `CALL 1,2`."
+    }, {
+      type: "single",
+      stem: "(2) Ngay trước `EF` của `Tam(0)` lần đầu, `B`, `T` và ô `SL` của hai khung `Tam(1)`, `Tam(0)` là gì?",
+      options: [
+        { id: "a", text: "`B = 21`, `T = 25`; hai ô `SL` là 5 và 5", why: "Đúng: cả hai khung đều có `SL` trỏ tới khung `Add` ở ô 5." },
+        { id: "b", text: "`B = 21`, `T = 25`; hai ô `SL` là 5 và 14", why: "Sai: 14 là `DL` của `Tam(0)`, tức khung nơi gọi." },
+        { id: "c", text: "`B = 16`, `T = 20`; hai ô `SL` là 5 và 5", why: "Sai: đã bỏ quên 3 ô tạm trên khung `Add` và 2 ô tạm trên khung `Tam(1)`." },
+        { id: "d", text: "`B = 21`, `T = 25`; hai ô `SL` là 0 và 0", why: "Sai: `Tam` khai báo trong `Add`, không phải trong `Main`." }
+      ],
+      answer: ["a"],
+      explanation: "`Main` 0–4, `Add` 5–10, ô tạm 11–13, `Tam(1)` 14–18, ô tạm 19–20, `Tam(0)` 21–25."
+    }, {
+      type: "single",
+      stem: "(3) Ba ô tạm 11–13 giữa khung `Add` và khung `Tam(1)` chứa gì, theo thứ tự từ dưới lên?",
+      options: [
+        { id: "a", text: "Địa chỉ của `i`, địa chỉ của `t`, giá trị của `t`", why: "Đúng: khuôn `For` giữ địa chỉ `i` suốt vòng lặp; `t := t + …` đã đẩy địa chỉ và giá trị của `t` trước khi gọi hàm." },
+        { id: "b", text: "Giá trị của `i`, địa chỉ của `t`, giá trị của `t`", why: "Sai: giá trị của `i` chỉ dùng để so với cận và đã bị `LE` lấy đi." },
+        { id: "c", text: "Địa chỉ của `t`, giá trị của `t`, giá trị của `i`", why: "Sai: giá trị `i` làm đối số nằm ở offset 4 của khung `Tam(1)`, còn địa chỉ của `i` phải nằm dưới cùng." },
+        { id: "d", text: "Ba tham số của `Tam`", why: "Sai: `Tam` chỉ có một tham số, nằm trong khung của nó." }
+      ],
+      answer: ["a"],
+      explanation: "Giá trị cụ thể: 10, 4, 0."
+    }, {
+      type: "single",
+      stem: "(4) Với cận là `m ≥ 1`, giá trị lớn nhất của `T` là bao nhiêu?",
+      options: [
+        { id: "a", text: "`20 + 7m`", why: "Đúng: khung `Tam(0)` bắt đầu ở `14 + 7m`, chiếm tới offset 4 rồi đẩy thêm 2 ô." },
+        { id: "b", text: "`18 + 7m`", why: "Sai: đã quên 2 ô tạm mà `Tam(0)` đẩy khi so `k = 0` (và khi gán `Tam := 0`)." },
+        { id: "c", text: "`20 + 5m`", why: "Sai: mỗi tầng `Tam` còn để lại 2 ô tạm (địa chỉ `RV` và giá trị `n`) ngoài 5 ô khung." },
+        { id: "d", text: "`20 + 7m(m + 1)/2`", why: "Sai: đã cộng dồn mọi vòng `For`; sau mỗi vòng ngăn xếp được trả lại." }
+      ],
+      answer: ["a"],
+      explanation: "Với `m = 2`, `T` lớn nhất là 34."
+    }],
+    explanation: "**Lời giải.**\n**(1)** Mã 61 dòng:\n```\n 0: J 50         16: LC 1         32: FJ 48        48: DCT 1\n 1: J 23         17: SB           33: LA 1,4       49: EP\n 2: J 3          18: DCT 5        34: LV 1,4       50: INT 5\n 3: INT 5        19: CALL 1,2     35: INT 4        51: LA 0,4\n 4: LV 0,4       20: AD           36: LV 0,5       52: LC 0\n 5: LC 0         21: ST           37: DCT 5        53: ST\n 6: EQ           22: EF           38: CALL 0,2     54: INT 4\n 7: FJ 12        23: INT 6        39: AD           55: LC 3\n 8: LA 0,0       24: LA 0,5       40: ST           56: DCT 5\n 9: LC 0         25: CV           41: CV           57: CALL 0,1\n10: ST           26: LC 1         42: CV           58: LV 0,4\n11: J 22         27: ST           43: LI           59: WRI\n12: LA 0,0       28: CV           44: LC 1         60: HL\n13: LV 1,4       29: LI           45: AD\n14: INT 4        30: LC 2         46: ST\n15: LV 0,4       31: LE           47: J 28\n```\n**(2)** `B = 21`, `T = 25` (`?` là ô chưa gán):\n```\nMain    [ 0.. 4]: ?, ?, ?, ?, t=0\nAdd(3)  [ 5..10]: RV=?, DL=0,  RA=58, SL=0, n=3, i=1\n   tạm  [11..13]: 10, 4, 0\nTam(1)  [14..18]: RV=?, DL=5,  RA=39, SL=5, k=1\n   tạm  [19..20]: 14, 3\nTam(0)  [21..25]: RV=0, DL=14, RA=20, SL=5, k=0\n```\n**(3)** Ô 11 là địa chỉ của `i` (bằng 10), do khuôn `For` giữ suốt vòng lặp. Ô 12 là địa chỉ của `t` (bằng 4), chờ `40: ST`. Ô 13 là giá trị của `t` (bằng 0), chờ `39: AD`.\n\n**(4)** Mỗi tầng `Tam` chiếm 5 ô khung và 2 ô tạm (địa chỉ `RV`, giá trị `n`). Lời gọi sâu nhất là `Tam(m)`; khung `Tam(0)` của nó bắt đầu ở `14 + 7m`. `Tam(0)` dùng tới offset 4 rồi đẩy thêm 2 ô, nên `T` lớn nhất là `14 + 7m + 4 + 2 = 20 + 7m`. Chương trình gốc in `9`.\n\n**Điểm từng ý:** \n- (1) Lệnh `J` và cỡ của ba `INT` (1 điểm); khuôn `For` đủ `CV` và `DCT 1` (1 điểm); `p` của biến và của `CALL` (1 điểm); `EF`, `EP`, `HL` đúng chỗ (1 điểm).\n- (2) `B` và `T` (0,5 điểm); `DL` (0,75 điểm); `SL` (0,75 điểm); `RA` (0,5 điểm); các ô tạm (0,5 điểm).\n- (4) Đúng cách tính nhưng quên 2 ô tạm cuối: được 1 điểm.\n\n**Cũng chấp nhận:** đánh số khác nếu nhất quán (`RA` theo cách đánh số đó); bỏ `2: J 3` vì `Tam` không có chương trình con.\n\n**Sai hay gặp:** `CALL 0,2` cho lời gọi đệ quy; `LA 0,4` khi gán `t`; mọi `SL` bằng 0; khung `Tam(1)` bắt đầu ở 11 vì bỏ quên ô tạm.\n\nTheo dạng Cambridge Tripos 2014, Paper 3 Q4(d) và Oslo INF5110 năm 2012, bài 15.",
+    ref: "Bài 13 tr.8–10, 23–33"
+  }, {
+    id: "ch13-tl6", type: "scenario", level: 4, essay: true,
+    tags: ["thiet-ke-khuon-ma", "sinh-ma-if-while-for"],
+    stem: "**Tự luận 6 (Thiết kế khuôn cho `For` theo danh sách; mở rộng ngoài slide).** Thêm vào KPL câu lệnh:\n```\nFor v := e1, e2, ..., en Do S\n```\nThân `S` chạy `n` lần, lần thứ `k` với `v = ek`; **`ek` được tính ngay trước lần thứ `k`**. `v` là một biến và `S` không gán `v`.\n(1) Viết khuôn sinh mã đơn giản nhất, cho phép chép mã của `S` nhiều lần; nêu `T` trước và sau. (2) Viết khuôn mà mã của `S` chỉ xuất hiện **một lần**. Máy không có lệnh nhảy tới địa chỉ lấy từ ngăn xếp. (3) Áp dụng cho `s := 0; For p := 2, n + 1, p * 3 Do s := s + p` với `n = 4`: ghi `p` và `s` sau mỗi lần. (4) Gọi `m` là số lệnh máy của `S`, ba biểu thức như ở ý (3) và mọi biến là biến cục bộ. Khi nào khuôn (2) ngắn hơn khuôn (1)?\n\n**Thang điểm (10):** (1) 2; (2) 4; (3) 2; (4) 2.",
+    parts: [{
+      type: "single",
+      stem: "(1) Khuôn nào đúng, với đoạn trong ngoặc được lặp lại cho `k = 1..n`?",
+      options: [
+        { id: "a", text: "[`<địa chỉ v>; <ek>; ST; <S>`]", why: "Đúng: `ek` được tính ngay trước lần thứ `k`, và `T` trở về mức cũ sau mỗi đoạn." },
+        { id: "b", text: "[`<ek>; <địa chỉ v>; ST; <S>`]", why: "Sai: `ST` cần địa chỉ ở dưới, giá trị ở trên." },
+        { id: "c", text: "[`<địa chỉ v>; <ek>; ST`], sau đó một lần `<S>`", why: "Sai: `S` chỉ chạy một lần, với `v = en`." },
+        { id: "d", text: "Tính sẵn mọi `<ek>` trước, rồi mới lần lượt gán cho `v` và chạy `<S>`", why: "Sai: `p * 3` ở lần 3 sẽ dùng giá trị `p` trước vòng lặp, trái với đề." }
+      ],
+      answer: ["a"],
+      explanation: "Đây là `n` cặp lệnh gán và thân nối tiếp nhau."
+    }, {
+      type: "single",
+      stem: "(2) Khuôn mẫu giữ số thứ tự của lần lặp trên đỉnh ngăn xếp, và chọn biểu thức bằng `CV; LC 1; EQ; FJ N1`. Vì sao cần `CV`?",
+      options: [
+        { id: "a", text: "`EQ` lấy cả hai toán hạng; không có bản sao thì mất số thứ tự", why: "Đúng: sau `CV; LC 1; EQ; FJ`, `T` trở về mức cũ và số thứ tự vẫn ở đỉnh." },
+        { id: "b", text: "`FJ` không lấy điều kiện khỏi ngăn xếp nên phải có ô bù", why: "Sai: `FJ` luôn lấy một ô, dù có nhảy hay không." },
+        { id: "c", text: "`LC 1` ghi đè lên đỉnh ngăn xếp", why: "Sai: `LC` đẩy thêm một ô, không ghi đè." },
+        { id: "d", text: "Để `S` đọc được số thứ tự bằng `LV`", why: "Sai: `S` không biết tới số thứ tự; nó chỉ dùng `v`." }
+      ],
+      answer: ["a"],
+      explanation: "Vì số thứ tự nằm trên đỉnh suốt vòng lặp nên cuối khuôn phải có `DCT 1`."
+    }, {
+      type: "single",
+      stem: "(3) Các cặp `(p, s)` sau từng lần chạy thân là gì?",
+      options: [
+        { id: "a", text: "`(2, 2)`, `(5, 7)`, `(15, 22)`", why: "Đúng: lần 3 tính `p * 3` khi `p = 5`." },
+        { id: "b", text: "`(2, 2)`, `(5, 7)`, `(6, 13)`", why: "Sai: lần 3 đã dùng `p = 2` của lần đầu." },
+        { id: "c", text: "`(2, 2)`, `(5, 7)`, `(12, 19)`", why: "Sai: đã tính `n * 3` thay vì `p * 3`." },
+        { id: "d", text: "`(2, 2)`, `(3, 5)`, `(9, 14)`", why: "Sai: lần 2 là `n + 1 = 5`, không phải `p + 1`." }
+      ],
+      answer: ["a"],
+      explanation: "`2`, rồi `4 + 1 = 5`, rồi `5 * 3 = 15`."
+    }, {
+      type: "single",
+      stem: "(4) Khuôn (1) dài `13 + 3m` lệnh, khuôn mẫu (2) dài `32 + m` lệnh. Khi nào khuôn (2) ngắn hơn?",
+      options: [
+        { id: "a", text: "Khi `m ≥ 10`", why: "Đúng: `32 + m < 13 + 3m` khi `2m > 19`." },
+        { id: "b", text: "Khi `m ≥ 9`", why: "Sai: với `m = 9`, khuôn (1) dài 40 và khuôn (2) dài 41." },
+        { id: "c", text: "Luôn ngắn hơn, vì chỉ chép `S` một lần", why: "Sai: phần chọn biểu thức và quay lại tốn thêm lệnh cố định." },
+        { id: "d", text: "Không bao giờ", why: "Sai: khuôn (1) tăng `3m`, khuôn (2) chỉ tăng `m`." }
+      ],
+      answer: ["a"],
+      explanation: "Với `m = 10`: 43 so với 42."
+    }],
+    explanation: "**Lời giải (mở rộng ngoài slide).**\n**(1)** Với `k = 1..n`, sinh lần lượt `<địa chỉ v>; <ek>; ST; <S>`. `T` trước và sau bằng nhau.\n\n**(2)** Một khuôn đúng, viết cho `n = 3`; số thứ tự của lần lặp nằm trên đỉnh:\n```\n      LC 1\nL0:   CV; LC 1; EQ; FJ N1\n      <địa chỉ v>; <e1>; ST; J BODY\nN1:   CV; LC 2; EQ; FJ N2\n      <địa chỉ v>; <e2>; ST; J BODY\nN2:   <địa chỉ v>; <e3>; ST        ; lần cuối không cần so\nBODY: <S>\n      LC 1; AD\n      CV; LC 3; LE; FJ END; J L0\nEND:  DCT 1\n```\n**(3)** `(2, 2)`, `(5, 7)`, `(15, 22)`.\n\n**(4)** Ba biểu thức dài 1, 3, 3 lệnh. Khuôn (1): `3 * 2 + 7 + 3m = 13 + 3m`. Khuôn (2): `32 + m`. Khuôn (2) ngắn hơn khi `m ≥ 10`.\n\n**Điểm từng ý:** \n- (1) Địa chỉ trước giá trị (1 điểm); `T` cân bằng (1 điểm).\n- (2) Cách nhớ đang ở lần mấy (1 điểm); chọn đúng `ek` (1 điểm); quay lại và dừng (1 điểm); `T` cân bằng (1 điểm).\n- (4) Hai biểu thức (1 điểm); ngưỡng (1 điểm).\n\n**Cũng chấp nhận:** ở (2), biến `S` thành một thủ tục ẩn không tham số, mỗi lần sinh `<địa chỉ v>; <ek>; ST; CALL 0,q`, và mọi `p` trong `S` tăng 1; hoặc để số thứ tự trong một biến ẩn của khung. Ở (4), ngưỡng khác nếu khuôn khác và đếm đúng.\n\n**Sai hay gặp:** tính hết `e1…en` trước vòng lặp; quên `CV` nên `EQ` làm mất số thứ tự; quên `DCT 1`; dùng `CALL` mà không tăng `p` trong `S`.\n\nTheo dạng Toronto CSC488 final 2010, bài 1b.",
+    ref: "Bài 13 tr.21–23"
   }]
 });
