@@ -23,7 +23,7 @@ Ngày: 16/12/2026. Đối tượng đo: danh sách câu ở mục 5 của [ch09.
 | 14 ● | Phân tích `<Term>` / `<Term2>` theo BNF: đệ quy phải ở `compileTerm2` + 17 `case` `FOLLOW(Term2)` (và quan hệ `FOLLOW(Expression3)` ⊂ `FOLLOW(Term2)` ⊂ `FOLLOW(Arguments)`) | 15–16 | q11, q12, q14, q21, q26 |
 | 15 ● | Phân tích `<Term>` theo chu trình sơ đồ bằng `while`: chuyển đệ quy sang lặp, bắt lỗi cú pháp C slide tr.17 và so sánh vị trí báo lỗi với bản BNF | 15, 17 | q14, q23, q26, tl2 |
 | 16 ● | Mẫu tuần tự kết hợp rẽ nhánh: `compileCondition` (`expression` → `switch` 6 toán tử so sánh → `expression`, `ERR_INVALIDCOMPARATOR`) | 18 | q10, q22, tl3 |
-| 17 ● | Sơ đồ cú pháp phức hợp `block`: chuỗi phần tùy chọn nối tiếp + chu trình lặp `≥ 1` vs `≥ 0` + thân `BEGIN...END` bắt buộc (kèm đính chính lỗi vẽ tr.19) | 19 | q20, q27, tl4 |
+| 17 ● | Sơ đồ cú pháp phức hợp `block`: chuỗi phần tùy chọn nối tiếp + chu trình lặp `≥ 1` vs `≥ 0` + thân `BEGIN...END` bắt buộc (kèm đính chính lỗi gõ nhãn `funcdol` tr.19) | 19 | q20, q27, tl4 |
 | 18 ● | Cài đặt `compileBlock` theo sơ đồ vs BNF và bắt bộ 3 lỗi trên slide tr.20 (cú pháp C; `else if`/`else` cho phần nối tiếp; lặp `≥ 0` thay vì `≥ 1` cho `CONST`/`TYPE`/`VAR`) | 20 | q20, q27, tl4 |
 | 19 ● | Tương tác nhánh rỗng `KW_ELSE ∈ FOLLOW(Statement)` với `compileIfSt` (quy tắc tham lam "else thuộc if gần nhất") | 13 | q28 |
 | 20 ● | Tổng hợp trọn chuỗi: văn phạm thô (đệ quy trái + tiền tố chung) → biến đổi `LL(1)` → `FIRST`/`FOLLOW` → viết bộ thủ tục C và chẩn đoán lỗi trên đầu vào | 2–18 | q30, tl2, tl3 |
