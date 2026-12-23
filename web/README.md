@@ -2,7 +2,7 @@
 
 Web ôn thi trắc nghiệm cho môn **IT3323 – Xây dựng chương trình dịch**: tổng hợp kiến thức theo bài, quiz nhiều dạng từ dễ đến vận dụng cao, có đáp án và giải thích.
 
-> **Trạng thái:** đang phát triển. Khung web và engine quiz đã chạy được; nội dung mới có **18 câu mẫu** cho bài 3, 5, 8, 9, 11. Các bài còn lại chưa có dữ liệu nên chưa hiện trên trang chủ.
+> **Trạng thái:** đang phát triển. Khung web và engine quiz đã chạy được; **Bài 3** đã đủ nội dung (7 thẻ kiến thức, 34 câu, 5 bài tự luận); bài 5, 8, 9, 11 mới có 17 câu mẫu. Các bài còn lại chưa có dữ liệu nên chưa hiện trên trang chủ.
 
 ## Chạy thử
 Không cần cài đặt hay build.
@@ -14,7 +14,7 @@ Không cần cài đặt hay build.
   ```
   rồi mở <http://localhost:5173>.
 
-Trang dùng CDN cho Prism.js (tô màu code). Khi offline, web vẫn chạy, chỉ mất phần tô màu.
+Giao diện dùng [Tabler](https://tabler.io) 1.8.5 (MIT), lưu sẵn trong `web/vendor/tabler/` nên không cần mạng. Prism.js (tô màu code) và font Be Vietnam Pro lấy từ CDN: khi offline, web vẫn chạy, chỉ mất phần tô màu và dùng font của máy.
 
 ## Chức năng
 - **Tổng hợp kiến thức** theo từng bài (slide), kèm mục "Lỗi hay nhầm".
@@ -38,7 +38,8 @@ Trang dùng CDN cho Prism.js (tô màu code). Khi offline, web vẫn chạy, ch�
 ```
 web/
   index.html
-  css/style.css
+  css/style.css      # phần bổ sung cho Tabler (ô đáp án, code, danh sách câu)
+  vendor/tabler/     # Tabler gốc, không sửa trực tiếp
   js/
     util.js          # tiện ích, mini-markdown an toàn
     store.js         # lưu tiến độ (localStorage)
@@ -47,8 +48,11 @@ web/
     app.js           # router và các màn hình
   data/
     _registry.js     # sổ đăng ký dữ liệu
-    sample.js        # câu hỏi mẫu
-  tools/validate.js  # kiểm tra dữ liệu và engine
+    ch03.js          # Bài 3 – Văn phạm sản sinh
+    sample.js        # câu hỏi mẫu (bài 5, 8, 9, 11)
+  tools/
+    validate.js      # kiểm tra dữ liệu và engine
+    check-ch03.js    # kiểm lại đáp án tính toán của Bài 3
 ```
 Dùng script thường (không ES module) để mở được bằng `file://`.
 
@@ -75,7 +79,9 @@ Mỗi loại câu cần các trường riêng: `blanks` và `{{id}}` trong `code
 ```bash
 node web/tools/validate.js
 ```
-Kiểm tra: id không trùng, mỗi câu có giải thích, đáp án hợp lệ, lỗ code khớp, đáp án chuẩn đạt điểm tối đa, một số test chấm điểm.
+Với bài có tính toán, chạy thêm script kiểm đáp án của bài đó, vd `node web/tools/check-ch03.js`.
+
+Validator kiểm tra: id không trùng, mỗi câu có giải thích, đáp án hợp lệ, lỗ code khớp, đáp án chuẩn đạt điểm tối đa, một số test chấm điểm.
 
 ## Tài liệu thiết kế
 - [Kế hoạch triển khai](../PLAN.md)
@@ -83,5 +89,5 @@ Kiểm tra: id không trùng, mỗi câu có giải thích, đáp án hợp lệ
 
 ## Lưu ý
 - Câu hỏi mẫu do AI soạn từ slide và code bài thực hành; **cần đối chiếu với slide** trước khi dùng để học.
-- Đề cuối kỳ gồm trắc nghiệm và tự luận; chế độ tự luận từng bước chưa có trên web.
+- Đề cuối kỳ gồm trắc nghiệm và tự luận. Bài tự luận từng bước dùng loại `scenario` với `essay: true`: làm ra giấy, trả lời các câu kiểm tra, rồi đối chiếu lời giải đầy đủ.
 - Nguồn nguyên liệu: slide môn học và các bài thực hành (Scanner, Parser, Semantics) của tác giả.

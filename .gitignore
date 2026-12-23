@@ -1,0 +1,16 @@
+# Claude Code local config
+.claude/
+
+# Dependencies and logs
+node_modules/
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Unrelated local assets
+E-learning-v1.0.0/
+web/images/

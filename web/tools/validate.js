@@ -1,0 +1,81 @@
+/* Kiểm tra dữ liệu + engine:  node web/tools/validate.js */
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const root = path.join(__dirname, '..');
+global.window = global;
+const load = f => vm.runInThisContext(fs.readFileSync(path.join(root, f), 'utf8'), { filename: f });
+load('data/_registry.js');
+fs.readdirSync(path.join(root, 'data')).filter(f => /^(ch\d+|sample)\.js$/.test(f)).forEach(f => load('data/' + f));
+const Engine = require(path.join(root, 'js/quiz-engine.js'));
+
+const errs = [], ids = new Set();
+const err = (id, m) => errs.push(id + ': ' + m);
+
+function check(q, id, nested) {
+  if (!nested) {
+    if (!q.id) err(id, 'thiếu id'); else if (ids.has(q.id)) err(id, 'id trùng'); else ids.add(q.id);
+    if (![1, 2, 3, 4].includes(q.level)) err(id, 'level không hợp lệ');
+  }
+  if (!q.stem) err(id, 'thiếu stem');
+  if (!q.explanation && !nested) err(id, 'thiếu explanation');
+  if (q.type === 'single' || q.type === 'multi') {
+    const oid = (q.options || []).map(o => o.id);
+    if (oid.length < 2) err(id, 'ít hơn 2 đáp án');
+    if (new Set(oid).size !== oid.length) err(id, 'id đáp án trùng');
+    if (!q.answer || !q.answer.length) err(id, 'thiếu answer');
+    else {
+      if (q.answer.some(a => !oid.includes(a))) err(id, 'answer trỏ tới id không tồn tại');
+      if (q.type === 'single' && q.answer.length !== 1) err(id, 'single phải có đúng 1 đáp án');
+    }
+    (q.options || []).forEach(o => { if (!nested && !o.why) err(id, 'đáp án ' + o.id + ' thiếu why'); });
+  } else if (q.type === 'cloze') {
+    const marks = [...q.code.matchAll(/\{\{(\w+)\}\}/g)].map(m => m[1]);
+    const bid = q.blanks.map(b => b.id);
+    if (marks.sort().join() !== bid.slice().sort().join()) err(id, 'lỗ trong code và blanks không khớp');
+    q.blanks.forEach(b => { if (!b.choices.includes(b.answer)) err(id, 'blank ' + b.id + ' answer không nằm trong choices'); if (new Set(b.choices).size !== b.choices.length) err(id, 'blank ' + b.id + ' choices trùng'); });
+  } else if (q.type === 'table') {
+    Object.keys(q.answer).forEach(k => { const [r, c] = k.split('|').map(Number); if (!(r < q.rows.length && c < q.cols.length)) err(id, 'ô ' + k + ' ngoài bảng'); });
+  } else if (q.type === 'order') {
+    const iid = q.items.map(i => i.id);
+    if (q.answerOrder.slice().sort().join() !== iid.slice().sort().join()) err(id, 'answerOrder không khớp items');
+  } else if (q.type === 'scenario') {
+    if (!q.parts || !q.parts.length) err(id, 'scenario không có parts');
+    (q.parts || []).forEach((p, i) => check(p, id + '#' + (i + 1), true));
+  } else err(id, 'loại câu không hợp lệ: ' + q.type);
+}
+
+DATA.allQuestions().forEach(q => check(q, q.id || '(không id)', false));
+
+/* Kiểm tra: đáp án chuẩn phải đạt điểm tối đa, đáp án trống phải 0. */
+function perfect(q) {
+  switch (q.type) {
+    case 'single': return q.answer[0];
+    case 'multi': return q.answer.slice();
+    case 'cloze': return Object.fromEntries(q.blanks.map(b => [b.id, b.answer]));
+    case 'table': return Object.assign({}, q.answer);
+    case 'order': return q.answerOrder.slice();
+    case 'scenario': return Object.fromEntries(q.parts.map((p, i) => [i, perfect(p)]));
+  }
+}
+DATA.allQuestions().forEach(q => {
+  const g = Engine.grade(q, perfect(q));
+  if (!g.correct || g.score !== 1) err(q.id, 'đáp án chuẩn không đạt điểm tối đa');
+  if (Engine.grade(q, null).score !== 0) err(q.id, 'không trả lời mà vẫn có điểm');
+});
+
+/* Một vài test chấm điểm cụ thể */
+const assert = (c, m) => { if (!c) errs.push('TEST: ' + m); };
+assert(Engine.normSet('{+, eps}') === Engine.normSet('ε,+'), 'normSet ε');
+assert(Engine.normSet('{ ), $, + }') === Engine.normSet('+ $ )'), 'normSet thứ tự');
+const m = { type: 'multi', answer: ['a', 'b'], partial: true };
+assert(Engine.grade(m, ['a']).score === 0.5, 'multi một phần');
+assert(Engine.grade(m, ['a', 'c']).score === 0, 'multi chọn sai bị trừ');
+assert(Engine.grade({ type: 'multi', answer: ['a', 'b'] }, ['a']).score === 0, 'multi không partial');
+assert(Engine.grade({ type: 'order', answerOrder: ['x', 'y'] }, ['y', 'x']).score === 0, 'order sai');
+
+const n = DATA.allQuestions().length;
+const byType = {};
+DATA.allQuestions().forEach(q => byType[q.type] = (byType[q.type] || 0) + 1);
+console.log('Chương:', DATA.list().length, '· Câu hỏi:', n, JSON.stringify(byType));
+if (errs.length) { console.error('\nLỖI (' + errs.length + '):\n- ' + errs.join('\n- ')); process.exit(1); }
+console.log('OK – dữ liệu và engine hợp lệ.');

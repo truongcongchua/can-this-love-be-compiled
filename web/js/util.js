@@ -1,0 +1,53 @@
+/* Tiện ích chung. Dùng script thường (không ES module) để mở được bằng file://. */
+(function () {
+  'use strict';
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  /* Mini-markdown an toàn: escape trước, rồi hỗ trợ ```code```, `code`, **bold**, xuống dòng. */
+  /* `code` được tách riêng trước, để `**` bên trong code (vd toán tử lũy thừa) không bị coi là chữ đậm. */
+  function inline(s) {
+    const codes = [];
+    return esc(s)
+      .replace(/`([^`]+)`/g, (_, c) => '\u0000' + (codes.push(c) - 1) + '\u0000')
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\u0000(\d+)\u0000/g, (_, i) => '<code>' + codes[i] + '</code>')
+      .replace(/\n/g, '<br>');
+  }
+  function md(text) {
+    if (text == null) return '';
+    const parts = String(text).split(/```/);
+    return parts.map((p, i) => i % 2
+      ? codeBlock(p.replace(/^\w*\n/, '').replace(/\n$/, ''))
+      : inline(p.replace(/^\n+|\n+$/g, ''))).join('');
+  }
+  function codeBlock(code) {
+    return '<pre><code class="language-c">' + esc(code) + '</code></pre>';
+  }
+  function highlight(root) {
+    if (window.Prism) { try { Prism.highlightAllUnder(root); } catch (e) { /* bỏ qua */ } }
+  }
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const k in (attrs || {})) {
+      const v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'html') el.innerHTML = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    kids.flat(Infinity).forEach(c => { if (c != null) el.append(c.nodeType ? c : document.createTextNode(c)); });
+    return el;
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  const LEVELS = { 1: 'Nhớ', 2: 'Hiểu', 3: 'Vận dụng', 4: 'Vận dụng cao' };
+  const LEVEL_BADGE = { 1: 'bg-green-lt', 2: 'bg-azure-lt', 3: 'bg-orange-lt', 4: 'bg-red-lt' };   // màu nhãn mức độ (lớp của Tabler)
+  const TYPES = { single: 'Chọn 1', multi: 'Chọn nhiều', cloze: 'Đục lỗ code', table: 'Điền bảng', order: 'Sắp xếp', scenario: 'Tình huống' };
+  const fmtTime = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+  window.U = { esc, md, h, shuffle, highlight, LEVELS, LEVEL_BADGE, TYPES, fmtTime };
+})();

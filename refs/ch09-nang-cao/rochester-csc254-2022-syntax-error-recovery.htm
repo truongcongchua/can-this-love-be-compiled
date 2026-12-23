@@ -1,0 +1,500 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="../254.css">
+<title>Assignment 2:&nbsp; Syntax Error Recovery</title>
+</head>
+
+<!--
+    Notes for future:
+        specify input and (esp.) output formats more precisely, to
+            facilitate grading
+        give some test examples so students know whether they're on track
+-->
+
+<body>
+<style>
+body {
+    padding-left: 180}
+</style>
+
+<div id="navbar">
+    <img src="/courses/254/fall2022/icon.gif" alt="PLP triangle logo"
+    align=top border=none width=144 height=144><br>
+<br>
+<table>
+<tr>
+<td><img src="/u/scott/images/clearpixel.gif" width=1 height=1>
+<td>
+<img src="/u/scott/images/clearpixel.gif" width=1 height=5>
+<p align=center>
+    <a href="/courses/254/fall2022/">Home</a>
+<p align=center>
+    <a href="/courses/254/fall2022/schedule.shtml">Schedule</a>
+<p align=center>
+    <a href="/courses/254/fall2022/notes/">Lecture notes</a>
+<p align=center>
+    <a
+    href="http://booksite.elsevier.com/9780124104099/">PLP CS</a>
+<p align=center>
+    <a href="/courses/254/fall2022/resources.shtml">Other resources</a>
+<p align=center>
+    <a href="/courses/254/fall2022/policies.shtml">Policies</a>
+<p align=center>
+    <a href="/courses/254/fall2022/grading.shtml">Grading </a>
+<p align=center>
+    <a href="/courses/254/fall2022/home.shtml#assignments">Assignments</a>
+<p align=center>
+<!--
+<p align=center><a href="https://piazza.com/class/jzwvg6il8b06rg">Piazza</a><br>
+<p align=center>
+-->
+<p align=center><a href="https://learn.rochester.edu/">Blackboard</a><br>
+    <a href="https://learn.rochester.edu/webapps/blackboard/execute/announcement?method=search&context=course&course_id=_71092_1&handle=cp_announcements&mode=cpview"><small>announcements</small></a><br>
+    <a href="https://learn.rochester.edu/webapps/discussionboard/do/conference?toggle_mode=edit&action=list_forums&course_id=_71092_1&nav=discussion_board_entry&mode=cpview"><small>discussion</small></a><br>
+    <a href="https://learn.rochester.edu/webapps/bb-mygrades-BB5fdd9eaf5f408/myGrades?course_id=_71092_1&stream_name=mygrades&is_stream=false"><small>grades</small></a>
+  
+<p> <img src="/u/scott/images/clearpixel.gif" width=140 height=1>
+<p> &nbsp;
+<p> &nbsp;
+<td><img src="/u/scott/images/clearpixel.gif" width=1 height=1>
+<td bgcolor="black">
+<img src="/u/scott/images/clearpixel.gif" width=1 height=1>
+</table>
+</div>
+
+
+<h1>Assignment 2:&nbsp; Syntax Error Recovery</h1>
+<p>
+    During the last assignment you probably encountered a wide variety of
+    error messages.&nbsp; The nature of these messages depends on both
+    the language definition and the compiler or interpreter.&nbsp; You
+    may have noticed that across languages and implementations these
+    messages differ greatly in their usefulness and specificity.&nbsp;
+    One feature common to all of the languages you used is <em>syntax
+    error recovery</em>.&nbsp; In the simplest sense, syntax error
+    recovery is the mechanism by which a compiler or interpreter
+    continues to parse a program (and find more syntax errors) after it
+    encounters an instance of invalid syntax.&nbsp;
+</p>
+
+<p>
+  Your task in this assignment is to implement syntax error recovery and
+  to generate syntax trees for an extended version of
+  the calculator language discussed in the text and in
+  lecture.&nbsp; We are providing a basic scanner and parser;
+  starting from this initial code base, you must:
+</p>
+
+<ol>
+<li>
+    Modify the scanner to recover from lexical errors.&nbsp;
+    You may assume that there is always white space between a number and
+    a following identifier.&nbsp; As a result, it should always be the
+    case (in this particular language) that when the scanner encounters
+    an unacceptable character it is either
+    (a) at the beginning of a token&mdash;in which case it can delete
+    characters until it sees one that can start a token, print an error
+    message saying it did so, and start over;
+    (b) immediately after a sequence of characters that comprise a
+    complete, valid token&mdash;in which case it can simply return that
+    token (and worry about the next character the next time it is
+    called);
+    or
+    (c) immediately after a sequence of characters that comprise a
+    <em>prefix</em> of a valid, but incomplete token&mdash;in which case
+    it can delete everything it has seen so far, print an error
+    message saying it did so, and again start over.&nbsp;
+    Examples of this final case include
+    seeing something other than &lsquo;<code>=</code>&rsquo;
+        following a &lsquo;<code>:</code>&rsquo; or
+        &lsquo;<code>=</code>&rsquo;;
+     seeing something other than a digit as the second character of a
+     token beginning with &lsquo;<code>.</code>&rsquo;;
+     or seeing something other than a digit after the
+     &lsquo;<code>e</code>&rsquo;,
+     &ldquo;<code>e+</code>&rdquo;,
+     or
+     &ldquo;<code>e-</code>&rdquo;, that had seemed to start the
+     exponent part of a real number.&nbsp;
+</li>
+<li>
+    Extend the calculator language (scanner and parser) with explicit
+    declarations, integer <em>and</em> real numbers, end-of-statement
+    semicolons, and <code>if</code> and <code>while</code>
+    statements, as shown in the grammar <a href="#grammar">below</a>.&nbsp;
+</li>
+<li>
+    Implement the parser error recovery mechanism of Niklaus Wirth,
+    described in Section 2.3.5 on the textbook&rsquo;s
+    <a href="https://booksite.elsevier.com/9780124104099/">companion
+    site</a> (Examples 2.45 through 2.48).&nbsp;
+</li>
+<li>
+    Output a linearized syntax tree (AST).&nbsp;
+    Each tree node will be represented either as a (parenthesized) tuple,
+    with a fixed number of fields, or as a (bracketed) list, with an
+    arbitrary number of elements.&nbsp;
+    In a tuple, you can think of the first field as a subtree parent and
+    the rest of the fields as its children.&nbsp;
+
+    As an simple example, the tree for the sum-and-average program we
+    used as an example in lecture (in the original calculator language)
+    would be output as <code>[&nbsp;(read "a") (read "b") (:= "sum" (+
+    "a" "b")) (write "sum") (write (/ "sum" "2"))&nbsp;]</code>.&nbsp;
+    More detail on the AST structure can be found
+    <a href="#ast">below</a>.&nbsp;
+</li>
+</ol>
+
+<p>
+When run, your program should read an extended calculator program from standard
+input, and then print, to standard output, either syntax error messages
+or a correct syntax tree.&nbsp;
+</p>
+
+<p>
+The initial source code for this assignment is available
+<a href="parser_2022.tar">HERE</a>.&nbsp;
+As currently written, it prints a trace of predictions and matches.&nbsp;
+You should disable that.&nbsp;
+</p>
+
+<h2><a name="grammar">Extended Language</h2>
+<p>
+Here is an LL(1) grammar for the extended calculator language:&nbsp;
+<blockquote>
+    <table>
+    <tr>
+        <td>P<td>&rarr;&nbsp;
+        <td>SL&nbsp; <code>$$</code>
+    <tr>
+        <td>SL<td>&rarr;&nbsp;
+        <td>S <code>;</code> SL &nbsp;<big><b>|</b></big>&nbsp; &epsilon;
+    <tr valign="top">
+        <td>S<td>&rarr;&nbsp;
+        <td>
+            <code>int id := </code>E
+                &nbsp;<big><b>|</b></big>&nbsp;
+            <code>real id := </code>E
+                &nbsp;<big><b>|</b></big>&nbsp;
+            <code>id := </code>E
+                &nbsp;<big><b>|</b></big>&nbsp;
+            <code>read </code>TP<code> id</code>
+                &nbsp;<big><b>|</b></big>&nbsp;
+            <code>write </code>E
+            <br>
+                &nbsp;<big><b>|</b></big>&nbsp; 
+            <code>if </code>C<code> then </code>SL<code> end</code>
+                &nbsp;<big><b>|</b></big>&nbsp; 
+            <code>while </code>C<code> do </code>SL<code> end</code>
+    <tr>
+        <td>TP<td>&rarr;&nbsp;
+        <td>
+            <code>int</code>
+                &nbsp;<big><b>|</b></big>&nbsp; 
+            <code>real</code>
+                &nbsp;<big><b>|</b></big>&nbsp; 
+            &epsilon;
+    <tr>
+        <td>C<td>&rarr;&nbsp;
+        <td>E&nbsp; RO&nbsp; E
+    <tr>
+        <td>E<td>&rarr;&nbsp;
+        <td>T&nbsp; TT
+    <tr>
+        <td>TT<td>&rarr;&nbsp;
+        <td>AO&nbsp; T&nbsp; TT &nbsp;<big><b>|</b></big>&nbsp; &epsilon;
+    <tr>
+        <td>T<td>&rarr;&nbsp;
+        <td>F&nbsp; FT
+    <tr>
+        <td>FT<td>&rarr;&nbsp;
+        <td>MO&nbsp; F&nbsp; FT &nbsp;<big><b>|</b></big>&nbsp; &epsilon;
+    <tr>
+        <td>F<td>&rarr;&nbsp;
+        <td><code>(</code> E <code>)</code> &nbsp;<big><b>|</b></big>&nbsp; 
+            <code>id</code> &nbsp;<big><b>|</b></big>&nbsp; <code>i_num</code>
+            &nbsp;<big><b>|</b></big>&nbsp; <code>r_num</code>
+                &nbsp;<big><b>|</b></big>&nbsp;
+            <code>trunc (</code> E <code>) </code>
+                &nbsp;<big><b>|</b></big>&nbsp;
+            <code>float</code> <code>(</code> E <code>)</code>
+    <tr>
+        <td>RO<td>&rarr;&nbsp;
+        <td><code>==</code> &nbsp;<big><b>|</b></big>&nbsp; 
+            <code><></code> &nbsp;<big><b>|</b></big>&nbsp; 
+            <code>&lt;</code> &nbsp;<big><b>|</b></big>&nbsp; 
+            <code>&gt;</code> &nbsp;<big><b>|</b></big>&nbsp; 
+            <code>&lt;=</code> &nbsp;<big><b>|</b></big>&nbsp; 
+            <code>&gt;=</code>
+    <tr>
+        <td>AO<td>&rarr;&nbsp;
+        <td><code>+</code> &nbsp;<big><b>|</b></big>&nbsp; <code>-</code>
+    <tr>
+        <td>MO<td>&rarr;&nbsp;
+        <td><code>*</code> &nbsp;<big><b>|</b></big>&nbsp; <code>/</code>
+    </table>
+</blockquote>
+
+<p>
+Integer and real numbers are differentiated by the presence or absence
+of a decimal point:
+<blockquote>
+<code>i_num</code>&nbsp; =&nbsp; <code>d</code><sup>+</sup><br>
+<code>r_num</code>&nbsp; =&nbsp; <b>(</b> <code>d</code><sup>+</sup>
+    <code>.</code> <code>d</code><sup>*</sup> <big><b>|</b></big>
+    <code>d</code><sup>*</sup> <code>.</code>
+    <code>d</code><sup>+</sup> <b>) (</b> <code>e</code>
+        <b>(</b> <code>+</code> <big><b>|</b></big> <code>-</code>
+        <big><b>|</b></big> &epsilon; <b>)</b>
+        <code>d</code><sup>+</sup> <big><b>|</b></big> &epsilon; <b>)</b>
+</blockquote>
+where <code>d</code> stands for any decimal digit.&nbsp;
+
+<p>
+As explained in lecture, <code>$$</code> is a special token created by
+the scanner when it detects the end of the input; it
+is <em>not</em> a part of the actual program text.&nbsp;
+The new nonterminal RO is meant to suggest a
+&ldquo;relational operator.&rdquo;&nbsp;
+Identifiers are intended to be declared before use, either with an
+<code>int</code> or <code>real</code> statement that provides an initial
+value or with a <code>read</code> statement that indicates a type.&nbsp;
+The scope of each declaration extends from the declaration itself
+through the end of the current statement list.&nbsp;
+As an additional extension, integers and real numbers are not intended
+to be mixed in expressions unless explicitly converted with
+<code>trunc</code> and <code>float</code>.&nbsp;
+Note, however, that we will not be checking these semantic requirements
+in the current assignment (unless you choose to pursue extra credit).&nbsp;
+<p>
+As it turns out, if we assume that integers are unbounded, our
+extensions make the calculator language Turing complete (if still quite
+impractical).&nbsp;  As an illustration, here is a program that
+calculates the first <em>n</em> primes:
+<pre>
+    read int n;
+    int cp := 2;
+    while n > 0 do
+        int found := 0;
+        int cf1 := 2;
+        int cf1s := cf1 * cf1;
+        while cf1s <= cp do
+            int cf2 := 2;
+            int pr := cf1 * cf2;
+            while pr <= cp do
+                if pr == cp then
+                    found := 1;
+                end;
+                cf2 := cf2 + 1;
+                pr := cf1 * cf2;
+            end;
+            cf1 := cf1 + 1;
+            cf1s := cf1 * cf1;
+        end;
+        if found == 0 then
+            write cp;
+            n := n - 1;
+        end;
+        cp := cp + 1;
+    end; </pre>
+
+<h2><a name="ast">Syntax Tree Structure</h2>
+<p>
+Your AST for the primes-printing program should look like this:
+
+<pre>
+    [ (int "n")
+      (read "n")
+      (int "cp")
+      (:= "cp" "2")
+      (while (> "n" "0")
+        [ (int "found")
+          (:= "found" "0")
+          (int "cf1")
+          (:= "cf1" "2")
+          (int "cf1s")
+          (:= "cf1s" (* "cf1" "cf1"))
+          (while (<= "cf1s" "cp")
+            [ (int "cf2")
+              (:= "cf2" "2")
+              (int "pr")
+              (:= "pr" (* "cf1" "cf2"))
+              (while (<= "pr" "cp")
+                [ (if (== "pr" "cp")
+                    [ (:= "found" "1")
+                    ]
+                  )
+                  (:= "cf2" (+ "cf2" "1"))
+                  (:= "pr" (* "cf1" "cf2"))
+                ]
+              )
+              (:= "cf1" (+ "cf1" "1"))
+              (:= "cf1s" (* "cf1" "cf1"))
+            ]
+          )
+          (if (== "found" "0")
+            [ (write "cp")
+              (:= "n" (- "n" "1"))
+            ]
+          )
+          (:= "cp" (+ "cp" "1"))
+        ]
+      )
+    ] </pre>
+
+Indentation and line breaks are shown for clarity only, and need not be
+generated by your
+code.&nbsp; The rest of the syntax is meant to mirror the likely
+internal structure of an AST in C++, and <i>should</i> be generated by
+your code.&nbsp;
+As noted above, square brackets delimit lists, which have an arbitrary
+number of elements.&nbsp;  Parentheses delimit tuples
+(<code>struct</code>s), which have a fixed number of fields.&nbsp;
+An <code>if</code> node, for example, has two children: a condition
+and a body.&nbsp;  The condition is a tuple containing a relational
+operator and its operands; the body is a list of
+statements that should be executed when the relation is true.&nbsp;
+The program as a whole is likewise a statement list.&nbsp;
+<p>
+The executable <code>/u/cs254/bin/ast_gen</code> on the
+<code>csug</code> machines contains an AST generator for the extended
+calculator grammar, which you can use to check your code.&nbsp;
+It reads a program from standard input and prints the corresponding AST
+on standard output.&nbsp;
+It was used to generate the tree above.&nbsp;
+(For those new to the Linux command line, if you paste characters into
+the terminal window as standard input, you have to hit control-D to
+indicate end-of-file before the generator will do anything.)&nbsp;
+Note that the generator does <em>not</em> perform syntax error
+recovery, and is therefore <em>not</em> a complete solution for this
+project.&nbsp;  For a syntactically correct program, however, it will
+display (a pretty printed version of) the output we expect you to
+produce.&nbsp; Please ensure that the non-whitespace characters in your
+output match what the generator gives you; your
+&ldquo;correctness&rdquo; score will depend on this.&nbsp;
+
+<h2>Suggestions</h2>
+<p>
+  You do not have to build the syntax tree as an explicit data structure
+  in your program in order to generate the right output.&nbsp; You are
+  welcome to build it if you want to, though, and extra credit
+  options 2, 3, and 5 (realized as separate, post-parsing traversals of the
+  tree) will be easier if you do.&nbsp;
+</p>
+<p>
+  We&rsquo;ve given you a trivial <code>Makefile</code>.&nbsp;
+  You should add to it a target <code>test</code> that causes
+  <code>make</code> to pipe sample calculator programs (of your choosing)
+  into your parser.&nbsp; This will make it easier for the TAs to
+  reproduce your tests.&nbsp; Extra credit will be given to students who
+  provide particularly well designed test mechanisms in their
+  submission.&nbsp;
+</p>
+<p>
+  Note that your code will employ both insertions and deletions:
+  when <code>match</code> sees a token other than the one it expects,
+  it will insert the expected token and continue (presumably after
+  printing an error message).&nbsp;  When a recursive descent routine
+  sees a token that is not in any of its <small>PREDICT</small> sets, it
+  will delete tokens until it finds something in either its
+  <small>FIRST</small> set or its <small>FOLLOW</small> set.
+</p>
+
+<h2>Extra Work for CSC 454</h2>
+<p>
+Students in 454 must implement immediate error detection:&nbsp;
+epsilon productions should be predicted only when the upcoming
+token is in the <em>context-specific</em> <small>FOLLOW</small>
+set.&nbsp;
+
+<h2>Division of labor and writeup</h2>
+<p>
+As in most assignments this semester, you may work alone or in teams of
+two.&nbsp;
+If you would like to work on a team but are in need of a partner,
+consider posting a note to the Blackboard discussion board.&nbsp;
+<p>
+Be sure to follow all the rules on the <a
+href="../grading.shtml">Grading page</a>.&nbsp; As with all assignments,
+use the turn-in script:&nbsp;
+<code>~cs254/bin/TURN_IN</code> on the <code>csug</code> machines.&nbsp;
+Put your write-up in a
+<code>README.txt</code> or <code>README.pdf</code> file in the directory in
+which you run the script.&nbsp;
+Be sure to describe any features
+of your code that the TAs might not immediately notice.&nbsp;
+Note that only one turn-in of the main assignment is required per team,
+but each student must complete the trivia (on Blackboard) separately.&nbsp;
+</p>
+
+<h2>Extra Credit Suggestions</h2>
+<ol>
+  <li>
+    If you are in CSC 254, complete the extra work for 454.&nbsp;
+  </li>
+  <li>
+    Implement static semantic checks to ensure that
+    (a) every variable is declared before use;
+    (b) no variable is ever re-declared;
+    (c) arithmetic and relational operators are applied only to operands
+        of the same type;
+    (d) the argument of <code>float</code> is always of type int;
+    (e) the argument of <code>trunc</code> is always of type real.&nbsp;
+  </li>
+  <li>
+    After parsing and checking, execute (interpret) the calculator program.
+  </li>
+  <li>
+    Extend the calculator language in other interesting ways.&nbsp;
+    You might, for instance, add arrays, strings, <code>for</code>
+    loops, or subroutines.&nbsp;
+  </li>
+  <li>
+    Translate your AST into equivalent output code in some existing language
+    (e.g.,&nbsp;C).&nbsp;
+  </li>
+</ol>
+
+<h2>Trivia Assignment</h2>
+<p>
+By end of day on <b>Friday, September 23</b>, <em>each student</em>
+should complete the <a href="https://learn.rochester.edu/webapps/blackboard/content/launchAssessment.jsp?course_id=_71092_1&content_id=_5771773_1&mode=cpview">T2 trivia assignment</a> found on Blackboard.&nbsp;
+
+<!--
+    <ol>
+     <li>
+        Are you working alone or in a team?&nbsp; If a team, who is your
+        partner?&nbsp;
+     </li>
+     <li>
+        Lines 5&ndash;6 of file <code>scan.h</code> define an
+        <code>enum</code> type named <code>token</code>.&nbsp;
+        You will need to modify this definition for the current
+        assignment, to convert to C++ and to accommodate language
+        extensions:&nbsp; show how.&nbsp;
+     </li>
+     <li>
+        Give the idiomatic C++ replacement for
+        <pre>
+        printf("%d + %d = %d\n", a, b, a+b);</pre>
+     </li>
+     <li>
+        Write the tree from Figure 1.6 in the text in linear parenthesized
+        form.&nbsp;
+     </li>
+    </ol>
+-->
+
+<h2>MAIN DUE DATE:&nbsp;</h2>
+<b>Friday October 7</b>, at noon; no extensions.&nbsp;
+
+<hr>
+</body>
+<address>Last Change:&nbsp;
+    
+    03 October 2022 /
+  <img src="/u/scott/images/scott_email_italic.gif" align=top border=none
+  alt="Michael Scott's email address"><br />
+</address>
+</html>
