@@ -14,7 +14,7 @@ Không cần cài đặt hay build.
   ```
   rồi mở <http://localhost:5173>.
 
-Trang dùng CDN cho Prism.js (tô màu code). Khi offline, web vẫn chạy, chỉ mất phần tô màu.
+Giao diện dùng [Tabler](https://tabler.io) 1.8.5 (MIT), lưu sẵn trong `web/vendor/tabler/` nên không cần mạng. Prism.js (tô màu code) và font Be Vietnam Pro lấy từ CDN: khi offline, web vẫn chạy, chỉ mất phần tô màu và dùng font của máy.
 
 ## Chức năng
 - **Tổng hợp kiến thức** theo từng bài (slide), kèm mục "Lỗi hay nhầm".
@@ -38,7 +38,8 @@ Trang dùng CDN cho Prism.js (tô màu code). Khi offline, web vẫn chạy, ch�
 ```
 web/
   index.html
-  css/style.css
+  css/style.css      # phần bổ sung cho Tabler (ô đáp án, code, danh sách câu)
+  vendor/tabler/     # Tabler gốc, không sửa trực tiếp
   js/
     util.js          # tiện ích, mini-markdown an toàn
     store.js         # lưu tiến độ (localStorage)
