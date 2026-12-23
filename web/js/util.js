@@ -45,8 +45,9 @@
     return a;
   }
   const LEVELS = { 1: 'Nhớ', 2: 'Hiểu', 3: 'Vận dụng', 4: 'Vận dụng cao' };
+  const LEVEL_BADGE = { 1: 'bg-green-lt', 2: 'bg-azure-lt', 3: 'bg-orange-lt', 4: 'bg-red-lt' };   // màu nhãn mức độ (lớp của Tabler)
   const TYPES = { single: 'Chọn 1', multi: 'Chọn nhiều', cloze: 'Đục lỗ code', table: 'Điền bảng', order: 'Sắp xếp', scenario: 'Tình huống' };
   const fmtTime = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
-  window.U = { esc, md, h, shuffle, highlight, LEVELS, TYPES, fmtTime };
+  window.U = { esc, md, h, shuffle, highlight, LEVELS, LEVEL_BADGE, TYPES, fmtTime };
 })();
