@@ -354,3 +354,26 @@ Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng
 **Khoảng trống còn lại trong slide:** không còn dạng nào của các nguồn này.
 
 **Giới hạn:** như các đợt trước. Bài 5.11–5.22 của Terry chỉ đọc qua tóm tắt. Glasgow PL3 (bài giải 1) đọc được một phần, có dạng EBNF cho định danh Cobol, chưa lập dòng riêng.
+
+---
+
+## Đợt Bài 1: nguồn bootstrapping, liên kết cho đề nâng cao Bài 1 (22/12/2026)
+Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng tiền tố `B01-`. Nguồn, link và phần không đọc được: mục 0 của [ch01-nang-cao.md](ch01-nang-cao.md). Chưa tải file nào. Đối chiếu với `ch01`, `ch02` và nội dung câu trong `web/data/ch01.js`. "Mức phủ" là mức **khi chưa có** bản nâng cao; bản nâng cao đã duyệt ngày 23/12/2026.
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| B01-01 | Định nghĩa trình biên dịch tự dịch chính nó, half bootstrap (Rhodes 2001 câu 2a, 2004 A2a, test 2004 câu 2) | ch01 q05 (ngôn ngữ thực hiện) | gián tiếp | mở rộng từ tr.19 | q20, tl1 |
+| B01-02 | Chuyển trình biên dịch sang máy mới bằng sơ đồ chữ T (Rhodes 2001 câu 2b, 2004 A2b, bài tập 2000 c, test 2004 câu 3) | ch01 q18 (một lần dịch chéo) | một phần | mở rộng từ tr.19 | q20, q21, tl1 |
+| B01-03 | Kiểm tính tự nhất quán khi tự dịch (Rhodes 2004 A2c, test 2004 câu 4) | — | không | ngoài slide | q23 |
+| B01-04 | Vẽ chuỗi dịch qua ngôn ngữ trung gian cấp cao (Rhodes bài tập 2000 d) | ch01 q14, q18 | gián tiếp | mở rộng từ tr.19 | q30 chỉ chạm tới (dịch sang ngôn ngữ cấp cao) |
+| B01-05 | Phân biệt "viết công cụ bằng C++" với "viết trình biên dịch" (Rhodes bài tập 2000 b) | ch01 q14 | gián tiếp | trong slide (tr.15, 19) | q30 |
+| B01-06 | Có trình biên dịch và máy ảo viết bằng chính ngôn ngữ đó, đưa lên máy mới (Bremen 2) | ch01 q16 (chỉ mô hình lai) | gián tiếp | mở rộng từ tr.18, 19 | q22 |
+| B01-07 | Tham chiếu sang tệp khác được giải quyết ở khâu nào (GATE 2004) | ch01 q17b | trực tiếp | trong slide (tr.17) | q24 thêm lỗi ở khâu khác |
+| B01-08 | Tệp đối tượng phải chứa gì (GATE 1995) | ch01 q08 | gián tiếp | mở rộng từ tr.17 | q29 |
+| B01-09 | Viết assembler có nhãn, vá địa chỉ (Rhodes 2001 phần B) | — | không | ngoài slide (bài lập trình) | Bỏ |
+
+**Thống kê (9 dạng):** 1 trực tiếp, 1 một phần, 5 gián tiếp, 2 không. Sau khi thêm ch01-nang-cao: B01-01, 02, 03, 05, 06, 08 lên trực tiếp.
+
+**Khoảng trống còn lại trong slide:** không còn. B01-04 mới chạm tới, nằm ngoài slide.
+
+**Giới hạn:** như các đợt trước. Trang Rhodes đọc qua bản tóm tắt của công cụ web, có đoạn cuối không đọc nguyên văn. Bài tập liên kết của CMU 15-213 không mở được nên không có dòng nào.
