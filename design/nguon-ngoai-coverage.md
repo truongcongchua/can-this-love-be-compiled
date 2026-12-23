@@ -377,3 +377,25 @@ Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng
 **Khoảng trống còn lại trong slide:** không còn. B01-04 mới chạm tới, nằm ngoài slide.
 
 **Giới hạn:** như các đợt trước. Trang Rhodes đọc qua bản tóm tắt của công cụ web, có đoạn cuối không đọc nguyên văn. Bài tập liên kết của CMU 15-213 không mở được nên không có dòng nào.
+
+## Đợt Bài 2: nguồn về các pha cho đề nâng cao Bài 2 (22/12/2026)
+Cách làm như các đợt trước (skill **coverage-audit**). Mã dòng dùng tiền tố `B02-`. Nguồn, link và phần không đọc được: mục 0 của [ch02-nang-cao.md](ch02-nang-cao.md) (đã duyệt 23/12/2026); 3 PDF lưu ở [refs/ch02-nang-cao/](../refs/ch02-nang-cao/README.md). Đối chiếu với `ch01`, `ch02`, `ch03`, `ch05`, `ch10` và nội dung câu trong `web/data/ch01.js`, `web/data/ch02.js`. "Mức phủ" là mức **khi chưa có** bản nâng cao.
+
+| ID | Dạng bài (nguồn) | Đã có ở | Mức phủ | Phạm vi | Ghi chú |
+|---|---|---|---|---|---|
+| B02-01 | Lỗi thuộc loại nào, pha nào phát hiện (Princeton 2017 #5) | ch02 q15, ch01 q13 | một phần | trong slide | Thiếu lỗi dễ xếp nhầm (khoảng trắng giữa `>` và `=`, chữ số hệ 16 sai). ch02-nang-cao q22, tl3 |
+| B02-02 | Liệt kê từ tố, chỉ ra ký tự lạ (UW 23sp #2) | ch02 q08, q13 (lexeme đã tách sẵn) | một phần | trong slide | q21 |
+| B02-03 | Đếm từ tố của một câu lệnh (GATE 2000) | ch02 tl1 (câu con 1) | một phần | trong slide | q21 |
+| B02-04 | Quy tắc tự chèn `;`: cài ở từ vựng hay cú pháp (Toronto 2015 #3) | — | không | mở rộng | q23 |
+| B02-05 | Ngôn ngữ không dành riêng từ khóa (UW 23sp #4) | — | không | mở rộng | q24 lấy ý, bỏ phần bảng LR |
+| B02-06 | Chứng minh văn phạm nhập nhằng (UW 23sp #3, Princeton 2017 #4) | ch02 q18, ch03 | trực tiếp | trong slide | |
+| B02-07 | Vẽ AST và ghi phép kiểm ngữ nghĩa ở từng nút (UW 23sp #5) | ch10 (kiểm kiểu, khai báo) | một phần | thuộc Bài 10 | Bài 2 chỉ lấy phần chèn ép kiểu (q28); web chưa có loại câu vẽ cây |
+| B02-08 | Khai báo trước hàm, bảng ký hiệu (Toronto 2015 #5) | ch10 | gián tiếp | thuộc Bài 10 | Không đưa vào Bài 2 |
+| B02-09 | Chứng minh kiểu bằng luật suy diễn (Princeton 2017 #3) | — | không | ngoài slide | Bỏ |
+| B02-10 | Bảng LR, SLR, LALR (Princeton 2017 #2, UW 23sp #4) | — | không | ngoài slide | Bỏ, như R03 |
+
+**Thống kê (10 dạng):** 1 trực tiếp, 4 một phần, 1 gián tiếp, 4 không. Sau ch02-nang-cao: B02-01, 02, 03 lên trực tiếp; B02-04, 05 lên trực tiếp ở mức mở rộng.
+
+**Khoảng trống còn lại trong slide của Bài 2:** không còn dạng nào của các nguồn này.
+
+**Giới hạn:** như các đợt trước. Toronto 2015 chỉ có lời giải, đề được suy ra từ đó. Princeton 2017 không có lời giải.

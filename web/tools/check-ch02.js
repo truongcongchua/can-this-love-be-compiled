@@ -267,8 +267,8 @@ const testCases = [
 /* ---------- 4. Kiem tra cau truc & quy uoc markdown ch02.js ---------- */
 console.log('4. Quy uoc noi dung ch02.js');
 ok(ch2.notes.length === 5, 'Du 5 the kien thuc K1-K5');
-ok(ch2.questions.filter(q => !q.essay).length === 20, 'Du 20 cau trac nghiem');
-ok(ch2.questions.filter(q => q.essay).length === 1, 'Du 1 bai tu luan (tl1)');
+ok(ch2.questions.filter(q => !q.essay).length === 32, 'Du 32 cau trac nghiem (20 goc + 12 nang cao)');
+ok(ch2.questions.filter(q => q.essay).length === 3, 'Du 3 bai tu luan (tl1-tl3)');
 
 let boldWithStar = false, tableRowMd = false;
 function scanStr(lbl, s) {
