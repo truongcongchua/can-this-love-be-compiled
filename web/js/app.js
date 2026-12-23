@@ -353,7 +353,12 @@
   /* ---------- Kết quả ---------- */
   function result() {
     if (!session || !session.summary) return home();
-    const s = session, sum = s.summary;
+    renderResult(session, null);
+  }
+
+  /* Dùng chung cho kết quả vừa nộp và xem lại từ lịch sử (hist = bản ghi lịch sử). */
+  function renderResult(s, hist) {
+    const sum = s.summary;
     const rows = (obj, label) => Object.keys(obj).sort().map(k =>
       h('tr', null, h('td', null, label(k)), h('td', null, obj[k].s.toFixed(1) + ' / ' + obj[k].n), h('td', null, pct(obj[k].s, obj[k].n) + '%')));
     const review = s.questions.map((q, i) => {
@@ -363,10 +368,14 @@
         h('summary', null, (s.results[i].correct ? '✓ ' : '✗ ') + 'Câu ' + (i + 1) + ' · ' + TYPES[q.type] + ' · ' + LEVELS[q.level]),
         c.el);
     });
-    show(page('Kết quả', s.chapter ? chapterCrumb(s, 'Kết quả') : 'Làm quiz',
+    const crumb = hist ? h('span', null, h('a', { href: '#/stats/history' }, 'Lịch sử'), ' / Xem lại') : (s.chapter ? chapterCrumb(s, 'Kết quả') : 'Làm quiz');
+    show(page(hist ? 'Xem lại bài đã làm' : 'Kết quả', crumb,
       h('div', { class: 'card' },
         h('div', { class: 'score' }, sum.score.toFixed(1) + ' / ' + sum.total + ' (' + pct(sum.score, sum.total) + '%)'),
-        h('div', { class: 'meta' }, 'Thời gian: ' + fmtTime(s.end - s.start) + ' · ' + (s.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra'))),
+        h('div', { class: 'meta' }, (hist ? new Date(hist.at).toLocaleString('vi-VN') + ' · ' : '') + 'Thời gian: ' + fmtTime(s.end - s.start) + ' · ' + (s.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra'))),
+      hist ? h('div', { class: 'row', style: 'margin-bottom:12px' },
+        h('a', { class: 'pill solid', href: '#/stats/history' }, '← Về lịch sử'),
+        h('a', { class: 'btn', href: '#/stats/wrong' }, 'Ôn câu sai')) :
       h('div', { class: 'row', style: 'margin-bottom:12px' },
         s.chapter ? h('a', { class: 'pill solid', href: '#/chapter/' + s.chapter }, 'Làm lại chương ' + s.chapter) : null,
         h('a', { class: s.chapter ? 'btn' : 'pill solid', href: s.chapter ? '#/config/' + s.chapter : '#/config' }, s.chapter ? 'Tuỳ chỉnh bộ lọc' : 'Làm bài khác'),
@@ -381,6 +390,7 @@
   /* ---------- Thống kê (tab: Tổng quan / Câu sai / Đã đánh dấu / Lịch sử) ---------- */
   function stats(arg) {
     const [tab0, qstr] = (arg || '').split('?');
+    if (tab0 === 'history' && qstr) { const at = new URLSearchParams(qstr).get('at'); if (at) return historyReview(at); }
     const tab = ['wrong', 'marked', 'history'].includes(tab0) ? tab0 : 'overview';
     const nWrong = Store.wrongIds().length, nMarked = Store.bookmarkIds().length;
     const tabs = [['overview', 'Tổng quan', ''], ['wrong', 'Câu sai (' + nWrong + ')', 'wrong'], ['marked', 'Đã đánh dấu (' + nMarked + ')', 'marked'], ['history', 'Lịch sử', 'history']];
@@ -424,14 +434,32 @@
       table('Theo loại câu', Object.keys(TYPES), k => TYPES[k], byTy, 'ty'));
   }
 
+  /* Dựng lại bài đã làm từ lịch sử: chấm lại từ đáp án đã lưu (không ghi vào tiến độ). */
+  function historyReview(at) {
+    const x = Store.history().find(e => String(e.at) === at);
+    if (!x || !x.ids) return stats('history');
+    const byId = {}; DATA.allQuestions().forEach(q => { byId[q.id] = q; });
+    const s = { questions: [], responses: {}, results: {}, mode: x.mode, start: 0, end: x.ms, chapter: null,
+      summary: { total: x.total, score: x.score, byLevel: x.byLevel, byChapter: x.byChapter } };
+    x.ids.forEach((id, old) => {
+      const q = byId[id]; if (!q) return;
+      const n = s.questions.push(q) - 1, resp = (x.responses || {})[old];
+      if (resp != null) s.responses[n] = resp;
+      s.results[n] = Engine.grade(q, resp);
+    });
+    if (!s.questions.length) return stats('history');
+    renderResult(s, x);
+  }
+
   function historyTab() {
     const hist = Store.history();
     return h('div', null,
       hist.length ? h('table', { class: 'tb' },
-        h('thead', null, h('tr', null, ['Thời điểm', 'Chế độ', 'Điểm', 'Thời gian'].map(t => h('th', null, t)))),
-        h('tbody', null, hist.slice(0, 20).map(x => h('tr', null,
+        h('thead', null, h('tr', null, ['Thời điểm', 'Chế độ', 'Điểm', 'Thời gian', ''].map(t => h('th', null, t)))),
+        h('tbody', null, hist.slice(0, 30).map(x => h('tr', null,
           h('td', null, new Date(x.at).toLocaleString('vi-VN')), h('td', null, x.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra'),
-          h('td', null, x.score.toFixed(1) + '/' + x.total + ' (' + pct(x.score, x.total) + '%)'), h('td', null, fmtTime(x.ms))))))
+          h('td', null, x.score.toFixed(1) + '/' + x.total + ' (' + pct(x.score, x.total) + '%)'), h('td', null, fmtTime(x.ms)),
+          h('td', null, x.ids ? h('a', { href: '#/stats/history?at=' + x.at }, 'Xem lại') : h('span', { class: 'meta', title: 'Bài này làm trước khi có tính năng xem lại' }, '–'))))))
         : h('p', { class: 'empty' }, 'Chưa có lần làm bài nào.'),
       h('button', { onclick: () => { if (confirm('Xoá toàn bộ tiến độ?')) { Store.reset(); stats('history'); } } }, 'Xoá tiến độ'));
   }
