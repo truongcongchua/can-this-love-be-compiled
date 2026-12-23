@@ -33,7 +33,9 @@
     },
     isBookmarked(qid) { return load().bookmarks.includes(qid); },
     bookmarkIds() { return load().bookmarks.slice(); },
-    addHistory(entry) { const d = load(); d.history.unshift(entry); d.history = d.history.slice(0, 100); save(); },
+    addHistory(entry) { const d = load(); d.history.unshift(entry); d.history = d.history.slice(0, 100);
+      d.history.forEach((e, i) => { if (i >= 30) { delete e.ids; delete e.responses; } });  // chỉ giữ chi tiết 30 lần gần nhất
+      save(); },
     history() { return load().history; },
     /* Bài đang làm dở (một bản duy nhất). */
     saveActive(snap) { load().active = snap; save(); },

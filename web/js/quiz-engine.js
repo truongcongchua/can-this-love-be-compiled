@@ -132,7 +132,7 @@
           b.n++; b.s += s;
         });
       });
-      if (window.Store) Store.addHistory({ at: Date.now(), mode: this.mode, ms: this.end - this.start, total: sum.total, score: sum.score, byLevel: sum.byLevel, byChapter: sum.byChapter });
+      if (window.Store) Store.addHistory({ at: Date.now(), mode: this.mode, ms: this.end - this.start, total: sum.total, score: sum.score, ids: this.questions.map(q => q.id), responses: this.responses, byLevel: sum.byLevel, byChapter: sum.byChapter });
       return sum;
     }
   }

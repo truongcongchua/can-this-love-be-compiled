@@ -6,11 +6,11 @@
   const L = i => String.fromCharCode(65 + i);
 
   function feedback(q, res) {
-    const cls = res.correct ? 'ok' : (res.score > 0 ? 'part' : 'bad');
+    const cls = res.correct ? 'alert-success' : (res.score > 0 ? 'alert-warning' : 'alert-danger');
     const title = res.correct ? '✓ Chính xác' : (res.score > 0 ? '≈ Đúng một phần (' + Math.round(res.score * 100) + '%)' : '✗ Chưa đúng');
-    const box = h('div', { class: 'fb ' + cls, role: 'status' }, h('h4', null, title));
+    const box = h('div', { class: 'fb alert ' + cls, role: 'status' }, h('h4', { class: 'alert-heading' }, title));
     if (q.explanation) box.append(h('div', { html: md(q.explanation) }));
-    if (q.ref) box.append(h('div', { class: 'meta' }, 'Nguồn: ' + q.ref));
+    if (q.ref) box.append(h('div', { class: 'meta text-secondary' }, 'Nguồn: ' + q.ref));
     return box;
   }
 
@@ -22,7 +22,7 @@
     let locked = false;
     const name = 'q' + Math.random().toString(36).slice(2);
     const rows = opts.map((o, i) => {
-      const input = h('input', { type: multi ? 'checkbox' : 'radio', name, value: o.id });
+      const input = h('input', { class: 'form-check-input', type: multi ? 'checkbox' : 'radio', name, value: o.id });
       input.checked = sel.has(o.id);
       const why = h('span', { class: 'why', hidden: true });
       const row = h('label', { class: 'opt' + (input.checked ? ' sel' : '') },
@@ -66,7 +66,7 @@
       if (!m) { wrap.append(part); return; }
       const b = q.blanks.find(x => x.id === m[1]);
       n++;
-      const s = h('select', { 'aria-label': 'Chỗ trống ' + n }, h('option', { value: '' }, '[' + n + '] chọn…'),
+      const s = h('select', { class: 'form-select form-select-sm', 'aria-label': 'Chỗ trống ' + n }, h('option', { value: '' }, '[' + n + '] chọn…'),
         shuffle(b.choices).map(c => h('option', { value: c }, c)));
       if (resp[b.id]) s.value = resp[b.id];
       s.addEventListener('change', () => {
@@ -75,7 +75,7 @@
       });
       selects[b.id] = s; wrap.append(s);
     });
-    const note = h('div', { class: 'meta', hidden: true });
+    const note = h('div', { class: 'meta text-secondary', hidden: true });
     return {
       el: h('div', null, wrap, note),
       get: () => Object.keys(resp).length ? resp : null,
@@ -99,12 +99,12 @@
     const inputs = {};
     const given = q.given || {};
     const mode = q.mode || 'set';
-    const tbl = h('table', { class: 'tb' },
+    const tbl = h('table', { class: 'table table-bordered table-vcenter tb' },
       h('thead', null, h('tr', null, h('th', null, q.corner || ''), q.cols.map(c => h('th', null, c)))),
       h('tbody', null, q.rows.map((rl, r) => h('tr', null, h('th', null, rl), q.cols.map((c, ci) => {
         const key = r + '|' + ci;
         if (!(key in q.answer)) return h('td', { html: md(given[key] || '') });
-        const inp = h('input', { type: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': rl + ' – ' + c,
+        const inp = h('input', { class: 'form-control', type: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': rl + ' – ' + c,
           placeholder: mode === 'set' ? '{a, b, ε}' : '' });
         if (resp[key] != null) inp.value = resp[key];
         inp.addEventListener('input', () => {
@@ -115,7 +115,7 @@
         return h('td', null, inp, h('div', { class: 'ans', hidden: true }));
       })))));
     return {
-      el: h('div', { style: 'overflow-x:auto' }, tbl),
+      el: h('div', { class: 'table-responsive' }, tbl),
       get: () => Object.keys(resp).length ? resp : null,
       press() {},
       reveal() {
@@ -138,13 +138,13 @@
     let touched = Array.isArray(ctx.resp);
     let locked = false;
     const list = h('ol', { class: 'ordlist' });
-    const extra = h('div', { class: 'meta', hidden: true });
+    const extra = h('div', { class: 'meta text-secondary', hidden: true });
     function paint() {
       list.replaceChildren(...order.map((id, i) => h('li', null,
         h('span', { class: 'k' }, (i + 1) + '.'),
         h('span', { class: 'txt', html: md(byId[id].text) }),
-        h('button', { type: 'button', 'aria-label': 'Lên', disabled: locked || i === 0, onclick: () => move(i, -1) }, '▲'),
-        h('button', { type: 'button', 'aria-label': 'Xuống', disabled: locked || i === order.length - 1, onclick: () => move(i, 1) }, '▼'))));
+        h('button', { type: 'button', class: 'btn btn-icon btn-sm', 'aria-label': 'Lên', disabled: locked || i === 0, onclick: () => move(i, -1) }, '▲'),
+        h('button', { type: 'button', class: 'btn btn-icon btn-sm', 'aria-label': 'Xuống', disabled: locked || i === order.length - 1, onclick: () => move(i, 1) }, '▼'))));
     }
     function move(i, d) {
       [order[i], order[i + d]] = [order[i + d], order[i]];
@@ -152,7 +152,7 @@
     }
     paint();
     return {
-      el: h('div', null, h('div', { class: 'meta' }, 'Dùng nút ▲ ▼ để sắp xếp đúng thứ tự.'), list, extra),
+      el: h('div', null, h('div', { class: 'meta text-secondary' }, 'Dùng nút ▲ ▼ để sắp xếp đúng thứ tự.'), list, extra),
       get: () => touched ? order.slice() : null,
       press() {},
       reveal() {
@@ -195,14 +195,14 @@
     const body = builders[q.type](q, ctx);
     const el = h('div', { class: 'question' });
     if (!ctx.nested) {
-      el.append(h('div', { class: 'row' },
-        h('span', { class: 'tag lv' + q.level }, LEVELS[q.level]),
-        h('span', { class: 'tag' }, TYPES[q.type]),
-        h('span', { class: 'tag' }, 'Chương ' + q.chapter)));
+      el.append(h('div', { class: 'badges-list' },
+        h('span', { class: 'badge ' + U.LEVEL_BADGE[q.level] }, LEVELS[q.level]),
+        h('span', { class: 'badge' }, TYPES[q.type]),
+        h('span', { class: 'badge' }, 'Chương ' + q.chapter)));
     }
     el.append(h('div', { class: 'stem', html: md(q.stem) }));
     if (q.code && q.type !== 'cloze') el.append(h('div', { html: md('```\n' + q.code + '\n```') }));
-    if (q.type === 'multi') el.append(h('div', { class: 'meta' }, 'Chọn tất cả đáp án đúng.'));
+    if (q.type === 'multi') el.append(h('div', { class: 'meta text-secondary' }, 'Chọn tất cả đáp án đúng.'));
     el.append(body.el);
     const fb = h('div');
     el.append(fb);
