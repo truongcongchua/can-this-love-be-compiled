@@ -214,10 +214,11 @@ DATA.add({
     ref: "Bài 7 tr.11"
   }, {
     id: "ch7-q11", type: "table", level: 2, mode: "set", tags: ["nhan-tu-trai"],
-    stem: "Theo mẫu giải thuật nhân tử trái trang 14: `A → αβ₁ | … | αβₙ | γ₁ | … | γₘ`, áp dụng cho `A → abC | abd | e` (1 bước).\nĐiền vào mỗi hàng tập các thành phần tương ứng (dùng `ε` nếu rỗng; nếu có nhiều β hoặc γ thì liệt kê cách nhau bởi dấu phẩy, ví dụ `{x, y}`).",
+    stem: "Theo mẫu giải thuật nhân tử trái trang 14: `A → αβ₁ | … | αβₙ | γ₁ | … | γₘ`, áp dụng cho `A → abC | abd | e` (1 bước).\nĐiền các thành phần tương ứng: α là **một xâu**, viết liền các ký hiệu, ví dụ `xyz`. Với β và γ, liệt kê các xâu cách nhau bởi dấu phẩy, ví dụ `{xy, z}`. Dùng `ε` nếu là xâu rỗng.",
     corner: "Thành phần", cols: ["Giá trị"],
     rows: ["Tiền tố chung dài nhất α", "Các phần đuôi βᵢ", "Các nhánh không chung tiền tố γⱼ"],
-    answer: { "0|0": "{ab}", "1|0": "{C, d}", "2|0": "{e}" },
+    answer: { "0|0": "ab", "1|0": "{C, d}", "2|0": "{e}" },
+    placeholder: { "0|0": "xyz", "1|0": "{xy, z}", "2|0": "{xy, z}" },
     explanation: "Hai nhánh `abC` và `abd` có tiền tố chung dài nhất là `α = ab` (chọn `a` thôi thì chưa dài nhất), phần còn lại là `β₁ = C`, `β₂ = d`. Nhánh `e` không bắt đầu bằng `ab` nên `γ₁ = e` (giữ ở `A → abA' | e`, không đưa vào `A'`).",
     ref: "Bài 7 tr.14"
   }, {
@@ -355,9 +356,10 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.24"
   }, {
     id: "ch7-q23", type: "table", level: 3, mode: "set", tags: ["follow"],
-    stem: "Vẫn với văn phạm ở câu trên:\n```\nS → A B C\nA → a A | ε\nB → b | ε\nC → c\n```\nTính `FOLLOW` của từng ký hiệu không kết thúc (dùng `$` cho EOF).",
+    stem: "Vẫn với văn phạm ở câu trên:\n```\nS → A B C\nA → a A | ε\nB → b | ε\nC → c\n```\nTính `FOLLOW` của từng ký hiệu không kết thúc (dạng `{x, y}`, dùng `$` cho EOF).",
     corner: "Ký hiệu", cols: ["FOLLOW"],
     rows: ["S", "A", "B", "C"],
+    placeholder: { "0|0": "{x, y, $}", "1|0": "{x, y, $}", "2|0": "{x, y, $}", "3|0": "{x, y, $}" },
     answer: { "0|0": "{$}", "1|0": "{b, c}", "2|0": "{c}", "3|0": "{$}" },
     explanation: "- `FOLLOW(S) = {$}` (S là ký hiệu đầu, không xuất hiện ở vế phải nào).\n- `S → A B C`: sau `A` là `B C`. `FIRST(BC) = {b, c}` (vì `B` rỗng được nên có `c`, `C` không rỗng được nên dừng ở `C`) ⇒ `FOLLOW(A) = {b, c}`. Luật `A → a A` chỉ thêm `FOLLOW(A)` vào chính nó.\n- `S → A B C`: sau `B` là `C`, `FIRST(C) = {c}` ⇒ `FOLLOW(B) = {c}`.\n- `S → A B C`: `C` đứng cuối vế phải nên `FOLLOW(S) ⊆ FOLLOW(C)` ⇒ `FOLLOW(C) = {$}`.",
     ref: "Bài 7 tr.25"
@@ -690,6 +692,7 @@ A'' → {{b3}}`,
       stem: "Điền `FOLLOW` của 4 ký hiệu không kết thúc (dùng `$` cho EOF):",
       corner: "Ký hiệu", cols: ["FOLLOW"],
       rows: ["S", "A", "B", "C"],
+      placeholder: { "0|0": "{x, y, $}", "1|0": "{x, y, $}", "2|0": "{x, y, $}", "3|0": "{x, y, $}" },
       answer: { "0|0": "{$}", "1|0": "{g, h, $}", "2|0": "{a, g, h, $}", "3|0": "{b, g, h, $}" },
       explanation: "`FOLLOW(S) = {$}`. Từ `S → ACB`: `FOLLOW(A) = FIRST(CB)\\{ε} ∪ FOLLOW(S) = {g, h, $}`. Từ `S → ACB`, `S → CbB`, `S → Ba`, `A → BC`: `FOLLOW(B) = {a, g, h, $}` (`a` từ `Ba`, `h, g, $` từ `A → BC` vì `C` rỗng được và `FOLLOW(A) = {g, h, $}`). `FOLLOW(C) = {b, g, h, $}` (`b` từ `CbB`, `g, $` từ `ACB`, `h` từ `A → BC` lan qua `FOLLOW(A)`)."
     }, {
@@ -710,9 +713,10 @@ A'' → {{b3}}`,
     stem: "**Tự luận 2.** Cho văn phạm biểu thức logic đã khử đệ quy trái (ở `ch7-q19`):\n```\n(1) B  → C B'\n(2) B' → or C B'\n(3) B' → ε\n(4) C  → D C'\n(5) C' → and D C'\n(6) C' → ε\n(7) D  → not D\n(8) D  → ( B )\n(9) D  → true\n```\nTính `FIRST`, `FOLLOW` cho tất cả ký hiệu không kết thúc rồi dựng bảng phân tích `M` đầy đủ (6 cột kết thúc + `$`).",
     parts: [{
       type: "table",
-      stem: "Kiểm tra `FOLLOW` của `B', C', D` (gõ dạng `{x, y}`):",
+      stem: "Kiểm tra `FOLLOW` của `B', C', D` (gõ dạng `{x, y}`, dùng `$` cho EOF):",
       corner: "Ký hiệu", cols: ["FOLLOW"],
       rows: ["B'", "C'", "D"],
+      placeholder: { "0|0": "{x, y, $}", "1|0": "{x, y, $}", "2|0": "{x, y, $}" },
       answer: { "0|0": "{), $}", "1|0": "{or, ), $}", "2|0": "{and, or, ), $}" },
       explanation: "`FOLLOW(B) = {), $}` ⇒ `FOLLOW(B') = {), $}`; `FOLLOW(C) = {or, ), $}` ⇒ `FOLLOW(C') = {or, ), $}`; `FOLLOW(D) = {and, or, ), $}`."
     }, {
@@ -1103,6 +1107,7 @@ A'' → {{b3}}`,
       stem: "Điền `FOLLOW` của văn phạm **gốc** (dùng `$` cho EOF):",
       corner: "Ký hiệu", cols: ["FOLLOW"],
       rows: ["L", "O", "Q", "R"],
+      placeholder: { "0|0": "{x, y, $}", "1|0": "{x, y, $}", "2|0": "{x, y, $}", "3|0": "{x, y, $}" },
       answer: { "0|0": "{e, p}", "1|0": "{e}", "2|0": "{e, p}", "3|0": "{e}" }
     }, {
       type: "single",

@@ -35,6 +35,7 @@ function check(q, id, nested) {
     q.blanks.forEach(b => { if (!b.choices.includes(b.answer)) err(id, 'blank ' + b.id + ' answer không nằm trong choices'); if (new Set(b.choices).size !== b.choices.length) err(id, 'blank ' + b.id + ' choices trùng'); });
   } else if (q.type === 'table') {
     Object.keys(q.answer).forEach(k => { const [r, c] = k.split('|').map(Number); if (!(r < q.rows.length && c < q.cols.length)) err(id, 'ô ' + k + ' ngoài bảng'); });
+    Object.keys(q.placeholder || {}).forEach(k => { if (!(k in q.answer)) err(id, 'placeholder ' + k + ' không ứng với ô cần điền'); });
   } else if (q.type === 'order') {
     const iid = q.items.map(i => i.id);
     if (q.answerOrder.slice().sort().join() !== iid.slice().sort().join()) err(id, 'answerOrder không khớp items');
