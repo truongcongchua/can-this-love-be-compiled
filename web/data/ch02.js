@@ -643,7 +643,7 @@ temp1 := id3 * {{b3}}
     stem: "**Tự luận.** Trình biên dịch dừng ở pha đầu tiên có lỗi, sau khi báo **mọi** lỗi của pha đó. Quy ước:\n- Mỗi tên chưa khai báo chỉ báo một lần.\n- `/` luôn cho kết quả thực. Nguyên tự đổi sang thực khi cần, chiều ngược lại là lỗi.\n- Số viết liền chữ cái là lỗi từ vựng.\n- Vòng lặp có dạng `while ( điều kiện ) do lệnh`.\n\n```\n 1  var n, tong : integer; tb : real;\n 2  begin\n 3    n := 12ab;\n 4    tong := 0;\n 5    while (n > 0 do\n 6      tong = tong + n;\n 7    tb := tong / n;\n 8    n := tb;\n 9    dem := dem + 1\n10  end\n```\nLàm ra giấy:\n1. Liệt kê mọi lỗi, xếp theo pha.\n2. Người viết sửa hết lỗi được báo rồi dịch lại. Tới lần thứ mấy thì dịch xong, mỗi lần báo gì?\n3. Giả sử đã sửa dòng 3 thành `n := 12`. Khi chạy, chương trình còn sai ở đâu, và vì sao không pha nào báo?\n4. Bạn cùng lớp sửa bằng cách thêm `n := n - 1` vào thân vòng lặp. Đã đủ chưa?\n\nSau đó trả lời 3 câu kiểm tra và đối chiếu lời giải.",
     parts: [{
       type: "table", mode: "text",
-      stem: "Mỗi dòng có lỗi thuộc pha nào? Gõ `TV`, `CP`, `NN`, hoặc `OK` nếu không có lỗi.",
+      stem: "Mỗi dòng có lỗi thuộc pha nào? Gõ mã: `TV` = từ vựng, `CP` = cú pháp, `NN` = ngữ nghĩa, `OK` = không có lỗi.",
       corner: "Dòng", cols: ["Pha"],
       rows: ["3: n := 12ab;", "4: tong := 0;", "5: while (n > 0 do", "6: tong = tong + n;", "7: tb := tong / n;", "8: n := tb;", "9: dem := dem + 1"],
       answer: { "0|0": "TV", "1|0": "OK", "2|0": "CP", "3|0": "CP", "4|0": "OK", "5|0": "NN", "6|0": "NN" },
