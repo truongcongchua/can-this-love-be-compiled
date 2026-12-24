@@ -265,7 +265,7 @@ DATA.add({
     ref: "Bài 6 tr.9, 17–21"
   }, {
     id: "ch6-q16", type: "table", level: 3, mode: "text", tags: ["hinh-trang", "quay-lui"],
-    stem: "Tiếp tục văn phạm `GA` (`1. S₁ → AB`, `2. A₁ → ab`, `3. A₂ → a`, `4. B₁ → bc`) và xâu `abc`. Ghép **mã quy tắc** (theo bảng thẻ K5) cho 7 bước chuyển liên tiếp từ bước 5 đến bước 11.\nGõ mã: `MR`, `KHOP`, `SAI`, `LUI`, `THU`, `LEN`, `NHAN`.",
+    stem: "Tiếp tục văn phạm `GA` (`1. S₁ → AB`, `2. A₁ → ab`, `3. A₂ → a`, `4. B₁ → bc`) và xâu `abc`. Ghép **mã quy tắc** (bảng 8 quy tắc trong phần bài học) cho 7 bước chuyển liên tiếp từ bước 5 đến bước 11. Gõ mã:\n- `MR` = mở rộng ký hiệu không kết thúc ở đỉnh `D₂` bằng lựa chọn đầu tiên\n- `KHOP` = khớp một ký hiệu kết thúc, tiến đầu đọc\n- `SAI` = không khớp, chuyển sang trạng thái quay lui `b`\n- `LUI` = trả một ký hiệu kết thúc từ `D₁` về `D₂`, lùi đầu đọc\n- `THU` = thử lựa chọn kế tiếp, trở lại trạng thái `q`\n- `LEN` = hết lựa chọn, trả ký hiệu không kết thúc về `D₂` và quay lui tiếp\n- `NHAN` = đoán nhận xâu",
     corner: "Bước chuyển", cols: ["Mã quy tắc"],
     rows: [
       "(q, 3, S1A1ab, B#) ⊢ (q, 3, S1A1abB1, bc#)",

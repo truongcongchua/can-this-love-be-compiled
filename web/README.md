@@ -73,7 +73,7 @@ DATA.add({
   }]
 });
 ```
-Mỗi loại câu cần các trường riêng: `blanks` và `{{id}}` trong `code` cho `cloze`; `rows`, `cols`, `answer` dạng `"hàng|cột"` cho `table`; `items`, `answerOrder` cho `order`; `parts` cho `scenario`. Xem `web/data/sample.js` để có ví dụ của cả 6 loại.
+Mỗi loại câu cần các trường riêng: `blanks` và `{{id}}` trong `code` cho `cloze`; `rows`, `cols`, `answer` dạng `"hàng|cột"` cho `table` (thêm `placeholder` cùng dạng khoá nếu muốn gợi ý mờ riêng cho từng ô); `items`, `answerOrder` cho `order`; `parts` cho `scenario`. Xem `web/data/sample.js` để có ví dụ của cả 6 loại.
 
 ## Kiểm tra dữ liệu
 ```bash

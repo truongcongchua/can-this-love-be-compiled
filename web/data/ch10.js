@@ -222,7 +222,7 @@ DATA.add({
     ref: "Bài 10 tr.12, 14; Semantics 2–4"
   }, {
     id: "ch10-q12", type: "table", level: 2, mode: "text", tags: ["bieu-thuc-kieu"],
-    stem: "Viết biểu thức kiểu cho 4 ví dụ trên slide (tr.21–22) theo **mã ASCII viết liền không dấu cách**:\n- Mảng: `array(1..10,int)`\n- Con trỏ: `pointer(kiểu)`\n- Hàm: `tham_số_1*tham_số_2->kiểu_trả_về`\n- Bản ghi: `((trường_1*kiểu_1)*(trường_2*kiểu_2))`",
+    stem: "Viết biểu thức kiểu cho 4 ví dụ trên slide (tr.21–22) theo **mã ASCII viết liền không dấu cách** (kiểu `integer` viết là `int`):\n- Mảng `n` phần tử: `array(1..n,kiểu)`\n- Con trỏ: `pointer(kiểu)`\n- Hàm: `tham_số_1*tham_số_2->kiểu_trả_về`\n- Bản ghi: `((trường_1*kiểu_1)*(trường_2*kiểu_2))`",
     corner: "Cấu trúc trên slide", cols: ["Biểu thức kiểu"],
     rows: [
       "array [10] of integer",

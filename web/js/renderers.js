@@ -97,7 +97,7 @@
   function buildTable(q, ctx) {
     const resp = Object.assign({}, ctx.resp || {});
     const inputs = {};
-    const given = q.given || {};
+    const given = q.given || {}, hints = q.placeholder || {};
     const mode = q.mode || 'set';
     const tbl = h('table', { class: 'table table-bordered table-vcenter tb' },
       h('thead', null, h('tr', null, h('th', null, q.corner || ''), q.cols.map(c => h('th', null, c)))),
@@ -105,7 +105,7 @@
         const key = r + '|' + ci;
         if (!(key in q.answer)) return h('td', { html: md(given[key] || '') });
         const inp = h('input', { class: 'form-control', type: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': rl + ' – ' + c,
-          placeholder: mode === 'set' ? '{a, b, ε}' : '' });
+          placeholder: key in hints ? hints[key] : mode === 'set' ? '{a, b, ε}' : '' });
         if (resp[key] != null) inp.value = resp[key];
         inp.addEventListener('input', () => {
           if (inp.value.trim()) resp[key] = inp.value; else delete resp[key];

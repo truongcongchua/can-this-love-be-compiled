@@ -277,7 +277,8 @@ DATA.add({
     ref: "Bài 8 tr.4–5"
   }, {
     id: "ch8-q17", type: "table", level: 3, mode: "set", tags: ["follow-k", "epsilon"],
-    stem: "Cho văn phạm (ký hiệu khởi đầu `S`):\n```\nS → A B e | A c d\nA → a | ε\nB → b C g | ε\nC → f | ε\n```\nĐiền tập `FOLLOW₂` cho `A`, `B`, `C` (viết dạng `{bf, bg, cd, e}`; mỗi phần tử dài 2 viết liền như `ge`).",
+    stem: "Cho văn phạm (ký hiệu khởi đầu `S`):\n```\nS → A B e | A c d\nA → a | ε\nB → b C g | ε\nC → f | ε\n```\nĐiền tập `FOLLOW₂` cho `A`, `B`, `C` (viết dạng `{xy, z}`; phần tử dài 2 viết liền hai ký hiệu, không dấu cách, như `xy`).",
+    placeholder: { "0|0": "{xy, z}", "1|0": "{xy, z}", "2|0": "{xy, z}" },
     corner: "Ký hiệu", cols: ["FOLLOW₂"],
     rows: ["A", "B", "C"],
     answer: {
