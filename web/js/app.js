@@ -376,6 +376,7 @@
   /* Dùng chung cho kết quả vừa nộp và xem lại từ lịch sử (hist = bản ghi lịch sử). */
   function renderResult(s, hist) {
     const sum = s.summary;
+    const wrongQs = s.questions.filter((_, i) => !s.results[i].correct); // chỉ câu sai của chính bài này
     const rows = (obj, label) => Object.keys(obj).sort().map(k =>
       h('tr', null, h('td', null, label(k)), h('td', null, obj[k].s.toFixed(1) + ' / ' + obj[k].n), h('td', null, pct(obj[k].s, obj[k].n) + '%')));
     const review = s.questions.map((q, i) => {
@@ -396,7 +397,7 @@
       h('div', { class: 'btn-list mb-3' },
         s.chapter ? h('a', { class: 'btn btn-primary', href: '#/chapter/' + s.chapter }, 'Làm lại chương ' + s.chapter) : null,
         h('a', { class: s.chapter ? 'btn' : 'btn btn-primary', href: s.chapter ? '#/config/' + s.chapter : '#/config' }, s.chapter ? 'Tuỳ chỉnh bộ lọc' : 'Làm bài khác'),
-        h('a', { class: 'btn', href: '#/stats/wrong' }, 'Làm lại câu sai'),
+        wrongQs.length ? h('button', { type: 'button', class: 'btn', onclick: () => { start(U.shuffle(wrongQs.slice()), 'practice'); session.chapter = s.chapter; } }, 'Làm lại ' + wrongQs.length + ' câu sai') : null,
         h('a', { class: 'btn', href: '#/' }, 'Trang chủ')),
       h('div', { class: 'row row-cards' },
         h('div', { class: 'col-md-6' }, tableCard(null, ['Mức độ', 'Điểm', '%'], rows(sum.byLevel, k => LEVELS[k]))),
