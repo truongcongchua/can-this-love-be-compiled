@@ -212,7 +212,7 @@ DATA.add({
     ref: "Bài 8 tr.11–12"
   }, {
     id: "ch8-q12", type: "single", level: 2, tags: ["kpl-ll1", "follow"],
-    stem: "Khi kiểm tra `<Statement>` của KPL (trang 13, VP49–55), vì sao phải xét thêm `FOLLOW(<Statement>) = {SB_SEMICOLON, KW_END, KW_ELSE}` và kết luận là gì?",
+    stem: "Các sản xuất của `<Statement>` trong KPL (trang 13; `VPn` là vế phải của sản xuất số `n`):\n```\n49) <Statement> ::= <AssignSt>    53) <Statement> ::= <WhileSt>\n50) <Statement> ::= <CallSt>      54) <Statement> ::= <ForSt>\n51) <Statement> ::= <GroupSt>     55) <Statement> ::= ε\n52) <Statement> ::= <IfSt>\n```\nKhi kiểm tra điều kiện `LL(1)`, vì sao phải xét thêm `FOLLOW(<Statement>) = {SB_SEMICOLON, KW_END, KW_ELSE}` và kết luận là gì?",
     options: [
       { id: "a", text: "Vì VP55 là `<Statement> ::= ε`; các tập `FIRST(VP49..54)` đôi một rời nhau và đều rời với `FOLLOW(<Statement>)` nên `<Statement>` **thỏa `LL(1)`**", why: "Đúng: ứng trực tiếp với 6 nhánh `FIRST` và 3 `case` `FOLLOW` trong `compileStatement` của `2_Parser`." },
       { id: "b", text: "Vì VP55 là `<Statement> ::= ε`, nhưng `KW_ELSE` nằm trong `FIRST(VP52)` nên `<Statement>` vi phạm `LL(1)`", why: "Sai: `FIRST(VP52)` (`<IfSt>`) là `{KW_IF}`, không phải `KW_ELSE`." },
@@ -224,7 +224,7 @@ DATA.add({
     ref: "Bài 8 tr.13"
   }, {
     id: "ch8-q13", type: "single", level: 2, tags: ["kpl-ll1", "dinh-ly-ll1"],
-    stem: "Theo trang 14, các nhóm sản xuất `<AssignSt>` (VP56–57) và `Factor` (VP86–89) vi phạm **điều kiện nào** của Định lý `LL(1)`?",
+    stem: "Xét hai nhóm sản xuất KPL ở trang 14:\n```\n56) <AssignSt> ::= <Variable> SB_ASSIGN <Expression>\n57) <AssignSt> ::= <FunctionIdent> SB_ASSIGN <Expression>\n86) <Factor>   ::= <UnsignedConstant>\n87) <Factor>   ::= <Variable>\n88) <Factor>   ::= <FunctionApplication>\n89) <Factor>   ::= SB_LPAR <Expression> SB_RPAR\n```\nBiết `<UnsignedConstant>` là số, hằng ký tự hoặc tên hằng; `<Variable>`, `<FunctionIdent>` và `<FunctionApplication>` đều mở đầu bằng tên. Hai nhóm này vi phạm **điều kiện nào** của Định lý `LL(1)`?",
     options: [
       { id: "a", text: "Vi phạm **điều kiện 1**: các tập `FIRST` không rời nhau vì cùng chứa `TK_IDENT`", why: "Đúng: `FIRST(VP56) = FIRST(VP57) = {TK_IDENT}` và `TK_IDENT ∈ FIRST(VP86) ∩ FIRST(VP87) ∩ FIRST(VP88)`." },
       { id: "b", text: "Vi phạm **điều kiện 2**: trùng giữa `FIRST` và `FOLLOW` ở nhánh `ε`", why: "Sai: cả `<AssignSt>` lẫn `Factor` đều không có sản xuất `ε`." },
@@ -236,7 +236,7 @@ DATA.add({
     ref: "Bài 8 tr.14"
   }, {
     id: "ch8-q14", type: "single", level: 2, tags: ["so-do-cu-phap", "kpl-ll1"],
-    stem: "Xét các sơ đồ cú pháp KPL ở trang 16 (`constant`, `type`, `basictype`). Nhận xét nào sau đây **đúng**?",
+    stem: "Xét các sơ đồ cú pháp KPL ở trang 16, viết lại bằng EBNF (`[x]`: có hoặc không; `{x}`: lặp 0 hay nhiều lần; `( x | y )` là nhóm chọn một; `(.` và `.)` là token):\n```\nconstant  = [ + | - ] ( IDENTIFIER | NUMBER ) | CHARCONST\ntype      = IDENTIFIER | basictype | ARRAY (. unsignedinteger .) OF type\nbasictype = INTEGER | CHAR\n```\nNhận xét nào sau đây **đúng**?",
     options: [
       { id: "a", text: "Ở `constant`, đường rỗng bỏ qua `+`/`-` vẫn thỏa `LL(1)` vì phần đứng ngay sau lối rẽ là `{IDENTIFIER, NUMBER}` rời `{+, -}`; ở `type`, phải khai triển `basictype` thành `{INTEGER, CHAR}` mới kiểm được có rời với `{IDENTIFIER}` và `{ARRAY}` không", why: "Đúng theo hai điều kiện trang 15." },
       { id: "b", text: "`constant` không phải `LL(1)` vì có đường rỗng ở lối rẽ `+ / -`", why: "Sai: đường rỗng vẫn thỏa `LL(1)` vì tập ký hiệu theo sau `{IDENTIFIER, NUMBER}` rời với `{+, -}`." },
@@ -248,7 +248,7 @@ DATA.add({
     ref: "Bài 8 tr.15–16"
   }, {
     id: "ch8-q15", type: "table", level: 2, mode: "text", tags: ["so-do-cu-phap", "kpl-ll1", "ll2"],
-    stem: "Phân loại các sơ đồ cú pháp KPL trong slide trang 16–21 bằng mã ngắn:\n`LL1` = thỏa `LL(1)` (ở lối rẽ chính được slide xét); `LL2` = không `LL(1)` nhưng thỏa `LL(2)`; `KLL1` = không `LL(1)` (cần biến đổi thêm mới kiểm được).",
+    stem: "Các sơ đồ cú pháp KPL ở trang 16–21, viết lại bằng EBNF (`[x]`: có hoặc không; `{x}`: lặp 0 hay nhiều lần; `( x | y )` là nhóm chọn một; `(.` và `.)` là token; `'('`, `')'` là token):\n```\nconstant  = [ + | - ] ( IDENTIFIER | NUMBER ) | CHARCONST\ntype      = IDENTIFIER | basictype | ARRAY (. unsignedinteger .) OF type\nbasictype = INTEGER | CHAR\nstatement (bản gốc, tr.17)\n          = ( variable | IDENTIFIER ) := expression\n          | CALL … | BEGIN … | IF … | WHILE … | FOR … | (rỗng)\nassignst (tr.19)\n          = IDENTIFIER (. expression .) { (. expression .) } := expression\n          | IDENTIFIER := expression\nfactor (tr.21)\n          = CHARCONST | IDENTIFIER (. expression .) { (. expression .) }\n          | NUMBER | IDENTIFIER\n          | IDENTIFIER '(' expression { , expression } ')' | '(' expression ')'\n```\n`variable` mở đầu bằng `IDENTIFIER`. Phân loại các sơ đồ bằng mã ngắn:\n`LL1` = thỏa `LL(1)` (ở lối rẽ chính được slide xét); `LL2` = không `LL(1)` nhưng thỏa `LL(2)`; `KLL1` = không `LL(1)` (cần biến đổi thêm mới kiểm được).",
     corner: "Sơ đồ trong slide", cols: ["Phân loại"],
     rows: [
       "constant (tr.16)",
@@ -277,7 +277,7 @@ DATA.add({
     ref: "Bài 8 tr.4–5"
   }, {
     id: "ch8-q17", type: "table", level: 3, mode: "set", tags: ["follow-k", "epsilon"],
-    stem: "Cho văn phạm (ký hiệu khởi đầu `S`):\n```\nS → A B e | A c d\nA → a | ε\nB → b C g | ε\nC → f | ε\n```\nĐiền tập `FOLLOW₂` cho `A`, `B`, `C` (viết dạng `{xy, z}`; phần tử dài 2 viết liền hai ký hiệu, không dấu cách, như `xy`).",
+    stem: "Cho văn phạm (ký hiệu khởi đầu `S`):\n```\nS → A B e | A c d\nA → a | ε\nB → b C g | ε\nC → f | ε\n```\nĐiền tập `FOLLOW₂` cho `A`, `B`, `C` (viết dạng `{xy, z}`; phần tử dài 2 viết liền hai ký hiệu, không dấu cách, như `xy`). Quy ước: không dùng `$`; nếu phần đứng sau chỉ còn 1 ký hiệu tới cuối xâu thì ghi xâu 1 ký hiệu đó.",
     placeholder: { "0|0": "{xy, z}", "1|0": "{xy, z}", "2|0": "{xy, z}" },
     corner: "Ký hiệu", cols: ["FOLLOW₂"],
     rows: ["A", "B", "C"],
