@@ -310,7 +310,7 @@ DATA.add({
     ref: "Bài 5 tr.15–16, 18; 1_Scanner"
   }, {
     id: "ch5-q19", type: "cloze", level: 3, tags: ["code-scanner", "luat-tu-vung-kpl"],
-    stem: "Hoàn thành hàm đọc định danh / từ khóa `readIdentKeyword()` trích từ bài thực hành `1_Scanner` (`scanner_bfb303_100pts.c`).",
+    stem: "Hoàn thành hàm đọc định danh / từ khóa `readIdentKeyword()` trích từ bài thực hành `1_Scanner` (`scanner_bfb303_100pts.c`). Biết `MAX_IDENT_LEN` bằng 15 và mảng `token->string` có `MAX_IDENT_LEN + 1` ô.",
     code: `Token *readIdentKeyword(void) {
   Token *token = makeToken(TK_IDENT, lineNo, colNo);
   int len = 0, tooLong = 0;
@@ -450,7 +450,7 @@ DATA.add({
     stem: "Xét đoạn mã giả bỏ qua chú thích `case 37` và `case 38` trên **slide trang 24** (dưới đây) và đối chiếu với `skipComment()` của `1_Scanner`:\n```c\ncase 37:\n  readChar();\n  while (currentChar != times) { state = 37; readChar(); }\n  state = 38;\ncase 38:\n  readChar();\n  while (currentChar == times) { state = 38; currentChar = readChar(); }\n  If (currentChar == lpar) state = 39; else state = 40;\n```",
     parts: [{
       type: "multi",
-      stem: "Chọn **tất cả** các lỗi logic có trong đoạn mã giả trang 24 ở trên (so với sơ đồ ÔHĐ trang 16/24).",
+      stem: "(Mở slide Bài 5 trang 16 để xem sơ đồ.) Chọn **tất cả** các lỗi logic có trong đoạn mã giả trang 24 ở trên (so với sơ đồ ÔHĐ trang 16/24).",
       options: [
         { id: "a", text: "Vòng lặp ở `case 37` chỉ kiểm `currentChar != times` mà quên kiểm `currentChar != EOF` → lặp vô hạn nếu gặp chú thích không đóng", why: "Đúng: thiếu cạnh chuyển sang trạng thái lỗi `40` khi gặp `EOF`." },
         { id: "b", text: "Dòng cuối kiểm tra `currentChar == lpar` (`(`) thay vì `rpar` (`)`)", why: "Đúng: dấu đóng chú thích là `*)`, không phải `*(`." },
