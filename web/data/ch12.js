@@ -339,7 +339,7 @@ B4: a[{{b3}}] := z`,
   /* ======================= MỨC 4 – VẬN DỤNG CAO (5) ======================= */
   {
     id: "ch12-q20", type: "scenario", level: 4, tags: ["giam-chi-phi", "bien-cam-ung", "toi-uu-ma"],
-    stem: "Trang 34 của slide thực hiện **Giảm chi phí** trên Quick Sort như sau: thêm `t2 = 4 * i` và `t4 = 4 * j` vào `B1`; rút `B2` thành `t2 = t2 + 4; t3 = a[t2]; if t3 < v goto B2`; rút `B3` thành `t4 = t4 - 4; t5 = a[t4]; if t5 > v goto B3`; nhưng giữ nguyên **`B4: if i >= j goto B6`**.",
+    stem: "Trang 34 của slide thực hiện **Giảm chi phí** trên Quick Sort như sau: thêm `t2 = 4 * i` và `t4 = 4 * j` vào `B1`; rút `B2` thành `t2 = t2 + 4; t3 = a[t2]; if t3 < v goto B2`; rút `B3` thành `t4 = t4 - 4; t5 = a[t4]; if t5 > v goto B3`; nhưng giữ nguyên **`B4: if i >= j goto B6`**. Toàn bộ mã trang 34:\n```\nB1: i = m - 1\n    j = n\n    t1 = 4 * n\n    v = a[t1]\n    t2 = 4 * i\n    t4 = 4 * j\nB2: t2 = t2 + 4\n    t3 = a[t2]\n    if t3 < v goto B2\nB3: t4 = t4 - 4\n    t5 = a[t4]\n    if t5 > v goto B3\nB4: if i >= j goto B6\nB5: a[t2] = t5\n    a[t4] = t3\n    goto B2\nB6: t14 = a[t1]\n    a[t2] = t14\n    a[t1] = t3\n```",
     parts: [{
       type: "single",
       stem: "Khi chạy đoạn mã trang 34 với `m = 0, n = 2` (tức đầu `B1` gán `i = m - 1 = -1`, `j = n = 2`), điều gì xảy ra và yêu cầu tối ưu mã nào ở trang 2 bị vi phạm?",
@@ -379,7 +379,7 @@ B4: a[{{b3}}] := z`,
     ref: "Bài 12 tr.2, 33–34"
   }, {
     id: "ch12-q21", type: "scenario", level: 4, tags: ["cse", "cfg", "toi-uu-ma"],
-    stem: "Xét điều kiện an toàn khi thực hiện **CSE toàn cục** trên CFG (Quick Sort tr.25–31 và cấu trúc rẽ nhánh tổng quát).",
+    stem: "Xét điều kiện an toàn khi thực hiện **CSE toàn cục** trên CFG (Quick Sort tr.25–31 và cấu trúc rẽ nhánh tổng quát). CFG Quick Sort dùng cho hai ý đầu:\n```\nB1: i = m - 1\n    j = n\n    t1 = 4 * n\n    v = a[t1]\nB2: i = i + 1\n    t2 = 4 * i\n    t3 = a[t2]\n    if t3 < v goto B2\nB3: j = j - 1\n    t4 = 4 * j\n    t5 = a[t4]\n    if t5 > v goto B3\nB4: if i >= j goto B6\nB5: x = t3\n    a[t2] = t5\n    a[t4] = x\n    goto B2\nB6: x = a[t2]\n    t14 = a[t1]\n    a[t2] = t14\n    a[t1] = x\n```",
     parts: [{
       type: "single",
       stem: "Trên CFG Quick Sort tr.30–31, khối `B1` đã tính `v = a[t1]` (với `t1 = 4 * n`). Vì sao ở `B6`, lệnh `t14 = a[t1]` **không** được thay bằng `t14 = v` (dù `t1` và `n` không đổi)?",
@@ -663,7 +663,7 @@ B2: t3 := a[t2]
       explanation: "Cẩn thận không vẽ nhầm cung `B3 → B4` vì cuối `B3` là lệnh `goto (5)` không điều kiện."
     }, {
       type: "single",
-      stem: "Khi tối ưu cục bộ trong từng khối (`B1` và `B3` và `B4`, giả sử `zero` không dùng nữa ngoài `B1` nhưng chưa phân tích toàn cục nên `B1` vẫn giữ hoặc đổi `B4` bằng cách truyền hằng nếu xét toàn cục), riêng **bên trong `B3`** rút gọn được thành mấy lệnh?",
+      stem: "Chỉ xét khối chứa lệnh `(6)` (khối `B3`) và chỉ tối ưu **cục bộ** trong khối đó (loại biểu thức con chung, không xét các khối khác). Sau tối ưu, khối này còn mấy lệnh?",
       options: [
         { id: "a", text: "7 lệnh: bỏ `(9) t4 := 4 * i`, đổi `(10)` thành `b[t1] := t3` (các lệnh còn lại giữ nguyên)", why: "Đúng: `4 * i` đã tính ở `(6)` lưu vào `t1` và `i` chỉ bị sửa ở `(12)` phía sau `(9)`." },
         { id: "b", text: "6 lệnh vì bỏ luôn `(13) goto (5)`", why: "Sai: `(13) goto (5)` bắt buộc phải giữ để quay lại kiểm tra điều kiện vòng lặp." },
