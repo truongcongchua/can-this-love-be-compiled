@@ -840,7 +840,7 @@ ST`,
   {
     id: "ch13-tl1", type: "scenario", level: 3, essay: true,
     tags: ["sinh-ma-gan-bieu-thuc", "sinh-ma-if-while-for", "bo-lenh-stack"],
-    stem: "**Tự luận 1 (Sinh mã `While` + `If-Else` + Lần vết).** Cho đoạn lệnh trong thân `Main` (3 biến cục bộ `a` offset `4`, `b` offset `5`, `r` offset `6`; giả sử `a` và `b` đã được gán ở các dòng `1..6`, lệnh `r := 0` bắt đầu từ dòng `7`):\n```\nr := 0;\nWhile a >= b Do\n  Begin\n    a := a - b;\n    r := r + 1\n  End;\nIf a = 0 Then Call WriteI(r) Else Call WriteI(-1)\n```\n(1) Sinh trọn dãy lệnh ASM đánh số từ địa chỉ `7` đến lệnh `HL` cuối cùng.\n(2) Lần vết `(a, b, r)` và kết quả in ra khi ban đầu `a = 13, b = 4` (và khi `a = 12, b = 4`).",
+    stem: "**Tự luận 1 (Sinh mã `While` + `If-Else` + Lần vết).** Cho đoạn lệnh trong thân `Main` (3 biến cục bộ `a` offset `4`, `b` offset `5`, `r` offset `6`; giả sử `a` và `b` đã được gán ở các dòng `1..6`, lệnh `r := 0` bắt đầu từ dòng `7`):\n```\nr := 0;\nWhile a >= b Do\n  Begin\n    a := a - b;\n    r := r + 1\n  End;\nIf a = 0 Then Call WriteI(r) Else Call WriteI(-1)\n```\nQuy ước: `-1` được dịch thành hai lệnh `LC 1; NEG`.\n(1) Sinh trọn dãy lệnh ASM đánh số từ địa chỉ `7` đến lệnh `HL` cuối cùng.\n(2) Lần vết `(a, b, r)` và kết quả in ra khi ban đầu `a = 13, b = 4` (và khi `a = 12, b = 4`).",
     parts: [{
       type: "single",
       stem: "(1) Với `r := 0` nằm ở dòng `7..9` và đầu vòng `While` ở dòng `10`, cặp lệnh nhảy của vòng `While` (`FJ` và `J`) là gì?",

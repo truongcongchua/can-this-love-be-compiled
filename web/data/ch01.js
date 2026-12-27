@@ -294,7 +294,7 @@ Mã máy tuyệt đối (main.exe)`,
     stem: "Khi ôn tập slide Bài 1 và chạy thử một dự án C gồm hai tệp `a.c` (có khai báo nguyên mẫu `int foo(int);` và gọi `foo(3)`) và `b.c` (chứa định nghĩa `int foo(int x) { return x + 1; }`), một sinh viên gặp hai thắc mắc.",
     parts: [{
       type: "single",
-      stem: "(a) Dựa vào sơ đồ chuẩn trang 18 và Dragon Book, cặp nhận định sai nào dưới đây bắt nguồn từ việc đọc máy móc nhãn/câu chữ chưa chuẩn trên slide trang 17 và trang 21?",
+      stem: "(a) (Mở slide Bài 1 trang 17, 18 và 21.) Dựa vào sơ đồ chuẩn trang 18 và Dragon Book, cặp nhận định sai nào dưới đây bắt nguồn từ việc đọc máy móc nhãn/câu chữ chưa chuẩn trên slide trang 17 và trang 21?",
       options: [
         { id: "a", text: "(1) Tưởng Interpreter cũng dịch Assembly sang mã máy logic vì hộp tr.17 ghi `Assembler | Interpreter`; (2) Tưởng mã trung gian cần gọi lại compiler để dịch ngược vì câu tr.21 viết \"Ngôn ngữ trung gian dùng trình dịch compiler\"", why: "Đúng: cả hai đều là chỗ dễ hiểu nhầm trực tiếp trên slide tr.17 và tr.21." },
         { id: "b", text: "(1) Tưởng Bộ tiền xử lý nằm sau Assembler; (2) Tưởng trình biên dịch C không tạo được tệp `.exe`", why: "Sai: sơ đồ tr.17 đặt Bộ tiền xử lý ở đầu và tr.20 minh họa rõ C tạo `.exe`." },

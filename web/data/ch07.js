@@ -231,7 +231,7 @@ DATA.add({
     ref: "Bài 7 tr.24, 28"
   }, {
     id: "ch7-q13", type: "single", level: 2, tags: ["follow"],
-    stem: "Trong văn phạm biểu thức trang 28 (`T → F T'`, …), biết `FIRST(T') = {*, ε}` và `FOLLOW(T) = {+, ), $}` (không có sản xuất nào khác chứa `F` ở vế phải). Tính `FOLLOW(F)`?",
+    stem: "Cho văn phạm biểu thức trang 28 (ký hiệu bắt đầu `E`):\n```\nE  → T E'\nE' → + T E' | ε\nT  → F T'\nT' → * F T' | ε\nF  → ( E ) | id\n```\nBiết `FIRST(T') = {*, ε}` và `FOLLOW(T) = FOLLOW(T') = {+, ), $}`. Tính `FOLLOW(F)`?",
     options: [
       { id: "a", text: "`{*, +, ), $}`", why: "Đúng: từ `T → F T'`, quy tắc 2 thêm `FIRST(T')\\{ε} = {*}`; vì `ε ∈ FIRST(T')`, quy tắc 3 thêm `FOLLOW(T) = {+, ), $}`." },
       { id: "b", text: "`{*, ε, +, ), $}`", why: "Sai: quên loại `ε` khỏi `FIRST(T')`; `FOLLOW` không bao giờ chứa `ε`." },
@@ -356,7 +356,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.24"
   }, {
     id: "ch7-q23", type: "table", level: 3, mode: "set", tags: ["follow"],
-    stem: "Vẫn với văn phạm ở câu trên:\n```\nS → A B C\nA → a A | ε\nB → b | ε\nC → c\n```\nTính `FOLLOW` của từng ký hiệu không kết thúc (dạng `{x, y}`, dùng `$` cho EOF).",
+    stem: "Cho văn phạm (ký hiệu bắt đầu `S`):\n```\nS → A B C\nA → a A | ε\nB → b | ε\nC → c\n```\nTính `FOLLOW` của từng ký hiệu không kết thúc (dạng `{x, y}`, dùng `$` cho EOF).",
     corner: "Ký hiệu", cols: ["FOLLOW"],
     rows: ["S", "A", "B", "C"],
     placeholder: { "0|0": "{x, y, $}", "1|0": "{x, y, $}", "2|0": "{x, y, $}", "3|0": "{x, y, $}" },
@@ -378,7 +378,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.24–25"
   }, {
     id: "ch7-q25", type: "table", level: 3, mode: "text", tags: ["bang-phan-tich", "first", "follow"],
-    stem: "Cho văn phạm danh sách phân cách bằng dấu phẩy (các sản xuất được đánh số 1–5):\n```\n(1) L  → E L'\n(2) L' → , E L'\n(3) L' → ε\n(4) E  → id\n(5) E  → num\n```\nĐiền bảng phân tích `M` cho 3 ký hiệu không kết thúc: gõ **số thứ tự sản xuất** (`1`, `2`, `3`, `4`, `5`) hoặc `-` nếu là ô lỗi (`Error`).",
+    stem: "Cho văn phạm danh sách phân cách bằng dấu phẩy (ký hiệu bắt đầu `L`, các sản xuất được đánh số 1–5):\n```\n(1) L  → E L'\n(2) L' → , E L'\n(3) L' → ε\n(4) E  → id\n(5) E  → num\n```\nĐiền bảng phân tích `M` cho 3 ký hiệu không kết thúc: gõ **số thứ tự sản xuất** (`1`, `2`, `3`, `4`, `5`) hoặc `-` nếu là ô lỗi (`Error`).",
     corner: "Đỉnh \\ Vào", cols: ["id", "num", ",", "$"],
     rows: ["L", "L'", "E"],
     answer: {
@@ -390,7 +390,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.22, 29"
   }, {
     id: "ch7-q26", type: "order", level: 3, tags: ["vet-phan-tich"],
-    stem: "Sử dụng bảng phân tích của câu trên (`L → E L'`, `L' → , E L' | ε`, `E → id | num`), sắp xếp **9 dòng vết** khi phân tích xâu `id , num` theo đúng thứ tự thực hiện.",
+    stem: "Dùng bảng phân tích LL(1) của văn phạm `L → E L'`, `L' → , E L' | ε`, `E → id | num` (ký hiệu bắt đầu `L`), sắp xếp **9 dòng vết** khi phân tích xâu `id , num` theo đúng thứ tự thực hiện.",
     items: [
       { id: "s1", text: "`L #` | `id , num $` | `L → E L'`" },
       { id: "s2", text: "`E L' #` | `id , num $` | `E → id`" },
@@ -407,7 +407,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.23, 30"
   }, {
     id: "ch7-q27", type: "single", level: 3, tags: ["vet-phan-tich"],
-    stem: "Dùng bảng phân tích của văn phạm `S → a S b | c` (trang 20) để chạy xâu lỗi `a a c b`. Bộ phân tích dừng và báo lỗi ở **bước nào** và **ô nào**?",
+    stem: "Dùng bảng phân tích của văn phạm `S → a S b | c` (trang 20) để chạy xâu lỗi `a a c b`. Bộ phân tích dừng và báo lỗi ở **bước nào** và **ô nào**? (Tính bước 1 là cấu hình ban đầu; mỗi lần thay sản xuất hoặc `push` là một bước.)",
     options: [
       { id: "a", text: "Bước 8, tại ô `M[b, $]` (đã đọc hết xâu vào nhưng stack vẫn còn `b #`)", why: "Đúng: 7 bước đầu khớp được `a`, `a`, `c`, `b`; sang bước 8 đỉnh stack là `b`, đầu đọc ở `$` ⇒ `M[b, $] = Error`." },
       { id: "b", text: "Bước 9, tại ô `M[#, $]`", why: "Sai: `M[#, $]` là `Accept`, không thể đạt tới vì vẫn còn một chữ `b` trên stack." },
@@ -419,7 +419,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.20, 27"
   }, {
     id: "ch7-q28", type: "multi", level: 3, partial: true, tags: ["vet-phan-tich", "bang-phan-tich"],
-    stem: "Dùng bảng phân tích biểu thức `E / E' / T / T' / F` (trang 29), chọn **tất cả** các xâu được bộ phân tích **đoán nhận**.",
+    stem: "Dùng bảng phân tích LL(1) (trang 29) của văn phạm (ký hiệu bắt đầu `E`):\n```\nE  → T E'\nE' → + T E' | ε\nT  → F T'\nT' → * F T' | ε\nF  → ( E ) | id\n```\nChọn **tất cả** các xâu được bộ phân tích **đoán nhận**.",
     options: [
       { id: "a", text: "`id + id * id`", why: "Đoán nhận: biểu thức hợp lệ." },
       { id: "b", text: "`( id )`", why: "Đoán nhận: `E → TE' → FT'E' → (E)T'E' → ...`, sau `)` thì `T' → ε`, `E' → ε`." },
@@ -459,7 +459,7 @@ A'' → {{b3}}`,
   /* ======================= MỨC 4 – VẬN DỤNG CAO (6) ======================= */
   {
     id: "ch7-q31", type: "scenario", level: 4, tags: ["khu-de-quy-trai", "follow", "bang-phan-tich", "vet-phan-tich"],
-    stem: "Cho văn phạm biểu thức phép trừ:\n```\nE → E - T | T\nT → num | ( E )\n```\nThực hiện trọn chuỗi từ khử đệ quy trái đến phân tích xâu `num - ( num )`.",
+    stem: "Cho văn phạm biểu thức phép trừ (ký hiệu bắt đầu `E`):\n```\nE → E - T | T\nT → num | ( E )\n```\nThực hiện trọn chuỗi từ khử đệ quy trái đến phân tích xâu `num - ( num )`.",
     parts: [{
       type: "single",
       stem: "(a) Kết quả sau khi khử đệ quy trái cho `E` là?",
@@ -505,7 +505,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.7, 22, 27"
   }, {
     id: "ch7-q32", type: "scenario", level: 4, tags: ["nhan-tu-trai", "bang-phan-tich", "xung-dot-ll1", "follow"],
-    stem: "Xét văn phạm `if–then–else` sau khi đã nhân tử trái (trang 15, viết tắt `i` = `if`, `t` = `then`, `e` = `else`, `a` = câu lệnh đơn, `b` = điều kiện):\n```\nS  → i E t S S' | a\nS' → e S | ε\nE  → b\n```\nĐối chiếu thêm đoạn code thực hành `2_Parser/parser_a1bbf2_80pts.c`:\n```c\nvoid compileIfSt(void) {\n  eat(KW_IF); compileCondition(); eat(KW_THEN);\n  compileStatement();\n  if (lookAhead->tokenType == KW_ELSE) compileElseSt();\n}\n```",
+    stem: "Xét văn phạm `if–then–else` sau khi đã nhân tử trái (trang 15, viết tắt `i` = `if`, `t` = `then`, `e` = `else`, `a` = câu lệnh đơn, `b` = điều kiện; ký hiệu bắt đầu `S`):\n```\nS  → i E t S S' | a\nS' → e S | ε\nE  → b\n```\nĐối chiếu thêm đoạn code thực hành `2_Parser/parser_a1bbf2_80pts.c`:\n```c\nvoid compileIfSt(void) {\n  eat(KW_IF); compileCondition(); eat(KW_THEN);\n  compileStatement();\n  if (lookAhead->tokenType == KW_ELSE) compileElseSt();\n}\n```",
     parts: [{
       type: "single",
       stem: "(a) `FOLLOW(S')` bằng bao nhiêu?",
@@ -555,7 +555,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.24–25, 28"
   }, {
     id: "ch7-q34", type: "scenario", level: 4, tags: ["de-quy", "bang-phan-tich", "xung-dot-ll1", "epsilon"],
-    stem: "Xét văn phạm:\n```\nA → B A a | b\nB → c | ε\n```",
+    stem: "Xét văn phạm (ký hiệu bắt đầu `A`):\n```\nA → B A a | b\nB → c | ε\n```",
     parts: [{
       type: "single",
       stem: "(a) Văn phạm trên có sản xuất nào dạng `X → Xα` (đệ quy trái trực tiếp) không?",
@@ -592,7 +592,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.6, 22"
   }, {
     id: "ch7-q35", type: "scenario", level: 4, tags: ["nhan-tu-trai", "follow", "bang-phan-tich", "vet-phan-tich"],
-    stem: "**Thiết kế & đối chiếu code.** Cho văn phạm dãy lệnh (mô hình hoá `Statements` của KPL):\n```\nP → begin L end\nL → S | S ; L\nS → x\n```\nĐối chiếu với `compileStatements2` trong `2_Parser/parser_a1bbf2_80pts.c`:\n```c\nvoid compileStatements2(void) {\n  switch (lookAhead->tokenType) {\n  case SB_SEMICOLON:\n    eat(SB_SEMICOLON); compileStatement(); compileStatements2(); break;\n  // FOLLOW(Statements2) = { END }\n  case KW_END:\n    break;\n  ...\n  }\n}\n```",
+    stem: "**Thiết kế & đối chiếu code.** Cho văn phạm dãy lệnh (mô hình hoá `Statements` của KPL; ký hiệu bắt đầu `P`):\n```\nP → begin L end\nL → S | S ; L\nS → x\n```\nĐối chiếu với `compileStatements2` trong `2_Parser/parser_a1bbf2_80pts.c`:\n```c\nvoid compileStatements2(void) {\n  switch (lookAhead->tokenType) {\n  case SB_SEMICOLON:\n    eat(SB_SEMICOLON); compileStatement(); compileStatements2(); break;\n  // FOLLOW(Statements2) = { END }\n  case KW_END:\n    break;\n  ...\n  }\n}\n```",
     parts: [{
       type: "single",
       stem: "(a) Sau khi nhân tử trái cho `L`, văn phạm mới là?",
@@ -615,7 +615,7 @@ A'' → {{b3}}`,
       answer: ["a"], explanation: "`FOLLOW(P) = {$}`, `FOLLOW(L) = {end}`, `FOLLOW(L') = FOLLOW(L) = {end}`."
     }, {
       type: "single",
-      stem: "(c) Khi chạy bộ phân tích LL(1) cho xâu lỗi `begin x ; end` (dấu `;` thừa trước `end`), lỗi xảy ra ở ô nào?",
+      stem: "(c) Dùng **văn phạm đúng ở câu (a)** (không suy từ code C), ký hiệu bắt đầu `P`, stack ban đầu `P#`. Khi chạy bộ phân tích LL(1) cho xâu lỗi `begin x ; end` (dấu `;` thừa trước `end`), **ô trống đầu tiên** mà bộ phân tích tra phải là ô nào?",
       options: [
         { id: "a", text: "`M[L, end]`", why: "Đúng: khớp `begin`, `x`, `;` xong, đỉnh stack còn `L` (từ `L' → ; L`), đầu đọc ở `end`, mà `M[L, end]` là ô lỗi." },
         { id: "b", text: "`M[L', end]`", why: "`M[L', end] = L' → ε` là hợp lệ, dùng khi kết thúc danh sách không có `;` thừa." },
@@ -639,7 +639,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.14, 22, 25; bài thực hành Parser"
   }, {
     id: "ch7-q36", type: "scenario", level: 4, tags: ["vet-phan-tich", "bang-phan-tich"],
-    stem: "Sử dụng bảng phân tích danh sách ở `ch7-q25` (`L → E L'`, `L' → , E L' | ε`, `E → id | num`) để phân tích xâu lỗi `id , , num`.",
+    stem: "Dùng bảng phân tích LL(1) của văn phạm `L → E L'`, `L' → , E L' | ε`, `E → id | num` (ký hiệu bắt đầu `L`) để phân tích xâu lỗi `id , , num`.",
     parts: [{
       type: "single",
       stem: "(a) Bộ phân tích gặp lỗi ở **bước thứ mấy** (tính bước 1 là cấu hình ban đầu `L #` | `id , , num $`)?",
@@ -679,7 +679,7 @@ A'' → {{b3}}`,
   /* ======================= 6 BÀI TỰ LUẬN TỪNG BƯỚC ======================= */
   {
     id: "ch7-tl1", type: "scenario", level: 3, essay: true, tags: ["first", "follow", "bang-phan-tich", "xung-dot-ll1", "epsilon"],
-    stem: "**Tự luận 1.** Cho văn phạm:\n```\nS → A C B | C b B | B a\nA → d a | B C\nB → g | ε\nC → h | ε\n```\n(1) Tính `FIRST` của `S, A, B, C`. (2) Tính `FOLLOW` của `S, A, B, C`. (3) Ô `M[S, g]` chứa bao nhiêu sản xuất? Văn phạm có LL(1) không?\nHãy giải ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
+    stem: "**Tự luận 1.** Cho văn phạm (ký hiệu bắt đầu `S`):\n```\nS → A C B | C b B | B a\nA → d a | B C\nB → g | ε\nC → h | ε\n```\n(1) Tính `FIRST` của `S, A, B, C`. (2) Tính `FOLLOW` của `S, A, B, C`. (3) Ô `M[S, g]` chứa bao nhiêu sản xuất? Văn phạm có LL(1) không?\nHãy giải ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
     parts: [{
       type: "table",
       stem: "Điền `FIRST` của 4 ký hiệu không kết thúc (dùng `ε` hoặc `eps` cho rỗng):",
@@ -710,7 +710,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.22, 24–25"
   }, {
     id: "ch7-tl2", type: "scenario", level: 3, essay: true, tags: ["first", "follow", "bang-phan-tich", "epsilon"],
-    stem: "**Tự luận 2.** Cho văn phạm biểu thức logic đã khử đệ quy trái (ở `ch7-q19`):\n```\n(1) B  → C B'\n(2) B' → or C B'\n(3) B' → ε\n(4) C  → D C'\n(5) C' → and D C'\n(6) C' → ε\n(7) D  → not D\n(8) D  → ( B )\n(9) D  → true\n```\nTính `FIRST`, `FOLLOW` cho tất cả ký hiệu không kết thúc rồi dựng bảng phân tích `M` đầy đủ (6 cột kết thúc + `$`).",
+    stem: "**Tự luận 2.** Cho văn phạm biểu thức logic đã khử đệ quy trái (ký hiệu bắt đầu `B`):\n```\n(1) B  → C B'\n(2) B' → or C B'\n(3) B' → ε\n(4) C  → D C'\n(5) C' → and D C'\n(6) C' → ε\n(7) D  → not D\n(8) D  → ( B )\n(9) D  → true\n```\nTính `FIRST`, `FOLLOW` cho tất cả ký hiệu không kết thúc rồi dựng bảng phân tích `M` đầy đủ (6 cột kết thúc + `$`).",
     parts: [{
       type: "table",
       stem: "Kiểm tra `FOLLOW` của `B', C', D` (gõ dạng `{x, y}`, dùng `$` cho EOF):",
@@ -780,7 +780,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.29–30"
   }, {
     id: "ch7-tl4", type: "scenario", level: 3, essay: true, tags: ["khu-de-quy-trai", "nhan-tu-trai", "first", "follow", "bang-phan-tich", "vet-phan-tich"],
-    stem: "**Tự luận 4 (Chuỗi đầy đủ).** Cho văn phạm danh sách gán/biến:\n```\nS → S , A | A\nA → id = V | id\nV → num | id\n```\n(1) Khử đệ quy trái và nhân tử trái. (2) Tính FIRST, FOLLOW. (3) Dựng bảng `M` và kết luận LL(1). (4) Ghi vết phân tích `id = num , id`.",
+    stem: "**Tự luận 4 (Chuỗi đầy đủ).** Cho văn phạm danh sách gán/biến (ký hiệu bắt đầu `S`):\n```\nS → S , A | A\nA → id = V | id\nV → num | id\n```\n(1) Khử đệ quy trái và nhân tử trái. (2) Tính FIRST, FOLLOW. (3) Dựng bảng `M` và kết luận LL(1). (4) Ghi vết phân tích `id = num , id` (bước 1 là cấu hình ban đầu; mỗi lần thay sản xuất hoặc `push` là một bước; bước nhận cũng được tính).",
     parts: [{
       type: "single",
       stem: "(1) Kết quả biến đổi văn phạm là?",
@@ -817,7 +817,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.7, 14, 22–30"
   }, {
     id: "ch7-tl5", type: "scenario", level: 4, essay: true, tags: ["bang-phan-tich", "xung-dot-ll1", "nhan-tu-trai", "epsilon"],
-    stem: "**Tự luận 5 (Phân tích & Sáng tạo).** Cho văn phạm `G`:\n```\nS → A a | b\nA → b A | ε\n```\n(1) Tính FIRST/FOLLOW và dựng bảng `M`. (2) Chỉ ra ô xung đột. (3) Sửa `G` thành văn phạm `G'` giữ nguyên ngôn ngữ nhưng là LL(1), rồi kiểm tra lại bảng `M` của `G'`.",
+    stem: "**Tự luận 5 (Phân tích & Sáng tạo).** Cho văn phạm `G` (ký hiệu bắt đầu `S`):\n```\nS → A a | b\nA → b A | ε\n```\n(1) Tính FIRST/FOLLOW và dựng bảng `M`. (2) Chỉ ra ô xung đột. (3) Sửa `G` thành văn phạm `G'` giữ nguyên ngôn ngữ nhưng là LL(1), rồi kiểm tra lại bảng `M` của `G'`.",
     parts: [{
       type: "single",
       stem: "(1)–(2) Trong bảng `M` của `G`, ô nào bị xung đột và chứa những sản xuất nào?",
@@ -853,7 +853,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.14, 22, 24–25"
   }, {
     id: "ch7-tl6", type: "scenario", level: 3, essay: true, tags: ["vet-phan-tich", "bang-phan-tich"],
-    stem: "**Tự luận 6 (Ghi vết phát hiện lỗi).** Dùng bảng phân tích biểu thức trang 29 (`E / E' / T / T' / F`), ghi vết để phát hiện lỗi cho hai xâu:\n(1) `id * + id`\n(2) `( )`\nChỉ rõ bước lỗi, ô gây lỗi và viết thông báo lỗi theo mẫu trang 21.",
+    stem: "**Tự luận 6 (Ghi vết phát hiện lỗi).** Dùng bảng phân tích LL(1) (trang 29) của văn phạm (ký hiệu bắt đầu `E`):\n```\nE  → T E'\nE' → + T E' | ε\nT  → F T'\nT' → * F T' | ε\nF  → ( E ) | id\n```\nGhi vết để phát hiện lỗi cho hai xâu:\n(1) `id * + id`\n(2) `( )`\nChỉ rõ bước lỗi, ô gây lỗi và viết thông báo lỗi theo mẫu trang 21. Tính bước 1 là cấu hình ban đầu; mỗi lần thay sản xuất hoặc `push` là một bước.",
     parts: [{
       type: "single",
       stem: "(1) Xâu `id * + id` gặp lỗi ở bước nào, ô nào?",
@@ -902,7 +902,7 @@ A'' → {{b3}}`,
       { id: "b", text: "Với `E → E + E | E * E | ( E ) | id`, nếu bộ phân tích biết `*` ưu tiên hơn `+` thì nhìn 1 token vẫn chọn được sản xuất cho `E`", why: "Sai: khi chọn sản xuất cho `E`, token đang xét là `id` hoặc `(` của toán hạng đầu; toán tử chưa đọc tới nên độ ưu tiên không giúp được gì. Văn phạm còn đệ quy trái." },
       { id: "c", text: "Văn phạm không nhập nhằng thì là LL(1)", why: "Sai: `E → E + T | T`, `T → id` không nhập nhằng nhưng đệ quy trái nên ô `M[E, id]` có hai sản xuất." },
       { id: "d", text: "Khử đệ quy trái `E → E + E | E * E | id` được `E → id E'`, `E' → + E E' | * E E' | ε`; văn phạm mới là LL(1)", why: "Sai: `+ ∈ FOLLOW(E')` (vì `E` đứng trước `E'` trong `E' → + E E'`), nên ô `M[E', +]` chứa cả `E' → + E E'` và `E' → ε`." },
-      { id: "e", text: "Văn phạm mới ở phương án trên vẫn cho xâu `id + id + id` hai cây suy dẫn", why: "Đúng: khử đệ quy trái giữ ngôn ngữ nhưng không khử được nhập nhằng; đây là lý do ô `M[E', +]` xung đột." }
+      { id: "e", text: "Văn phạm `E → id E'`, `E' → + E E' | * E E' | ε` vẫn cho xâu `id + id + id` hai cây suy dẫn", why: "Đúng: khử đệ quy trái giữ ngôn ngữ nhưng không khử được nhập nhằng; đây là lý do ô `M[E', +]` xung đột." }
     ],
     answer: ["a", "e"],
     explanation: "Văn phạm nhập nhằng không bao giờ là LL(1); khử đệ quy trái hay nhân tử trái không làm hết nhập nhằng. Muốn LL(1) phải viết lại văn phạm theo độ ưu tiên (như `E/T/F` trang 10). **Mở rộng ngoài slide:** slide không phát biểu trực tiếp \"nhập nhằng thì không LL(1)\". Theo dạng đề Stanford CS143 giữa kỳ 2012 bài 4(ii); các văn phạm do Claude soạn.",
@@ -917,7 +917,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.24–25"
   }, {
     id: "ch7-q40", type: "table", level: 3, mode: "text", tags: ["bang-phan-tich", "follow", "epsilon"],
-    stem: "Vẫn văn phạm câu trên (đã biết là LL(1)), đánh số sản xuất:\n```\n(1) S → c A      (2) S → B d\n(3) A → a S      (4) A → ε\n(5) B → b A C B  (6) B → ε\n(7) C → e        (8) C → ε\n```\nĐiền 6 ô của bảng `M`: gõ **số sản xuất** hoặc `-` nếu là ô lỗi.",
+    stem: "Cho văn phạm LL(1) sau (ký hiệu bắt đầu `S`, các sản xuất đã đánh số):\n```\n(1) S → c A      (2) S → B d\n(3) A → a S      (4) A → ε\n(5) B → b A C B  (6) B → ε\n(7) C → e        (8) C → ε\n```\nĐiền 6 ô của bảng `M`: gõ **số sản xuất** hoặc `-` nếu là ô lỗi.",
     corner: "Ô", cols: ["Nội dung"],
     rows: ["M[S, b]", "M[A, e]", "M[A, c]", "M[B, d]", "M[C, b]", "M[B, e]"],
     answer: { "0|0": "2", "1|0": "4", "2|0": "-", "3|0": "6", "4|0": "8", "5|0": "-" },
@@ -1008,7 +1008,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.14, 22, 25"
   }, {
     id: "ch7-q45", type: "scenario", level: 4, tags: ["khu-de-quy-trai", "nhan-tu-trai", "xung-dot-ll1", "nhap-nhang-ll1"],
-    stem: "Cho văn phạm:\n```\nA → A b A | A b | c\n```\nThực hiện các biến đổi để thử đưa về LL(1).",
+    stem: "Cho văn phạm (ký hiệu bắt đầu `A`):\n```\nA → A b A | A b | c\n```\nThực hiện các biến đổi để thử đưa về LL(1).",
     parts: [{
       type: "single",
       stem: "(a) Khử đệ quy trái theo công thức trang 7 được gì?",
@@ -1054,7 +1054,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.7, 14, 22"
   }, {
     id: "ch7-q46", type: "multi", level: 4, partial: true, tags: ["follow", "bang-phan-tich", "xung-dot-ll1", "epsilon"],
-    stem: "Cho văn phạm:\n```\nS → x A y S | y S | ε\nA → S | z\n```\nMột lời giải chép tay có 6 dòng dưới đây. Chọn **tất cả** các dòng **sai**.",
+    stem: "Cho văn phạm (ký hiệu bắt đầu `S`):\n```\nS → x A y S | y S | ε\nA → S | z\n```\nMột lời giải chép tay có 6 dòng dưới đây. Chọn **tất cả** các dòng **sai**.",
     options: [
       { id: "a", text: "`FIRST(A) = {x, y, z, ε}`", why: "Dòng này đúng: `A → S` cho `FIRST(S) = {x, y, ε}`, cộng `z`." },
       { id: "b", text: "`FOLLOW(S) = {$}`", why: "Sai: `FOLLOW(A) = {y}` chảy vào `FOLLOW(S)` qua `A → S` (S đứng cuối), nên `FOLLOW(S) = {y, $}`." },
@@ -1068,7 +1068,7 @@ A'' → {{b3}}`,
     ref: "Bài 7 tr.22, 25"
   }, {
     id: "ch7-tl7", type: "scenario", level: 3, essay: true, tags: ["first", "follow", "bang-phan-tich", "vet-phan-tich", "epsilon"],
-    stem: "**Tự luận 7.** Cho văn phạm (đánh số sản xuất):\n```\n(1) S → A x     (2) S → y B S\n(3) A → a B     (4) A → ε\n(5) B → b S c   (6) B → A d\n```\n(1) Tính `FIRST`, `FOLLOW` của `S, A, B`. (2) Dựng bảng `M`, kết luận có LL(1) không. (3) Ghi vết xâu `y b x c a d x`. (4) Ghi vết xâu `y b a x c x`, chỉ ô lỗi và viết thông báo lỗi theo mẫu trang 21.\nHãy giải ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
+    stem: "**Tự luận 7.** Cho văn phạm (đánh số sản xuất, ký hiệu bắt đầu `S`):\n```\n(1) S → A x     (2) S → y B S\n(3) A → a B     (4) A → ε\n(5) B → b S c   (6) B → A d\n```\n(1) Tính `FIRST`, `FOLLOW` của `S, A, B`. (2) Dựng bảng `M`, kết luận có LL(1) không. (3) Ghi vết xâu `y b x c a d x`. (4) Ghi vết xâu `y b a x c x`, chỉ ô lỗi và viết thông báo lỗi theo mẫu trang 21. Khi ghi vết, bước 1 là cấu hình ban đầu; mỗi lần thay sản xuất hoặc `push` là một bước.\nHãy giải ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
     parts: [{
       type: "table",
       stem: "Điền `FIRST` và `FOLLOW` (dùng `ε` hoặc `eps`, `$` cho EOF):",
