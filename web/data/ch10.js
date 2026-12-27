@@ -186,7 +186,7 @@ DATA.add({
     ref: "Bài 10 tr.6–7"
   }, {
     id: "ch10-q09", type: "single", level: 2, tags: ["bang-ky-hieu", "cau-truc-khoi"],
-    stem: "Trong giải pháp nhiều bảng ký hiệu cho chương trình `sort` (tr.11–12), bảng ký hiệu của hàm `partition` (được khai báo bên trong `procedure quicksort`) lưu những định danh nào và con trỏ `header` của nó trỏ trực tiếp tới bảng nào?",
+    stem: "Cho khung chương trình `sort` (tr.11, thân các chương trình con lược bớt):\n```pascal\nprogram sort;\n  var a : array (. 10 .) of integer; x : integer;\n  procedure readarray;\n    var i : integer; ...\n  procedure exchange(var i : integer; var j : integer); ...\n  procedure quicksort(m : integer; n : integer);\n    var k : integer; v : integer;\n    function partition(y : integer; z : integer) : integer;\n      var i : integer; j : integer; ...\n```\nTheo giải pháp nhiều bảng ký hiệu, mỗi bảng có con trỏ `header` trỏ tới bảng của phạm vi bao ngoài. Bảng ký hiệu của hàm `partition` (được khai báo bên trong `procedure quicksort`) lưu những định danh nào và con trỏ `header` của nó trỏ trực tiếp tới bảng nào?",
     options: [
       { id: "a", text: "Lưu tham trị `y, z` và biến địa phương `i, j`; con trỏ trỏ tới bảng của `quicksort`", why: "Đúng theo sơ đồ trang 11–12." },
       { id: "b", text: "Lưu tham trị `y, z` và biến địa phương `i, j`; con trỏ trỏ thẳng tới bảng của chương trình chính `sort`", why: "Sai: `partition` lồng bên trong `quicksort`, nên phải trỏ tới `quicksort` trước khi qua `quicksort` để ra `sort`." },

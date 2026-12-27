@@ -1224,7 +1224,7 @@ void compileVal(void) {
       stem: "Điểm kiểm tra 2 (ý 3): Sửa bản gần thế nào để được bản xa mà vẫn nhận đúng ngôn ngữ?",
       options: [
         { id: "a", text: "Tách phần `switch` thành `compileCore`; `compileC` gọi `compileCore` rồi lặp `until`; sau `do` gọi `compileCore`, trong ngoặc nhọn gọi `compileC`", why: "Đúng: thân của `when` không được phép tự đọc `until`, để dành cho lời gọi `compileC` bên ngoài." },
-        { id: "b", text: "Như trên, nhưng trong ngoặc nhọn cũng gọi `compileCore`", why: "Sai: khi đó `{ act until a }` bị từ chối." },
+        { id: "b", text: "Tách phần `switch` thành `compileCore`; `compileC` gọi `compileCore` rồi lặp `until`; sau `do` và trong ngoặc nhọn đều gọi `compileCore`", why: "Sai: khi đó `{ act until a }` bị từ chối." },
         { id: "c", text: "Giữ nguyên bản gần, đổi `while` thành `if`", why: "Sai: `until` vẫn gắn gần nhất, lại từ chối `act until a until b`." },
         { id: "d", text: "Chuyển vòng lặp `until` lên trước `switch`", why: "Sai: `until` không đứng đầu lệnh, nên vòng lặp nhận nhầm `until a act` và từ chối `act until a`." }
       ],

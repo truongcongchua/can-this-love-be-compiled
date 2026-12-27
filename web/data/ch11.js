@@ -727,7 +727,7 @@ x := {{b4}}`,
     ref: "Bài 11 tr.23, 25"
   }, {
     id: "ch11-tl1", type: "scenario", level: 3, essay: true, tags: ["dntcp-lenh-gan", "bo-bon", "bo-ba", "bo-ba-gian-tiep"],
-    stem: "**Tự luận 1 (Biểu thức số học → Mã ba địa chỉ, Bộ bốn, Bộ ba, Bộ ba gián tiếp).**\nCho lệnh gán:\n```\nw := (a + b) * (-c) - d / e\n```\n(1) Viết dãy lệnh mã ba địa chỉ đầy đủ theo ĐNTCP (thứ tự đánh giá từ trái sang phải, dùng `uminus` cho `-c`).\n(2) Biểu diễn dãy lệnh đó bằng bảng **Bộ bốn (Quadruples)**, **Bộ ba (Triples)** và **Bộ ba gián tiếp (Indirect Triples)** (đánh chỉ số bộ ba từ `(10)`).",
+    stem: "**Tự luận 1 (Biểu thức số học → Mã ba địa chỉ, Bộ bốn, Bộ ba, Bộ ba gián tiếp).**\nCho lệnh gán:\n```\nw := (a + b) * (-c) - d / e\n```\n(1) Viết dãy lệnh mã ba địa chỉ đầy đủ theo ĐNTCP (thứ tự đánh giá từ trái sang phải, dùng `uminus` cho `-c`).\n(2) Biểu diễn dãy lệnh đó bằng bảng **Bộ bốn (Quadruples)**, **Bộ ba (Triples)** và **Bộ ba gián tiếp (Indirect Triples)** (bảng Bộ ba đánh chỉ số từ `(0)`; với Bộ ba gián tiếp, bảng bộ ba đánh từ `(10)`).",
     parts: [{
       type: "single",
       stem: "(1) Toàn bộ lệnh gán trên sinh ra bao nhiêu lệnh ba địa chỉ (tính cả lệnh gán cuối cùng cho `w`) và lệnh thứ 5 là gì?",

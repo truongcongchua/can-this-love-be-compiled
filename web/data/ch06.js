@@ -153,7 +153,7 @@ DATA.add({
     ref: "Bài 6 tr.8"
   }, {
     id: "ch6-q07", type: "table", level: 2, mode: "text", tags: ["hinh-trang", "phan-tich-trai-phai"],
-    stem: "Xét văn phạm `G5` (tr.5) đã đánh số toàn cục `1..6` và đánh số cục bộ theo từng vế trái (`E₁, E₂, T₁, T₂, F₁, F₂`):\n```\n1. E₁ → T + E     3. T₁ → F * T     5. F₁ → ( E )\n2. E₂ → T         4. T₂ → F         6. F₂ → a\n```\nĐiền giá trị số nguyên `h(X)` (theo định nghĩa trang 22) vào mỗi ô.",
+    stem: "Xét văn phạm `G5` (tr.5) đã đánh số toàn cục `1..6` và đánh số cục bộ theo từng vế trái (`E₁, E₂, T₁, T₂, F₁, F₂`):\n```\n1. E₁ → T + E     3. T₁ → F * T     5. F₁ → ( E )\n2. E₂ → T         4. T₂ → F         6. F₂ → a\n```\nĐiền giá trị số nguyên `h(X)` vào mỗi ô. Theo trang 22, `h(Aᵢ)` là số hiệu, trong danh sách sản xuất, của sản xuất ứng với lựa chọn thứ `i` của `A`.",
     corner: "Ký hiệu", cols: ["h(X)"],
     rows: ["E1", "E2", "T1", "T2", "F1", "F2"],
     answer: { "0|0": "1", "1|0": "2", "2|0": "3", "3|0": "4", "4|0": "5", "5|0": "6" },
@@ -289,7 +289,7 @@ DATA.add({
     ref: "Bài 6 tr.17–21 (bảng quy tắc K5)"
   }, {
     id: "ch6-q17", type: "single", level: 3, tags: ["hinh-trang", "quay-lui"],
-    stem: "Xét văn phạm `GB`: `1. S₁ → a`, `2. S₂ → a b` và xâu vào `ab` (`n = 2`). Sau hai bước đầu, giải thuật đạt hình trạng `(q, 2, S₁a, #)`. Điều gì xảy ra tiếp theo và hàm `h` cuối cùng trả về gì?",
+    stem: "Xét văn phạm `GB`: `1. S₁ → a`, `2. S₂ → a b` và xâu vào `ab` (`n = 2`). Sau hai bước đầu, giải thuật đạt hình trạng `(q, 2, S₁a, #)`. Điều gì xảy ra tiếp theo và hàm `h` cuối cùng trả về gì? (`h` là dãy số hiệu các sản xuất của phân tích trái, theo thứ tự áp dụng.)",
     options: [
       { id: "a", text: "Chưa nhận vì `i = 2 ≠ n + 1 = 3` → chuyển `(b, 2, S₁a, #)` (`SAI`), lùi `a`, thử `S₂ → ab` và đoán nhận với `h = 2`", why: "Đúng: điều kiện nhận ở trang 18 yêu cầu đồng thời `i = n + 1` (`3`) và `D₂ = #`." },
       { id: "b", text: "Đoán nhận ngay tại `(t, 2, S₁a, ε)` với `h = 1` vì stack `D₂` chỉ còn đáy `#`", why: "Sai: ký hiệu `b` ở vị trí 2 vẫn chưa được đọc (`i = 2 ≤ n`)." },
@@ -608,7 +608,7 @@ DATA.add({
   questions: [
   {
     id: "ch6-q25", type: "single", level: 3, tags: ["quay-lui"],
-    stem: "Cho văn phạm và xâu vào `w = cabd`:\n```\n1. S → c A d\n2. A → a\n3. A → a b\n```\nGiải thuật quay lui của slide (vế phải thử theo thứ tự đánh số) cho kết quả gì?",
+    stem: "Cho văn phạm và xâu vào `w = cabd`:\n```\n1. S → c A d\n2. A → a\n3. A → a b\n```\nGiải thuật quay lui của slide (vế phải thử theo thứ tự đánh số) cho kết quả gì? (`h` là dãy số hiệu các sản xuất của phân tích trái, theo thứ tự áp dụng.)",
     options: [
       { id: "a", text: "Đoán nhận, `h = 13`", why: "Đúng: thử `A → a`, khớp `a` rồi lệch `d ≠ b`; `LUI` lùi đầu đọc, `THU` sang `A → ab`, sau đó khớp hết." },
       { id: "b", text: "Báo sai cú pháp, vì `A → a` đã khớp nên `A` không được thử lại", why: "Sai: đó là quay lui cục bộ. Giải thuật của slide lưu lựa chọn của `A` trong `D₁` nên quay lại được." },
@@ -623,7 +623,7 @@ DATA.add({
     stem: "Cho văn phạm:\n```\n1. S → a S a\n2. S → a a\n```",
     parts: [{
       type: "single",
-      stem: "Chạy giải thuật quay lui của slide với xâu `aaaaaa`. Kết quả?",
+      stem: "Chạy giải thuật quay lui của slide với xâu `aaaaaa`. Kết quả? (`h` là dãy số hiệu các sản xuất của phân tích trái, theo thứ tự áp dụng.)",
       options: [
         { id: "a", text: "Đoán nhận, `h = 112`", why: "Đúng: hai lần dùng `S → aSa` rồi `S → aa`." },
         { id: "b", text: "Báo sai cú pháp", why: "Sai: `aaaaaa ∈ L(G)` và giải thuật thử đủ mọi lựa chọn." },
@@ -700,7 +700,7 @@ DATA.add({
     ref: "Bài 6 tr.15, 17"
   }, {
     id: "ch6-q30", type: "single", level: 3, tags: ["nhap-nhang", "phan-tich-trai-phai", "epsilon"],
-    stem: "Cho văn phạm và xâu vào `w = abab`:\n```\n1. S → a S b S\n2. S → b S a S\n3. S → ε\n```\nGiải thuật quay lui trả về `h` nào?",
+    stem: "Cho văn phạm và xâu vào `w = abab`:\n```\n1. S → a S b S\n2. S → b S a S\n3. S → ε\n```\nGiải thuật quay lui (vế phải thử theo thứ tự đánh số) trả về `h` nào? (`h` là dãy số hiệu các sản xuất của phân tích trái, theo thứ tự áp dụng.)",
     options: [
       { id: "a", text: "`12333`", why: "Đúng: cây đầu tiên tìm được cho `S` thứ nhất dùng `bSaS`." },
       { id: "b", text: "`13133`", why: "Sai: đây là phân tích trái của cây còn lại; giải thuật thử `S → bSaS` trước `S → ε` nên không tới cây này trước." },
