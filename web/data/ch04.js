@@ -353,7 +353,7 @@ END.`,
     stem: "Đối chiếu văn phạm BNF KPL (tr.9–14) với các sơ đồ cú pháp KPL (tr.20–25) như một người kiểm định tài liệu đặc tả.",
     parts: [{
       type: "multi",
-      stem: "(a) Chọn **tất cả** các lỗi / sai lệch **có thật** trên slide Bài 4:",
+      stem: "(a) (Mở slide Bài 4 trang 9–15 và 20–25.) Chọn **tất cả** các lỗi / sai lệch **có thật** trên slide Bài 4:",
       options: [
         { id: "a", text: "Sơ đồ `block` (tr.20) gõ sai nhãn `funcdcl` (khai báo hàm) thành `funcdol`", why: "Đúng: các nhánh khác đều có đuôi `dcl` (`constdcl`, `typedcl`, `vardcl`, `procdcl`), riêng nhánh hàm in là `funcdol`." },
         { id: "b", text: "Sơ đồ `proccall` (tr.23) vẽ thiếu đường đi tắt bỏ qua phần `( expression ... )`, mâu thuẫn với BNF luật 58, 66 và ví dụ `call WRITELN;` ở tr.15", why: "Đúng: theo hình vẽ tr.23, nhánh `proccall` bắt buộc phải đi qua `(`, ít nhất 1 `expression`, rồi `)`, nên không gọi được thủ tục 0 tham số." },
@@ -737,7 +737,7 @@ END.`,
       explanation: "Một yêu cầu có thể có nhiều bản BNF đúng. Kiểm mỗi bản bằng 1, 2 và 3 tên."
     }, {
       type: "single",
-      stem: "(b) Trên nhánh `vardcl` của sơ đồ `block` (tr.20), nút `( , )` phải nằm trên đường nào?",
+      stem: "(b) (Mở slide Bài 4 trang 20.) Trên nhánh `vardcl` của sơ đồ `block` (tr.20), nút `( , )` phải nằm trên đường nào?",
       options: [
         { id: "a", text: "Từ ngay sau `IDENTIFIER` quay về ngay trước `IDENTIFIER`", why: "Đúng: vòng lặp chỉ bao lấy tên biến." },
         { id: "b", text: "Từ ngay sau `type` quay về ngay trước `IDENTIFIER`", why: "Sai: cho `a: INTEGER, b: CHAR;`, mỗi tên lại phải kèm kiểu." },
@@ -815,7 +815,7 @@ END.`,
     ref: "Bài 4 tr.6–8, 17–18"
   }, {
     id: "ch4-tl4", type: "scenario", level: 3, essay: true, tags: ["nang-cao", "kpl-bnf", "mo-rong-kpl"],
-    stem: "**Tự luận.** Bản nháp sau đếm số âm trong 5 số nguyên nhập từ bàn phím, nhưng còn lỗi **cú pháp**:\n```\nPROGRAM DemAm;\nCONST N = 5;\nTYPE Day = ARRAY (. N .) OF INTEGER;\nVAR a: Day; i: INTEGER; d: INTEGER;\nFUNCTION laAm(x: INTEGER): INTEGER;\nBEGIN\n  IF (x < 0) THEN laAm := 1; ELSE laAm := 0\nEND;\nBEGIN\n  FOR i := 1 TO N DO a(. i .) := READI;\n  d := 0\n  FOR i := 1 TO N DO d := d + laAm(a[i]);\n  CALL WRITEI(d)\nEND.\n```\nHãy làm ra giấy **trước khi đọc các câu kiểm tra bên dưới**:\n1. Tìm mọi lỗi cú pháp, ghi số luật BNF bị vi phạm.\n2. Viết lại chương trình đúng.\n3. Muốn KPL chấp nhận `ARRAY (. N .)` thì sửa luật nào, và phép kiểm nào phải chuyển sang ngữ nghĩa?",
+    stem: "**Tự luận.** Bản nháp sau đếm số âm trong 5 số nguyên nhập từ bàn phím, nhưng còn lỗi **cú pháp**:\n```\nPROGRAM DemAm;\nCONST N = 5;\nTYPE Day = ARRAY (. N .) OF INTEGER;\nVAR a: Day; i: INTEGER; d: INTEGER;\nFUNCTION laAm(x: INTEGER): INTEGER;\nBEGIN\n  IF (x < 0) THEN laAm := 1; ELSE laAm := 0\nEND;\nBEGIN\n  FOR i := 1 TO N DO a(. i .) := READI;\n  d := 0\n  FOR i := 1 TO N DO d := d + laAm(a[i]);\n  CALL WRITEI(d)\nEND.\n```\nHãy làm ra giấy **trước khi đọc các câu kiểm tra bên dưới**:\n1. Tìm mọi lỗi cú pháp, ghi số luật BNF bị vi phạm (mở slide Bài 4 trang 9–14 để tra số luật).\n2. Viết lại chương trình đúng.\n3. Muốn KPL chấp nhận `ARRAY (. N .)` thì sửa luật nào, và phép kiểm nào phải chuyển sang ngữ nghĩa?",
     parts: [{
       type: "multi", partial: true,
       stem: "Những chỗ nào **có** lỗi cú pháp?",
@@ -844,7 +844,7 @@ END.`,
       explanation: "`(x) < 0` cũng hợp lệ, vì khi đó trong ngoặc là một biểu thức."
     }, {
       type: "single",
-      stem: "Sửa thế nào để KPL chấp nhận cả `ARRAY (. 5 .)` lẫn `ARRAY (. N .)`?",
+      stem: "Sửa thế nào để KPL chấp nhận cả `ARRAY (. 5 .)` lẫn `ARRAY (. N .)`? Các luật liên quan:\n```\n02) <Block>     ::= KW_CONST <ConstDecl> <ConstDecls> <Block2>\n33) <Type>      ::= TK_IDENT\n34) <Type>      ::= KW_ARRAY SB_LSEL TK_NUMBER SB_RSEL KW_OF <Type>\n44) <Constant2> ::= TK_IDENT\n45) <Constant2> ::= TK_NUMBER\n```",
       options: [
         { id: "a", text: "Luật 34: thay `TK_NUMBER` bằng `<Constant2>`", why: "Đúng: `<Constant2>` là `TK_IDENT` hoặc `TK_NUMBER` (luật 44, 45)." },
         { id: "b", text: "Luật 33: thay `TK_IDENT` bằng `<Constant2>`", why: "Sai: luật 33 là tên kiểu, sửa như vậy cho phép `VAR a: 5;`." },
