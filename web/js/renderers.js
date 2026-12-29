@@ -10,6 +10,13 @@
     const title = res.correct ? '✓ Chính xác' : (res.score > 0 ? '≈ Đúng một phần (' + Math.round(res.score * 100) + '%)' : '✗ Chưa đúng');
     const box = h('div', { class: 'fb alert ' + cls, role: 'status' }, h('h4', { class: 'alert-heading' }, title));
     if (q.explanation) box.append(h('div', { html: md(q.explanation) }));
+    if (q.answerMismatch) {
+      box.append(h('div', { class: 'mt-2 small text-warning-emphasis fw-medium' },
+        '⚠ Lưu ý đề gốc: file gốc đánh dấu ' + (q.sourceAnswer || []).map(x => x.toUpperCase()).join(', ') +
+        ' (không chính xác theo lý thuyết). ' + (q.note || '')));
+    } else if (q.note) {
+      box.append(h('div', { class: 'mt-2 small text-secondary' }, 'Ghi chú: ' + q.note));
+    }
     if (q.ref) box.append(h('div', { class: 'meta text-secondary' }, 'Nguồn: ' + q.ref));
     return box;
   }
@@ -198,7 +205,8 @@
       el.append(h('div', { class: 'badges-list' },
         h('span', { class: 'badge ' + U.LEVEL_BADGE[q.level] }, LEVELS[q.level]),
         h('span', { class: 'badge' }, TYPES[q.type]),
-        h('span', { class: 'badge' }, 'Chương ' + q.chapter)));
+        h('span', { class: 'badge' }, 'Chương ' + q.chapter),
+        q.bank === 'exam' ? h('span', { class: 'badge bg-purple-lt' }, 'Đề cũ') : null));
     }
     el.append(h('div', { class: 'stem', html: md(q.stem) }));
     if (q.code && q.type !== 'cloze') el.append(h('div', { html: md('```\n' + q.code + '\n```') }));
