@@ -2,14 +2,21 @@
    ctx: {resp, onChange, nested} */
 (function () {
   'use strict';
-  const { h, md, esc, shuffle, highlight, LEVELS, TYPES } = U;
+  const { h, ico, icoHtml, withIco, md, esc, shuffle, highlight, LEVELS, TYPES } = U;
   const L = i => String.fromCharCode(65 + i);
 
   function feedback(q, res) {
     const cls = res.correct ? 'alert-success' : (res.score > 0 ? 'alert-warning' : 'alert-danger');
-    const title = res.correct ? '✓ Chính xác' : (res.score > 0 ? '≈ Đúng một phần (' + Math.round(res.score * 100) + '%)' : '✗ Chưa đúng');
+    const title = res.correct ? withIco('check-circle', 'Chính xác') : (res.score > 0 ? withIco('circle-half', 'Đúng một phần (' + Math.round(res.score * 100) + '%)') : withIco('x-circle', 'Chưa đúng'));
     const box = h('div', { class: 'fb alert ' + cls, role: 'status' }, h('h4', { class: 'alert-heading' }, title));
     if (q.explanation) box.append(h('div', { html: md(q.explanation) }));
+    if (q.answerMismatch) {
+      box.append(h('div', { class: 'mt-2 small text-warning-emphasis fw-medium' },
+        ico('warning'), ' Lưu ý đề gốc: file gốc đánh dấu ' + (q.sourceAnswer || []).map(x => x.toUpperCase()).join(', ') +
+        ' (không chính xác theo lý thuyết). ' + (q.note || '')));
+    } else if (q.note) {
+      box.append(h('div', { class: 'mt-2 small text-secondary' }, 'Ghi chú: ' + q.note));
+    }
     if (q.ref) box.append(h('div', { class: 'meta text-secondary' }, 'Nguồn: ' + q.ref));
     return box;
   }
@@ -49,7 +56,7 @@
           const isAns = ans.has(r.o.id), picked = sel.has(r.o.id);
           r.row.classList.remove('sel');
           if (isAns) r.row.classList.add('right'); else if (picked) r.row.classList.add('wrong');
-          if (r.o.why) { r.why.hidden = false; r.why.innerHTML = (isAns ? '✓ ' : '✗ ') + md(r.o.why); }
+          if (r.o.why) { r.why.hidden = false; r.why.innerHTML = (isAns ? icoHtml('check', 'Đúng') : icoHtml('x', 'Sai')) + ' ' + md(r.o.why); }
         });
       }
     };
@@ -143,8 +150,8 @@
       list.replaceChildren(...order.map((id, i) => h('li', null,
         h('span', { class: 'k' }, (i + 1) + '.'),
         h('span', { class: 'txt', html: md(byId[id].text) }),
-        h('button', { type: 'button', class: 'btn btn-icon btn-sm', 'aria-label': 'Lên', disabled: locked || i === 0, onclick: () => move(i, -1) }, '▲'),
-        h('button', { type: 'button', class: 'btn btn-icon btn-sm', 'aria-label': 'Xuống', disabled: locked || i === order.length - 1, onclick: () => move(i, 1) }, '▼'))));
+        h('button', { type: 'button', class: 'btn btn-icon btn-sm', 'aria-label': 'Lên', disabled: locked || i === 0, onclick: () => move(i, -1) }, ico('caret-up')),
+        h('button', { type: 'button', class: 'btn btn-icon btn-sm', 'aria-label': 'Xuống', disabled: locked || i === order.length - 1, onclick: () => move(i, 1) }, ico('caret-down')))));
     }
     function move(i, d) {
       [order[i], order[i + d]] = [order[i + d], order[i]];
@@ -152,7 +159,7 @@
     }
     paint();
     return {
-      el: h('div', null, h('div', { class: 'meta text-secondary' }, 'Dùng nút ▲ ▼ để sắp xếp đúng thứ tự.'), list, extra),
+      el: h('div', null, h('div', { class: 'meta text-secondary' }, 'Dùng nút ', ico('caret-up', 'Lên'), ' ', ico('caret-down', 'Xuống'), ' để sắp xếp đúng thứ tự.'), list, extra),
       get: () => touched ? order.slice() : null,
       press() {},
       reveal() {
@@ -198,7 +205,8 @@
       el.append(h('div', { class: 'badges-list' },
         h('span', { class: 'badge ' + U.LEVEL_BADGE[q.level] }, LEVELS[q.level]),
         h('span', { class: 'badge' }, TYPES[q.type]),
-        h('span', { class: 'badge' }, 'Chương ' + q.chapter)));
+        h('span', { class: 'badge' }, 'Chương ' + q.chapter),
+        q.bank === 'exam' ? h('span', { class: 'badge bg-purple-lt' }, 'Đề cũ') : null));
     }
     el.append(h('div', { class: 'stem', html: md(q.stem) }));
     if (q.code && q.type !== 'cloze') el.append(h('div', { html: md('```\n' + q.code + '\n```') }));

@@ -1,0 +1,4684 @@
+{
+  "source_file": "tổng-hợp-đề-chữa-ctd(1).pdf",
+  "title": "Tổng hợp đề chữa Chương trình dịch",
+  "total_questions": 130,
+  "questions": [
+    {
+      "id": "th-d1-q01",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 1,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 1",
+      "page": 1,
+      "type": "single",
+      "stem": "Đối tượng nào dưới đây không có mặt trong định nghĩa hình thức của ôtômat hữu hạn đơn định",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bảng chữ vào"
+        },
+        {
+          "id": "b",
+          "text": "Hàm chuyển trạng thái"
+        },
+        {
+          "id": "c",
+          "text": "Tập trạng thái kết thúc"
+        },
+        {
+          "id": "d",
+          "text": "Xâu rỗng"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Định nghĩa hình thức của ôtômat hữu hạn đơn định (DFA) gồm 5 thành phần (Q, Σ, δ, q0, F): tập trạng thái, bảng chữ vào, hàm chuyển trạng thái, trạng thái bắt đầu và tập trạng thái kết thúc. Xâu rỗng (ε) không có mặt trong định nghĩa hình thức của DFA.",
+      "note": "Ghi chú xanh trên ảnh: DFA (gọi tắt FA) gồm tập hữu hạn trạng thái và các phép chuyển trên ký hiệu nhập thuộc Σ."
+    },
+    {
+      "id": "th-d1-q02",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 2,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 2",
+      "page": 1,
+      "type": "single",
+      "stem": "Biểu thức nào dưới đây không là biểu thức chính quy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "((a+b)*(aa+bb))*"
+        },
+        {
+          "id": "b",
+          "text": "(01+11+10)*"
+        },
+        {
+          "id": "c",
+          "text": "(1+2+0)*(1+2)*"
+        },
+        {
+          "id": "d",
+          "text": "((0+1)-(0b+a1)*(a+b))*"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Biểu thức chính quy chỉ sử dụng các phép toán cơ bản: hợp (+ hoặc |), nối (concatenation) và lặp Kleene (*). Biểu thức ở D chứa phép trừ '-' không thuộc định nghĩa biểu thức chính quy.",
+      "note": "Ghi chú xanh trên ảnh: Thầy Đức bảo là không có dấu '-'."
+    },
+    {
+      "id": "th-d1-q03",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 3,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 3",
+      "page": 1,
+      "type": "single",
+      "stem": "Hãy ghi ra hình trạng mà ôtomat hữu hạn không đơn định có thể chuyển từ hình trạng q1abab, nếu\ndelta (q1,a) = {q2, q3}",
+      "options": [
+        {
+          "id": "a",
+          "text": "q2aab"
+        },
+        {
+          "id": "b",
+          "text": "q2bab"
+        },
+        {
+          "id": "c",
+          "text": "q1bab"
+        },
+        {
+          "id": "d",
+          "text": "q3abab"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Từ hình trạng q1abab, NFA đọc ký tự đầu 'a' và áp dụng δ(q1, a) = {q2, q3}, phần xâu còn lại là 'bab'. Do đó hình trạng kế tiếp có thể là q2bab hoặc q3bab; trong các lựa chọn chỉ có q2bab.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q04",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 4,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 4",
+      "page": 1,
+      "type": "single",
+      "stem": "Compiler có thể phát hiện loại lỗi nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lỗi logic"
+        },
+        {
+          "id": "b",
+          "text": "Lỗi cú pháp"
+        },
+        {
+          "id": "c",
+          "text": "Cả hai loại"
+        },
+        {
+          "id": "d",
+          "text": "Không loại nào nói trên"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trình biên dịch (compiler) phát hiện được lỗi từ vựng, lỗi cú pháp và lỗi ngữ nghĩa tĩnh, nhưng không thể tự phát hiện lỗi logic (thuật toán sai ý định lập trình viên).",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q05",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 5,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 5",
+      "page": 1,
+      "type": "single",
+      "stem": "Giai đoạn nào trong compiler không phụ thuộc máy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phân tích cú pháp"
+        },
+        {
+          "id": "b",
+          "text": "Sinh mã trung gian"
+        },
+        {
+          "id": "c",
+          "text": "Phân tích từ vựng"
+        },
+        {
+          "id": "d",
+          "text": "Tất cả các giai đoạn nói trên"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Các giai đoạn front-end gồm phân tích từ vựng, phân tích cú pháp, phân tích ngữ nghĩa và sinh mã trung gian đều không phụ thuộc vào kiến trúc máy đích.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q06",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 6,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 6",
+      "page": 1,
+      "type": "single",
+      "stem": "Kết quả của bộ phân tích cú pháp top down quay lui là",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nghịch đảo của phân tích phải"
+        },
+        {
+          "id": "b",
+          "text": "Nghịch đảo của phân tích trái"
+        },
+        {
+          "id": "c",
+          "text": "Phân tích phải"
+        },
+        {
+          "id": "d",
+          "text": "Phân tích trái"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Bộ phân tích cú pháp từ trên xuống (top-down), bao gồm cả top-down quay lui, xây dựng suy dẫn trái nên kết quả trả về là phân tích trái (dãy số thứ tự các sản xuất trong suy dẫn trái).",
+      "note": "Ghi chú trên ảnh: bộ phân tích cú pháp trên xuống có quay lui: phân tích trái."
+    },
+    {
+      "id": "th-d1-q07",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 7,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 7",
+      "page": 2,
+      "type": "single",
+      "stem": "Khẳng định nào dưới đây là đúng với EBNF",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cặp [] chỉ một đối tượng có thể xuất hiện hoặc không"
+        },
+        {
+          "id": "b",
+          "text": "Bắt buộc phân cách các ký hiệu kết thúc bằng cặp nháy đơn hoặc cặp nháy kép"
+        },
+        {
+          "id": "c",
+          "text": "Muốn thể hiện chu trình thì luật phải đệ quy"
+        },
+        {
+          "id": "d",
+          "text": "Cần một ký pháp đặc biệt để mô tả ký hiệu đầu"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong ký pháp EBNF, cặp dấu ngoặc vuông [...] biểu thị một phần tử tùy chọn (có thể xuất hiện 0 hoặc 1 lần), còn {...} biểu thị lặp 0 hoặc nhiều lần.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q08",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 8,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 8",
+      "page": 2,
+      "type": "single",
+      "stem": "Cho văn phạm G với tập ký hiệu không kết thúc {S',S,B,E,J,L}, tập ký hiệu kết thúc {;,:=,(,),,} (dấu phảy\nlà dấu phân cách đồng thời là ký hiệu kết thúc, tập sản xuất\nS' -> S\nS -> LB\nB ->;S;L | :=L\nE -> a | L\nJ ->,EJ | )\nL -> (EJ\nKhẳng định nào dưới đây là đúng",
+      "options": [
+        {
+          "id": "a",
+          "text": "Văn phạm là nhập nhằng"
+        },
+        {
+          "id": "b",
+          "text": "Văn phạm là LL(1)"
+        },
+        {
+          "id": "c",
+          "text": "Văn phạm không là LL(1) nhưng là LL(k) với k>1"
+        },
+        {
+          "id": "d",
+          "text": "Văn phạm không là LL(k) với mọi k>0"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Không có ký hiệu không kết thúc nào sinh ε; các vế phải của B ({;}, {:=}), E ({a}, {(}), J ({,}, {)}) đều có tập FIRST đôi một rời nhau. Do đó văn phạm thỏa mãn điều kiện LL(1).",
+      "note": "Đề gốc thiếu ký hiệu kết thúc 'a' trong liệt kê tập T nhưng vẫn dùng 'a' trong sản xuất E -> a | L."
+    },
+    {
+      "id": "th-d1-q09",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 9,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 9",
+      "page": 2,
+      "type": "single",
+      "stem": "Dãy dưới đây chứa bao nhiêu từ tố của KPL? (*c := b + a(*1*)",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong KPL, chú thích bắt đầu bằng '(*' và kết thúc ở '*)' đầu tiên (không hỗ trợ chú thích lồng nhau). Do đó toàn bộ dãy '(*c := b + a(*1*)' là một chú thích duy nhất và bị bộ phân tích từ vựng bỏ qua, chứa 0 từ tố.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q10",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 10,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 10",
+      "page": 2,
+      "type": "single",
+      "stem": "Chiế n lượ c tối ưu nào có thể áp dụng cho đoạn mã sau:\n(1) i = 4\n(2) t1 = i+1\n(3) t2 = b[t1]\n(4) a[t1] = t2",
+      "options": [
+        {
+          "id": "a",
+          "text": "Loại mã chết"
+        },
+        {
+          "id": "b",
+          "text": "Loại biểu thức con chung"
+        },
+        {
+          "id": "c",
+          "text": "Tính giá trị hằng"
+        },
+        {
+          "id": "d",
+          "text": "Loại những đoạn mã dư thừa bộ phận"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Biến i có giá trị hằng là 4 nên biểu thức t1 = i + 1 có thể được lan truyền và tính trước tại thời điểm biên dịch thành t1 = 5 (tính giá trị hằng / constant folding & propagation).",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q11",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 11,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 11",
+      "page": 2,
+      "type": "single",
+      "stem": "Khẳng định nào dưới đây là về một nguyên tắc mà mọi compiler phải tuân thủ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compiler không bao giờ được phép quay lui"
+        },
+        {
+          "id": "b",
+          "text": "Compiler phải đưa ra các lỗi về kiểu dự a trên cây cú pháp có chủ giải"
+        },
+        {
+          "id": "c",
+          "text": "Compiler phải giữ nguyên ý nghĩa của chương trình sau khi dịch"
+        },
+        {
+          "id": "d",
+          "text": "Compiler phải sinh đượcmã đích hiệu quả hơn mã đích sinh bằng tay"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Nguyên tắc bắt buộc hàng đầu của mọi trình biên dịch là bảo toàn ngữ nghĩa (giữ nguyên ý nghĩa) của chương trình nguồn sau khi dịch sang chương trình đích.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q12",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 12,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 12",
+      "page": 3,
+      "type": "single",
+      "stem": "Có bao nhiêu khối trong đoạn mã trung gian sau:\n(1) prod := 0\n(2) I := 1\n(3) t1 := 4 * I\n(4) t2 := a[t1]\n(5) t3 := 4 * I\n(6) t4 := b[t3]\n(7) t5 := t2 * t4\n(8) t6 := prod + t5\n(9) prod := t6\n(10) t7 := I + 1\n(11) I := t7\n(12) if I <= 20 goto (3)\n(13) t8:=t7+1",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Các lệnh đầu (leader) gồm: (1) lệnh đầu chương trình, (3) đích nhảy của lệnh goto (3) ở dòng 12, và (13) lệnh ngay sau lệnh goto ở dòng 12. Vậy có 3 khối cơ bản: (1–2), (3–12), (13).",
+      "note": "Ghi chú xanh trên ảnh liệt kê đúng 3 quy tắc xác định leader: (1), (3), (13)."
+    },
+    {
+      "id": "th-d1-q13",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 13,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 13",
+      "page": 3,
+      "type": "single",
+      "stem": "Khẳng định nào dưới đây là đúng với ngữ nghĩa của KPL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trong cùng một phạm vi có thể sử dụng tên hằng và tên biến giống nhau"
+        },
+        {
+          "id": "b",
+          "text": "Không cho phép bất cứ hai tên nào, ở bất cứ phạm vi nào là giống nhau"
+        },
+        {
+          "id": "c",
+          "text": "Trong một chương trình con hàm, tên biến và tên tham số hình thức có thể trùng nhau"
+        },
+        {
+          "id": "d",
+          "text": "Trong một chương trình con thủ tục, tên thủ tục và tên biến địa phương trong thủ tục có thể trùng nhau"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong KPL, tên thủ tục được khai báo ở phạm vi ngoài (phạm vi cha), còn biến địa phương nằm trong bảng ký hiệu riêng của phạm vi thủ tục nên có thể trùng tên nhau. Ngược lại, trong cùng một phạm vi (hằng và biến, hay tham số hình thức và biến địa phương) không được trùng tên.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q14",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 14,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 14",
+      "page": 3,
+      "type": "single",
+      "stem": "Khẳng định nào nào dưới đây không đúng về trình thông dịch interpreter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trình thông dịch phân tích và thực hiện từng lệnh"
+        },
+        {
+          "id": "b",
+          "text": "Trình thông dịch sinh ra chương trình đích trên Assembly"
+        },
+        {
+          "id": "c",
+          "text": "Trình thông dịch là một loại trình dịch"
+        },
+        {
+          "id": "d",
+          "text": "Trình biên dịch có tốc độ cao hơn trì nh thông dịch"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trình thông dịch (interpreter) đọc, phân tích và thực thi trực tiếp từng lệnh mà không sinh ra chương trình đích (như mã Assembly hay mã máy).",
+      "note": "Ghi chú xanh trên ảnh: biên dịch sinh mã đối tượng trung gian, thông dịch thì không."
+    },
+    {
+      "id": "th-d1-q15",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 15,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 15",
+      "page": 3,
+      "type": "single",
+      "stem": "Điều kiện nào dưới đây là bắt buộc đối với một văn phạm có thể phân tích cú pháp theo phương pháp từ\ntrên xuống?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Văn phạm không đơn nghĩa"
+        },
+        {
+          "id": "b",
+          "text": "Văn phạm LL(1)"
+        },
+        {
+          "id": "c",
+          "text": "Văn phạm không đệ quy trái"
+        },
+        {
+          "id": "d",
+          "text": "Văn phạm LL(k)"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Phân tích cú pháp từ trên xuống (kể cả quay lui lẫn tiền định) sẽ rơi vào vòng lặp vô hạn nếu văn phạm có đệ quy trái. Do đó không đệ quy trái là điều kiện bắt buộc.",
+      "note": "Ghi chú xanh trên ảnh: LL(k) buộc là trên xuống tiền định; LL(1), LL(k) buộc không đệ quy trái."
+    },
+    {
+      "id": "th-d1-q16",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 16,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 16",
+      "page": 3,
+      "type": "single",
+      "stem": "Khẳng định nào dưới đây là đúng về tính nhập nhằng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Một ngôn ngữ là nhập nhằng nếu mỗi câu có 2 hoặc nhiều cây phân tích cú pháp"
+        },
+        {
+          "id": "b",
+          "text": "Một văn phạm phi ngữ cảnh là không nhập nhằng nếu mỗi câu được sản sinh bởi văn phạm đó chỉ có 1 suy\ndẫn trái"
+        },
+        {
+          "id": "c",
+          "text": "Một văn phạm phi ngữ cảnh là nhập nhằng nếu vế phải của một trong các sản xuất bắt đầu bởi ký hiệu không\nkết thúc xuất hiện ở vế trái."
+        },
+        {
+          "id": "d",
+          "text": "Cả 3 khẳng định đều sai"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Một văn phạm phi ngữ cảnh là không nhập nhằng khi và chỉ khi mọi câu thuộc ngôn ngữ do nó sinh ra đều có duy nhất một cây phân tích cú pháp (tương đương duy nhất một suy dẫn trái). A sai ở từ 'mỗi' (chỉ cần tồn tại câu có ≥2 cây ở mọi văn phạm sinh ngôn ngữ đó); C sai vì đệ quy trái không đồng nghĩa nhập nhằng.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q17",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 17,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 17",
+      "page": 4,
+      "type": "single",
+      "stem": "Cho văn phạm\nA -> B x | y C | @\nB -> C z A\nC -> x B\ntrong đó @ chỉ xâu rỗng.Tập nào dưới đây là FIRST(A)",
+      "options": [
+        {
+          "id": "a",
+          "text": "{y, @}"
+        },
+        {
+          "id": "b",
+          "text": "{x, y, @}"
+        },
+        {
+          "id": "c",
+          "text": "{y, z,@}"
+        },
+        {
+          "id": "d",
+          "text": "{x, y, z, @}"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "FIRST(C) = {x} ⇒ FIRST(B) = FIRST(C) = {x}. Từ A → B x | y C | ε suy ra FIRST(A) = FIRST(B) ∪ {y, ε} = {x, y, @}.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q18",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 18,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 18",
+      "page": 4,
+      "type": "single",
+      "stem": "Mã nào dưới đây là mã trung gian?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ký phá p Ba Lan (hậ u tố)"
+        },
+        {
+          "id": "b",
+          "text": "Cây nhị phân"
+        },
+        {
+          "id": "c",
+          "text": "Mã assembly"
+        },
+        {
+          "id": "d",
+          "text": "Cả 3 lự a chọn được nêu đều đúng."
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Các dạng mã trung gian phổ biến trong trình biên dịch gồm: cây cú pháp (AST/DAG), ký pháp Ba Lan ngược (hậu tố) và mã ba địa chỉ. Mã Assembly là mã đích mức thấp.",
+      "note": "Ghi chú xanh trên ảnh: Các loại mã trung gian thường gặp: cây cú pháp, ký pháp Ba Lan, mã 3 địa chỉ,..."
+    },
+    {
+      "id": "th-d1-q19",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 19,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 19",
+      "page": 4,
+      "type": "single",
+      "stem": "Quá trình sinh mã trung gian trong mô hình một ngôn ngữ lập trình có thể biểu diễn qua",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thuộc tính cho các ký hiệu của văn phạm"
+        },
+        {
+          "id": "b",
+          "text": "Danh mục được lưu trữ trong bảng ký hiệu"
+        },
+        {
+          "id": "c",
+          "text": "Cây cú pháp có chú giải"
+        },
+        {
+          "id": "d",
+          "text": "Văn phạm"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Quá trình sinh mã trung gian có thể được mô tả thông qua định nghĩa tựa cú pháp và biểu diễn trực tiếp bằng các thuộc tính (như thuộc tính code) trên cây cú pháp có chú giải.",
+      "note": "Ghi chú xanh trên ảnh: sinh cây IR: nạp thêm 1 phương thức vào nút tương ứng trong cây cú pháp."
+    },
+    {
+      "id": "th-d1-q20",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 20,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 20",
+      "page": 4,
+      "type": "single",
+      "stem": "Trong những ký hiệu được mô tả dưới đây, ký hiệu nào có thể xuất hiện trong stack D1 của bộ phân tích\ncú pháp trên xuồng quay lui ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ký hiệu xâu rỗng"
+        },
+        {
+          "id": "b",
+          "text": "Ký hiệu đầu"
+        },
+        {
+          "id": "c",
+          "text": "Ký hiệu phân cách vế trái và vế phải sản xuất"
+        },
+        {
+          "id": "d",
+          "text": "Ký hiệu kết thúc xâu vào"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong bộ phân tích từ trên xuống có quay lui, stack D1 lưu lịch sử các ký hiệu đã xử lý (ký hiệu kết thúc đã khớp và các ký hiệu không kết thúc kèm chỉ số sản xuất đã chọn, bao gồm ký hiệu đầu S1). Stack D2 mới chứa ký hiệu kết thúc xâu vào.",
+      "note": "Ghi chú xanh trên ảnh: D1 lưu lại lịch sử, D2 lưu sự thay đổi."
+    },
+    {
+      "id": "th-d1-q21",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 21,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 21",
+      "page": 4,
+      "type": "single",
+      "stem": "Cấu trúc dữ liệu nào là thích hợp nhất để lưu trữ bảng ký hiệu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mảng"
+        },
+        {
+          "id": "b",
+          "text": "Tệp"
+        },
+        {
+          "id": "c",
+          "text": "Danh sách liên kết"
+        },
+        {
+          "id": "d",
+          "text": "Stack"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Theo cấu trúc quản lý phạm vi lồng nhau (block-structured scope) được dạy trong môn IT3323 (Bài 10), bảng ký hiệu hoạt động theo cơ chế ngăn xếp (Stack): vào phạm vi mới thì đẩy lên, ra khỏi phạm vi thì loại bỏ.",
+      "note": "Ghi chú xanh trên ảnh: bài 10: bảng ký hiệu hđ như 1 stack."
+    },
+    {
+      "id": "th-d1-q22",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 22,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 22",
+      "page": 4,
+      "type": "single",
+      "stem": "Cho văn phạm S -> AB, A -> aA | b, B -> bB | c. Ô M(S,a) của bảng phân tích tiền định có giá trị là",
+      "options": [
+        {
+          "id": "a",
+          "text": "A->aA"
+        },
+        {
+          "id": "b",
+          "text": "B->bB"
+        },
+        {
+          "id": "c",
+          "text": "S->AB"
+        },
+        {
+          "id": "d",
+          "text": "Tất cả các lựa chọn đều sai"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Ta có FIRST(A) = {a, b} ⇒ FIRST(AB) = {a, b}. Vì a ∈ FIRST(AB), ô M(S, a) chứa sản xuất S → AB.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q23",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 23,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 23",
+      "page": 4,
+      "type": "single",
+      "stem": "Mã lệnh ba địa chỉ bao gồm",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đúng 3 địa chỉ"
+        },
+        {
+          "id": "b",
+          "text": "Ít nhất 3 địa chỉ"
+        },
+        {
+          "id": "c",
+          "text": "Nhiều nhất 3 địa chỉ"
+        },
+        {
+          "id": "d",
+          "text": "Tối đa 3 địa chỉ nhưng với có thể nhiều hơn khi truy cập phần tử của mảng"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Mỗi lệnh mã ba địa chỉ (three-address code) có tối đa (nhiều nhất) 3 địa chỉ (ví dụ: x := y op z có 3 địa chỉ, x := op y có 2 địa chỉ, goto L chỉ có 1 địa chỉ).",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q24",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 24,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 24",
+      "page": 5,
+      "type": "single",
+      "stem": "Cách thông thường để mô tả cú pháp của một ngôn ngữ lập trình là",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dùng cây cú pháp có chú giải"
+        },
+        {
+          "id": "b",
+          "text": "Dùng một tệp văn bản"
+        },
+        {
+          "id": "c",
+          "text": "Dùng dạng chuẩn BNF"
+        },
+        {
+          "id": "d",
+          "text": "Dùng mảng"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Dạng chuẩn BNF (Backus-Naur Form) và mở rộng EBNF là cách thông thường để mô tả cú pháp (văn phạm phi ngữ cảnh) của ngôn ngữ lập trình.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q25",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 25,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 25",
+      "page": 5,
+      "type": "single",
+      "stem": "Khẳng định nào dưới đây là không đúng cho lớp ngôn ngữ LL(1)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Không ngôn ngữ LL(1)nào là ngôn ngữ chính quy"
+        },
+        {
+          "id": "b",
+          "text": "Mọi ngôn ngữ LL(1) là ngôn ngữ phi ngữ cảnh"
+        },
+        {
+          "id": "c",
+          "text": "Mọi ngôn ngữ LL(1) là đơn nghĩa"
+        },
+        {
+          "id": "d",
+          "text": "Lớp LL(1) được chứa trong lớp LR(1)"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Khẳng định A sai vì mọi ngôn ngữ chính quy đều có thể biểu diễn bởi một văn phạm LL(1) (từ DFA tối thiểu chuyển sang văn phạm tuyến tính phải). Các khẳng định B, C, D đều đúng.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q26",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 26,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 26",
+      "page": 5,
+      "type": "single",
+      "stem": "Trong những chủ đề được nói đến dưới đây, chủ đề nào không liên quan đến phân tích ngữ nghĩa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đảm bảo trong mỗi phạm vi không tồn tại hai tên trùng nhau"
+        },
+        {
+          "id": "b",
+          "text": "Kiểm tra sự tương ứng giữa việc sử dụng hàm, biến với khai báo của chúng"
+        },
+        {
+          "id": "c",
+          "text": "Phân chia chương trình thành các khối cơ bản"
+        },
+        {
+          "id": "d",
+          "text": "Đảm bảo biến điều khiển chu trình for phải có kiểu nguyên"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Phân chia chương trình thành các khối cơ bản (basic blocks) thuộc giai đoạn sinh/tối ưu mã trung gian, không thuộc phân tích ngữ nghĩa.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q27",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 27,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 27",
+      "page": 5,
+      "type": "single",
+      "stem": "Khẳng định nào không đúng luật phạm vi gần nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Toán tử edit chỉ được tham chiếu phạm vi gần nhất"
+        },
+        {
+          "id": "b",
+          "text": "Toán tử delete chỉ được xóa các lối vào xuất hiện trong khai báo gần nhất"
+        },
+        {
+          "id": "c",
+          "text": "Toán tử insert vào bảng ký hiệu không được ghi đè những khai báo trước"
+        },
+        {
+          "id": "d",
+          "text": "Toán tử lookup vào bảng ký hiệu luôn luôn tham chiếu phạm vi hiện hành"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Theo luật phạm vi gần nhất (most closely nested scope), toán tử lookup tìm từ phạm vi hiện hành đi ngược ra các phạm vi bao ngoài để lấy khai báo gần nhất, chứ không chỉ tham chiếu riêng phạm vi hiện hành.",
+      "note": "Ghi chú xanh trên ảnh: lookup tham chiếu phạm vi gần nhất."
+    },
+    {
+      "id": "th-d1-q28",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 28,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 28",
+      "page": 5,
+      "type": "single",
+      "stem": "Dãy ac := b + a(*1.) chứa bao nhiêu từ tố của KPL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong KPL, chú thích bắt đầu bằng '(*' và phải kết thúc bằng '*)'. Chuỗi '(*1.)' không có '*)' kết thúc nên bộ phân tích từ vựng KPL báo lỗi ERR_ENDOFCOMMENT (lỗi từ vựng). Vì chuỗi không hợp lệ về mặt từ vựng nên đề chọn 0 (lưu ý: trước dấu '(*' bộ scanner quét được 5 từ tố là ac, :=, b, +, a rồi mới dừng do lỗi).",
+      "note": "Ghi chú tay trên ảnh: 'Lỗi' cạnh đáp án A) 0."
+    },
+    {
+      "id": "th-d1-q29",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 29,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 29",
+      "page": 5,
+      "type": "single",
+      "stem": "Để mô tả hoạt động của giải thuật phân tích trên xuống tiền định người ta dùng",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trạng thái"
+        },
+        {
+          "id": "b",
+          "text": "Stack"
+        },
+        {
+          "id": "c",
+          "text": "Hình trạng"
+        },
+        {
+          "id": "d",
+          "text": "Phân tích trái"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": true,
+      "explanation": "Hoạt động của giải thuật phân tích từ trên xuống tiền định được mô tả bằng Hình trạng (configuration) gồm bộ ba (w, α, π) (xâu vào chưa đọc, nội dung stack, phân tích trái). Stack chỉ là một thành phần cấu trúc dữ liệu bên trong.",
+      "note": "Đề gốc (bản chữa tay) tô vàng B) Stack với ghi chú 'tiền định trên xuống -> suy dẫn trái -> stack', nhưng đáp án đúng theo slide IT3323 (và khớp với Đề 3 Câu 9 trang 13) là C) Hình trạng."
+    },
+    {
+      "id": "th-d1-q30",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 30,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 30",
+      "page": 5,
+      "type": "single",
+      "stem": "Xử lý nào dưới đây để khử đệ quy trái:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thêm ký hiệu không kết thúc mới"
+        },
+        {
+          "id": "b",
+          "text": "Thêm ký hiệu kết thúc mới"
+        },
+        {
+          "id": "c",
+          "text": "Không được thêm ký hiệu không kết thúc mới"
+        },
+        {
+          "id": "d",
+          "text": "Loại bỏ một số sản xuất không đệ quy trái"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Khi khử đệ quy trái (A → Aα | β thành A → βA', A' → αA' | ε), ta phải thêm ký hiệu không kết thúc mới (A').",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q31",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 31,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 31",
+      "page": 5,
+      "type": "single",
+      "stem": "Việc kiểm tra sự tương ứng về kiểu giữa biến ở vế trái và biểu thức ở vế phải của lệnh gán được thực\nhiện trong giai đoạn nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phân tích từ vựng"
+        },
+        {
+          "id": "b",
+          "text": "Phân tích cú pháp"
+        },
+        {
+          "id": "c",
+          "text": "Phân tích ngữ nghĩa"
+        },
+        {
+          "id": "d",
+          "text": "Sinh mã đích"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Kiểm tra tương thích kiểu dữ liệu (type checking) giữa vế trái và vế phải của lệnh gán thuộc giai đoạn phân tích ngữ nghĩa.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q32",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 32,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 32",
+      "page": 6,
+      "type": "single",
+      "stem": "Ký tự nào không được bộ phân tích từ vựng bỏ qua?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Các ký tự xuất hiện trong chú thích."
+        },
+        {
+          "id": "b",
+          "text": "Khoảng trắng."
+        },
+        {
+          "id": "c",
+          "text": "Ký tự kết thúc câu lệnh."
+        },
+        {
+          "id": "d",
+          "text": "Ký tự xuống dòng."
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Bộ phân tích từ vựng bỏ qua khoảng trắng, ký tự xuống dòng và chú thích, nhưng giữ lại ký tự kết thúc câu lệnh (như dấu ';' trong KPL) thành một từ tố (SB_SEMICOLON) cho bộ phân tích cú pháp.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q33",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 33,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 33",
+      "page": 6,
+      "type": "single",
+      "stem": "Lý do để phương pháp phân tích cú pháp trên xuống có quay lui không được sử dụng để phân tích cú\npháp cho ngôn ngữ KPL là:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chi phí thời gian quá lớn"
+        },
+        {
+          "id": "b",
+          "text": "Không đủ không gian nhớ để lưu trữ các hình trạng khi phân tích KPL"
+        },
+        {
+          "id": "c",
+          "text": "KPL không thoả mãn một số điều kiện mà giải thuật đòi ỏi"
+        },
+        {
+          "id": "d",
+          "text": "Văn phạm KPL quá phức tạp"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Phân tích cú pháp từ trên xuống có quay lui có độ phức tạp thời gian hàm mũ trong trường hợp xấu nhất nên chi phí thời gian quá lớn, không dùng cho trình biên dịch thực tế như KPL.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q34",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 34,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 34",
+      "page": 6,
+      "type": "single",
+      "stem": "Trong các văn phạm dưới đây , văn phạm nào không nhập nhằng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S -> AaA, A -> Aa, A -> a"
+        },
+        {
+          "id": "b",
+          "text": "S -> aS, S -> Sa, S -> b"
+        },
+        {
+          "id": "c",
+          "text": "S -> F, S -> ( S + F ),F -> a"
+        },
+        {
+          "id": "d",
+          "text": "S -> 00S, S -> S1, S-> 1"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Văn phạm C: S → F | (S + F), F → a là không nhập nhằng vì mỗi cặp ngoặc chỉ xác định một phép cộng duy nhất. A nhập nhằng với 'aaaa', B nhập nhằng với 'aba', D nhập nhằng với '0011'.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q35",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 35,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 35",
+      "page": 6,
+      "type": "single",
+      "stem": "Khẳng định nào là đúng với cấu trúc mảng của KPL",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chỉ cho phép dùng mảng 1 và 2 chiều"
+        },
+        {
+          "id": "b",
+          "text": "Chỉ cho phép dùng mảng 1 chiều"
+        },
+        {
+          "id": "c",
+          "text": "Cho dùng mảng có số chiều tuỳ ý"
+        },
+        {
+          "id": "d",
+          "text": "Không cho phép dùng mảng"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong KPL, kiểu mảng định nghĩa đệ quy: array(.n.) of Type, trong đó Type lại có thể là một kiểu array khác nên hỗ trợ mảng có số chiều tùy ý.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q36",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 36,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 36",
+      "page": 6,
+      "type": "single",
+      "stem": "Dòng nào dưới đây đúng cú pháp KPL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "const a=integer;"
+        },
+        {
+          "id": "b",
+          "text": "var a: integer;"
+        },
+        {
+          "id": "c",
+          "text": "const a=1;b=a*2;"
+        },
+        {
+          "id": "d",
+          "text": "const a:=1; b=a;"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong KPL, 'var a: integer;' đúng cú pháp khai báo biến. A sai vì integer là kiểu không phải hằng; C sai vì khai báo hằng không cho biểu thức 'a*2'; D sai vì khai báo hằng dùng '=' chứ không dùng ':='.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q37",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 37,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 37",
+      "page": 6,
+      "type": "single",
+      "stem": "Bộ phân tích từ vựng được xây dựng dựa trên mô hình",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ôtômat đẩy xuống"
+        },
+        {
+          "id": "b",
+          "text": "Ôtômat hữu hạn"
+        },
+        {
+          "id": "c",
+          "text": "Ôtômat tuyến tính giới nội"
+        },
+        {
+          "id": "d",
+          "text": "Ôtômat đẩy xuống mở rộng"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Bộ phân tích từ vựng (scanner) được xây dựng dựa trên mô hình ôtômat hữu hạn (FA/DFA), còn bộ phân tích cú pháp dựa trên ôtômat đẩy xuống (PDA).",
+      "note": "Ghi chú xanh trên ảnh: đẩy xuống -> cú pháp, hữu hạn -> từ vựng."
+    },
+    {
+      "id": "th-d1-q38",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 38,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 38",
+      "page": 6,
+      "type": "single",
+      "stem": "Trong các văn phạm sau, văn phạm nào là LL(1)? Biết rằng@ chỉ xâu rỗng(epsilon)",
+      "options": [
+        {
+          "id": "a",
+          "text": "S -> Aa,A -> BD, B -> b, B -> @, D->d, D -> @"
+        },
+        {
+          "id": "b",
+          "text": "S -> 1S0, S -> 10"
+        },
+        {
+          "id": "c",
+          "text": "S -> AaA, A -> AaA, A -> a"
+        },
+        {
+          "id": "d",
+          "text": "S -> 00S, S -> S1, S -> 1"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Ở văn phạm A: FIRST(B) = {b, ε}, FOLLOW(B) = {d, a} rời nhau; FIRST(D) = {d, ε}, FOLLOW(D) = {a} rời nhau nên là LL(1). B có chung tiền tố '1' (chỉ là LL(2)); C và D có đệ quy trái và nhập nhằng.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q39",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 39,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 39",
+      "page": 6,
+      "type": "single",
+      "stem": "Phân tích trái là",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dãy số nguyên là số thứ tự của các sản xuất không đệ quy được dùng trong suy dẫn trái"
+        },
+        {
+          "id": "b",
+          "text": "Nghịch đảo của dãy số nguyên là số thứ tự của các sản xuất được dùng trong suy dẫn trái"
+        },
+        {
+          "id": "c",
+          "text": "Dãy số nguyên là số thứ tự của các sản xuất được dung trong suy dẫn trái"
+        },
+        {
+          "id": "d",
+          "text": "Không là đối tượng nào nói trên"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Phân tích trái (left parse) là dãy số nguyên ghi số thứ tự các sản xuất được sử dụng theo đúng thứ tự trong suy dẫn trái.",
+      "note": "Ghi chú xanh trên ảnh: bài 6 trang 4."
+    },
+    {
+      "id": "th-d1-q40",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 40,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 40",
+      "page": 7,
+      "type": "single",
+      "stem": "Hệ thống nào dưới đây để mô tả một số thuộc tính liên quan đến ngữ nghĩa của ngôn ngữ lập trình?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ôtômat hữu hạn"
+        },
+        {
+          "id": "b",
+          "text": "Định nghĩa tựa cú pháp"
+        },
+        {
+          "id": "c",
+          "text": "Stack"
+        },
+        {
+          "id": "d",
+          "text": "Văn phạm hình thức"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Định nghĩa tựa cú pháp (Syntax-Directed Definition — SDD) gắn các thuộc tính và quy tắc ngữ nghĩa vào sản xuất của văn phạm để mô tả ngữ nghĩa ngôn ngữ lập trình.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q41",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 41,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 41",
+      "page": 7,
+      "type": "single",
+      "stem": "Mỗi sơ đồ cú pháp được xây dựng cho một",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ký hiệu kết thúc"
+        },
+        {
+          "id": "b",
+          "text": "Ký hiệu của văn phạm"
+        },
+        {
+          "id": "c",
+          "text": "Ký hiệu không kết thúc"
+        },
+        {
+          "id": "d",
+          "text": "Sản xuất"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Mỗi sơ đồ cú pháp (syntax diagram) được xây dựng cho một ký hiệu không kết thúc của văn phạm.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q42",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 42,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 42",
+      "page": 7,
+      "type": "single",
+      "stem": "Thuộc tính kế thừa được tính trên cây cú pháp có chú giải theo hướng",
+      "options": [
+        {
+          "id": "a",
+          "text": "Từ trên xuống"
+        },
+        {
+          "id": "b",
+          "text": "Từ dưới lên"
+        },
+        {
+          "id": "c",
+          "text": "Thứ tự bất kỳ"
+        },
+        {
+          "id": "d",
+          "text": "Từ trên xuống hoặc từ các nút cùng cấp"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Thuộc tính kế thừa (inherited attribute) của một nút được tính từ thuộc tính của nút cha (từ trên xuống) và/hoặc từ các nút anh em cùng cấp.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q43",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 43,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 43",
+      "page": 7,
+      "type": "single",
+      "stem": "Hãy cho biết trong các thao tác sau, thao tác nào thuộc phân tích ngữ nghĩa",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kiểm tra xem một chú thích có điểm kết thúc không"
+        },
+        {
+          "id": "b",
+          "text": "Kiểm tra số chiều của mảng đang sử dụng có đung như khai bá o không"
+        },
+        {
+          "id": "c",
+          "text": "Kiểm tra xem trong lệnh while có chứa từ khóa do hay không"
+        },
+        {
+          "id": "d",
+          "text": "Tìm địa chỉ phần tử của mảng trong stack"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Kiểm tra số chiều của mảng khi truy cập so với khai báo là kiểm tra kiểu/ngữ nghĩa. A thuộc từ vựng; C thuộc cú pháp; D thuộc sinh mã.",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q44",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 44,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 44",
+      "page": 7,
+      "type": "single",
+      "stem": "Trong stack của bộ phân tích cú pháp tiền định chứa",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tập ký hiệu kết thúc"
+        },
+        {
+          "id": "b",
+          "text": "Tập ký hiệu không kết thúc"
+        },
+        {
+          "id": "c",
+          "text": "Tập sản xuất"
+        },
+        {
+          "id": "d",
+          "text": "Mọi ký hiệu của văn phạm"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Stack của bộ phân tích cú pháp tiền định LL(1) chứa mọi ký hiệu của văn phạm (cả ký hiệu không kết thúc lẫn ký hiệu kết thúc, kèm ký hiệu đáy $).",
+      "note": ""
+    },
+    {
+      "id": "th-d1-q45",
+      "section": "Đề 1 (trang 1–7)",
+      "number": 45,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 45",
+      "page": 7,
+      "type": "single",
+      "stem": "Các lệnh dưới đây, lệnh nào viết bằng mã ba địa chỉ được giới thiệu trong môn học?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t[i+1]:=x"
+        },
+        {
+          "id": "b",
+          "text": "t[i]:=y"
+        },
+        {
+          "id": "c",
+          "text": "t[i]:=1 + i"
+        },
+        {
+          "id": "d",
+          "text": "a:=t[i]+b"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Lệnh gán chỉ số dạng x[i] := y (ở đây là t[i] := y) là một dạng lệnh chuẩn của mã ba địa chỉ. Các phương án A, C, D đều gộp thêm phép toán số học vào lệnh truy cập mảng.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q01",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 1,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 1",
+      "page": 9,
+      "type": "single",
+      "stem": "Đâu là tên của một bộ sinh phân tích cú pháp?",
+      "options": [
+        {
+          "id": "a",
+          "text": "YACHT"
+        },
+        {
+          "id": "b",
+          "text": "Flex"
+        },
+        {
+          "id": "c",
+          "text": "Bison"
+        },
+        {
+          "id": "d",
+          "text": "Compiler - compiler"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Bison (phiên bản GNU của Yacc) là bộ sinh phân tích cú pháp (parser generator). Flex là bộ sinh phân tích từ vựng; YACHT không phải công cụ chuẩn.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q02",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 2,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 2",
+      "page": 9,
+      "type": "single",
+      "stem": "Điều kiện nào dưới đây là bắt buộc đối với một văn\nphạm có thể phân tích cú pháp theo phương pháp\ntrên xuống tiền định",
+      "options": [
+        {
+          "id": "a",
+          "text": "Văn phạm không đơn nghĩa"
+        },
+        {
+          "id": "b",
+          "text": "Văn phạm tuyến tính trái"
+        },
+        {
+          "id": "c",
+          "text": "Văn phạm LL(k)"
+        },
+        {
+          "id": "d",
+          "text": "Văn phạm LR(k)"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Điều kiện bắt buộc để phân tích cú pháp theo phương pháp từ trên xuống tiền định (không quay lui, nhìn trước k ký hiệu) là văn phạm thuộc lớp LL(k).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q03",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 3,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 3",
+      "page": 9,
+      "type": "single",
+      "stem": "Công cụ nào dưới đây thích hợp nhất để mô tả các từ\ntố của một ngôn ngữ lập trình?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Văn phạm chính quy"
+        },
+        {
+          "id": "b",
+          "text": "Bộ phân tích từ vựng"
+        },
+        {
+          "id": "c",
+          "text": "Biểu thức chính quy"
+        },
+        {
+          "id": "d",
+          "text": "Ôtômat hữu hạn"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Biểu thức chính quy (regular expression) là công cụ thích hợp nhất để mô tả mẫu dạng của các từ tố (token) trong ngôn ngữ lập trình.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q04",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 4,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 4",
+      "page": 9,
+      "type": "single",
+      "stem": "Thông tin nào dưới đây không được lưu trữ trong\nbảng ký hiệu của một phạm vi ứng với chương trình\ncon?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thông tin về kiểu"
+        },
+        {
+          "id": "b",
+          "text": "Tên của biến"
+        },
+        {
+          "id": "c",
+          "text": "Địa chỉ bộ nhớ được phân phối"
+        },
+        {
+          "id": "d",
+          "text": "Những hàm và thủ tục có thể sử dụng mà không\ncần khai báo"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Các hàm và thủ tục chuẩn (dùng không cần khai báo) được lưu trong phạm vi toàn cục (global scope) chứ không lưu trong bảng ký hiệu riêng của từng chương trình con.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q05",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 5,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 5",
+      "page": 9,
+      "type": "single",
+      "stem": "Thuộc tính tổng hợp được tính trên cây cú pháp có\nchú giải theo hướng",
+      "options": [
+        {
+          "id": "a",
+          "text": "Từ trên xuống"
+        },
+        {
+          "id": "b",
+          "text": "Từ dưới lên"
+        },
+        {
+          "id": "c",
+          "text": "Thứ tự bất kỳ"
+        },
+        {
+          "id": "d",
+          "text": "Từ trên xuống hoặc từ các nút cùng cấp"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Thuộc tính tổng hợp (synthesized attribute) của một nút được tính từ thuộc tính của các nút con (tính theo hướng từ dưới lên).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q06",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 6,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 6",
+      "page": 9,
+      "type": "single",
+      "stem": "Một văn phạm là vô nghĩa nếu",
+      "options": [
+        {
+          "id": "a",
+          "text": "tập ký hiệu kết thúc và tập ký hiệu không kết thúc\ncó chứa ký hiệu chung"
+        },
+        {
+          "id": "b",
+          "text": "tồn tại vế trái của sản xuất chứa nhiều hơn 1 ký\nhiệu"
+        },
+        {
+          "id": "c",
+          "text": "tồn tại vế trái của một sản xuất lầ ký hiệu kết thúc"
+        },
+        {
+          "id": "d",
+          "text": "tồn tại vế phải của một sản xuất không chứa ký\nhiệu kết thúc"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Theo định nghĩa hình thức văn phạm G = (N, T, P, S), tập ký hiệu không kết thúc N và tập ký hiệu kết thúc T bắt buộc phải rời nhau (N ∩ T = ∅).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q07",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 7,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 7",
+      "page": 9,
+      "type": "single",
+      "stem": "Trong stack của bộ phân tích cú pháp tiền định có thể\nchứa",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tập ký hiệu kết thúc"
+        },
+        {
+          "id": "b",
+          "text": "Tập ký hiệu không kết thúc"
+        },
+        {
+          "id": "c",
+          "text": "Tập sản xuất"
+        },
+        {
+          "id": "d",
+          "text": "Mọi ký hiệu của văn phạm"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Stack của bộ phân tích cú pháp tiền định chứa cả ký hiệu kết thúc lẫn ký hiệu không kết thúc (mọi ký hiệu của văn phạm).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q08",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 8,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 8",
+      "page": 9,
+      "type": "multi",
+      "stem": "Trong các văn phạm sau, văn phạm nào là LL(k)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S → Aa,A → BD, B → b, B → ε, D → d, D → ε"
+        },
+        {
+          "id": "b",
+          "text": "S → 1S0, S → ε"
+        },
+        {
+          "id": "c",
+          "text": "S → AaA, A → AaA, A → a"
+        },
+        {
+          "id": "d",
+          "text": "S → 00S, S → S1, S → 1"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "a",
+        "b"
+      ],
+      "answer_mismatch": true,
+      "explanation": "Cả văn phạm A và B đều là LL(1) nên đều là LL(k) với k=1. Cụ thể: ở A, FIRST(B)={b,ε} rời với FOLLOW(B)={d,a} và FIRST(D)={d,ε} rời với FOLLOW(D)={a}; ở B, FIRST(1S0)={1} rời với FOLLOW(S)={0,$}. C và D có đệ quy trái và nhập nhằng nên không là LL(k).",
+      "note": "Đề gốc ghi 'dung: B', tuy nhiên văn phạm A cũng là LL(1) (chính là đáp án đúng ở Đề 1 Câu 38). Do đó cả A và B đều đúng về mặt toán học."
+    },
+    {
+      "id": "th-d2-q09",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 9,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 9",
+      "page": 9,
+      "type": "single",
+      "stem": "Đâu là kỹ thuật để lệnh if trong KPL có thể phân tích\ncú pháp bằng phương pháp đệ quy trên xuống",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nhân tử"
+        },
+        {
+          "id": "b",
+          "text": "Nhân tử ngược"
+        },
+        {
+          "id": "c",
+          "text": "Nhân tử phải"
+        },
+        {
+          "id": "d",
+          "text": "Nhân tử trái"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Nhân tử trái (left factoring) tách phần đầu chung 'IF Condition THEN Statement' của lệnh if có/không có nhánh else để có thể phân tích đệ quy từ trên xuống.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q10",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 10,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 10",
+      "page": 9,
+      "type": "single",
+      "stem": "Khẳng định nào sau đây là đúng về cây cú pháp là có\nchú giải",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nó chứa tất cả các thuộc tính của tất cả các nút"
+        },
+        {
+          "id": "b",
+          "text": "Trên cây không có nút nào có thuộc tính kế thừa"
+        },
+        {
+          "id": "c",
+          "text": "Mọi nút lá đều chỉ chứa các thuộc tính tổng hợp"
+        },
+        {
+          "id": "d",
+          "text": "Mọi nút trong đều có ít nhất một thuộc tính kế\nthừa"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Cây cú pháp có chú giải (annotated parse tree) là cây phân tích cú pháp mà tại mỗi nút có ghi giá trị tất cả các thuộc tính của nút đó.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q11",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 11,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 11",
+      "page": 9,
+      "type": "single",
+      "stem": "linker là",
+      "options": [
+        {
+          "id": "a",
+          "text": "một dạng interpreter"
+        },
+        {
+          "id": "b",
+          "text": "công cụ kết nối các module của chương trình"
+        },
+        {
+          "id": "c",
+          "text": "là công cụ đọc mã nguồn chương trình"
+        },
+        {
+          "id": "d",
+          "text": "là công cụ để soạn thảo chương trình"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Linker (trình liên kết) là công cụ kết nối các module mã đối tượng (object files) và thư viện thành tệp thực thi hoàn chỉnh.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q12",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 12,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 12",
+      "page": 9,
+      "type": "single",
+      "stem": "Cho lệnh KPL a:=1; Nếu a là tên của một thủ tục thì\nlỗi nào sẽ xảy ra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lỗi từ vựng"
+        },
+        {
+          "id": "b",
+          "text": "Lỗi cú pháp"
+        },
+        {
+          "id": "c",
+          "text": "Lỗi ngữ nghĩa"
+        },
+        {
+          "id": "d",
+          "text": "Lỗi trong quá trình sinh mã"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Về mặt cú pháp 'a := 1;' hợp lệ (IDENT := NUMBER;), nhưng khi phân tích ngữ nghĩa trình biên dịch tra bảng ký hiệu thấy 'a' là thủ tục (không phải biến hay tên hàm hiện tại) nên báo lỗi ngữ nghĩa.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q13",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 13,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 13",
+      "page": 10,
+      "type": "single",
+      "stem": "Cho văn phạm S → AB, A → aA | b, B → bB | c. Ô\nM[B,a] của bảng phân tích tiền định có giá trị là",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lỗi"
+        },
+        {
+          "id": "b",
+          "text": "B → bB"
+        },
+        {
+          "id": "c",
+          "text": "S → AB"
+        },
+        {
+          "id": "d",
+          "text": "Tất cả các lựa chọn đều sai"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Ta có FIRST(B) = {b, c} và B không sinh ε. Vì 'a' không thuộc FIRST(B), ô M[B, a] trống (báo lỗi).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q14",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 14,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 14",
+      "page": 10,
+      "type": "single",
+      "stem": "Dạng lệnh nào trong mô tả dưới đây không thể đứng\nđầu một khối ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lệnh đầu của chu trình."
+        },
+        {
+          "id": "b",
+          "text": "Lệnh đầu của chương trình con."
+        },
+        {
+          "id": "c",
+          "text": "Lệnh là đích đến của lệnh goto có điều kiện."
+        },
+        {
+          "id": "d",
+          "text": "Lệnh ngay sau lệnh goto không điều kiện."
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Ba quy tắc xác định lệnh đầu (leader) của khối cơ bản gồm: (1) lệnh đầu chương trình/chương trình con, (2) lệnh là đích của lệnh goto, (3) lệnh ngay sau lệnh goto. 'Lệnh đầu của chu trình' không phải là một quy tắc định nghĩa lệnh đầu (tuy thực tế thường trùng với đích goto).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q15",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 15,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 15",
+      "page": 10,
+      "type": "single",
+      "stem": "Khẳng định nào dưới đây là đúng cho lớp ngôn ngữ\nLL(1)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Không ngôn ngữ LL(1)nào là ngôn ngữ chính quy"
+        },
+        {
+          "id": "b",
+          "text": "Tồn tại ngôn ngữ LL(1) nằm ngoài lớp ngôn ngữ\nphi ngữ cảnh"
+        },
+        {
+          "id": "c",
+          "text": "Tồn văn phạm đệ quy trái tương đương với văn\nphạm LL(1)"
+        },
+        {
+          "id": "d",
+          "text": "Tồn tại văn phạm LL(1) nhập nhằng"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Một ngôn ngữ LL(1) có thể có nhiều văn phạm tương đương, trong đó tồn tại văn phạm đệ quy trái (khi khử đệ quy trái ta thu lại văn phạm LL(1)). A, B, D đều sai.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q16",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 16,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 16",
+      "page": 10,
+      "type": "single",
+      "stem": "Khẳng định nào sau đây là đúng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "FIRST(ε) = {ε}"
+        },
+        {
+          "id": "b",
+          "text": "FOLLOW(S) với S là ký hiệu đầu chứa $"
+        },
+        {
+          "id": "c",
+          "text": "Nếu A → w là một sản xuất thì FIRST(A) chứa\nFIRST(w)"
+        },
+        {
+          "id": "d",
+          "text": "Tất cả các khẳng định trên đều đúng"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Cả ba tính chất định nghĩa tập FIRST và FOLLOW (FIRST(ε)={ε}, $ ∈ FOLLOW(S), và nếu A→w thì FIRST(w) ⊆ FIRST(A)) đều đúng.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q17",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 17,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 17",
+      "page": 10,
+      "type": "single",
+      "stem": "Lệnh nào dưới đây có mô tả : s[t+2]:=b; s[t+3]:=pc;\ns[t+4]:=base(p); b:=t+1; pc:=q; với t là đỉnh stack",
+      "options": [
+        {
+          "id": "a",
+          "text": "EQ"
+        },
+        {
+          "id": "b",
+          "text": "CALL"
+        },
+        {
+          "id": "c",
+          "text": "EP"
+        },
+        {
+          "id": "d",
+          "text": "EF"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong máy ảo KPL, lệnh CALL p q thực hiện lưu ngữ cảnh lời gọi hàm/thủ tục: s[t+2]:=b (dynamic link), s[t+3]:=pc (return address), s[t+4]:=base(p) (static link), cập nhật b:=t+1 và nhảy pc:=q.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q18",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 18,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 18",
+      "page": 10,
+      "type": "single",
+      "stem": "Xử lý nào dưới đây để khử đệ quy trái:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chuyển đệ quy trái thành đệ quy phải"
+        },
+        {
+          "id": "b",
+          "text": "Thêm ký hiệu kết thúc mới"
+        },
+        {
+          "id": "c",
+          "text": "Không được thêm ký hiệu không kết thúc mới"
+        },
+        {
+          "id": "d",
+          "text": "Loại bỏ một số sản xuất không đệ quy trái"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Phép khử đệ quy trái biến đổi luật đệ quy trái (A → Aα | β) thành dạng đệ quy phải tương đương (A → βA', A' → αA' | ε).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q19",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 19,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 19",
+      "page": 10,
+      "type": "single",
+      "stem": "Khẳng định nào là đúng với cấu trúc mảng của KPL",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chỉ cho phép dùng mảng 1 và 2 chiều"
+        },
+        {
+          "id": "b",
+          "text": "Chỉ cho phép dùng mảng 1 chiều"
+        },
+        {
+          "id": "c",
+          "text": "Cho dùng mảng có số chiều tuỳ ý"
+        },
+        {
+          "id": "d",
+          "text": "Không cho phép dùng mảng"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Cấu trúc mảng của KPL cho phép khai báo mảng nhiều chiều tùy ý (định nghĩa đệ quy array(.n.) of Type).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q20",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 20,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 20",
+      "page": 10,
+      "type": "single",
+      "stem": "Khẳng định nào dưới đây là đúng với EBNF",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cặp [] chỉ một đối tượng có thể xuất hiện hoặc\nkhông"
+        },
+        {
+          "id": "b",
+          "text": "Bắt buộc phân cách các ký hiệu kết thúc bằng cặp\nnháy đơn hoặc cặp nháy kép"
+        },
+        {
+          "id": "c",
+          "text": "Muốn thể hiện chu trình thì luật phải đệ quy"
+        },
+        {
+          "id": "d",
+          "text": "Cần một ký pháp đặc biệt để mô tả ký hiệu đầu"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong EBNF, cặp ngoặc vuông [] biểu thị đối tượng tùy chọn (xuất hiện 0 hoặc 1 lần).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q21",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 21,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 21",
+      "page": 10,
+      "type": "single",
+      "stem": "Phần mềm dịch từ một ngôn ngữ nào đó sang mã\nmáy và thực thi được gọi là",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bộ xử lý ngôn ngữ"
+        },
+        {
+          "id": "b",
+          "text": "Trình thông dịch"
+        },
+        {
+          "id": "c",
+          "text": "Trình biên dịch"
+        },
+        {
+          "id": "d",
+          "text": "Assembler"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Bộ xử lý ngôn ngữ (language processor) là tên gọi chung cho các phần mềm dịch và/hoặc thực thi chương trình từ một ngôn ngữ nguồn (gồm trình biên dịch, trình thông dịch, assembler...).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q22",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 22,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 22",
+      "page": 10,
+      "type": "single",
+      "stem": "Khẳng định nào sau đây là đúng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bộ phân tích từ vựng là đệ quy vì phải xử lý\nnhững cặp ngoặc lồng nhau"
+        },
+        {
+          "id": "b",
+          "text": "Bộ phân tích từ vựng không cần quan tâm đến văn\nphạm của ngôn ngữ."
+        },
+        {
+          "id": "c",
+          "text": "Ô tô mat hữu hạn của bộ phân tích từ vựng chỉ\nđược phép có 1 trạng thái kết thúc duy nhất"
+        },
+        {
+          "id": "d",
+          "text": "Tập chính quy dùng để biểu diễn dạng của các từ\ntố"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Bộ phân tích từ vựng chỉ tách dòng ký tự thành dãy từ tố dựa trên biểu thức chính quy/FA và không cần quan tâm đến văn phạm phi ngữ cảnh của ngôn ngữ. A sai vì FA không đệ quy; C sai vì FA có thể có nhiều trạng thái kết thúc; D sai vì biểu thức chính quy (không phải tập chính quy) dùng để biểu diễn dạng từ tố.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q23",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 23,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 23",
+      "page": 10,
+      "type": "single",
+      "stem": "Dãy nào dưới đây chỉ một thứ tự đúng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Assembler → Compiler → Preprocessor → Linker"
+        },
+        {
+          "id": "b",
+          "text": "Compiler → Assenbler → Preprocessor → Linker"
+        },
+        {
+          "id": "c",
+          "text": "Preprocessor → Compiler → Assembler → Linker"
+        },
+        {
+          "id": "d",
+          "text": "Assembler → Compiler → Linker → Preprocessor"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Quy trình biên dịch chuẩn: Preprocessor (tiền xử lý) → Compiler (biên dịch sang hợp ngữ) → Assembler (dịch sang mã máy đối tượng) → Linker (liên kết).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q24",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 24,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 24",
+      "page": 10,
+      "type": "single",
+      "stem": "Các lệnh dưới đây, lệnh nào viết bằng mã ba địa chỉ\nđược giới thiệu ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t[i+1]:=x"
+        },
+        {
+          "id": "b",
+          "text": "t[i]:=y+1"
+        },
+        {
+          "id": "c",
+          "text": "t[i]:=1 + i"
+        },
+        {
+          "id": "d",
+          "text": "a:=t+b"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Lệnh 'a := t + b' có đúng dạng chuẩn x := y op z của mã ba địa chỉ. Các phương án A, B, C đều gộp phép toán số học cùng lệnh truy cập chỉ số mảng.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q25",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 25,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 25",
+      "page": 10,
+      "type": "single",
+      "stem": "Trong các văn phạm dưới đây , văn phạm nào nhập\nnhằng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S → Aa, A → Aa, A → a"
+        },
+        {
+          "id": "b",
+          "text": "S → aSb, S → bSa, S → c"
+        },
+        {
+          "id": "c",
+          "text": "S → F, S → (S + F ),F → a"
+        },
+        {
+          "id": "d",
+          "text": "S → 00S, S →S1, S → 1"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Văn phạm D (S → 00S | S1 | 1) nhập nhằng vì xâu '0011' có 2 cây phân tích khác nhau: 00(11) và (001)1. Các văn phạm A, B, C đều đơn nghĩa.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q26",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 26,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 26",
+      "page": 10,
+      "type": "single",
+      "stem": "Đồ thị cho thấy mối liên hệ giữa các khối cơ sở gọi là\ngì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Directed Acyclic Graph"
+        },
+        {
+          "id": "b",
+          "text": "View Graph"
+        },
+        {
+          "id": "c",
+          "text": "Control Flow Graph"
+        },
+        {
+          "id": "d",
+          "text": "Hamiltonion Graph"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Đồ thị biểu diễn mối liên hệ luồng điều khiển giữa các khối cơ bản gọi là đồ thị dòng điều khiển (Control Flow Graph — CFG).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q27",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 27,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 27",
+      "page": 11,
+      "type": "single",
+      "stem": "Cho văn phạm\nE -> E - F | E + F | F\nF -> F * F | id\nKhẳng định nào dưới đây là đúng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "- có thứ tự ưu tiên cao hơn +"
+        },
+        {
+          "id": "b",
+          "text": "- có tứ tự ưu tiên cao hơn *"
+        },
+        {
+          "id": "c",
+          "text": "+ và - có cùng thứ tự ưu tiên"
+        },
+        {
+          "id": "d",
+          "text": "+, * và - có cùng thứ tự ưu tiên"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong văn phạm E → E - F | E + F | F và F → F * F | id, hai phép '+' và '-' nằm cùng mức E nên có cùng độ ưu tiên (và thấp hơn '*' nằm ở mức F).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q28",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 28,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 28",
+      "page": 11,
+      "type": "single",
+      "stem": "Mỗi sơ đồ cú pháp được xây dựng cho một",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ký hiệu kết thúc"
+        },
+        {
+          "id": "b",
+          "text": "Ký hiệu của văn phạm"
+        },
+        {
+          "id": "c",
+          "text": "Ký hiệu không kết thúc"
+        },
+        {
+          "id": "d",
+          "text": "Sản xuất"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Mỗi sơ đồ cú pháp được xây dựng cho một ký hiệu không kết thúc.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q29",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 29,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 29",
+      "page": 11,
+      "type": "single",
+      "stem": "Cho văn phạm với các sản xuất :\nS → aB ∣ bA ∣ ε\nA → aS ∣ bAA\nB → b\nVăn phạm này không là LL(1) vì:",
+      "options": [
+        {
+          "id": "a",
+          "text": "văn phạm đệ quy phải"
+        },
+        {
+          "id": "b",
+          "text": "văn phạm vi phạm điều kiện LL(1)"
+        },
+        {
+          "id": "c",
+          "text": "văn phạm nhập nhằng"
+        },
+        {
+          "id": "d",
+          "text": "không phải những lý do nói trên"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Văn phạm S → aB | bA | ε, A → aS | bAA, B → b là văn phạm nhập nhằng (ví dụ xâu 'bbabaa' có hai cây phân tích khác nhau: bb(aba)(a) và bb(a)(baa)), và mọi văn phạm nhập nhằng đều không thể là LL(1).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q30",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 30,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 30",
+      "page": 11,
+      "type": "single",
+      "stem": "Xét hàm checkKeyword trong bộ phân tích từ vựng\ncủa KPL:\nTokenType checkKeyword(char *string) {\nint i;\nfor (i = 0; i < KEYWORDS_COUNT; i++)\nif (keywordEq(keywords[i].string, string))\nreturn ###;\nreturn TK_NONE;\n}\nCho biết cần điền đoạn mã nào dưới đây vào ###",
+      "options": [
+        {
+          "id": "a",
+          "text": "TK_IDENT"
+        },
+        {
+          "id": "b",
+          "text": "keywords[i].tokenType"
+        },
+        {
+          "id": "c",
+          "text": "TK_KEYWORD"
+        },
+        {
+          "id": "d",
+          "text": "TK_CHAR"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Khi chuỗi khớp với từ khóa thứ i trong bảng keywords, hàm checkKeyword trả về loại từ tố tương ứng là keywords[i].tokenType.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q31",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 31,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 31",
+      "page": 11,
+      "type": "single",
+      "stem": "Hãy cho biết trong các thao tác sau, thao tác nào\nthuộc phân tích từ vựng",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kiểm tra xem một chú thích có điểm kết thúc\nkhông"
+        },
+        {
+          "id": "b",
+          "text": "Kiểm tra số chiều của mảng đang sử dụng có đúng\nnhư khai báo không"
+        },
+        {
+          "id": "c",
+          "text": "Kiểm tra xem trong lệnh while có chứa từ khóa do\nhay không"
+        },
+        {
+          "id": "d",
+          "text": "Tìm địa chỉ phần tử của mảng trong stack"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Kiểm tra chú thích có đóng đúng (gặp '*)') hay không là nhiệm vụ của bộ phân tích từ vựng (scanner).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q32",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 32,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 32",
+      "page": 11,
+      "type": "single",
+      "stem": "Cho văn phạm với tập ký hiệu kết thúc {a, ;, <, >}và\ncác sản xuất\nS → <L | a\nL → aR | <LR\nR → > | ;L\nCâu << a >; a > có bao nhiêu cây phân tích cú pháp\nkhác nhau?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Văn phạm S → <L | a, L → aR | <LR, R → > | ;L là văn phạm LL(1) nên không nhập nhằng. Suy dẫn duy nhất cho '<< a >; a >': S ⇒ <L ⇒ <<LR ⇒ <<aRR ⇒ <<a>R ⇒ <<a>;L ⇒ <<a>;aR ⇒ <<a>;a>. Do đó có đúng 1 cây phân tích cú pháp.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q33",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 33,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 33",
+      "page": 11,
+      "type": "single",
+      "stem": "Cho văn phạm G=(N,T, P,S) với N={S',S,B,E,J,L}, T=\n{;,:=,(,),,} (dấu phảy là dấu phân cách đồng thời là ký\nhiệu kết thúc), P:\nS' -> S\nS -> LB\nB ->;S;L | :=L\nE -> a | L\nJ ->,EJ | )\nL -> (EJ\nKhẳng định nào dưới đây là đúng",
+      "options": [
+        {
+          "id": "a",
+          "text": "Văn phạm là nhập nhằng"
+        },
+        {
+          "id": "b",
+          "text": "Văn phạm là LL(1)"
+        },
+        {
+          "id": "c",
+          "text": "Văn phạm không là LL(1) nhưng là LL(k) với k>1"
+        },
+        {
+          "id": "d",
+          "text": "Văn phạm không là LL(k) với mọi k>0"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Các vế phải của B ({;}, {:=}), E ({a}, {(}), J ({,}, {)}) có tập FIRST đôi một rời nhau và không có sản xuất ε nên văn phạm là LL(1).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q34",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 34,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 34",
+      "page": 11,
+      "type": "single",
+      "stem": "Cho văn phạm G viết trên EBNF\nboolExp → true | false | boolExp {or boolExp} |\nboolExp {and boolExpr}\nKhẳng định nào dưới đây là không đúng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Văn phạm G viết dưới dạng BNF là:\n<boolExp> → 'true' | 'false' | <boolExp> 'or'\n<boolExp> | <boolExp> and <boolExpr>"
+        },
+        {
+          "id": "b",
+          "text": "Văn phạm G là nhập nhằng"
+        },
+        {
+          "id": "c",
+          "text": "Văn phạm G là đơn nghĩa"
+        },
+        {
+          "id": "d",
+          "text": "Văn phạm G tương đương với văn phạm:\n<boolExp> → <disjunction> | <disjunction> 'and'\n<boolExp>\n<disjunstion> → <primitive>| <primitive> 'or'\n<disjunction>\n<primitive> → 'true'|'false'"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Văn phạm G sinh các biểu thức boolean với phép 'or' và 'and' có thể phân nhóm theo nhiều cách (nhập nhằng), nên khẳng định 'Văn phạm G là đơn nghĩa' là không đúng.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q35",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 35,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 35",
+      "page": 12,
+      "type": "single",
+      "stem": "Xử lý nào có trong bộ phân tích cú pháp theo phương\npháp đệ quy trên xuống cho một tập các sơ đồ cú\npháp của một ngôn ngữ lập trình?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mỗi nhánh của sơ đồ chuyển thành một lời gọi thủ\ntục"
+        },
+        {
+          "id": "b",
+          "text": "Mổi ký hiệu kết thúc trên sơ đồ được chuyển\nthành một đoạn đối chiếu với các sản xuất của văn\nphạm"
+        },
+        {
+          "id": "c",
+          "text": "Mỗi chu trình được chuyển thành câu lệnh lặp\nhoặc một đoạn đối chiếu từ tố phụ thuộc nút tròn\nhay nút chữ nhật đứng ở đầu chu trình"
+        },
+        {
+          "id": "d",
+          "text": "Mỗi ký hiệu không kết thúc trên sơ đồ được\nchuyển thành một lời gọi thủ tục."
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong phân tích cú pháp đệ quy từ trên xuống (recursive descent) xây dựng từ sơ đồ cú pháp, mỗi ký hiệu không kết thúc tương ứng với một thủ tục/hàm phân tích và mỗi lần xuất hiện của nó trên sơ đồ được chuyển thành một lời gọi thủ tục tương ứng.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q36",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 36,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 36",
+      "page": 12,
+      "type": "single",
+      "stem": "Chiến lược tối ưu nào có thể áp dụng cho đoạn mã\ndưới đây:\ntemp6 = 4 * i\nx = a[temp6]\ntemp8 = 4 * j\ntemp9 = a[temp8]\na[temp6] = temp9\ntemp10= 4 * j\na[temp10] = x\ngoto 100",
+      "options": [
+        {
+          "id": "a",
+          "text": "Loại bỏ biểu thức con chung"
+        },
+        {
+          "id": "b",
+          "text": "Loại mã chết"
+        },
+        {
+          "id": "c",
+          "text": "Tính giá trị hằng"
+        },
+        {
+          "id": "d",
+          "text": "Copy Propagation"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Biểu thức '4 * j' được tính hai lần (temp8 = 4 * j và temp10 = 4 * j) mà giá trị j không đổi giữa hai lệnh, nên có thể áp dụng chiến lược loại bỏ biểu thức con chung (common subexpression elimination).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q37",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 37,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 37",
+      "page": 12,
+      "type": "single",
+      "stem": "Cho hàm phân tích cú pháp danh sách các chỉ số của\nngôn ngữ KPL. Cần điền nội dung nào cho dãy\n#####\nvoid compileIndexes(void) {\n#####\n{eat(SB_LSEL); compileExpression();\neat(SB_RSEL);}\n}",
+      "options": [
+        {
+          "id": "a",
+          "text": "if (lookAhead->tokenType == SB_LSEL)"
+        },
+        {
+          "id": "b",
+          "text": "while (lookAhead->tokenType == SB_LSEL)"
+        },
+        {
+          "id": "c",
+          "text": "while (lookAhead->tokenType == SB_LPAR)"
+        },
+        {
+          "id": "d",
+          "text": "if (lookAhead->tokenType == TK_IDENT)"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong KPL, một phần tử mảng có thể có nhiều chỉ số liên tiếp (. expr .)(. expr .)..., nên hàm compileIndexes dùng vòng lặp while (lookAhead->tokenType == SB_LSEL).",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q38",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 38,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 38",
+      "page": 12,
+      "type": "single",
+      "stem": "Lựa chọn nào dưới đây là đúng về sự tương ứng của\ncác công cụ ở Nhóm 1 với các giai đoạn của compiler\nở Nhóm 2?\nNhóm 1 Nhóm 2\nA. Biểu thức chính quy 1. Phân tích cú pháp\nB. Ôtômat đẩy xuống 2. Sinh mã\nC. Đồ thị dòng điều khiển 3. Phân tích từ vựng\nD. Phân phối thanh ghi 4. Tối ưu mã",
+      "options": [
+        {
+          "id": "a",
+          "text": "A-4. B-1, C-2, D-3"
+        },
+        {
+          "id": "b",
+          "text": "A-3, B-1, C-4, D-2"
+        },
+        {
+          "id": "c",
+          "text": "A-3, B-4, C-1, D-2"
+        },
+        {
+          "id": "d",
+          "text": "A-2, B-1, C-4, D-3"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Tương ứng đúng: A. Biểu thức chính quy — 3. Phân tích từ vựng; B. Ôtômat đẩy xuống — 1. Phân tích cú pháp; C. Đồ thị dòng điều khiển — 4. Tối ưu mã; D. Phân phối thanh ghi — 2. Sinh mã.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q39",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 39,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 39",
+      "page": 12,
+      "type": "single",
+      "stem": "Xét định nghĩa tựa cú pháp\nSản xuất Quy tắc ngữ nghĩa\nE → E1 & T E.value = E1.value\n*T.value\nE → T E.value = T.value\nT → T1 # F T.value = T1.value +\nF.value\nT → F T.value = F.value\nF → num F.value = num.lexvalue\nĐâu là giá trị thuộc tính value của biểu thức\n2 & 3 # 5 & 6 # 4, biết rằng thuộc tính lexvalue của\nsố là giá trị của số đó do bộ phân tích từ vựng lưu trữ",
+      "options": [
+        {
+          "id": "a",
+          "text": "40"
+        },
+        {
+          "id": "b",
+          "text": "160"
+        },
+        {
+          "id": "c",
+          "text": "80"
+        },
+        {
+          "id": "d",
+          "text": "20"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong SDD đã cho, '#' thực hiện phép cộng (+) ở mức T (độ ưu tiên cao hơn) và '&' thực hiện phép nhân (*) ở mức E (độ ưu tiên thấp hơn). Do đó: 2 & 3 # 5 & 6 # 4 = 2 * (3 + 5) * (6 + 4) = 2 * 8 * 10 = 160.",
+      "note": ""
+    },
+    {
+      "id": "th-d2-q40",
+      "section": "Đề 2 (trang 9–12)",
+      "number": 40,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 40",
+      "page": 12,
+      "type": "single",
+      "stem": "Có bao nhiêu từ tố (token) và bao nhiêu từ vị\n(lexeme) trong đoạn chương trình dưới đây:\nprogram ct1;\nvar y:integer; z:integer;\nbegin\ny:= readI;\nz:=y;\nend.",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 từ tố và 13 từ vị"
+        },
+        {
+          "id": "b",
+          "text": "10 từ tố và 13 từ vị"
+        },
+        {
+          "id": "c",
+          "text": "10 từ tố và 23 từ vị"
+        },
+        {
+          "id": "d",
+          "text": "Không lựa chọn nào ở trên là đúng"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Đoạn chương trình có 10 loại từ tố (token type) phân biệt: KW_PROGRAM, TK_IDENT, SB_SEMICOLON, KW_VAR, SB_COLON, KW_INTEGER, KW_BEGIN, SB_ASSIGN, KW_END, SB_PERIOD; và 13 từ vị (lexeme) phân biệt: program, ct1, ;, var, y, :, integer, z, begin, :=, readI, end, . (tổng số lần xuất hiện của tất cả từ vị là 23).",
+      "note": "Đề đếm 13 từ vị phân biệt (không tính lặp); nếu tính tổng số lượt xuất hiện từ vị trong đoạn mã là 23 (phương án C)."
+    },
+    {
+      "id": "th-d3-q01",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 1,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 1",
+      "page": 13,
+      "type": "single",
+      "stem": "Các lệnh dưới đây, lệnh nào viết bằng mã ba địa chỉ\nđược giới thiệu trong môn học?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t[i+1]:=x"
+        },
+        {
+          "id": "b",
+          "text": "t[i]:=y"
+        },
+        {
+          "id": "c",
+          "text": "t[i]:=1 + i"
+        },
+        {
+          "id": "d",
+          "text": "a:=t[i]+b"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Lệnh gán chỉ số dạng t[i] := y là lệnh mã ba địa chỉ chuẩn. Các phương án A, C, D đều chứa thêm phép toán số học kèm truy cập mảng.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q02",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 2,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 2",
+      "page": 13,
+      "type": "single",
+      "stem": "Từ khóa nào dưới đây có thể thay thế OP trong lệnh\nmáy : OP p q nếu mô tả của lệnh là t:=t+1;\ns[t]:=s[base(p)+q]; ( t là đỉnh stack)",
+      "options": [
+        {
+          "id": "a",
+          "text": "LA"
+        },
+        {
+          "id": "b",
+          "text": "LC"
+        },
+        {
+          "id": "c",
+          "text": "LI"
+        },
+        {
+          "id": "d",
+          "text": "LV"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong máy ảo KPL, lệnh LV p q (Load Value) tăng đỉnh stack t := t + 1 và nạp giá trị biến tại địa chỉ base(p) + q lên đỉnh stack: s[t] := s[base(p) + q].",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q03",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 3,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 3",
+      "page": 13,
+      "type": "single",
+      "stem": "Hệ thống nào dưới đây để mô tả một số thuộc tính liên\nquan đến ngữ nghĩa của ngôn ngữ lập trình?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ôtômat hữu hạn"
+        },
+        {
+          "id": "b",
+          "text": "Định nghĩa tựa cú pháp"
+        },
+        {
+          "id": "c",
+          "text": "Stack"
+        },
+        {
+          "id": "d",
+          "text": "Văn phạm hình thức"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Định nghĩa tựa cú pháp (SDD) dùng để mô tả các thuộc tính ngữ nghĩa gắn với cấu trúc cú pháp của ngôn ngữ lập trình.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q04",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 4,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 4",
+      "page": 13,
+      "type": "single",
+      "stem": "Thông tin nào dưới đây không được lưu trữ trong bảng\nký hiệu của một phạm vi ứng với chương trình con?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thông tin về kiểu"
+        },
+        {
+          "id": "b",
+          "text": "Tên của biến"
+        },
+        {
+          "id": "c",
+          "text": "Địa chỉ bộ nhớ đượ c phân phố i"
+        },
+        {
+          "id": "d",
+          "text": "Những hàm và thủ tục có thể sử dụng mà không cần\nkhai báo"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Các hàm và thủ tục chuẩn (không cần khai báo) được lưu ở phạm vi toàn cục, không lưu trong bảng ký hiệu riêng của từng chương trình con.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q05",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 5,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 5",
+      "page": 13,
+      "type": "single",
+      "stem": "Bộ phân tích từ vựng được xây dựng dựa trên mô hình",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ôtômat đẩy xuống"
+        },
+        {
+          "id": "b",
+          "text": "Ôtômat hữu hạn"
+        },
+        {
+          "id": "c",
+          "text": "Ôtômat tuyến tính giới nội"
+        },
+        {
+          "id": "d",
+          "text": "Ôtômat đẩy xuống mở rộng"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Bộ phân tích từ vựng được xây dựng dựa trên mô hình ôtômat hữu hạn (FA/DFA).",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q06",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 6,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 6",
+      "page": 13,
+      "type": "single",
+      "stem": "Dạng lệnh nào trong mô tả dưới đây không thể đứng\nđầu một khối ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lệnh đầu của chu trình."
+        },
+        {
+          "id": "b",
+          "text": "Lệnh đầu của chương trình con."
+        },
+        {
+          "id": "c",
+          "text": "Lệnh là đích đến của lệnh goto có điều kiện."
+        },
+        {
+          "id": "d",
+          "text": "Lệnh ngay sau lệnh goto không điều kiện."
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Theo 3 quy tắc xác định lệnh đầu (leader) của khối cơ bản, 'Lệnh đầu của chu trình' không nằm trong định nghĩa quy tắc xác định lệnh đầu (khác với B, C, D).",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q07",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 7,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 7",
+      "page": 13,
+      "type": "single",
+      "stem": "Việc kiểm tra sự tương ứng về kiểu giữa biến ở vế trái\nvà biểu thức ở vế phải của lệnh gán được thực hiện\ntrong giai đoạn nào?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phân tích từ vựng"
+        },
+        {
+          "id": "b",
+          "text": "Phân tích cú pháp"
+        },
+        {
+          "id": "c",
+          "text": "Phân tích ngữ nghĩa"
+        },
+        {
+          "id": "d",
+          "text": "Sinh mã đích"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Kiểm tra tương ứng kiểu giữa vế trái và vế phải lệnh gán thuộc giai đoạn phân tích ngữ nghĩa.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q08",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 8,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 8",
+      "page": 13,
+      "type": "single",
+      "stem": "Xử lý nào dưới đây để khử đệ quy trái:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thêm ký hiệu không kết thúc mới"
+        },
+        {
+          "id": "b",
+          "text": "Thêm ký hiệu kết thúc mới"
+        },
+        {
+          "id": "c",
+          "text": "Không được thêm ký hiệu không kết thúc mới"
+        },
+        {
+          "id": "d",
+          "text": "Loại bỏ một số sản xuất không đệ quy trái"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Để khử đệ quy trái, ta thêm ký hiệu không kết thúc mới (A') và chuyển về dạng đệ quy phải.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q09",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 9,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 9",
+      "page": 13,
+      "type": "single",
+      "stem": "Để mô tả hoạt động của giải thuật phân tích trên\nxuống tiền định người ta dùng",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trạng thái"
+        },
+        {
+          "id": "b",
+          "text": "Stack"
+        },
+        {
+          "id": "c",
+          "text": "Hình trạng"
+        },
+        {
+          "id": "d",
+          "text": "Phân tích trái"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Hoạt động của giải thuật phân tích cú pháp từ trên xuống tiền định được mô tả thông qua các hình trạng (configuration).",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q10",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 10,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 10",
+      "page": 13,
+      "type": "single",
+      "stem": "Ngôn ngữ để viết chương trình dịch được gọi là",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ngôn ngữ đích"
+        },
+        {
+          "id": "b",
+          "text": "Ngôn ngữ điều khiển"
+        },
+        {
+          "id": "c",
+          "text": "Ngôn ngữ nguồn"
+        },
+        {
+          "id": "d",
+          "text": "Ngôn ngữ thực hiện"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Ngôn ngữ được dùng để viết chương trình dịch gọi là ngôn ngữ thực hiện (implementation language).",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q11",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 11,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 11",
+      "page": 13,
+      "type": "single",
+      "stem": "Mã lệnh ba địa chỉ bao gồm",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đúng 3 địa chỉ"
+        },
+        {
+          "id": "b",
+          "text": "Ít nhất 3 địa chỉ"
+        },
+        {
+          "id": "c",
+          "text": "Nhiều nhất 3 địa chỉ"
+        },
+        {
+          "id": "d",
+          "text": "Tối đa 3 địa chỉ nhưng với có thể nhiều hơn khi truy\ncập phần tử của mảng"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Mỗi lệnh mã ba địa chỉ chứa nhiều nhất (tối đa) 3 địa chỉ.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q12",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 12,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 12",
+      "page": 13,
+      "type": "single",
+      "stem": "Đầu vào của bộ sinh phân tích từ vựng là",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chương trình nguồn"
+        },
+        {
+          "id": "b",
+          "text": "Chương trình viết trên mã trung gian"
+        },
+        {
+          "id": "c",
+          "text": "Tập các định nghĩa chính quy"
+        },
+        {
+          "id": "d",
+          "text": "Văn phạm chính quy"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Đầu vào của bộ sinh phân tích từ vựng (như Lex/Flex) là đặc tả các từ tố bằng tập các định nghĩa chính quy (regular definitions).",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q13",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 13,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 13",
+      "page": 14,
+      "type": "single",
+      "stem": "Quá trình sinh mã trung gian trong mô hình một ngôn\nngữ lập trình có thể biểu diễn qua",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thuộc tính cho các ký hiệu của văn phạm"
+        },
+        {
+          "id": "b",
+          "text": "Danh mục được lưu trữ trong bảng ký hiệu"
+        },
+        {
+          "id": "c",
+          "text": "Cây cú pháp có chú giải"
+        },
+        {
+          "id": "d",
+          "text": "Văn phạm"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Quá trình sinh mã trung gian có thể biểu diễn thông qua các thuộc tính trên cây cú pháp có chú giải.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q14",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 14,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 14",
+      "page": 14,
+      "type": "single",
+      "stem": "Khẳng định nào nào dưới đây không đúng về trình\nthông dịch interpreter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trình thông dịch phân tích và thực hiện từng lệnh"
+        },
+        {
+          "id": "b",
+          "text": "Trình thông dịch sinh ra chương trình đích trên\nAssembly"
+        },
+        {
+          "id": "c",
+          "text": "Trình thông dịch là một loại trình dịch"
+        },
+        {
+          "id": "d",
+          "text": "Trình biên dịch có tố c độ cao hơn trình thông dịch"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trình thông dịch thực thi trực tiếp từng lệnh, không sinh ra chương trình đích trên Assembly.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q15",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 15,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 15",
+      "page": 14,
+      "type": "single",
+      "stem": "Cho lệnh KPL a:=1;Nếu thay dấu chấm phảy bằng\ndấu chấm thì lỗi nào sẽ xảy ra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lỗi từ vựng"
+        },
+        {
+          "id": "b",
+          "text": "Lỗi cú pháp"
+        },
+        {
+          "id": "c",
+          "text": "Lỗi ngữ nghĩa"
+        },
+        {
+          "id": "d",
+          "text": "Lỗi trong quá trình sinh mã"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Dấu chấm '.' là một từ tố hợp lệ (SB_PERIOD) trong KPL nên không phải lỗi từ vựng, nhưng đặt sau lệnh gán trong khối lệnh (thay vì ';') sẽ gây lỗi cú pháp.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q16",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 16,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 16",
+      "page": 14,
+      "type": "single",
+      "stem": "Cho văn phạ m S-> aSb, S -> c và xâu aacbb. Hình\ntrạng nào là hình trạng ngay sau (q, 2, S1aS1,aSbb#)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(q, 3, S1aS1aS2, cbb#)"
+        },
+        {
+          "id": "b",
+          "text": "(q, 3, S1aS1a, Sbb#)"
+        },
+        {
+          "id": "c",
+          "text": "(b, 2, S1aS1,aSbb#)"
+        },
+        {
+          "id": "d",
+          "text": "Không lựa chọn nào đúng"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Ở hình trạng (q, 2, S1aS1, aSbb#), ký hiệu đầu stack D2 là 'a' khớp với ký tự thứ 2 của xâu vào 'aacbb' (là 'a'). Áp dụng bước đối chiếu: tăng vị trí đọc từ 2 lên 3, đẩy 'a' vào D1 thành S1aS1a, rút 'a' khỏi D2 còn Sbb# → (q, 3, S1aS1a, Sbb#).",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q17",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 17,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 17",
+      "page": 14,
+      "type": "single",
+      "stem": "Đồ thị cho thấy mối liên hệ giữa các khối cơ sở gọi là\ngì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Directed acyclic graph"
+        },
+        {
+          "id": "b",
+          "text": "View graph"
+        },
+        {
+          "id": "c",
+          "text": "Control flow graph"
+        },
+        {
+          "id": "d",
+          "text": "Hamiltonion graph"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Đồ thị biểu diễn mối liên hệ giữa các khối cơ sở là Control Flow Graph (CFG — đồ thị dòng điều khiển).",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q18",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 18,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 18",
+      "page": 14,
+      "type": "single",
+      "stem": "Đâu là tên của một bộ sinh phân tích từ vựng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lex"
+        },
+        {
+          "id": "b",
+          "text": "Yacc"
+        },
+        {
+          "id": "c",
+          "text": "Bison"
+        },
+        {
+          "id": "d",
+          "text": "Không lựa chọn nào là đúng"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Lex là bộ sinh phân tích từ vựng (scanner generator). Yacc và Bison là bộ sinh phân tích cú pháp.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q19",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 19,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 19",
+      "page": 14,
+      "type": "single",
+      "stem": "Để lưu trữ lịch sử chọn sản xuất của giải thuật phân\ntích top down quay lui người ta dùng",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trạng thái"
+        },
+        {
+          "id": "b",
+          "text": "Stack"
+        },
+        {
+          "id": "c",
+          "text": "Hình trạng"
+        },
+        {
+          "id": "d",
+          "text": "Phân tích trái"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Giải thuật phân tích từ trên xuống có quay lui dùng ngăn xếp (Stack — cụ thể là stack D1) để lưu trữ lịch sử chọn sản xuất và các ký hiệu đã khớp.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q20",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 20,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 20",
+      "page": 14,
+      "type": "single",
+      "stem": "Dãy dưới đây chứa bao nhiêu từ tố của KPL? (*c := b\n+ a(*1*)",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Chú thích trong KPL không lồng nhau, bắt đầu bằng '(*' và kết thúc ở '*)' đầu tiên nên cả dãy '(*c := b + a(*1*)' là một chú thích duy nhất → 0 từ tố.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q21",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 21,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 21",
+      "page": 14,
+      "type": "single",
+      "stem": "Dòng nào dưới đây đúng cú pháp KPL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a := integer;"
+        },
+        {
+          "id": "b",
+          "text": "a =1; b =-a;"
+        },
+        {
+          "id": "c",
+          "text": "const a =1;b =-a;"
+        },
+        {
+          "id": "d",
+          "text": "const a :=1; b :=a;"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong KPL, khai báo hằng cho phép dấu '+' hoặc '-' trước định danh hằng hoặc số: 'const a = 1; b = -a;' hoàn toàn đúng cú pháp. A sai vì integer là kiểu; B thiếu từ khóa const hoặc sai dấu gán ':='; D dùng ':=' trong khai báo hằng.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q22",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 22,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 22",
+      "page": 14,
+      "type": "single",
+      "stem": "Khẳng định nào dưới đây là đúng với EBNF",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cặp [] chỉ một đối tượng có thể xuất hiện hoặc không"
+        },
+        {
+          "id": "b",
+          "text": "Bắt buộc phân cách các ký hiệu kết thúc bằng cặp\nnháy đơn hoặc cặp nháy kép"
+        },
+        {
+          "id": "c",
+          "text": "Muốn thể hiện chu trình thì luật phải đệ quy"
+        },
+        {
+          "id": "d",
+          "text": "Cần một ký pháp đặc biệt để mô tả ký hiệu đầu"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong EBNF, cặp dấu [] chỉ một đối tượng tùy chọn (xuất hiện 0 hoặc 1 lần).",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q23",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 23,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 23",
+      "page": 14,
+      "type": "single",
+      "stem": "Việc xác định các biểu thức con chung và thay thế\ntrong thời gian dịch thay vì tính toán vào thời gian\nthực hiện được làm trong giai đoạn",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tối ưu cục bộ"
+        },
+        {
+          "id": "b",
+          "text": "Tính giá trị hằng"
+        },
+        {
+          "id": "c",
+          "text": "Tối ưu trong khối cơ bản"
+        },
+        {
+          "id": "d",
+          "text": "Phân tích dòng điều khiển"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Việc xác định và thay thế biểu thức con chung cục bộ được thực hiện trong giai đoạn tối ưu trong khối cơ bản (optimization within a basic block).",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q24",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 24,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 24",
+      "page": 14,
+      "type": "single",
+      "stem": "Trong một compiler, nơi chứa thông tin về các biến và\ncác thuộc tính của chúng là",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stack ngữ nghĩa"
+        },
+        {
+          "id": "b",
+          "text": "Bảng phân tích cú pháp"
+        },
+        {
+          "id": "c",
+          "text": "Bảng ký hiệu"
+        },
+        {
+          "id": "d",
+          "text": "Cây cú pháp có chú giải"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Bảng ký hiệu (symbol table) là cấu trúc dữ liệu lưu trữ thông tin về các biến, hàm, hằng, kiểu và các thuộc tính của chúng trong suốt quá trình dịch.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q25",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 25,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 25",
+      "page": 14,
+      "type": "single",
+      "stem": "Khi nào compiler xem xét đến các ký tự được phép sử\ndụng trong một ngôn ngữ lập trình?",
+      "options": [
+        {
+          "id": "a",
+          "text": "khi phân tích từ vựng"
+        },
+        {
+          "id": "b",
+          "text": "khi phân tích cú pháp"
+        },
+        {
+          "id": "c",
+          "text": "khi sinh mã đích"
+        },
+        {
+          "id": "d",
+          "text": "khi phân tích dòng dữ liệu"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Bộ phân tích từ vựng đọc từng ký tự của mã nguồn và kiểm tra xem ký tự đó có thuộc bảng chữ cái hợp lệ của ngôn ngữ hay không.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q26",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 26,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 26",
+      "page": 14,
+      "type": "single",
+      "stem": "Tại sao lại tối ưu mã trên mã trung gian?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vì không thể tối ưu mã nguồn"
+        },
+        {
+          "id": "b",
+          "text": "Vì chương trình tối ưu chạy trên mã trung gian nhanh\nhơn mã đích"
+        },
+        {
+          "id": "c",
+          "text": "Vì không thể sử dụng thông tin tối ưu khi phân tích\ndòng dữ liệu"
+        },
+        {
+          "id": "d",
+          "text": "Vì mã trung gian không phụ thuộc máy"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Tối ưu trên mã trung gian có ưu điểm lớn nhất là không phụ thuộc vào máy đích, nhờ đó bộ tối ưu có thể tái sử dụng cho nhiều kiến trúc máy khác nhau.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q27",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 27,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 27",
+      "page": 14,
+      "type": "single",
+      "stem": "Kết quả của bộ phân tích cú pháp top down quay lui là",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nghịch đảo của phân tích phải"
+        },
+        {
+          "id": "b",
+          "text": "Nghịch đảo của phân tích trái"
+        },
+        {
+          "id": "c",
+          "text": "Phân tích phải"
+        },
+        {
+          "id": "d",
+          "text": "Phân tích trái"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Bộ phân tích cú pháp từ trên xuống quay lui cho kết quả là phân tích trái (dãy số thứ tự sản xuất trong suy dẫn trái).",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q28",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 28,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 28",
+      "page": 14,
+      "type": "single",
+      "stem": "Giai đoạn nào trong compiler không phụ thuộc máy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phân tích cú pháp"
+        },
+        {
+          "id": "b",
+          "text": "Sinh mã trung gian"
+        },
+        {
+          "id": "c",
+          "text": "Phân tích từ vựng"
+        },
+        {
+          "id": "d",
+          "text": "Tất cả các giai đoạn nói trên"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Cả ba giai đoạn phân tích từ vựng, phân tích cú pháp và sinh mã trung gian đều thuộc phần front-end, không phụ thuộc máy đích.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q29",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 29,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 29",
+      "page": 15,
+      "type": "single",
+      "stem": "Cho văn phạm\nE -> E * F | F + E | F\nF -> F - F | id\nKhẳng định nào dưới đây là đúng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "* có thứ tự ưu tiên cao hơn +"
+        },
+        {
+          "id": "b",
+          "text": "- có tứ tự ưu tiên cao hơn *"
+        },
+        {
+          "id": "c",
+          "text": "+ và - có cùng thứ tự ưu tiên"
+        },
+        {
+          "id": "d",
+          "text": "+ có thứ tự ưu tiên cao hơn *"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Phép '-' nằm ở mức F (thấp hơn trong cây cú pháp) còn '*' và '+' nằm cùng mức E, nên '-' có độ ưu tiên cao hơn '*' và '+'.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q30",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 30,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 30",
+      "page": 15,
+      "type": "single",
+      "stem": "Việc loại bỏ mã chết trong tối ưu mã trung gian nhằm\nmục đích",
+      "options": [
+        {
+          "id": "a",
+          "text": "Loại bỏ tất cả các nhãn"
+        },
+        {
+          "id": "b",
+          "text": "Loại bỏ các đoạn mã không bao giờ được thực hiện\nhoặc liên quan đến các biến chỉ sử dụng một lần"
+        },
+        {
+          "id": "c",
+          "text": "Loại bỏ các hàm không liên quan đến chương trình"
+        },
+        {
+          "id": "d",
+          "text": "Loại bỏ các module chương trình sau khi thựu hiện nó."
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Loại bỏ mã chết (dead code elimination) xóa các đoạn mã không bao giờ được thực thi hoặc các phép tính tạo ra giá trị không bao giờ được sử dụng về sau.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q31",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 31,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 31",
+      "page": 15,
+      "type": "single",
+      "stem": "Khẳng định nào sau đây là đúng về cây cú pháp là có\nchú giải",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nó chứa tất cả các thuộc tính của tất cả các nút"
+        },
+        {
+          "id": "b",
+          "text": "Trên cây không có nút nào có thuộc tính kế thừa"
+        },
+        {
+          "id": "c",
+          "text": "Mọi nút lá đều chỉ chứa các thuộc tính tổng hợp"
+        },
+        {
+          "id": "d",
+          "text": "Mọi nút trong đề có ít nhất một thuộc tính kế thừa"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Cây cú pháp có chú giải là cây phân tích cú pháp có lưu đầy đủ giá trị tất cả các thuộc tính tại tất cả các nút của cây.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q32",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 32,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 32",
+      "page": 15,
+      "type": "single",
+      "stem": "Cho văn phạm: với các sản xuất S → FR, R → *S | ε,\nF → id\nTrong bảng phân tích M, của văn phạm, các ô M[S,\nid] và M[R, $] tương ứng là",
+      "options": [
+        {
+          "id": "a",
+          "text": "{S → FR} và {R → ε}"
+        },
+        {
+          "id": "b",
+          "text": "{S → FR} và { }(lỗi)"
+        },
+        {
+          "id": "c",
+          "text": "{S → FR} và {R → *S}"
+        },
+        {
+          "id": "d",
+          "text": "{F → id} và {R → ε}"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Ta có FIRST(FR) = FIRST(F) = {id} nên M[S, id] = {S → FR}. Với R → ε, vì FOLLOW(R) = FOLLOW(S) = {$} nên M[R, $] = {R → ε}.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q33",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 33,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 33",
+      "page": 15,
+      "type": "single",
+      "stem": "linker là",
+      "options": [
+        {
+          "id": "a",
+          "text": "một dạng interpreter"
+        },
+        {
+          "id": "b",
+          "text": "công cụ kết nối các module của chương trình"
+        },
+        {
+          "id": "c",
+          "text": "là công cụ đọc mã nguồn chương trình"
+        },
+        {
+          "id": "d",
+          "text": "là công cụ để soạn thảo chương trình"
+        }
+      ],
+      "source_answer": [],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Linker (trình liên kết) là công cụ kết nối các module (tệp mã đối tượng) của chương trình thành chương trình thực thi.",
+      "note": "Trên ảnh trang 15 câu 33 không được tô highlight vàng đáp án."
+    },
+    {
+      "id": "th-d3-q34",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 34,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 34",
+      "page": 15,
+      "type": "single",
+      "stem": "Khẳng định nào sau đây là đúng?",
+      "options": [
+        {
+          "id": "a",
+          "text": "FIRST(ε) = {ε}"
+        },
+        {
+          "id": "b",
+          "text": "FOLLOW(S) với S là ký hiệu đầu chứa $"
+        },
+        {
+          "id": "c",
+          "text": "Nếu A → w là một sản xuất thì FIRST(A) chứa\nFIRST(w)"
+        },
+        {
+          "id": "d",
+          "text": "Tất cả các khẳng định trên đều đúng"
+        }
+      ],
+      "source_answer": [
+        "d"
+      ],
+      "answer": [
+        "d"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Cả ba khẳng định về định nghĩa FIRST và FOLLOW đều đúng.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q35",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 35,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 35",
+      "page": 15,
+      "type": "single",
+      "stem": "Mỗi sơ đồ cú pháp được xây dựng cho một",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ký hiệu kết thúc"
+        },
+        {
+          "id": "b",
+          "text": "Ký hiệu của văn phạm"
+        },
+        {
+          "id": "c",
+          "text": "Ký hiệu không kết thúc"
+        },
+        {
+          "id": "d",
+          "text": "Sản xuất"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Mỗi sơ đồ cú pháp được xây dựng cho một ký hiệu không kết thúc.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q36",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 36,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 36",
+      "page": 15,
+      "type": "single",
+      "stem": "Trong những chủ đề được nói đến dưới đây, chủ đề\nnào không liên quan đến phân tích ngữ nghĩa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đảm bảo trong mỗi phạm vi không tồn tại hai tên\ntrùng nhau"
+        },
+        {
+          "id": "b",
+          "text": "Kiểm tra sự tương ứng giữa việc sử dụng hàm, biến\nvới khai báo của chúng"
+        },
+        {
+          "id": "c",
+          "text": "Phân chia chương trình thành các khối cơ bản"
+        },
+        {
+          "id": "d",
+          "text": "Đảm bảo biến điều khiển chu trình for phải có kiểu\nnguyên"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Phân chia chương trình thành các khối cơ bản thuộc giai đoạn sinh/tối ưu mã trung gian, không thuộc phân tích ngữ nghĩa.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q37",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 37,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 37",
+      "page": 15,
+      "type": "single",
+      "stem": "Khẳng định nào dưới đây là về một nguyên tắc mà mọi\ncompiler phải tuân thủ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compiler không bao giờ được phép quay lui"
+        },
+        {
+          "id": "b",
+          "text": "Compiler phải đưa ra các lỗi về kiểu dựa trên cây cú\npháp có chủ giải"
+        },
+        {
+          "id": "c",
+          "text": "Compiler phải giữ nguyên ý nghĩa của chương trình\nsau khi dịch"
+        },
+        {
+          "id": "d",
+          "text": "Compiler phải sinh đượcmã đích hiệu quả hơn mã\nđích sinh bằng tay"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Mọi trình biên dịch bắt buộc phải giữ nguyên ý nghĩa (bảo toàn ngữ nghĩa) của chương trình nguồn sau khi dịch.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q38",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 38,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 38",
+      "page": 15,
+      "type": "single",
+      "stem": "Phân tích phải là",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dãy số nguyên là số thứ tự của các sản xuất được\ndùng trong suy dẫn nào đó"
+        },
+        {
+          "id": "b",
+          "text": "Nghịch đảo của dãy số nguyên là số thứ tự của các\nsản xuất phải được dung trong suy dẫn"
+        },
+        {
+          "id": "c",
+          "text": "Dãy số nguyên là số thứ tự của các sản xuất được\ndung trong suy dẫn phải"
+        },
+        {
+          "id": "d",
+          "text": "Không là đối tượng nào nói trên"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Phân tích phải (right parse) được định nghĩa là nghịch đảo của dãy số thứ tự các sản xuất được dùng trong suy dẫn phải (đây chính là thứ tự rút gọn của bộ phân tích từ dưới lên).",
+      "note": "Phương án B trong đề gốc viết hơi đảo chữ ('sản xuất phải được dung trong suy dẫn' thay vì 'sản xuất được dùng trong suy dẫn phải')."
+    },
+    {
+      "id": "th-d3-q39",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 39,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 39",
+      "page": 15,
+      "type": "single",
+      "stem": "Xét hàm checkKeyword dưới đây\nTokenType checkKeyword(char *string) {\nint i;\nfor (i = 0; i < KEYWORDS_COUNT; i++)\nif (keywordEq(keywords[i].string, string))\nreturn ###;\nreturn TK_NONE;\n}\nCho biết cần điền đoạn mã nào dưới đây vào ###",
+      "options": [
+        {
+          "id": "a",
+          "text": "TK_IDENT"
+        },
+        {
+          "id": "b",
+          "text": "keywords[i].tokenType"
+        },
+        {
+          "id": "c",
+          "text": "TK_KEYWORD"
+        },
+        {
+          "id": "d",
+          "text": "TK_CHAR"
+        }
+      ],
+      "source_answer": [],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Khi chuỗi khớp với keywords[i].string, hàm checkKeyword trả về keywords[i].tokenType.",
+      "note": "Trên ảnh trang 15 câu 39 không được tô highlight vàng đáp án."
+    },
+    {
+      "id": "th-d3-q40",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 40,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 40",
+      "page": 15,
+      "type": "single",
+      "stem": "void compileProgram(void) {\nassert(\"Parsing a Program ....\");\neat(KW_PROGRAM);\neat(TK_IDENT);\neat(SB_SEMICOLON);\n###\neat(SB_PERIOD);\nassert(\"Program parsed!\");\n}",
+      "options": [
+        {
+          "id": "a",
+          "text": "compileBlock2();"
+        },
+        {
+          "id": "b",
+          "text": "compileBlock();"
+        },
+        {
+          "id": "c",
+          "text": "eat(SB_SEMICOLON);"
+        },
+        {
+          "id": "d",
+          "text": "missingToken(tokenType, lookAhead->lineNo,\nlookAhead->colNo);"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Cấu trúc chương trình KPL là: PROGRAM ident ; Block . Do đó sau eat(SB_SEMICOLON) và trước eat(SB_PERIOD) cần gọi compileBlock();.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q41",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 41,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 41",
+      "page": 16,
+      "type": "single",
+      "stem": "Cho văn phạm với tập ký hiệu kết thúc {a, ;, <, >}và\ncác sản xuất\nS → <L | a\nL → aR | <LR\nR → > | ;L\nCâu << a >; a > có bao nhiêu cây phân tích cú pháp\nkhác nhau?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Văn phạm là LL(1) nên không nhập nhằng; câu '<< a >; a >' có duy nhất 1 cây phân tích cú pháp.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q42",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 42,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 42",
+      "page": 16,
+      "type": "single",
+      "stem": "Chiến lược tối ưu nào có thể áp dụng cho đoạn mã\ndưới đây:\ntemp6 = 4 * i\nx = a[temp6]\ntemp8 = 4 * j\ntemp9 = a[temp8]\na[temp6] = temp9\ntemp10= 4 * j\na[temp10] = x\ngoto 100",
+      "options": [
+        {
+          "id": "a",
+          "text": "Loại bỏ biểu thức con chung"
+        },
+        {
+          "id": "b",
+          "text": "Loại mã chết"
+        },
+        {
+          "id": "c",
+          "text": "Tính giá trị hằng"
+        },
+        {
+          "id": "d",
+          "text": "Copy Propagation"
+        }
+      ],
+      "source_answer": [
+        "a"
+      ],
+      "answer": [
+        "a"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Biểu thức '4 * j' lặp lại ở temp8 = 4 * j và temp10 = 4 * j trong khi j không thay đổi → áp dụng loại bỏ biểu thức con chung.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q43",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 43,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 43",
+      "page": 16,
+      "type": "single",
+      "stem": "Cho hàm phân tích danh sách các chỉ số. Cần điền nội\ndung nào cho dãy #####\nvoid compileIndexes(void) {\n#####\n{ eat(SB_LSEL); compileExpression();\neat(SB_RSEL); }\n}",
+      "options": [
+        {
+          "id": "a",
+          "text": "if (lookAhead->tokenType == SB_LSEL)"
+        },
+        {
+          "id": "b",
+          "text": "while (lookAhead->tokenType == SB_LSEL)"
+        },
+        {
+          "id": "c",
+          "text": "while (lookAhead->tokenType == SB_LPAR)"
+        },
+        {
+          "id": "d",
+          "text": "if (lookAhead->tokenType == TK_IDENT)"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Danh sách chỉ số mảng trong KPL lặp 0 hoặc nhiều lần cặp (. Expression .), nên cần vòng lặp while (lookAhead->tokenType == SB_LSEL).",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q44",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 44,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 44",
+      "page": 16,
+      "type": "single",
+      "stem": "Cho đoạn chương trình KPL\nProcedure A;var x, y : integer ;\nProcedure B; var x, z : char ;\nbegin S1 end (*B*);\nProcedure C; var I : integer ;\nbegin S2 end (*C*);\nBEGIN S3 END (*A*);\nCác biến có thể truy cập được trong S1 và S2 là:",
+      "options": [
+        {
+          "id": "a",
+          "text": "trong S1: x của A, y, x của B và z ; trong S2: x của B,\ny và I"
+        },
+        {
+          "id": "b",
+          "text": "trong S1: x của B, y và z ; trong S2:x của B, I và z"
+        },
+        {
+          "id": "c",
+          "text": "trong S1: x của B, z và y; trong S2 x của A, I và y"
+        },
+        {
+          "id": "d",
+          "text": "không lựa chọn nào đúng"
+        }
+      ],
+      "source_answer": [
+        "c"
+      ],
+      "answer": [
+        "c"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Theo quy tắc phạm vi tĩnh (phạm vi gần nhất): trong S1 (thủ tục B lồng trong A) truy cập được x của B (che x của A), z của B và y của A; trong S2 (thủ tục C lồng trong A) truy cập được I của C, x của A và y của A.",
+      "note": ""
+    },
+    {
+      "id": "th-d3-q45",
+      "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "number": 45,
+      "source": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 45",
+      "page": 16,
+      "type": "single",
+      "stem": "Cần điền giá trị nào vào vị trí ###\nvoid eat(TokenType tokenType) {\nif (lookAhead->tokenType == tokenType) {\nprintToken(lookAhead);\n###\n} else missingToken(tokenType, lookAhead->lineNo,\nlookAhead->colNo);\n}",
+      "options": [
+        {
+          "id": "a",
+          "text": "compileBlock ()"
+        },
+        {
+          "id": "b",
+          "text": "scan();"
+        },
+        {
+          "id": "c",
+          "text": "compileProgram();"
+        },
+        {
+          "id": "d",
+          "text": "Không lựa chọn nào đúng"
+        }
+      ],
+      "source_answer": [
+        "b"
+      ],
+      "answer": [
+        "b"
+      ],
+      "answer_mismatch": false,
+      "explanation": "Trong bộ phân tích cú pháp KPL, hàm eat(tokenType) khi khớp được lookAhead->tokenType == tokenType sẽ in token và gọi scan() để đọc từ tố tiếp theo.",
+      "note": ""
+    }
+  ]
+}

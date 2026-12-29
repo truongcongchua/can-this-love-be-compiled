@@ -80,7 +80,7 @@ Số bài trùng với số slide, ví dụ Bài 7 ứng với `Slides/unit7.pdf
 | `1_Scanner/` đến `5_Semantics_Part4/` | Bài nộp thực hành |
 | [`PLAN.md`](PLAN.md) | Kế hoạch triển khai |
 
-Web viết bằng HTML, CSS và JavaScript thuần. Giao diện dùng [Tabler](https://tabler.io), phần tô màu code dùng [Prism.js](https://prismjs.com).
+Web viết bằng HTML, CSS và JavaScript thuần. Giao diện dùng [Tabler](https://tabler.io) với bảng màu [Orbit](https://orbit.kiwi) và icon [Phosphor](https://phosphoricons.com), phần tô màu code dùng [Prism.js](https://prismjs.com).
 
 ## Đóng góp
 
@@ -120,4 +120,4 @@ Nếu bạn đang học môn này, hãy dùng code để tham khảo và tự vi
 
 ## Bản quyền
 
-Slide, đề thi và tài liệu tham khảo thuộc về tác giả và các trường tương ứng, được lưu ở đây cho mục đích học tập. Tabler dùng [giấy phép MIT](web/vendor/tabler/LICENSE). Phần còn lại của repo hiện chưa có giấy phép riêng.
+Slide, đề thi và tài liệu tham khảo thuộc về tác giả và các trường tương ứng, được lưu ở đây cho mục đích học tập. Tabler, Orbit và Phosphor dùng giấy phép MIT ([Tabler](web/vendor/tabler/LICENSE), [Orbit](web/vendor/orbit/LICENSE), [Phosphor](web/vendor/phosphor/LICENSE)). Phần còn lại của repo hiện chưa có giấy phép riêng.
