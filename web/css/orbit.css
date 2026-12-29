@@ -12,10 +12,13 @@
   --tblr-gray-800:var(--orbit-palette-ink-dark);
   --tblr-gray-900:var(--orbit-palette-ink-dark-hover);
   --tblr-gray-950:var(--orbit-palette-ink-dark-active);
-  --tblr-body-bg:light-dark(var(--tblr-gray-50),var(--tblr-gray-900));
+  --tblr-body-bg:light-dark(var(--tblr-gray-100),var(--tblr-gray-900));
   --tblr-body-color:light-dark(var(--tblr-gray-800),var(--tblr-gray-200));
   --tblr-secondary:light-dark(var(--tblr-gray-500),var(--tblr-gray-400));
-  --tblr-border-color:light-dark(var(--tblr-gray-200),var(--tblr-gray-700));
+  --tblr-border-color:light-dark(var(--orbit-palette-cloud-dark),var(--tblr-gray-600));
+  --tblr-border-color-translucent:var(--tblr-border-color);
+  /* Viền ô nhập, ô chọn: cần ít nhất 3:1 so với nền (WCAG 1.4.11) */
+  --control-border:var(--orbit-palette-ink-light);
 
   /* Màu chính dùng bậc Dark: chữ trắng trên bậc Normal (#008F7B) chỉ đạt khoảng 4:1 */
   --tblr-primary:var(--orbit-palette-product-dark);        --tblr-primary-rgb:0,112,97;
@@ -31,6 +34,9 @@
 
   /* Đang chọn = xanh dương (như ô chọn của Orbit), để không lẫn với xanh lá "đúng" */
   --select:light-dark(var(--orbit-palette-blue-normal),#5aa9e6);
+  /* Viền và chữ đúng/sai: nền tối cần bậc sáng hơn */
+  --ok:light-dark(var(--tblr-success),#4cc38a);
+  --bad:light-dark(var(--tblr-danger),#f2837b);
   --select-bg:color-mix(in oklab,var(--select) 12%,var(--tblr-bg-surface));
 
   --tblr-border-radius-sm:var(--orbit-border-radius-100);
@@ -42,7 +48,12 @@
   --tblr-shadow-card:var(--orbit-elevation-level-1box-shadow);
   --tblr-shadow-card-hover:var(--orbit-elevation-level-2box-shadow);
 }
-.form-check-input{--tblr-form-check-checked-bg:var(--orbit-palette-blue-normal);--tblr-form-check-checked-border-color:var(--orbit-palette-blue-normal)}
+.form-control,.form-select{--tblr-control-border-color:var(--control-border)}
+.progress{--tblr-progress-bg:var(--tblr-border-color)}
+.form-selectgroup-label{border-color:var(--control-border)}
+.form-selectgroup-input:checked+.form-selectgroup-label{border-color:var(--tblr-primary-text)}
+.btn-outline-primary{--tblr-btn-border-color:var(--tblr-primary-text)}
+.form-check-input{--tblr-form-check-border:var(--tblr-border-width) var(--tblr-border-style) var(--control-border);--tblr-form-check-checked-bg:var(--orbit-palette-blue-normal);--tblr-form-check-checked-border-color:var(--orbit-palette-blue-normal)}
 
 /* Icon Phosphor: cỡ theo chữ, căn giữa dòng */
 .ph{font-size:1.15em;vertical-align:-.15em}
