@@ -9,6 +9,7 @@ h1,h2,h3{text-wrap:balance}
 .navbar-brand{display:flex;align-items:center;gap:.6rem;font-weight:600;margin-right:1.5rem}
 .navbar-brand small{display:block;font-size:.7rem;font-weight:400;line-height:1.2}
 #app>.page-body{margin-top:1.25rem}
+.form-select{appearance:none;-webkit-appearance:none;line-height:1.4285714}
 .card-footer .icon{width:1rem;height:1rem}
 .crumb{text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:400;margin-bottom:.25rem}
 
@@ -60,7 +61,7 @@ pre code,pre code[class*=language-]{background:none;padding:0;color:inherit;font
 
 /* Danh sách câu */
 .quiz-side{position:sticky;top:5rem}
-.qnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.4rem,1fr));gap:.35rem;max-height:55vh;overflow:auto;padding:2px}
+.qnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.4rem,1fr));gap:.35rem;max-height:42vh;overflow:auto;padding:2px}
 .qnav .btn{padding-inline:0;font-variant-numeric:tabular-nums;font-weight:400}
 .qnav .done{background:var(--tblr-primary-lt)}
 .qnav .ok{background:var(--tblr-success-lt);border-color:var(--tblr-success)}
@@ -79,3 +80,17 @@ details:not([open])>summary.card-header{border-bottom:0}
   .card-table td,.card-table th{padding-inline:.5rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Chế độ in / xuất PDF đề thi */
+.print-q{break-inside:avoid}
+.print-sheet .alert-success .text-secondary{color:inherit!important;opacity:.85}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  .page-header,.d-print-none,.btn-list,.navbar,.footer{display:none!important}
+  .page-body{margin:0!important;padding:0!important}
+  .container-xl{max-width:100%!important;padding:0!important}
+  .print-sheet{border:none!important;box-shadow:none!important}
+  .print-sheet .card-body{padding:0!important}
+  .print-sheet .badge{border:1px solid #999;color:#333!important;background:#fff!important}
+  .print-sheet-grid{break-inside:avoid}
+}
