@@ -1,0 +1,51 @@
+/* Phủ token Orbit (vendor/orbit) lên biến của Tabler. Orbit không có chế độ tối: các giá trị tối ở đây là lựa chọn riêng, lấy từ cùng bảng màu. */
+:root,[data-bs-theme]{
+  /* Màu trung tính: Cloud (sáng) và Ink (tối) */
+  --tblr-gray-50:var(--orbit-palette-cloud-light);
+  --tblr-gray-100:var(--orbit-palette-cloud-normal);
+  --tblr-gray-200:var(--orbit-palette-cloud-normal-hover);
+  --tblr-gray-300:var(--orbit-palette-cloud-normal-active);
+  --tblr-gray-400:var(--orbit-palette-cloud-dark-hover);
+  --tblr-gray-500:var(--orbit-palette-ink-normal);
+  --tblr-gray-600:var(--orbit-palette-ink-normal-hover);
+  --tblr-gray-700:var(--orbit-palette-ink-normal-active);
+  --tblr-gray-800:var(--orbit-palette-ink-dark);
+  --tblr-gray-900:var(--orbit-palette-ink-dark-hover);
+  --tblr-gray-950:var(--orbit-palette-ink-dark-active);
+  --tblr-body-bg:light-dark(var(--tblr-gray-50),var(--tblr-gray-900));
+  --tblr-body-color:light-dark(var(--tblr-gray-800),var(--tblr-gray-200));
+  --tblr-secondary:light-dark(var(--tblr-gray-500),var(--tblr-gray-400));
+  --tblr-border-color:light-dark(var(--tblr-gray-200),var(--tblr-gray-700));
+
+  /* Màu chính dùng bậc Dark: chữ trắng trên bậc Normal (#008F7B) chỉ đạt khoảng 4:1 */
+  --tblr-primary:var(--orbit-palette-product-dark);        --tblr-primary-rgb:0,112,97;
+  --tblr-success:var(--orbit-palette-green-normal);        --tblr-success-rgb:4,135,36;
+  --tblr-danger:var(--orbit-palette-red-normal);           --tblr-danger-rgb:210,28,28;
+  --tblr-warning:var(--orbit-palette-orange-normal);       --tblr-warning-rgb:179,98,0;
+  --tblr-info:var(--orbit-palette-blue-normal);            --tblr-info-rgb:0,112,200;
+  --tblr-green:var(--tblr-success);   --tblr-green-rgb:var(--tblr-success-rgb);
+  --tblr-red:var(--tblr-danger);      --tblr-red-rgb:var(--tblr-danger-rgb);
+  --tblr-orange:var(--tblr-warning);  --tblr-orange-rgb:var(--tblr-warning-rgb);
+  --tblr-azure:var(--tblr-info);      --tblr-azure-rgb:var(--tblr-info-rgb);
+  --tblr-blue:var(--tblr-info);       --tblr-blue-rgb:var(--tblr-info-rgb);
+
+  /* Đang chọn = xanh dương (như ô chọn của Orbit), để không lẫn với xanh lá "đúng" */
+  --select:light-dark(var(--orbit-palette-blue-normal),#5aa9e6);
+  --select-bg:color-mix(in oklab,var(--select) 12%,var(--tblr-bg-surface));
+
+  --tblr-border-radius-sm:var(--orbit-border-radius-100);
+  --tblr-border-radius-md:var(--orbit-border-radius-150);
+  --tblr-border-radius:var(--orbit-border-radius-150);
+  --tblr-border-radius-lg:var(--orbit-border-radius-300);
+}
+[data-bs-theme=light]{
+  --tblr-shadow-card:var(--orbit-elevation-level-1box-shadow);
+  --tblr-shadow-card-hover:var(--orbit-elevation-level-2box-shadow);
+}
+.form-check-input{--tblr-form-check-checked-bg:var(--orbit-palette-blue-normal);--tblr-form-check-checked-border-color:var(--orbit-palette-blue-normal)}
+
+/* Icon Phosphor: cỡ theo chữ, căn giữa dòng */
+.ph{font-size:1.15em;vertical-align:-.15em}
+.btn{gap:.4rem}
+.btn-icon .ph,.avatar .ph,.input-icon-addon .ph{font-size:1.25rem}
+.card-footer .ph{font-size:1rem}
