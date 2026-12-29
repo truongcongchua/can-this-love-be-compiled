@@ -550,7 +550,7 @@ DATA.add({
       { id: "b", text: "Hai văn phạm sinh cùng một ngôn ngữ có thể một văn phạm nhập nhằng, văn phạm kia không", why: "Đúng: `E → E + E | E * E | ( E ) | id` nhập nhằng, còn văn phạm E/T/F ở trang 21 không nhập nhằng, mà cả hai cùng ngôn ngữ." },
       { id: "c", text: "Khử đệ quy trái giữ nguyên cây suy dẫn của mọi xâu", why: "Sai: có thêm ký hiệu mới A', cây đổi hình dạng (vd cây của `E → T E'` nghiêng sang phải)." },
       { id: "d", text: "Văn phạm không có đệ quy trái thì không nhập nhằng", why: "Sai: `S → a B | a C`, `B → b`, `C → b` không có đệ quy nào mà `ab` vẫn có hai cây." },
-      { id: "e", text: "Nhập nhằng là tính chất của ngôn ngữ, không phụ thuộc văn phạm được chọn", why: "Sai: định nghĩa nói về cây suy dẫn **của văn phạm**. Như ý b, cùng một ngôn ngữ có văn phạm nhập nhằng và văn phạm không nhập nhằng." }
+      { id: "e", text: "Nhập nhằng là tính chất của ngôn ngữ, không phụ thuộc văn phạm được chọn", why: "Sai: định nghĩa nói về cây suy dẫn **của văn phạm**. Cùng một ngôn ngữ vẫn có thể có văn phạm nhập nhằng và văn phạm không nhập nhằng." }
     ],
     answer: ["a", "b"],
     explanation: "Khử đệ quy trái giữ **ngôn ngữ** nhưng không giữ **cây**, và không liên quan tới nhập nhằng. Nhập nhằng là tính chất của **văn phạm**. Câu do Claude soạn.",
@@ -723,7 +723,7 @@ DATA.add({
       ],
       answer: ["a", "b"], explanation: "Cách khử nhập nhằng: ép một **thứ tự** sinh cố định cho hai loại `a` (lẻ và có cặp)."
     }],
-    explanation: "Ngôn ngữ là { aⁿbᵐ | n ≥ m ≥ 0 }. Văn phạm gốc nhập nhằng vì không quy định `a` lẻ nằm ở đâu; văn phạm đúng tách hai loại `a` ra hai ký hiệu và cố định thứ tự. Kiểm bằng script: cùng ngôn ngữ và không nhập nhằng với mọi xâu tới 9 ký hiệu; lập luận tổng quát: trong văn phạm a, số lần dùng S → aS phải bằng n − m và chúng đứng trước mọi T → aTb, nên cây là duy nhất. **Mở rộng ngoài slide** (thiết kế văn phạm). Theo dạng đề EDAN65 (Lund) 2024, mục 2(a); văn phạm do Claude soạn.",
+    explanation: "Ngôn ngữ là { aⁿbᵐ | n ≥ m ≥ 0 }. Văn phạm gốc nhập nhằng vì không quy định `a` lẻ nằm ở đâu; văn phạm đúng tách hai loại `a` ra hai ký hiệu và cố định thứ tự. Kiểm bằng script: cùng ngôn ngữ và không nhập nhằng với mọi xâu tới 9 ký hiệu; lập luận tổng quát: trong văn phạm `S → a S | T`, `T → a T b | ε`, số lần dùng S → aS phải bằng n − m và chúng đứng trước mọi T → aTb, nên cây là duy nhất. **Mở rộng ngoài slide** (thiết kế văn phạm). Theo dạng đề EDAN65 (Lund) 2024, mục 2(a); văn phạm do Claude soạn.",
     ref: "Bài 3 tr.14, 20 (mở rộng)"
   }, {
     id: "ch3-q47", type: "scenario", level: 4, tags: ["nhap-nhang", "nang-cao"],
@@ -763,7 +763,7 @@ DATA.add({
         { id: "a", text: "`if E then if E then other else other`", why: "Đúng: `else` có thể thuộc if trong hoặc if ngoài." },
         { id: "b", text: "`if E then other else other`", why: "Chỉ một if, `else` chỉ có một chỗ để gắn." },
         { id: "c", text: "`if E then if E then other`", why: "Không có `else` thì mỗi if chỉ có một cách đọc." },
-        { id: "d", text: "Không có câu nào: văn phạm không nhập nhằng", why: "Câu ở phương án a có hai cây." }
+        { id: "d", text: "Không có câu nào: văn phạm không nhập nhằng", why: "Câu `if E then if E then other else other` có hai cây." }
       ],
       answer: ["a"], explanation: "Cần ít nhất hai `if` và một `else`."
     }, {

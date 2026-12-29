@@ -502,6 +502,7 @@ DATA.addExam({
           "text": "B → Ax"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a"
       ]
@@ -569,6 +570,7 @@ DATA.addExam({
           "text": "S → 00S, S → S1, S → 1"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]

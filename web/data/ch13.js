@@ -508,7 +508,7 @@ ST`,
       { id: "f", text: "Đầu thân `Swap` cấp phát frame bằng lệnh `INT 7`", why: "KHÔNG PHẢI LỖI (ĐÚNG): `Swap` có 4 ô quản trị + 2 tham số (`u, v`) + 1 biến cục bộ (`t`) = `7` ô." }
     ],
     answer: ["a", "b", "c", "d"],
-    explanation: "Bốn lỗi sai thực sự là (a) truyền `LV` thay `LA` cho tham biến, (b) `DCT 5` thay `DCT 6`, (c) thiếu `LI` khi đọc R-value tham biến `u`, và (d) dùng `EF` thay `EP` cho thủ tục. Hai ý (e) và (f) hoàn toàn chính xác.",
+    explanation: "Bốn lỗi sai thực sự là: truyền `LV` thay `LA` cho tham biến; `DCT 5` thay `DCT 6`; thiếu `LI` khi đọc R-value tham biến `u`; và dùng `EF` thay `EP` cho thủ tục. Hai mục còn lại (`LV 0,4` lấy L-value của `u`, `INT 7`) hoàn toàn chính xác.",
     ref: "Bài 13 tr.12, 25–26, 28, 30–31"
   }, {
     id: "ch13-q26", type: "scenario", level: 4,

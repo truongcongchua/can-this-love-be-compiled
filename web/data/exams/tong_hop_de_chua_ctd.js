@@ -72,6 +72,7 @@ DATA.addExam({
           "text": "((0+1)-(0b+a1)*(a+b))*"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -868,6 +869,7 @@ DATA.addExam({
           "text": "Lớp LL(1) được chứa trong lớp LR(1)"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a"
       ]
@@ -972,6 +974,7 @@ DATA.addExam({
           "text": "8"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a"
       ]
@@ -1011,6 +1014,7 @@ DATA.addExam({
           "text": "Phân tích trái"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -1181,6 +1185,7 @@ DATA.addExam({
           "text": "S -> 00S, S -> S1, S-> 1"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -1249,6 +1254,7 @@ DATA.addExam({
           "text": "const a:=1; b=a;"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -1318,6 +1324,7 @@ DATA.addExam({
           "text": "S -> 00S, S -> S1, S -> 1"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a"
       ]
@@ -1490,6 +1497,7 @@ DATA.addExam({
           "text": "Tìm địa chỉ phần tử của mảng trong stack"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -1558,6 +1566,7 @@ DATA.addExam({
           "text": "a:=t[i]+b"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -1836,6 +1845,7 @@ DATA.addExam({
           "text": "S → 00S, S → S1, S → 1"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a",
         "b"
@@ -2077,6 +2087,7 @@ DATA.addExam({
           "text": "Tồn tại văn phạm LL(1) nhập nhằng"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -2316,6 +2327,7 @@ DATA.addExam({
           "text": "Tập chính quy dùng để biểu diễn dạng của các từ\ntố"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -2384,6 +2396,7 @@ DATA.addExam({
           "text": "a:=t+b"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -2418,6 +2431,7 @@ DATA.addExam({
           "text": "S → 00S, S →S1, S → 1"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -2965,6 +2979,7 @@ DATA.addExam({
           "text": "a:=t[i]+b"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -3135,6 +3150,7 @@ DATA.addExam({
           "text": "Lệnh ngay sau lệnh goto không điều kiện."
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a"
       ]
@@ -3647,6 +3663,7 @@ DATA.addExam({
           "text": "const a :=1; b :=a;"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
