@@ -51,6 +51,21 @@ function check(q, id, nested) {
 
 DATA.allQuestions().forEach(q => check(q, q.id || '(không id)', false));
 
+/* Đáp án bị xáo khi hiển thị (trừ fixedOrder) nên lời giải không được gọi đáp án bằng chữ cái.
+   Trong scenario, "(b)" là tên ý nhỏ nên được phép. */
+const LETTER_WORD = /(phương án|đáp án|gạch chân|đánh dấu)( nhầm)? \(?[a-g]\)?(?![\p{L}\p{N}_'])/iu;
+const LETTER_PAREN = /\([a-g]\)/;
+function checkLetters(q, id, nested) {
+  (q.parts || []).forEach((p, i) => checkLetters(p, id + '#' + (i + 1), true));
+  if (!q.options || q.fixedOrder) return;
+  if (q.answerMismatch) err(id, 'có answerMismatch (hiện chữ cái của đề gốc) nên phải đặt fixedOrder');
+  [q.explanation, q.note].concat(q.options.map(o => o.why)).forEach(s => {
+    const t = (s || '').replace(/`[^`]*`/g, '');
+    if (LETTER_WORD.test(t) || (!nested && q.bank !== 'exam' && LETTER_PAREN.test(t))) err(id, 'lời giải gọi đáp án bằng chữ cái nhưng đáp án bị xáo: ' + t.slice(0, 80));
+  });
+}
+DATA.allQuestions().forEach(q => checkLetters(q, q.id, false));
+
 /* Kiểm tra: đáp án chuẩn phải đạt điểm tối đa, đáp án trống phải 0. */
 function perfect(q) {
   switch (q.type) {

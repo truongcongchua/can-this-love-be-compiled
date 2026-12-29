@@ -551,7 +551,7 @@ A'' → {{b3}}`,
       { id: "e", text: "`FIRST(F) = {(, id}`", why: "ĐÚNG: hai vế phải của `F` bắt đầu bằng `(` và `id`." }
     ],
     answer: ["a", "b", "c"],
-    explanation: "Ba dòng sai (a, b, c) đều xuất phát từ các lỗi phổ biến / lỗi chép slide: (a) đưa `ε` vào `FOLLOW(E)` thay cho `$`; (b) nhầm `FIRST((E))` thành `FIRST(E)`; (c) quên `+` và `)` từ `FOLLOW(T)` khi tính `FOLLOW(F)`.",
+    explanation: "Ba dòng sai đều xuất phát từ các lỗi phổ biến / lỗi chép slide: đưa `ε` vào `FOLLOW(E)` thay cho `$`; nhầm `FIRST((E))` thành `FIRST(E)`; quên `+` và `)` từ `FOLLOW(T)` khi tính `FOLLOW(F)`.",
     ref: "Bài 7 tr.24–25, 28"
   }, {
     id: "ch7-q34", type: "scenario", level: 4, tags: ["de-quy", "bang-phan-tich", "xung-dot-ll1", "epsilon"],
@@ -946,7 +946,7 @@ A'' → {{b3}}`,
       { id: "e", text: "`S → x T | y`, `T → U z | x`, `U → x U | ε`", why: "Có xung đột: `FIRST(U z) = {x, z}` chứa `x`, nên ô `M[T, x]` có cả `T → U z` và `T → x`. Tiền tố chung `x` lộ ra qua `FIRST`." }
     ],
     answer: ["a", "c", "d"],
-    explanation: "Hai mẹo bị phá: \"có ε là đáng ngờ\" (c, d không xung đột) và \"`FIRST(A) ∩ FOLLOW(A) ≠ ∅` là xung đột\" (a: chỉ đúng khi `A` rỗng được). Cách chắc chắn là điền các ô liên quan. Phương án (b) theo dạng một bài tập Polito, trong đó nguồn ghi nhầm văn phạm cùng kiểu là LL(1); (a) theo dạng đề UPC (2022) bài 4. Các văn phạm do Claude soạn.",
+    explanation: "Hai mẹo bị phá: \"có ε là đáng ngờ\" (`P → ( P ) P | ε` và `S → A c B` không xung đột) và \"`FIRST(A) ∩ FOLLOW(A) ≠ ∅` là xung đột\" (`S → [ A B ]` cho thấy điều này chỉ đúng khi `A` rỗng được). Cách chắc chắn là điền các ô liên quan. Văn phạm `S → a S b | b S a | ε` theo dạng một bài tập Polito, trong đó nguồn ghi nhầm văn phạm cùng kiểu là LL(1); văn phạm `S → [ A B ]` theo dạng đề UPC (2022) bài 4. Các văn phạm do Claude soạn.",
     ref: "Bài 7 tr.22, 24–25"
   }, {
     id: "ch7-q43", type: "single", level: 4, tags: ["nhan-tu-trai", "tien-to-an", "xung-dot-ll1"],

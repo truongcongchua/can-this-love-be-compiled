@@ -299,7 +299,7 @@ DATA.add({
       { id: "e", text: "`S → A | B`, `A → a | ε`, `B → b | ε`", why: "Không `LL(1)`: ở `S`, cả `A` và `B` đều `⇒* ε` nên `ε ∈ FIRST₁(A) ∩ FIRST₁(B)` (vi phạm đk 1)." }
     ],
     answer: ["a", "b", "d", "e"],
-    explanation: "Chỉ câu (c) thỏa cả hai điều kiện Định lý `LL(1)`. Các câu còn lại rơi vào đủ 4 mẫu vi phạm kinh điển: tiền tố chung (a), đệ quy trái (b), đụng `FOLLOW` tại nhánh rỗng (d), và hai nhánh cùng suy dẫn ra `ε` (e).",
+    explanation: "Chỉ văn phạm `S → A b | c`, `A → a A | ε` thỏa cả hai điều kiện Định lý `LL(1)`. Bốn văn phạm còn lại rơi vào đủ 4 mẫu vi phạm kinh điển: tiền tố chung (`S → a b S | a c`), đệ quy trái (`S → S + a | a`), đụng `FOLLOW` tại nhánh rỗng (`S → A a`, `A → a | ε`), và hai nhánh cùng suy dẫn ra `ε` (`S → A | B`).",
     ref: "Bài 8 tr.11"
   }, {
     id: "ch8-q19", type: "single", level: 3, tags: ["dinh-ly-ll1", "epsilon", "xung-dot-ll1"],
@@ -549,7 +549,7 @@ Ref' → [ num ] | . id | {{b2}}
       { id: "e", text: "Theo slide trang 6, vì `B` có luật `B → ε` nên `FOLLOW₁(B) = {$}`", why: "Nhận xét **SAI**: lặp lại lỗi nhầm trang 6; ở đây `B` không đứng cuối dạng câu suy từ `S` và `$` chỉ vào `FOLLOW₁(S)`." }
     ],
     answer: ["c", "d", "e"],
-    explanation: "Tập đúng: `FIRST₁(B) = {b, ε}`, `FIRST₁(Ba) = {a, b}`, `FOLLOW₁(B) = {a}`, `FOLLOW₁(A) = {b}`, `FOLLOW₁(S) = {$}`. Vậy `S` và `B` thỏa `LL(1)`, còn `A` vi phạm điều kiện 2 tại `b`. Các câu (c), (d), (e) đều sai.",
+    explanation: "Tập đúng: `FIRST₁(B) = {b, ε}`, `FIRST₁(Ba) = {a, b}`, `FOLLOW₁(B) = {a}`, `FOLLOW₁(A) = {b}`, `FOLLOW₁(S) = {$}`. Vậy `S` và `B` thỏa `LL(1)`, còn `A` vi phạm điều kiện 2 tại `b`. Ba nhận xét còn lại (`B` vi phạm điều kiện 2, `A` thỏa điều kiện 2, `FOLLOW₁(B) = {$}`) đều sai.",
     ref: "Bài 8 tr.6–7, 11"
   }, {
     id: "ch8-q30", type: "scenario", level: 4, tags: ["so-do-cu-phap", "kpl-ll1", "xung-dot-ll1"],
@@ -771,7 +771,7 @@ Ref' → [ num ] | . id | {{b2}}
     stem: "Theo định nghĩa văn phạm `LL(k)` ở trang 8 (so `FIRST_k` của phần còn lại sau mỗi cặp suy dẫn trái), chọn **tất cả** các phát biểu đúng.",
     options: [
       { id: "a", text: "Mọi văn phạm `LL(1)` đều là `LL(2)`", why: "Đúng: nếu `FIRST₂(Z₁) = FIRST₂(Z₂)` thì ký hiệu đầu của `Z₁`, `Z₂` cũng trùng nhau, tức `FIRST₁(Z₁) = FIRST₁(Z₂)`; văn phạm `LL(1)` khi đó đã buộc `β₁ = β₂`. Nhìn thêm ký hiệu không làm mất thông tin." },
-      { id: "b", text: "Có văn phạm là `LL(2)` nhưng không là `LL(3)`", why: "Sai: cùng lập luận như (a) cho thấy `LL(k) ⊆ LL(k+1)` với mọi `k`." },
+      { id: "b", text: "Có văn phạm là `LL(2)` nhưng không là `LL(3)`", why: "Sai: nhìn thêm ký hiệu không làm mất thông tin (như khi so `LL(1)` với `LL(2)`), nên `LL(k) ⊆ LL(k+1)` với mọi `k`." },
       { id: "c", text: "`S → a A`, `A → b | b c` là `LL(2)` nhưng không là `LL(1)`", why: "Đúng: sau `a`, nhìn 1 ký hiệu chỉ thấy `b` cho cả hai sản xuất của `A`; nhìn 2 ký hiệu thì thấy xâu `b` (đã hết) hoặc `bc`." },
       { id: "d", text: "Nếu ở mọi tập sản xuất, `FIRST₂` của các vế phải rời nhau từng đôi thì văn phạm là `LL(2)`", why: "Sai: phải xét cả phần đứng sau ký hiệu. Ví dụ `S → X a a`, `X → a | ε`: `FIRST₂(a) = {a}` rời `FIRST₂(ε) = {ε}`, nhưng trong dạng câu `X a a` cả hai sản xuất đều cho `aa` (`a·aa` và `aa`). Văn phạm này là `LL(3)`." }
     ],

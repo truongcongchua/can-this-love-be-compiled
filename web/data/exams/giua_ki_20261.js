@@ -69,6 +69,7 @@ DATA.addExam({
           "text": "`const a:=1; b=-a;`"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -370,6 +371,7 @@ DATA.addExam({
           "text": "Tìm địa chỉ phần tử của mảng trong stack"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -502,6 +504,7 @@ DATA.addExam({
           "text": "Biến ký tự không thể dùng làm tham biến (call_by_reference)"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]

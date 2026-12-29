@@ -362,7 +362,7 @@ END.`,
         { id: "e", text: "Sơ đồ `expression` (tr.24) thiếu dấu `+` và `-` một ngôi ở đầu biểu thức so với BNF luật 75–77", why: "Sai: ngay đầu sơ đồ `expression` tr.24 có 3 nhánh `+`, `-`, và đường đi thẳng tương ứng luật 75–77." }
       ],
       answer: ["a", "b", "c"],
-      explanation: "Ba lỗi thật trên slide là: (a) nhãn `funcdol` ở tr.20; (b) `proccall` thiếu đường bỏ qua đối số ở tr.23; (c) `<FunctionApptication>` ở luật 88 tr.14."
+      explanation: "Ba lỗi thật trên slide là: nhãn `funcdol` ở tr.20; `proccall` thiếu đường bỏ qua đối số ở tr.23; `<FunctionApptication>` ở luật 88 tr.14."
     }, {
       type: "single",
       stem: "(b) Xét 3 luật trong BNF KPL (tr.9–10):\n```\n08) <Block4>   ::= <SubDecls><Block5>\n09) <Block4>   ::= <Block5>\n22) <SubDecls> ::= ε\n```\nBộ 3 luật này gây hệ quả gì và cách xử lý đúng là gì?",
@@ -473,7 +473,7 @@ END.`,
         { id: "e", text: "Thiếu dấu `;` sau `END` của chương trình chính (trước dấu `.`)", why: "Sai: `<Prog>` kết thúc bằng `END.` (`<Block5>` kết thúc `KW_END`, ngay sau đó là `SB_PERIOD`), không có `;` trước `.`." }
       ],
       answer: ["a", "b", "c", "d"],
-      explanation: "Bản nháp mắc đủ 5 lỗi kinh điển của người mới viết KPL (gồm 4 nhóm lỗi ở a–d); dấu chấm `END.` ở cuối chương trình chính là đúng."
+      explanation: "Bản nháp mắc đủ 5 lỗi kinh điển của người mới viết KPL (gom thành 4 nhóm trong các đáp án đúng); dấu chấm `END.` ở cuối chương trình chính là đúng."
     }, {
       type: "single",
       stem: "Trong hàm `sum` sửa lại và phần gọi in tổng ở thân chương trình chính, cặp lệnh nào đúng chuẩn KPL?",
