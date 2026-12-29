@@ -175,7 +175,7 @@ DATA.add({
       { id: "g", text: "`call p(x, y)`", why: "Không hợp lệ: phải tách thành `param x`, `param y` rồi `call p, 2`." }
     ],
     answer: ["a", "b", "c", "d"],
-    explanation: "Bốn lệnh (a)–(d) thuộc đúng các nhóm 2, 5, 7, 6 trong tập lệnh tr.7–8. Ba lệnh (e), (f), (g) đều vượt quá giới hạn tối đa 1 toán tử / 3 địa chỉ hoặc sai khuôn dạng `param`/`call p, n`.",
+    explanation: "Bốn lệnh `t1 := uminus c`, `if a < b goto L1`, `x[i] := y`, `param x1` lần lượt thuộc các nhóm 2, 5, 7, 6 trong tập lệnh tr.7–8. Ba lệnh còn lại đều vượt quá giới hạn tối đa 1 toán tử / 3 địa chỉ hoặc sai khuôn dạng `param`/`call p, n`.",
     ref: "Bài 11 tr.5, 7–8"
   }, {
     id: "ch11-q09", type: "single", level: 2, tags: ["dntcp-lenh-gan"],
@@ -510,7 +510,7 @@ L4:`,
       { id: "e", text: "Lỗi ở dòng `(11)`: cuối nhánh `else` không được có lệnh `goto` quay về đầu vòng lặp mà phải rơi thẳng xuống `L0:`", why: "Nhận xét này SAI: cuối thân `while` (ngay sau nhánh `else`) bắt buộc phải có `goto <begin>` để quay lại kiểm tra điều kiện lặp." }
     ],
     answer: ["a", "b", "c", "d"],
-    explanation: "Bài làm mắc 4 lỗi điển hình: (1) dòng 2 nhầm `or` thành `and` nhảy ra `L0`; (2) đặt sai nhãn `begin` nên `goto L1` bỏ qua `a < b`; (3) thiếu `goto` cuối nhánh `then` gây rơi xuyên vào `else`; (4) dòng 10 gán nhầm `x := t1` thay vì `x := t2` (cùng dạng lỗi slide tr.35). Nhận xét (e) sai vì cuối `while` bắt buộc phải nhảy về đầu vòng lặp.",
+    explanation: "Bài làm mắc 4 lỗi điển hình: (1) dòng 2 nhầm `or` thành `and` nhảy ra `L0`; (2) đặt sai nhãn `begin` nên `goto L1` bỏ qua `a < b`; (3) thiếu `goto` cuối nhánh `then` gây rơi xuyên vào `else`; (4) dòng 10 gán nhầm `x := t1` thay vì `x := t2` (cùng dạng lỗi slide tr.35). Nhận xét về dòng `(11)` sai vì cuối `while` bắt buộc phải nhảy về đầu vòng lặp.",
     ref: "Bài 11 tr.22–25, 34–35"
   }, {
     id: "ch11-q30", type: "scenario", level: 4, tags: ["sinh-ma-if-while", "nhay-tat"],

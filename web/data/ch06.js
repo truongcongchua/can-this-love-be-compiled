@@ -464,7 +464,7 @@ setlaw[16, 1] = "{{b4}} {{b5}} {{b6}}";`,
       { id: "e", text: "\"Với văn phạm không đệ quy trái và không nhập nhằng, đổi thứ tự các sản xuất có thể làm thay đổi số bước chạy nhưng không đổi việc xâu có được đoán nhận hay không.\"", why: "Phát biểu **ĐÚNG** (không chọn): ví dụ trên `G5` với `a*(a+a)`, thứ tự tr.5 cần `332` hình trạng, còn đảo thứ tự các lựa chọn chỉ cần `48` hình trạng nhưng đều đoán nhận đúng." }
     ],
     answer: ["a", "b", "c"],
-    explanation: "Ba phát biểu **sai** là `a`, `b`, `c`:\n- `a` sai vì không đệ quy trái bảo đảm luôn dừng (chỉ có thể chậm, không lặp vô hạn).\n- `b` sai vì `h(Aᵢ)` là số hiệu toàn cục `1..q`, không phải chỉ số cục bộ `i`.\n- `c` sai vì phân tích phải là đảo ngược của suy dẫn phải (tr.4–5).\nHai phát biểu `d` và `e` đều đúng (kiểm chứng trên `G5`: `a*(a+a)` tốn 332 hình trạng theo tr.5, đảo thứ tự tốn 48 hình trạng và vẫn đoán nhận đúng).",
+    explanation: "Ba phát biểu **sai**:\n- \"Có thể chạy lặp vô hạn\" sai vì không đệ quy trái bảo đảm luôn dừng (chỉ có thể chậm, không lặp vô hạn).\n- \"`h(Aᵢ)` trả về chỉ số `i`\" sai vì `h(Aᵢ)` là số hiệu toàn cục `1..q`, không phải chỉ số cục bộ `i`.\n- \"Viết ngược phân tích trái\" sai vì phân tích phải là đảo ngược của suy dẫn phải (tr.4–5).\nHai phát biểu còn lại (luôn dừng với mọi `w`; đổi thứ tự sản xuất không đổi kết quả đoán nhận) đều đúng (kiểm chứng trên `G5`: `a*(a+a)` tốn 332 hình trạng theo tr.5, đảo thứ tự tốn 48 hình trạng và vẫn đoán nhận đúng).",
     ref: "Bài 6 tr.4–5, 10, 22, 29"
   }, {
     id: "ch6-q24", type: "single", level: 4, tags: ["do-phuc-tap", "quay-lui"],

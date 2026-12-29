@@ -351,7 +351,7 @@ DATA.add({
       { id: "e", text: "`FUNCTION F(F : INTEGER) : INTEGER; BEGIN ... END;` (tham số trùng tên chính hàm bao ngoài)", why: "Không bị `ERR_DUPLICATE_IDENT`: `F` hàm được khai báo ở phạm vi cha **trước** `enterBlock`, còn tham số `F` kiểm trùng trong phạm vi con của `F` đang rỗng!" }
     ],
     answer: ["a", "b", "d"],
-    explanation: "`checkFreshIdent(name)` chỉ tìm trong `symtab->currentScope->objList`:\n- Cùng khối có `CONST m` và `VAR m`, hoặc hai `PROCEDURE P` → trùng (`a`, `d`).\n- Tham số và `VAR` cục bộ của cùng hàm `F` nằm chung `funcAttrs->scope` → trùng (`b`).\n- Ngược lại, `c` khác khối (che khuất hợp lệ) và `e` khác khối giữa hàm (scope cha) với tham số (scope con).",
+    explanation: "`checkFreshIdent(name)` chỉ tìm trong `symtab->currentScope->objList`:\n- Cùng khối có `CONST m` và `VAR m`, hoặc hai `PROCEDURE P` → trùng.\n- Tham số và `VAR` cục bộ của cùng hàm `F` nằm chung `funcAttrs->scope` → trùng.\n- Ngược lại, `x` trong `PROCEDURE P` khác khối với `x` của `PROGRAM` (che khuất hợp lệ), và hàm `F` (scope cha) khác khối với tham số `F` (scope con).",
     ref: "Bài 10 tr.8, 13–14; Semantics 3 & 4"
   }, {
     id: "ch10-q22", type: "cloze", level: 3, tags: ["kpl-symtab", "bang-ky-hieu"],

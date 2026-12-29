@@ -441,7 +441,7 @@ B4: a[{{b3}}] := z`,
       { id: "f", text: "Trong `B4`, thay `r` bằng `p` (`v := p + u`) rồi xóa `r := p` ở `B1`", why: "Không chọn — bước này **ĐÚNG**: cả `r` và `p` đều không bị gán lại trong `B2` lẫn `B3`, và `r` không còn dùng ở đâu khác." }
     ],
     answer: ["a", "b", "c", "d"],
-    explanation: "Bốn lỗi sai cần bắt: (a) CSE bỏ qua lệnh sửa `i` trong `B2`; (b) CSE toàn cục tại khối hội tụ `B4` khi nhánh `B2` đã sửa `i`; (c) xóa hẳn phép nhân `0` thay vì gán `w := 0`; (d) nhầm hệ số dịch bit `<< 4` thay vì `<< 2`. Hai bước (e) và (f) đều bảo toàn ngữ nghĩa đúng.",
+    explanation: "Bốn lỗi sai cần bắt: CSE bỏ qua lệnh sửa `i` trong `B2`; CSE toàn cục tại khối hội tụ `B4` khi nhánh `B2` đã sửa `i`; xóa hẳn phép nhân `0` thay vì gán `w := 0`; nhầm hệ số dịch bit `<< 4` thay vì `<< 2`. Hai bước còn lại (dùng `a[p]` trong `B3`, thay `r` bằng `p` trong `B4`) đều bảo toàn ngữ nghĩa đúng.",
     ref: "Bài 12 tr.7, 12–14, 25–32"
   }, {
     id: "ch12-q24", type: "scenario", level: 4, tags: ["toi-uu-cuc-bo", "cse", "giam-chi-phi", "bien-cam-ung", "toi-uu-dong-dieu-khien"],
