@@ -177,6 +177,7 @@ DATA.addExam({
           "text": "Từ trên xuống hoặc từ các nút cùng cấp"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -280,6 +281,7 @@ DATA.addExam({
           "text": "S → 00S, S → S1, S → 1"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a",
         "b"
@@ -489,6 +491,7 @@ DATA.addExam({
           "text": "Lệnh ngay sau lệnh goto không điều kiện."
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a"
       ]
@@ -524,6 +527,7 @@ DATA.addExam({
           "text": "Tồn tại văn phạm LL(1) nhập nhằng"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -763,6 +767,7 @@ DATA.addExam({
           "text": "Tập chính quy dùng để biểu diễn dạng của các từ tố"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -865,6 +870,7 @@ DATA.addExam({
           "text": "S → 00S, S → S1, S → 1"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -934,6 +940,7 @@ DATA.addExam({
           "text": "+, * và - có cùng thứ tự ưu tiên"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -1042,6 +1049,7 @@ DATA.addExam({
           "text": "TK_CHAR"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -1077,6 +1085,7 @@ DATA.addExam({
           "text": "Tìm địa chỉ phần tử của mảng trong stack"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a"
       ]
@@ -1116,6 +1125,7 @@ DATA.addExam({
           "text": "3"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -1155,6 +1165,7 @@ DATA.addExam({
           "text": "Văn phạm không là LL(k) với mọi k>0"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -1194,6 +1205,7 @@ DATA.addExam({
           "text": "Văn phạm G tương đương với văn phạm: <boolExp> → <disjunction> | <disjunction> 'and' <boolExp>; <disjunstion> → <primitive> | <primitive> 'or' <disjunction>; <primitive> → 'true' | 'false'"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -1233,6 +1245,7 @@ DATA.addExam({
           "text": "Mỗi ký hiệu không kết thúc trên sơ đồ được chuyển thành một lời gọi thủ tục."
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -1336,6 +1349,7 @@ DATA.addExam({
           "text": "A-2, B-1, C-4, D-3"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -1578,6 +1592,7 @@ DATA.addExam({
           "text": "S → aSb, S → bSa, S → c"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -2081,6 +2096,7 @@ DATA.addExam({
           "text": "Hàm không tham số khi khai báo không dùng cặp ngoặc đơn."
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a"
       ]
@@ -2116,6 +2132,7 @@ DATA.addExam({
           "text": "Đệ quy trái"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a"
       ]
@@ -2223,6 +2240,7 @@ DATA.addExam({
           "text": "Văn phạm G tương đương với văn phạm:\n<boolExp> → <disjunction> | <disjunction> 'and' <boolExp>\n<disjunction> → <primitive> | <primitive> 'or' <disjunction>\n<primitive> → 'true' | 'false'"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -2293,6 +2311,7 @@ DATA.addExam({
           "text": "15 từ tố và 20 từ vị"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -2608,6 +2627,7 @@ DATA.addExam({
           "text": "T[i+1]:=x"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -2741,6 +2761,7 @@ DATA.addExam({
           "text": "Phân tích từ vựng => Phân tích cú pháp => Sinh mã"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -2911,6 +2932,7 @@ DATA.addExam({
           "text": "CONST I=-1; J=I;"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -2979,6 +3001,7 @@ DATA.addExam({
           "text": "X -> Y Z, Y -> a, Z -> bc"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -3013,6 +3036,7 @@ DATA.addExam({
           "text": "Lớp LALR chứa lớp SLR"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -3150,6 +3174,7 @@ DATA.addExam({
           "text": "Đầu vào của compiler là toàn bộ chương trình trong khi đầu vào của interpreter là từng dòng lệnh"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -3253,6 +3278,7 @@ DATA.addExam({
           "text": "X -> aY, Y -> b | c"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -3594,6 +3620,7 @@ DATA.addExam({
           "text": "Const a =-1; b =-a;"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -3628,6 +3655,7 @@ DATA.addExam({
           "text": "Thích hợp để phân tích cú pháp quay lui từ dưới lên"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -3730,6 +3758,7 @@ DATA.addExam({
           "text": "-5 + a * b"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]

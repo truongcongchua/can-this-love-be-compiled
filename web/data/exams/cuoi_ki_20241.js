@@ -36,6 +36,7 @@ DATA.addExam({
           "text": "Phân chia chương trình thành các khối cơ bản"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -103,6 +104,7 @@ DATA.addExam({
           "text": "Bộ kiểm tra kiểu"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -603,6 +605,7 @@ DATA.addExam({
           "text": "Nếu A -> w là một sản xuất thì FIRST(A) chứa FIRST(w)"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -637,6 +640,7 @@ DATA.addExam({
           "text": "Đưa những tính toán bất biến ra ngoài vòng lặp"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -970,6 +974,7 @@ DATA.addExam({
           "text": "Khi phân tích từ vựng"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -1268,6 +1273,7 @@ DATA.addExam({
           "text": "`S → 00S, S → S1, S → 1`"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "b"
       ]
@@ -1468,6 +1474,7 @@ DATA.addExam({
           "text": "Lệnh ngay sau lệnh goto không điều kiện."
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "a"
       ]
@@ -1501,6 +1508,7 @@ DATA.addExam({
           "text": "Tồn tại văn phạm LL(1) nhập nhằng"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
@@ -1733,6 +1741,7 @@ DATA.addExam({
           "text": "Tập chính quy dùng để biểu diễn dạng của các từ tố"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -1799,6 +1808,7 @@ DATA.addExam({
           "text": "`a:=t+b`"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -1832,6 +1842,7 @@ DATA.addExam({
           "text": "`S → 00S, S → S1, S → 1`"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "d"
       ]
@@ -2131,6 +2142,7 @@ DATA.addExam({
           "text": "Văn phạm G tương đương với văn phạm:\n`<boolExp> → <disjunction> | <disjunction> 'and' <boolExp>`\n`<disjunstion> → <primitive> | <primitive> 'or' <disjunction>`\n`<primitive> → 'true' | 'false'`"
         }
       ],
+      "fixedOrder": true,
       "answer": [
         "c"
       ]
