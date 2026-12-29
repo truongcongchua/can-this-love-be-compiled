@@ -10,7 +10,6 @@ h1,h2,h3{text-wrap:balance}
 .navbar-brand small{display:block;font-size:.7rem;font-weight:400;line-height:1.2}
 #app>.page-body{margin-top:1.25rem}
 .form-select{appearance:none;-webkit-appearance:none;line-height:1.4285714}
-.card-footer .icon{width:1rem;height:1rem}
 .crumb{text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:400;margin-bottom:.25rem}
 
 /* Trang chủ */
@@ -40,8 +39,8 @@ pre code,pre code[class*=language-]{background:none;padding:0;color:inherit;font
 .opt .form-check-input{flex:none;margin:.2rem 0 0;float:none}
 .opt .form-check-input:disabled{opacity:.6}
 .opt .k{font-weight:600;color:var(--tblr-secondary);min-width:1.1em}
-.opt:hover,.opt.sel{border-color:var(--tblr-primary)}
-.opt.sel{background:var(--tblr-primary-lt)}
+.opt:hover,.opt.sel{border-color:var(--select)}
+.opt.sel{background:var(--select-bg)}
 .opt .why{display:block;color:var(--tblr-secondary);margin-top:.25rem}
 .locked .opt{cursor:default}
 .locked .opt:not(.right,.wrong):hover{border-color:var(--tblr-border-color)}
@@ -63,10 +62,10 @@ pre code,pre code[class*=language-]{background:none;padding:0;color:inherit;font
 .quiz-side{position:sticky;top:5rem}
 .qnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.4rem,1fr));gap:.35rem;max-height:42vh;overflow:auto;padding:2px}
 .qnav .btn{padding-inline:0;font-variant-numeric:tabular-nums;font-weight:400}
-.qnav .done{background:var(--tblr-primary-lt)}
+.qnav .done{background:var(--select-bg)}
 .qnav .ok{background:var(--tblr-success-lt);border-color:var(--tblr-success)}
 .qnav .bad{background:var(--tblr-danger-lt);border-color:var(--tblr-danger)}
-.qnav .cur{outline:2px solid var(--tblr-primary);outline-offset:-1px;font-weight:600}
+.qnav .cur{outline:2px solid var(--select);outline-offset:-1px;font-weight:600}
 
 /* Câu xem lại (details) */
 summary.card-header{cursor:pointer;gap:.5rem}
