@@ -1,7 +1,7 @@
 /* Router (hash) + các màn hình. */
 (function () {
   'use strict';
-  const { h, md, fmtTime, LEVELS, TYPES } = U;
+  const { h, ico, withIco, md, fmtTime, LEVELS, TYPES } = U;
   const app = document.getElementById('app');
   let session = null;
   let exportPayload = null;       // { questions, meta, warnings } cho màn hình Xem trước & Xuất đề
@@ -21,19 +21,9 @@
   const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
   const chTitle = id => { const c = DATA.chapters[id]; return c ? c.title : 'Chương ' + id; };
 
-  /* ---------- icon (Tabler Icons, MIT) + khung trang con ---------- */
-  const ICONS = {
-    book: '<path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12"/><path d="M19 16h-12a2 2 0 0 0 -2 2"/><path d="M9 8h6"/>',
-    list: '<path d="M13 5h8"/><path d="M13 9h5"/><path d="M13 15h8"/><path d="M13 19h5"/><path d="M3 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M3 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/>',
-    check: '<path d="M5 12l5 5l10 -10"/>',
-    target: '<path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M13 3.055a9 9 0 1 0 7.941 7.945"/><path d="M15 6v3h3l3 -3h-3v-3l-3 3"/><path d="M15 9l-3 3"/>',
-    clock: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/>',
-    redo: '<path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/>',
-    search: '<path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/>',
-    pencil: '<path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/>'
-  };
-  const ico = n => h('span', { class: 'd-inline-flex', html:
-    '<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>' });
+  /* ---------- khung trang con ---------- */
+  // Nút đánh dấu: sao vàng khi đã đánh dấu
+  const starLabel = (on, yes, no) => [h('i', { class: 'ph ph-star' + (on ? ' text-warning' : ''), 'aria-hidden': 'true' }), ' ' + (on ? yes : no)];
   const bar = (p, label) => h('div', { class: 'progress progress-sm', role: 'progressbar', 'aria-label': label || 'Tiến độ', 'aria-valuenow': p, 'aria-valuemin': 0, 'aria-valuemax': 100 },
     h('div', { class: 'progress-bar', style: 'width:' + p + '%' }));
   const card = (...kids) => h('div', { class: 'card mb-3' }, h('div', { class: 'card-body' }, kids));
@@ -120,8 +110,8 @@
           bar(pct(done, qs.length), 'Tiến độ chương ' + c.id),
           h('div', { class: 'text-secondary small' }, done + '/' + qs.length + ' câu đã làm' + (acc != null ? ' · đúng ' + acc + '%' : ''))),
           h('div', { class: 'card-footer d-flex justify-content-between text-secondary small py-2' },
-            h('span', { class: 'd-flex align-items-center gap-1' }, ico('book'), c.notes.length + ' mục kiến thức'),
-            h('span', { class: 'd-flex align-items-center gap-1' }, ico('list'), qs.length + ' câu hỏi'))));
+            h('span', { class: 'd-flex align-items-center gap-1' }, ico('book-open'), c.notes.length + ' mục kiến thức'),
+            h('span', { class: 'd-flex align-items-center gap-1' }, ico('list-checks'), qs.length + ' câu hỏi'))));
     });
     const grid = h('div', { class: 'row row-cards' }, cards);
     const none = h('div', { hidden: true }, emptyBox('Không có chương nào khớp.'));
@@ -146,12 +136,12 @@
           h('div', null,
             h('h1', { class: 'mb-2' }, 'Chinh phục môn Xây dựng chương trình dịch'),
             h('p', { class: 'text-secondary' }, 'Tổng hợp kiến thức theo bài, quiz từ dễ đến vận dụng cao, có đáp án và giải thích cho từng lựa chọn.'),
-            h('div', { class: 'input-icon mb-3' }, h('span', { class: 'input-icon-addon' }, ico('search')), input),
+            h('div', { class: 'input-icon mb-3' }, h('span', { class: 'input-icon-addon' }, ico('magnifying-glass')), input),
             h('a', { class: 'btn btn-primary', href: '#/quick/mock' }, 'Bắt đầu thi thử')),
           treeArt()))),
         col('col-lg-5', h('div', { class: 'row row-cards row-deck' },
-          col('col-6', statCard('book', chapters.length, 'Chương')),
-          col('col-6', statCard('list', allQs.length, 'Câu (' + DATA.designedQuestions().length + ' bài · ' + DATA.examQuestions().length + ' đề cũ)')),
+          col('col-6', statCard('book-open', chapters.length, 'Chương')),
+          col('col-6', statCard('list-checks', allQs.length, 'Câu (' + DATA.designedQuestions().length + ' bài · ' + DATA.examQuestions().length + ' đề cũ)')),
           col('col-6', statCard('check', seen.length, 'Câu đã làm')),
           col('col-6', statCard('target', accAll == null ? '–' : accAll + '%', 'Tỉ lệ đúng'))))),
       resumeCard(),
@@ -159,10 +149,10 @@
         secHead('Các chương', h('a', { href: '#/config' }, 'Làm quiz tuỳ chọn')), grid, none),
       h('section', null, secHead('Luyện tập nhanh'),
         h('div', { class: 'row row-cards' },
-          qcard('#/exams', 'book', 'Đề cũ & Quiz ôn tập', DATA.examList().length + ' bộ đề (' + DATA.examQuestions().length + ' câu) · làm trọn đề.'),
-          qcard('#/config', 'pencil', 'Bộ trộn & Xuất đề', 'Chọn nguồn, phân phối mức độ, xuất PDF/MD/JSON.'),
+          qcard('#/exams', 'exam', 'Đề cũ & Quiz ôn tập', DATA.examList().length + ' bộ đề (' + DATA.examQuestions().length + ' câu) · làm trọn đề.'),
+          qcard('#/config', 'shuffle', 'Bộ trộn & Xuất đề', 'Chọn nguồn, phân phối mức độ, xuất PDF/MD/JSON.'),
           qcard('#/quick/mock', 'clock', 'Thi thử nhanh', '40 câu chuẩn phân phối mức độ, chấm cuối bài.'),
-          qcard('#/quick/wrong', 'redo', 'Ôn câu sai', wrong ? wrong + ' câu bạn đã làm sai.' : 'Chưa có câu sai nào.'))))));
+          qcard('#/quick/wrong', 'arrow-counter-clockwise', 'Ôn câu sai', wrong ? wrong + ' câu bạn đã làm sai.' : 'Chưa có câu sai nào.'))))));
   }
 
   /* ---------- Kiến thức chương ---------- */
@@ -184,7 +174,7 @@
       c.summary ? h('p', { class: 'text-secondary' }, c.summary) : null,
       h('div', { class: 'btn-list mb-3' },
         h('a', { class: 'btn btn-primary', href: '#/chapter/' + id }, 'Làm quiz chương này (' + c.questions.length + ' câu)'),
-        h('a', { class: 'btn', href: '#/config/' + id, title: 'Chọn mức độ, loại câu, số câu, chế độ…' }, '⚙ Tuỳ chỉnh bộ lọc')),
+        h('a', { class: 'btn', href: '#/config/' + id, title: 'Chọn mức độ, loại câu, số câu, chế độ…' }, withIco('sliders-horizontal', 'Tuỳ chỉnh bộ lọc'))),
       h('div', { class: 'row g-3' }, h('div', { class: 'col-lg-3' }, toc), h('div', { class: 'col-lg-9' }, body))));
     U.highlight(app);
   }
@@ -231,7 +221,7 @@
             h('h3', { class: 'card-title mb-0' }, ex.title),
             h('span', { class: 'badge bg-purple-lt' }, qs.length + ' câu')),
           h('p', { class: 'text-secondary small mb-2' }, ex.description),
-          mismatches ? h('div', { class: 'small text-warning-emphasis mb-2' }, '⚠ Đã sửa ' + mismatches + ' câu bị đánh dấu đáp án sai trong file gốc.') : null,
+          mismatches ? h('div', { class: 'small text-warning-emphasis mb-2' }, withIco('warning', 'Đã sửa ' + mismatches + ' câu bị đánh dấu đáp án sai trong file gốc.')) : null,
           bar(pct(done, qs.length), 'Tiến độ ' + ex.title),
           h('div', { class: 'text-secondary small mt-1 mb-3' }, done + '/' + qs.length + ' câu đã làm' + (acc != null ? ' · đúng ' + acc + '%' : '')),
           h('div', { class: 'btn-list mt-auto' },
@@ -264,7 +254,7 @@
 
     const group = (title, name, items, picked) => {
       const boxes = () => [...fs.querySelectorAll('input[name="' + name + '"]')];
-      const clear = h('button', { type: 'button', class: 'btn btn-sm', title: 'Bỏ chọn tất cả: ' + title, onclick: () => { boxes().forEach(b => { b.checked = false; }); sync(); updateAvail(); } }, '↺ Bỏ chọn');
+      const clear = h('button', { type: 'button', class: 'btn btn-sm', title: 'Bỏ chọn tất cả: ' + title, onclick: () => { boxes().forEach(b => { b.checked = false; }); sync(); updateAvail(); } }, withIco('arrow-counter-clockwise', 'Bỏ chọn'));
       const sync = () => { clear.disabled = !boxes().some(b => b.checked); };
       const fs = h('div', { class: 'card mb-3', role: 'group', 'aria-label': title }, h('div', { class: 'card-header' }, h('h3', { class: 'card-title' }, title), h('div', { class: 'card-actions' }, clear)),
         h('div', { class: 'card-body' }, checks(name, items, picked)));
@@ -399,7 +389,7 @@
       });
       totalBadge.textContent = 'Tổng yêu cầu: ' + tot + ' câu · Kho lọc: ' + pool.length + ' câu';
       warnBox.hidden = !warns.length;
-      if (warns.length) warnBox.textContent = '⚠ ' + warns.join(' ');
+      if (warns.length) warnBox.replaceChildren(h('div', null, withIco('warning', warns.join(' '))));
     }
 
     function runMix(action) {
@@ -420,11 +410,11 @@
     }
 
     const actionBar = () => h('div', { class: 'btn-list mb-3' },
-      h('button', { class: 'btn btn-primary', type: 'submit' }, '▶ Bắt đầu làm bài'),
-      h('button', { class: 'btn btn-outline-primary', type: 'button', onclick: () => runMix('export') }, '⎙ Xem trước & Xuất đề'));
+      h('button', { class: 'btn btn-primary', type: 'submit' }, withIco('play', 'Bắt đầu làm bài')),
+      h('button', { class: 'btn btn-outline-primary', type: 'button', onclick: () => runMix('export') }, withIco('printer', 'Xem trước & Xuất đề')));
 
     const advWrap = h('details', { class: 'mb-3', open: !!preChapter },
-      h('summary', { class: 'btn mb-2' }, '⚙ Bộ lọc nâng cao (chọn chương, bộ đề cũ, loại câu)'),
+      h('summary', { class: 'btn mb-2' }, withIco('sliders-horizontal', 'Bộ lọc nâng cao (chọn chương, bộ đề cũ, loại câu)')),
       chGroup, exGroup, tyGroup);
 
     const form = h('form', null,
@@ -437,7 +427,7 @@
 
     if (preChapter && DATA.chapters[preChapter]) {
       const back = h('div', { class: 'btn-list mb-3' },
-        h('a', { class: 'btn', href: '#/notes/' + preChapter }, '← Về bài học'));
+        h('a', { class: 'btn', href: '#/notes/' + preChapter }, withIco('arrow-left', 'Về bài học')));
       return show(page('Tuỳ chỉnh quiz · Chương ' + preChapter,
         h('span', null, h('a', { href: '#/notes/' + preChapter }, 'Chương ' + preChapter), ' / Tuỳ chỉnh quiz'), back, form));
     }
@@ -463,18 +453,18 @@
     btnKey.onclick = () => { if (!withAnswers) { withAnswers = true; paint(); } };
     const slug = (meta.title || 'de-it3323').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'de-it3323';
     const backHref = exportPayload.from === 'exams' ? '#/exams' : '#/config';
-    const backLabel = exportPayload.from === 'exams' ? '← Về Đề cũ' : '← Trộn đề khác';
+    const backLabel = exportPayload.from === 'exams' ? 'Về Đề cũ' : 'Trộn đề khác';
 
     const toolbar = h('div', { class: 'card mb-3 d-print-none' }, h('div', { class: 'card-body' },
       warnings && warnings.length ? h('div', { class: 'alert alert-warning mb-3' }, warnings.join(' ')) : null,
       h('div', { class: 'd-flex flex-wrap align-items-center justify-content-between gap-2' },
         h('div', { class: 'btn-group', role: 'group', 'aria-label': 'Chế độ xem' }, btnBlank, btnKey),
         h('div', { class: 'btn-list' },
-          h('button', { type: 'button', class: 'btn btn-primary', onclick: () => window.print() }, '⎙ In / PDF'),
-          h('button', { type: 'button', class: 'btn', onclick: () => Exporter.download(slug + (withAnswers ? '-dap-an' : '-de-thi') + '.md', Exporter.toMarkdown(questions, meta, withAnswers), 'text/markdown;charset=utf-8') }, '⬇ .MD'),
-          h('button', { type: 'button', class: 'btn', onclick: () => Exporter.download(slug + '.json', Exporter.toJSON(questions, meta), 'application/json;charset=utf-8') }, '⬇ .JSON'),
-          h('button', { type: 'button', class: 'btn btn-success', onclick: () => start(questions.slice(), 'test', { title: meta.title, timeLimit: (meta.minutes || 0) * 60000 }) }, '▶ Làm ngay'),
-          h('a', { class: 'btn', href: backHref }, backLabel)))));
+          h('button', { type: 'button', class: 'btn btn-primary', onclick: () => window.print() }, withIco('printer', 'In / PDF')),
+          h('button', { type: 'button', class: 'btn', onclick: () => Exporter.download(slug + (withAnswers ? '-dap-an' : '-de-thi') + '.md', Exporter.toMarkdown(questions, meta, withAnswers), 'text/markdown;charset=utf-8') }, withIco('download-simple', '.MD')),
+          h('button', { type: 'button', class: 'btn', onclick: () => Exporter.download(slug + '.json', Exporter.toJSON(questions, meta), 'application/json;charset=utf-8') }, withIco('download-simple', '.JSON')),
+          h('button', { type: 'button', class: 'btn btn-success', onclick: () => start(questions.slice(), 'test', { title: meta.title, timeLimit: (meta.minutes || 0) * 60000 }) }, withIco('play', 'Làm ngay')),
+          h('a', { class: 'btn', href: backHref }, withIco('arrow-left', backLabel))))));
 
     show(page('Xem trước & Xuất đề', 'Xuất đề', toolbar, sheetHolder));
     paint();
@@ -500,8 +490,8 @@
   }
   function chapterBar(s) {
     return h('div', { class: 'btn-list mb-3' },
-      h('a', { class: 'btn', href: '#/notes/' + s.chapter }, '← Về bài học'),
-      h('a', { class: 'btn', href: '#/config/' + s.chapter }, '⚙ Tuỳ chỉnh bộ lọc'));
+      h('a', { class: 'btn', href: '#/notes/' + s.chapter }, withIco('arrow-left', 'Về bài học')),
+      h('a', { class: 'btn', href: '#/config/' + s.chapter }, withIco('sliders-horizontal', 'Tuỳ chỉnh bộ lọc')));
   }
 
   /* ---------- bài làm dở ---------- */
@@ -545,11 +535,11 @@
       const elapsed = Date.now() - s.start;
       if (s.timeLimit > 0) {
         const left = Math.max(0, s.timeLimit - elapsed);
-        timer.textContent = '⏱ Còn ' + fmtTime(left);
+        timer.replaceChildren(...withIco('timer', 'Còn ' + fmtTime(left)));
         timer.className = left < 300000 ? 'text-danger fw-bold' : 'text-secondary';
         if (left === 0 && !s.end) { s.summary = s.finish(); location.hash = '#/result'; }
       } else {
-        timer.textContent = '⏱ ' + fmtTime(elapsed);
+        timer.replaceChildren(...withIco('timer', fmtTime(elapsed)));
       }
     };
     updateTimer();
@@ -575,13 +565,13 @@
       const graded = !!s.results[s.idx];
       const q = s.questions[s.idx];
       actions.replaceChildren(...[
-        h('button', { type: 'button', class: 'btn', disabled: s.idx === 0, onclick: () => go(s.idx - 1) }, '← Trước'),
+        h('button', { type: 'button', class: 'btn', disabled: s.idx === 0, onclick: () => go(s.idx - 1) }, withIco('arrow-left', 'Trước')),
         s.mode === 'practice' && !graded
           ? h('button', { type: 'button', class: 'btn btn-primary', disabled: !s.answered(s.idx), onclick: check }, 'Kiểm tra (Enter)') : null,
-        h('button', { type: 'button', class: 'btn', onclick: () => { Store.toggleBookmark(q.id); paintActions(); } }, Store.isBookmarked(q.id) ? '★ Đã đánh dấu' : '☆ Đánh dấu (B)'),
+        h('button', { type: 'button', class: 'btn', onclick: () => { Store.toggleBookmark(q.id); paintActions(); } }, starLabel(Store.isBookmarked(q.id), 'Đã đánh dấu', 'Đánh dấu (B)')),
         last
           ? h('button', { type: 'button', class: 'btn btn-primary', onclick: finish }, 'Nộp bài')
-          : h('button', { type: 'button', class: s.mode === 'practice' && graded ? 'btn btn-primary' : 'btn', onclick: () => go(s.idx + 1) }, 'Câu tiếp →')
+          : h('button', { type: 'button', class: s.mode === 'practice' && graded ? 'btn btn-primary' : 'btn', onclick: () => go(s.idx + 1) }, ['Câu tiếp ', ico('arrow-right')])
       ].filter(Boolean));
     }
     const persist = () => { if (!s.end) Store.saveActive(s.snapshot()); };
@@ -620,7 +610,7 @@
     }
     document.addEventListener('keydown', onKey);
     const qTitle = s.title || (s.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra');
-    const examBar = s.examSet ? h('div', { class: 'btn-list mb-3' }, h('a', { class: 'btn', href: '#/exams' }, '← Về danh sách đề cũ')) : null;
+    const examBar = s.examSet ? h('div', { class: 'btn-list mb-3' }, h('a', { class: 'btn', href: '#/exams' }, withIco('arrow-left', 'Về danh sách đề cũ'))) : null;
     const quizCrumb = s.chapter ? chapterCrumb(s, 'Quiz')
       : s.examSet ? h('span', null, h('a', { href: '#/exams' }, 'Đề cũ'), ' / Làm bài')
       : s.isMock ? 'Thi thử' : 'Trộn đề';
@@ -654,7 +644,7 @@
       const c = R.build(q, { resp: s.responses[i] });
       c.reveal(s.results[i]);
       return h('details', { class: 'card mb-2' },
-        h('summary', { class: 'card-header' }, (s.results[i].correct ? '✓ ' : '✗ ') + 'Câu ' + (i + 1) + ' · ' + TYPES[q.type] + ' · ' + LEVELS[q.level]),
+        h('summary', { class: 'card-header' }, s.results[i].correct ? ico('check', 'Đúng') : ico('x', 'Sai'), ' Câu ' + (i + 1) + ' · ' + TYPES[q.type] + ' · ' + LEVELS[q.level]),
         h('div', { class: 'card-body' }, c.el));
     });
     const crumb = hist ? h('span', null, h('a', { href: '#/stats/history' }, 'Lịch sử'), ' / Xem lại') : (s.chapter ? chapterCrumb(s, 'Kết quả') : 'Làm quiz');
@@ -663,7 +653,7 @@
         h('div', { class: 'display-6 fw-bold mb-1' }, sum.score.toFixed(1) + ' / ' + sum.total + ' (' + pct(sum.score, sum.total) + '%)'),
         h('div', { class: 'text-secondary' }, (hist ? new Date(hist.at).toLocaleString('vi-VN') + ' · ' : '') + 'Thời gian: ' + fmtTime(s.end - s.start) + ' · ' + (s.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra'))),
       hist ? h('div', { class: 'btn-list mb-3' },
-        h('a', { class: 'btn btn-primary', href: '#/stats/history' }, '← Về lịch sử'),
+        h('a', { class: 'btn btn-primary', href: '#/stats/history' }, withIco('arrow-left', 'Về lịch sử')),
         h('a', { class: 'btn', href: '#/stats/wrong' }, 'Ôn câu sai')) :
       h('div', { class: 'btn-list mb-3' },
         s.chapter ? h('a', { class: 'btn btn-primary', href: '#/chapter/' + s.chapter }, 'Làm lại chương ' + s.chapter) : null,
@@ -711,8 +701,8 @@
       h('div', { class: 'row row-deck row-cards mb-3' },
         col(statCard('check', tot.done + '/' + tot.total, 'Câu đã làm (' + pct(tot.done, tot.total) + '%)')),
         col(statCard('target', tot.n ? pct(tot.ok, tot.n) + '%' : '–', 'Tỉ lệ đúng ' + tot.n + ' lượt làm')),
-        col(statCard('redo', String(tot.wrong), 'Câu đang sai')),
-        col(statCard('list', String(tot.total - tot.done), 'Câu chưa làm'))),
+        col(statCard('arrow-counter-clockwise', String(tot.wrong), 'Câu đang sai')),
+        col(statCard('list-checks', String(tot.total - tot.done), 'Câu chưa làm'))),
       h('div', { class: 'btn-list mb-3' },
         h('a', { class: 'btn', href: '#/stats/wrong' }, 'Ôn câu sai (' + tot.wrong + ')'),
         h('a', { class: 'btn', href: '#/quick/new' }, 'Làm 20 câu chưa làm')),
@@ -790,10 +780,10 @@
         const c = R.build(q, {});
         c.reveal(Engine.grade(q, undefined));
         c.el.querySelectorAll('.fb').forEach(fb => { fb.className = 'fb alert alert-info'; const t = fb.querySelector('h4'); if (t) t.textContent = 'Đáp án và giải thích'; });
-        const mark = h('button', { type: 'button', class: 'btn' }, Store.isBookmarked(q.id) ? '★ Bỏ đánh dấu' : '☆ Đánh dấu');
+        const mark = h('button', { type: 'button', class: 'btn' }, starLabel(Store.isBookmarked(q.id), 'Bỏ đánh dấu', 'Đánh dấu'));
         mark.onclick = () => {
           const on = Store.toggleBookmark(q.id);
-          mark.textContent = on ? '★ Bỏ đánh dấu' : '☆ Đánh dấu';
+          mark.replaceChildren(...starLabel(on, 'Bỏ đánh dấu', 'Đánh dấu'));
           const a = document.querySelector('.tabs a[href$="/marked"]'); if (a) a.textContent = 'Đã đánh dấu (' + Store.bookmarkIds().length + ')';
         };
         body.append(c.el, h('div', { class: 'mt-3' }, mark));
@@ -811,7 +801,7 @@
       };
       more.onclick = next;
       const empty = qs.length ? null : emptyBox(
-        isWrong ? 'Không có câu sai nào khớp bộ lọc.' : 'Không có câu đánh dấu nào khớp bộ lọc. Bấm ☆ Đánh dấu (hoặc phím B) khi đang làm bài.');
+        isWrong ? 'Không có câu sai nào khớp bộ lọc.' : 'Không có câu đánh dấu nào khớp bộ lọc. Bấm Đánh dấu (hoặc phím B) khi đang làm bài.');
       out.replaceChildren(
         h('div', { class: 'btn-list mb-3' },
           qs.length ? h('button', { type: 'button', class: 'btn btn-primary', onclick: () => start(U.shuffle(qs.slice()), 'practice') }, 'Làm ngay ' + qs.length + ' câu') : null,

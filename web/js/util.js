@@ -39,6 +39,10 @@
     kids.flat(Infinity).forEach(c => { if (c != null) el.append(c.nodeType ? c : document.createTextNode(c)); });
     return el;
   }
+  /* Icon Phosphor (vendor/phosphor). Có label thì trình đọc màn hình đọc label, không thì bỏ qua icon. */
+  const icoHtml = (name, label) => '<i class="ph ph-' + name + '" ' + (label ? 'role="img" aria-label="' + esc(label) + '"' : 'aria-hidden="true"') + '></i>';
+  const ico = (name, label) => h('i', { class: 'ph ph-' + name, role: label ? 'img' : null, 'aria-label': label, 'aria-hidden': label ? null : 'true' });
+  const withIco = (name, text) => [ico(name), ' ' + text];
   function shuffle(a) {
     a = a.slice();
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -49,5 +53,5 @@
   const TYPES = { single: 'Chọn 1', multi: 'Chọn nhiều', cloze: 'Đục lỗ code', table: 'Điền bảng', order: 'Sắp xếp', scenario: 'Tình huống' };
   const fmtTime = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
-  window.U = { esc, md, h, shuffle, highlight, LEVELS, LEVEL_BADGE, TYPES, fmtTime };
+  window.U = { esc, md, h, ico, icoHtml, withIco, shuffle, highlight, LEVELS, LEVEL_BADGE, TYPES, fmtTime };
 })();
