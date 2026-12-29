@@ -6,6 +6,10 @@ global.window = global;
 const load = f => vm.runInThisContext(fs.readFileSync(path.join(root, f), 'utf8'), { filename: f });
 load('data/_registry.js');
 fs.readdirSync(path.join(root, 'data')).filter(f => /^(ch\d+|sample)\.js$/.test(f)).forEach(f => load('data/' + f));
+const examDir = path.join(root, 'data', 'exams');
+if (fs.existsSync(examDir)) {
+  fs.readdirSync(examDir).filter(f => /\.js$/.test(f)).sort().forEach(f => load('data/exams/' + f));
+}
 const Engine = require(path.join(root, 'js/quiz-engine.js'));
 
 const errs = [], ids = new Set();
@@ -27,7 +31,7 @@ function check(q, id, nested) {
       if (q.answer.some(a => !oid.includes(a))) err(id, 'answer trỏ tới id không tồn tại');
       if (q.type === 'single' && q.answer.length !== 1) err(id, 'single phải có đúng 1 đáp án');
     }
-    (q.options || []).forEach(o => { if (!nested && !o.why) err(id, 'đáp án ' + o.id + ' thiếu why'); });
+    (q.options || []).forEach(o => { if (!nested && q.bank !== 'exam' && !o.why) err(id, 'đáp án ' + o.id + ' thiếu why'); });
   } else if (q.type === 'cloze') {
     const marks = [...q.code.matchAll(/\{\{(\w+)\}\}/g)].map(m => m[1]);
     const bid = q.blanks.map(b => b.id);
@@ -74,9 +78,19 @@ assert(Engine.grade(m, ['a', 'c']).score === 0, 'multi chọn sai bị trừ');
 assert(Engine.grade({ type: 'multi', answer: ['a', 'b'] }, ['a']).score === 0, 'multi không partial');
 assert(Engine.grade({ type: 'order', answerOrder: ['x', 'y'] }, ['y', 'x']).score === 0, 'order sai');
 
+/* Test bộ trộn đề (mix) */
+const mixed = Engine.mix({ bank: 'all', quotas: { 1: 5, 2: 7, 3: 6, 4: 2 }, deduplicate: true }, DATA.allQuestions());
+assert(mixed.questions.length === 20, 'mix 20 câu');
+assert(mixed.warnings.length === 0, 'mix không thiếu câu');
+const mixedExam = Engine.mix({ bank: 'exam', quotas: { 1: 5, 2: 5, 3: 5, 4: 5 }, deduplicate: true }, DATA.allQuestions());
+assert(mixedExam.questions.length === 20 && mixedExam.questions.every(q => q.bank === 'exam'), 'mix chỉ đề cũ');
+const mixedFallback = Engine.mix({ bank: 'designed', chapters: [1], quotas: { 1: 0, 2: 0, 3: 0, 4: 50 }, deduplicate: true }, DATA.allQuestions());
+assert(mixedFallback.warnings.length > 0, 'mix cảnh báo khi thiếu mức 4');
+
 const n = DATA.allQuestions().length;
 const byType = {};
 DATA.allQuestions().forEach(q => byType[q.type] = (byType[q.type] || 0) + 1);
-console.log('Chương:', DATA.list().length, '· Câu hỏi:', n, JSON.stringify(byType));
+console.log('Chương:', DATA.list().length, '· Bộ đề cũ:', DATA.examList().length, '· Câu hỏi:', n,
+  '(tự thiết kế:', DATA.designedQuestions().length, '+ đề cũ:', DATA.examQuestions().length + ')', JSON.stringify(byType));
 if (errs.length) { console.error('\nLỖI (' + errs.length + '):\n- ' + errs.join('\n- ')); process.exit(1); }
 console.log('OK – dữ liệu và engine hợp lệ.');
