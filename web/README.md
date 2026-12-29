@@ -14,7 +14,7 @@ Không cần cài đặt hay build.
   ```
   rồi mở <http://localhost:5173>.
 
-Giao diện dùng [Tabler](https://tabler.io) 1.8.5 (MIT), lưu sẵn trong `web/vendor/tabler/` nên không cần mạng. Prism.js (tô màu code) và font Be Vietnam Pro lấy từ CDN: khi offline, web vẫn chạy, chỉ mất phần tô màu và dùng font của máy.
+Giao diện dùng [Tabler](https://tabler.io) 1.8.5 (MIT), lưu sẵn trong `web/vendor/tabler/` nên không cần mạng. Màu, bo góc và bóng đổ lấy từ token của [Orbit](https://orbit.kiwi) 11.0.0 (MIT), phủ lên biến của Tabler trong `css/orbit.css`; icon là [Phosphor](https://phosphoricons.com) 2.1.2 (MIT), nét regular. Cả hai cũng lưu sẵn trong `web/vendor/`. Prism.js (tô màu code) và font Be Vietnam Pro lấy từ CDN: khi offline, web vẫn chạy, chỉ mất phần tô màu và dùng font của máy.
 
 ## Chức năng
 - **Tổng hợp kiến thức** theo từng bài (slide), kèm mục "Lỗi hay nhầm".
@@ -39,7 +39,8 @@ Giao diện dùng [Tabler](https://tabler.io) 1.8.5 (MIT), lưu sẵn trong `web
 web/
   index.html
   css/style.css      # phần bổ sung cho Tabler (ô đáp án, code, danh sách câu)
-  vendor/tabler/     # Tabler gốc, không sửa trực tiếp
+  css/orbit.css      # phủ token Orbit lên biến Tabler, cỡ icon
+  vendor/            # tabler, orbit (token), phosphor (icon): không sửa trực tiếp
   js/
     util.js          # tiện ích, mini-markdown an toàn
     store.js         # lưu tiến độ (localStorage)
