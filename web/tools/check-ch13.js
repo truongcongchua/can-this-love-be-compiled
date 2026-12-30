@@ -559,7 +559,7 @@ console.log('Đối chiếu nội dung câu với kết quả đã tính');
   const q33 = Q.q33.code.replace(/\{\{(\w+)\}\}/g, (_, b) => Q.q33.blanks.find(x => x.id === b).answer).trim().split('\n');
   eq(q33, 'LA 0,18;LA 0,4;LV 0,16;LC 1;SB;LC 4;ML;AD;LV 0,17;LC 1;SB;LC 1;ML;AD;LI;ST'.split(';'), 'q33: mã sau khi điền');
   eq(cells('q38'), ['A', 'M', '0', '1', '2', 'LV 1,5', 'KHONG'], 'q38: ô đáp án');
-  const t5 = []; for (const x of blocks(Q.tl5.explanation)[0].matchAll(/(\d+): ([A-Z]+(?: [\d,]+)?)/g)) t5[x[1]] = x[2];
+  const t5 = []; for (const x of blocks(Q.tl5.solution)[0].matchAll(/(\d+): ([A-Z]+(?: [\d,]+)?)/g)) t5[x[1]] = x[2];
   eq(t5, show(compile(TL5(2))), 'tl5: mã trong lời giải');
   // mọi chương trình KPL viết đầy đủ trong đề Bài 13 đều đưa qua Semantics 4
   const full = Object.values(Q).flatMap(q => blocks(q.stem)).filter(x => /^Program /.test(x) && /\bEnd\.$/.test(x) && !x.includes('...'));
