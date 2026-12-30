@@ -1,0 +1,147 @@
+/* Kiểm đáp án tính toán của các câu mức 1–2 bổ sung (design/chNN-co-ban.md):  node web/tools/check-co-ban.js */
+'use strict';
+let ok = 0, bad = 0;
+const S = a => [...a].sort().join(' ');
+const eq = (id, got, want) => {
+  const g = Array.isArray(got) || got instanceof Set ? S(got) : String(got), w = Array.isArray(want) ? S(want) : String(want);
+  if (g === w) ok++; else { bad++; console.log('SAI', id, 'tính được [' + g + '], đáp án [' + w + ']'); }
+};
+/* Văn phạm: { A: ['x B', ''] }, ký hiệu cách nhau bởi dấu cách, '' là ε */
+const G = o => Object.fromEntries(Object.entries(o).map(([A, r]) => [A, r.map(x => x.split(' ').filter(Boolean))]));
+/* FIRST_k của xâu ký hiệu, tính lặp tới điểm bất động; phần tử là chuỗi các ký hiệu nối bằng dấu cách */
+function firstK(g, k) {
+  const F = {}; Object.keys(g).forEach(A => F[A] = new Set());
+  const seq = a => a.reduce((acc, X) => {
+    const n = new Set();
+    acc.forEach(p => {
+      const pl = p ? p.split(' ') : [];
+      if (pl.length >= k) return n.add(p);
+      (g[X] ? F[X] : [X]).forEach(q => n.add(pl.concat(q ? q.split(' ') : []).slice(0, k).join(' ')));
+    });
+    return n;
+  }, new Set(['']));
+  for (let ch = true; ch;) { ch = false; for (const A in g) g[A].forEach(r => seq(r).forEach(x => { if (!F[A].has(x)) { F[A].add(x); ch = true; } })); }
+  return seq;
+}
+function followK(g, s, k) {
+  const seq = firstK(g, k), W = {}; Object.keys(g).forEach(A => W[A] = new Set()); W[s].add('$');
+  for (let ch = true; ch;) {
+    ch = false;
+    for (const A in g) g[A].forEach(r => r.forEach((X, i) => {
+      if (!g[X]) return;
+      seq(r.slice(i + 1)).forEach(p => W[A].forEach(f => {
+        const x = (p ? p.split(' ') : []).concat(f.split(' ')).slice(0, k).join(' ');
+        if (!W[X].has(x)) { W[X].add(x); ch = true; }
+      }));
+    }));
+  }
+  return W;
+}
+function table(g, s) {
+  const seq = firstK(g, 1), W = followK(g, s, 1), M = {};
+  for (const A in g) g[A].forEach(r => seq(r).forEach(a => (a ? [a] : [...W[A]]).forEach(t => (M[A + ',' + t] = M[A + ',' + t] || new Set()).add(r.join(' ')))));
+  return M;
+}
+const isLL1 = (g, s) => Object.values(table(g, s)).every(c => c.size === 1);
+function trace(g, s, w) {
+  const M = table(g, s), st = [s, '#'], inp = [...w, '$'], log = [];
+  for (;;) {
+    const X = st[0], a = inp[0], c = st.join(' ') + ' | ' + inp.join(' ');
+    if (X === '#' && a === '$') { log.push([c, 'accept']); return log; }
+    if (g[X]) { const m = M[X + ',' + a]; if (!m) { log.push([c, 'error']); return log; } const r = [...m][0]; log.push([c, X + '→' + r]); st.splice(0, 1, ...r.split(' ').filter(Boolean)); }
+    else if (X === a) { log.push([c, 'push']); st.shift(); inp.shift(); }
+    else { log.push([c, 'error']); return log; }
+  }
+}
+/* Mọi xâu kết thúc dài ≤ n */
+function lang(g, s, n) {
+  const out = new Set(), seen = new Set(), q = [[s]];
+  while (q.length) {
+    const f = q.shift(), i = f.findIndex(X => g[X]);
+    if (i < 0) { if (f.length <= n) out.add(f.join(' ')); continue; }
+    g[f[i]].forEach(r => { const x = [...f.slice(0, i), ...r, ...f.slice(i + 1)]; const key = x.join(' '); if (x.filter(X => !g[X]).length <= n && x.length <= n + 3 && !seen.has(key)) { seen.add(key); q.push(x); } });
+  }
+  return out;
+}
+const expr = G({ E: ["T E'"], "E'": ["+ T E'", ''], T: ["F T'"], "T'": ["* F T'", ''], F: ['( E )', 'id'] });
+
+/* ---- Bài 3 ---- */
+eq('ch3-q58', 'x = y + 10;'.match(/\w+|[^\s\w]/g).length, 6);
+const prime = n => n > 1 && ![...Array(n).keys()].slice(2).some(d => n % d === 0);
+eq('ch3-q59', [5, 4, 1, 0].map(prime), [true, false, false, false]);
+const cat = lang(G({ C: ['N V'], N: ['D T'], V: ['bắt N'], D: ['mèo', 'chuột'], T: ['nhỏ'] }), 'C', 5);
+eq('ch3-q60', ['chuột nhỏ bắt mèo nhỏ', 'mèo bắt chuột', 'mèo nhỏ bắt', 'bắt mèo nhỏ chuột nhỏ'].filter(x => cat.has(x)).join(), 'chuột nhỏ bắt mèo nhỏ');
+eq('ch3-q64', Object.values({ S: ['- A', 'A'], A: ['B . B', 'B'], B: ['C B', 'C'], C: [...'0123456789'] }).flat().length, 16);
+
+/* ---- Bài 7 ---- */
+const lf = (a, b) => S(lang(G(a), 'S', 3)) === S(lang(G(b), 'S', 3));
+const g56 = { S: ['a B', 'a C'], B: ['b'], C: ['c'] };
+eq('ch7-q56 đúng', lf(g56, { ...g56, S: ["a S'"], "S'": ['B', 'C'] }) && isLL1(G({ ...g56, S: ["a S'"], "S'": ['B', 'C'] }), 'S'), true);
+eq('ch7-q56 nhiễu 2', lf(g56, { ...g56, S: ["a S'"], "S'": ['B', 'C', ''] }), false);
+eq('ch7-q56 nhiễu 3', isLL1(G({ ...g56, S: ["S' B", "S' C"], "S'": ['a'] }), 'S'), false);
+eq('ch7-q56 nhiễu 4', lf(g56, { ...g56, S: ['a B C'] }), false);
+const pre = rs => new Set(rs.map(r => r.split(' ')[0])).size < rs.length;
+eq('ch7-q57', [['x y', 'x z'], ['id', 'id ( L )'], ['x y', 'z y'], ['+ T', '- T']].map(pre).join(), 'true,true,false,false');
+const g20 = G({ S: ['a S b', 'c'] }), t20 = table(g20, 'S');
+eq('ch7-q60', 5 * 4 - Object.keys(t20).length - 3 - 1, 14);
+const v = trace(g20, 'S', [...'aacbb']);
+eq('ch7-q61', v.find(x => x[0] === 'S b # | a c b b $')[1], 'S→a S b');
+eq('ch7-q62', [v.filter(x => x[1] === 'push').length, v.filter(x => x[1].startsWith('S')).length].join(), '5,3');
+eq('ch7-q64', firstK(G({ A: ['x B', ''], B: ['b'] }), 1)(['A']), ['x', '']);
+eq('ch7-q65', firstK(G({ S: ['A y'], A: ['x', ''] }), 1)(['S']), ['x', 'y']);
+eq('ch7-q66', followK(G({ S: ['( S )', 'x'] }), 'S', 1).S, ['$', ')']);
+const t69 = table(G({ A: ['x', 'B'], B: ['y', 'z'] }), 'A');
+eq('ch7-q69', Object.keys(t69).filter(k => k.startsWith('A,') && t69[k].has('B')), ['A,y', 'A,z']);
+const te = table(expr, 'E');
+eq('ch7-q70', Object.keys(te).filter(k => k.startsWith('T,') && te[k].has("F T'")), ['T,(', 'T,id']);
+eq('ch7-q71', [...te["T',+"]].join('|'), '');
+const ve = trace(expr, 'E', ['id', '*', 'id']), i72 = ve.findIndex(x => x[0] === "T' E' # | $");
+eq('ch7-q72', ve[i72 + 1][0], "E' # | $");
+eq('ch7-q73', [ve[i72 + 1][1], ve[i72 + 2][1]].join(), "E'→,accept");
+
+/* ---- Bài 8 ---- */
+const f2 = firstK({}, 2), f3 = firstK({}, 3);
+eq('ch8-q43', f2(['a', 'b', 'c']), ['a b']);
+eq('ch8-q44', f3(['a', 'b']), ['a b']);
+eq('ch8-q45', firstK(G({ S: ['x S', 'y'] }), 2)(['S']), ['x x', 'x y', 'y']);
+eq('ch8-q46', followK(G({ S: ['A x y'], A: ['z'] }), 'S', 2).A, ['x y']);
+eq('ch8-q47', [1, 2, 3].find(k => 'abc'.slice(0, k) !== 'abd'.slice(0, k)), 3);
+[1, 2, 3, 4].forEach(k => { const q = firstK(G({ L: ['L , id', 'id'] }), k); eq('ch8-q48 k=' + k, [...q(['L', ',', 'id'])].some(x => q(['id']).has(x) || k > 1 && x.startsWith('id')), true); });
+eq('ch8-q50', isLL1(G({ A: ['x B', 'y C', 'z'], B: ['x', ''], C: ['y', ''] }), 'A'), true);
+[['$'], ['y', '$'], ['x', '$'], ['x', 'y']].forEach((F, i) => eq('ch8-q51.' + i, !F.includes('x'), i < 2));
+const F14 = { 86: ['NUM', 'CHAR', 'ID'], 87: ['ID'], 88: ['ID'], 89: ['('] };
+eq('ch8-q54', Object.keys(F14).filter(a => Object.keys(F14).every(b => a === b || !F14[a].some(x => F14[b].includes(x)))), ['89']);
+
+/* ---- Bài 9: mô phỏng rút gọn 2_Parser ---- */
+function kpl(src, startFn) {
+  const tk = src.split(' ').concat('EOF'); let i = 0; const n = {}, la = () => tk[i], calls = [];
+  const REL = ['=', '!=', '<', '<=', '>', '>='], KW = ['BEGIN', 'END', 'IF', 'THEN', ';', 'EOF'];
+  const F2 = ['+', '-', 'TO', 'DO', ')', ',', ...REL, '.)', ';', 'END', 'ELSE', 'THEN'];
+  const die = m => { throw Error(m); }, isId = t => /^[a-z]\w*$/.test(t), isNum = t => /^\d+$/.test(t);
+  const eat = t => (t === 'ID' ? isId(la()) : la() === t) ? i++ : die('missing ' + t);
+  const f = {
+    factor() { if (isNum(la())) i++; else if (isId(la())) i++; else if (la() === '(') { eat('('); r('expr'); eat(')'); } else die('ERR_INVALIDFACTOR'); },
+    term() { r('factor'); r('term2'); },
+    term2() { if (la() === '*' || la() === '/') { i++; r('factor'); r('term2'); } else if (!F2.includes(la())) die('ERR_INVALIDTERM'); },
+    termW() { r('factor'); while (la() === '*' || la() === '/') { n.body = (n.body || 0) + 1; i++; r('factor'); } },
+    expr() { r('term'); while (la() === '+' || la() === '-') { i++; r('term'); } },
+    cond() { r('expr'); if (!REL.includes(la())) die('ERR_INVALIDCOMPARATOR'); i++; r('expr'); },
+    ifHead() { eat('IF'); r('cond'); eat('THEN'); },
+    group() { eat('BEGIN'); r('stmt'); while (la() === ';') { i++; r('stmt'); } eat('END'); },
+    stmt() { if (la() === 'BEGIN') r('group'); else if (isId(la())) { i++; eat(':='); r('expr'); } else if (![';', 'END', 'ELSE'].includes(la())) die('ERR_INVALIDSTATEMENT'); },
+    basic() { if (la() === 'INTEGER' || la() === 'CHAR') i++; else die('ERR_INVALIDBASICTYPE'); }
+  };
+  const r = k => { n[k] = (n[k] || 0) + 1; calls.push(k); f[k](); };
+  let e = ''; try { r(startFn); } catch (x) { e = x.message; }
+  return { n, e, calls, la: la() };
+}
+eq('ch9-q50', kpl('ARRAY', 'basic').e, 'ERR_INVALIDBASICTYPE');
+eq('ch9-q51', kpl('BEGIN ; END', 'group').n.stmt, 2);
+eq('ch9-q53', kpl('( a )', 'factor').calls.slice(0, 4).join('>'), 'factor>expr>term>factor');
+eq('ch9-q56', kpl('a * b / c ;', 'term').n.term2, 3);
+eq('ch9-q57', kpl('a + b', 'termW').n.body || 0, 0);
+eq('ch9-q59', ['a = b', 'a + 1 >= 2', 'a', 'a < b < c'].map(c => !kpl('IF ' + c + ' THEN', 'ifHead').e).join(), 'true,true,false,false');
+eq('ch9-q59 lỗi', kpl('IF a < b < c THEN', 'ifHead').e, 'missing THEN');
+
+console.log(ok + ' kiểm tra đúng, ' + bad + ' sai');
+process.exit(bad ? 1 : 0);
