@@ -432,6 +432,7 @@ console.log('5. Kiểm tra render mini-markdown U.md() không vỡ thẻ <b>/<co
   ch5.questions.forEach(q => {
     texts.push([`${q.id}.stem`, q.stem]);
     texts.push([`${q.id}.explanation`, q.explanation]);
+    if (q.solution) texts.push([`${q.id}.solution`, q.solution]);
     (q.options || []).forEach(o => {
       texts.push([`${q.id}.opt(${o.id}).text`, o.text]);
       texts.push([`${q.id}.opt(${o.id}).why`, o.why]);
