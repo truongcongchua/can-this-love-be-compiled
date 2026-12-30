@@ -38,7 +38,7 @@
       ''
     ];
     questions.forEach((q, i) => {
-      lines.push('### Câu ' + (i + 1) + ' *(Mức ' + q.level + ' – ' + LEVELS[q.level] + ' · Ch.' + q.chapter + (q.bank === 'exam' ? ' · Đề cũ' : '') + (q.ext ? ' · ' + U.extLabel(q) : '') + ')*');
+      lines.push('### Câu ' + (i + 1) + ' *(Mức ' + q.level + ' – ' + LEVELS[q.level] + ' · Ch.' + q.chapter + (q.bank === 'exam' ? ' · Đề cũ' : '') + (q.adv ? ' · Nâng cao' : '') + (q.ext ? ' · ' + U.extLabel(q) : '') + ')*');
       lines.push('');
       lines.push(q.stem);
       if (q.code && q.type !== 'cloze') { lines.push('```c', q.code, '```'); }

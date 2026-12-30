@@ -208,7 +208,7 @@
     const el = h('div', { class: 'question' });
     if (!ctx.nested) {
       el.append(h('div', { class: 'badges-list' },
-        U.extBadge(q),
+        U.extBadge(q), U.advBadge(q),
         h('span', { class: 'badge ' + U.LEVEL_BADGE[q.level] }, LEVELS[q.level]),
         h('span', { class: 'badge' }, TYPES[q.type]),
         h('span', { class: 'badge' }, 'Chương ' + q.chapter),

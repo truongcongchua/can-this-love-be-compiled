@@ -21,6 +21,7 @@ function check(q, id, nested) {
     if (![1, 2, 3, 4].includes(q.level)) err(id, 'level không hợp lệ');
   }
   if (!q.stem) err(id, 'thiếu stem');
+  if (q.adv !== undefined && (q.adv !== true || !(q.level >= 3))) err(id, 'adv phải là true và chỉ dùng cho câu mức 3–4');
   if (q.ext !== undefined && q.ext !== true && q.ext !== 'part') err(id, "ext phải là true hoặc 'part'");
   if (/mở rộng (một phần )?ngoài slide/i.test(q.stem || '')) err(id, 'ghi "mở rộng ngoài slide" bằng trường ext (nhãn đầu câu), không viết trong stem');
   if (!q.explanation && !nested) err(id, 'thiếu explanation');

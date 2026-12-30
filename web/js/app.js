@@ -63,6 +63,7 @@
     const stats = c.questions.map(q => Store.stat(q.id)).filter(Boolean);
     return { done: stats.length, total: c.questions.length, acc: stats.length ? pct(stats.filter(s => !s.wrong).length, stats.length) : null };
   }
+  const advCount = c => c.questions.filter(q => q.adv).length;
   const chHead = c => h('div', { class: 'd-flex align-items-center gap-2 text-secondary' },
     h('span', { class: 'avatar avatar-sm bg-primary-lt' }, String(c.id)), 'Chương ' + c.id + (phase(c.id) ? ' · ' + phase(c.id) : ''));
   const chBar = (c, p) => [bar(pct(p.done, p.total), 'Tiến độ chương ' + c.id),
@@ -169,9 +170,10 @@
         chBar(c, chProgress(c)),
         h('div', { class: 'btn-list mt-2' },
           h('a', { class: 'btn btn-primary', href: '#/chapter/' + c.id, 'aria-label': 'Làm quiz chương ' + c.id }, 'Làm quiz'),
+          advCount(c) ? h('a', { class: 'btn', href: '#/chapter/' + c.id + '/adv', 'aria-label': 'Làm phần nâng cao chương ' + c.id }, 'Nâng cao (' + advCount(c) + ')') : null,
           h('a', { class: 'btn', href: '#/config/' + c.id, 'aria-label': 'Tuỳ chỉnh quiz chương ' + c.id, title: 'Chọn mức độ, loại câu, số câu, chế độ…' }, withIco('sliders-horizontal', 'Tuỳ chỉnh')))))));
     show(page('Luyện theo chương', 'Luyện theo chương',
-      h('p', { class: 'text-secondary' }, '"Làm quiz" mở toàn bộ câu của chương, xem đáp án ngay sau mỗi câu. "Tuỳ chỉnh" để chọn mức độ, loại câu và số câu.'),
+      h('p', { class: 'text-secondary' }, '"Làm quiz" mở phần cơ bản của chương (chương chưa chia phần thì mở toàn bộ câu), xem đáp án ngay sau mỗi câu. "Tuỳ chỉnh" để chọn mức độ, loại câu và số câu.'),
       h('div', { class: 'row row-cards' }, cards)));
   }
 
@@ -193,7 +195,8 @@
     show(page('Chương ' + c.id + ': ' + c.title, 'Kiến thức',
       c.summary ? h('p', { class: 'text-secondary' }, c.summary) : null,
       h('div', { class: 'btn-list mb-3' },
-        h('a', { class: 'btn btn-primary', href: '#/chapter/' + id }, 'Làm quiz chương này (' + c.questions.length + ' câu)'),
+        h('a', { class: 'btn btn-primary', href: '#/chapter/' + id }, (advCount(c) ? 'Làm phần cơ bản (' : 'Làm quiz chương này (') + (c.questions.length - advCount(c)) + ' câu)'),
+        advCount(c) ? h('a', { class: 'btn btn-outline-primary', href: '#/chapter/' + id + '/adv' }, 'Phần nâng cao (' + advCount(c) + ' câu)') : null,
         h('a', { class: 'btn', href: '#/config/' + id, title: 'Chọn mức độ, loại câu, số câu, chế độ…' }, withIco('sliders-horizontal', 'Tuỳ chỉnh bộ lọc'))),
       h('div', { class: 'row g-3' }, h('div', { class: 'col-lg-3' }, toc), h('div', { class: 'col-lg-9' }, body))));
     U.highlight(app);
@@ -296,6 +299,11 @@
       h('option', { value: '30-70' }, '30% tự thiết kế · 70% đề cũ'));
     const ratioWrap = h('label', { class: 'col-md-5 mt-3' }, h('span', { class: 'form-label' }, 'Tỉ lệ kết hợp nguồn'), ratioSelect);
 
+    const tierSelect = h('select', { class: 'form-select', name: 'tier' },
+      h('option', { value: 'all' }, 'Cơ bản và nâng cao'), h('option', { value: 'core' }, 'Chỉ cơ bản'), h('option', { value: 'adv' }, 'Chỉ nâng cao'));
+    if (preChapter) tierSelect.value = 'core';
+    const tierWrap = h('label', { class: 'col-md-5 mt-3' }, h('span', { class: 'form-label' }, 'Phần câu hỏi (quiz tự thiết kế)'), tierSelect);
+
     const bankCard = h('div', { class: 'card mb-3' },
       h('div', { class: 'card-header' }, h('h3', { class: 'card-title' }, '1. Nguồn câu hỏi')),
       h('div', { class: 'card-body' },
@@ -303,7 +311,7 @@
           h('label', { class: 'form-selectgroup-item' },
             h('input', { class: 'form-selectgroup-input', type: 'radio', name: 'bank', value: v, checked: v === initBank }),
             h('span', { class: 'form-selectgroup-label' }, label)))),
-        h('div', { class: 'row' }, ratioWrap)));
+        h('div', { class: 'row' }, tierWrap, ratioWrap)));
 
     const chGroup = group('2a. Chương (để trống = tất cả 13 chương)', 'ch',
       DATA.list().map(c => [c.id, c.id + '. ' + c.title + ' (' + c.questions.length + ')']), pre);
@@ -372,6 +380,7 @@
       }
       return {
         bank, bankRatio,
+        tier: fd.get('tier') || 'all',
         chapters: fd.getAll('ch').map(Number),
         examSets: fd.getAll('ex'),
         types: fd.getAll('ty'),
@@ -499,9 +508,9 @@
     start(res.questions, 'test', { title: 'Thi thử chuẩn (40 câu)', timeLimit: 90 * 60000, isMock: true });
   }
 
-  /* Vào thẳng quiz của một chương: toàn bộ câu tự thiết kế của chương, chế độ luyện tập */
-  function chapterQuiz(id) {
-    start(Engine.select({ bank: 'designed', chapters: [id], count: 0 }, DATA.allQuestions()), 'practice', { chapter: id });
+  /* Vào thẳng quiz của một chương, chế độ luyện tập: phần cơ bản (mặc định) hoặc phần nâng cao */
+  function chapterQuiz(id, tier) {
+    start(Engine.select({ bank: 'designed', tier: tier === 'adv' ? 'adv' : 'core', chapters: [id], count: 0 }, DATA.allQuestions()), 'practice', tier === 'adv' ? { chapter: id, title: 'Nâng cao' } : { chapter: id });
   }
 
   // Breadcrumb + thanh lối tắt cho quiz mở từ một chương
@@ -855,7 +864,7 @@
   }
 
   function route() {
-    const [, name, arg] = location.hash.split('/');
+    const [, name, arg, sub] = location.hash.split('/');
     markNav(name || '', arg);
     switch (name || '') {
       case '': return home();
@@ -865,7 +874,7 @@
       case 'export': return exportPage();
       case 'quick': return quick(arg);
       case 'chapters': return chaptersPage();
-      case 'chapter': return chapterQuiz(+arg);
+      case 'chapter': return chapterQuiz(+arg, sub);
       case 'quiz': return quiz();
       case 'result': return result();
       case 'stats': return stats(arg);

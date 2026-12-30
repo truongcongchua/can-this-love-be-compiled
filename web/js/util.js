@@ -56,5 +56,7 @@
   /* Nhãn cho câu (hoặc ý) dạy nội dung không có trong slide: ext = true (cả câu) hoặc 'part' (một phần). */
   const extLabel = q => !q.ext ? '' : q.ext === 'part' ? 'Một phần ngoài slide' : 'Ngoài slide';
   const extBadge = (q, cls) => q.ext ? h('span', { class: 'badge bg-yellow-lt' + (cls ? ' ' + cls : ''), title: 'Nội dung mở rộng, slide môn học không dạy' }, extLabel(q)) : null;
-  window.U = { extLabel, extBadge, esc, md, h, ico, icoHtml, withIco, shuffle, highlight, LEVELS, LEVEL_BADGE, TYPES, fmtTime };
+  /* Câu thuộc phần nâng cao của bài (adv: true); câu không gắn là phần cơ bản. */
+  const advBadge = (q, cls) => q.adv ? h('span', { class: 'badge bg-purple-lt' + (cls ? ' ' + cls : ''), title: 'Câu khó bổ sung, không nằm trong phần luyện mặc định của bài' }, 'Nâng cao') : null;
+  window.U = { advBadge, extLabel, extBadge, esc, md, h, ico, icoHtml, withIco, shuffle, highlight, LEVELS, LEVEL_BADGE, TYPES, fmtTime };
 })();

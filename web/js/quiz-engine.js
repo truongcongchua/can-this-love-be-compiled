@@ -80,12 +80,14 @@
   /* ---- lọc kho câu hỏi (dùng chung cho select & mix) ---- */
   function filterPool(opts, all) {
     const o = Object.assign({
-      bank: 'all', chapters: [], examSets: [], levels: [], types: [], only: 'all', deduplicate: false
+      bank: 'all', tier: 'all', chapters: [], examSets: [], levels: [], types: [], only: 'all', deduplicate: false
     }, opts);
     const wrong = new Set(typeof window !== 'undefined' && window.Store ? Store.wrongIds() : []);
     const marks = new Set(typeof window !== 'undefined' && window.Store ? Store.bookmarkIds() : []);
     let pool = all.filter(q => {
       if (o.bank !== 'all' && (q.bank || 'designed') !== o.bank) return false;
+      if (o.tier === 'core' && q.adv) return false;   // phần cơ bản: mọi câu không gắn adv
+      if (o.tier === 'adv' && !q.adv) return false;
       if (o.chapters.length && !o.chapters.includes(q.chapter)) return false;
       if (o.examSets.length && q.bank === 'exam' && !o.examSets.includes(q.examSet)) return false;
       if (o.levels.length && !o.levels.includes(q.level)) return false;
@@ -157,12 +159,12 @@
   /* ---- bộ trộn đề phân tầng theo mức độ 1..4 ---- */
   function mix(opts, all) {
     const o = Object.assign({
-      bank: 'all', chapters: [], examSets: [], types: [], only: 'all',
+      bank: 'all', tier: 'all', chapters: [], examSets: [], types: [], only: 'all',
       quotas: { 1: 5, 2: 7, 3: 6, 4: 2 },
       deduplicate: true, useChapterWeights: true, bankRatio: null, sortByLevel: true
     }, opts);
     const pool = filterPool({
-      bank: o.bank, chapters: o.chapters, examSets: o.examSets,
+      bank: o.bank, tier: o.tier, chapters: o.chapters, examSets: o.examSets,
       types: o.types, only: o.only, deduplicate: o.deduplicate
     }, all);
 
