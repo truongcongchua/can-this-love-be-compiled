@@ -378,7 +378,7 @@ console.log('web/data/ch04.js');
   const wrap = l => parseKPL('PROGRAM T; FUNCTION laAm(x: INTEGER): INTEGER; BEGIN ' + l + ' END; BEGIN END.').ok;
   agree(Q('tl4').parts[1], wrap, 'tl4: dòng IF');
   const prog = t => t.match(/```\n(PROGRAM[\s\S]*?)```/)[1];
-  ok(!parseKPL(prog(Q('tl4').stem)).ok && parseKPL(prog(Q('tl4').explanation)).ok, 'tl4: bản nháp sai, lời giải đúng');
+  ok(!parseKPL(prog(Q('tl4').stem)).ok && parseKPL(prog(Q('tl4').solution)).ok, 'tl4: bản nháp sai, lời giải đúng');
 }
 
 console.log(`\n${pass} đúng, ${fails.length} sai`);
