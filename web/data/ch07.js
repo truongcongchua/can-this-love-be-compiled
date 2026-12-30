@@ -1,6 +1,8 @@
 /* Bài 7 – Phân tích cú pháp tiền định (Slides/unit7.pdf, 30 trang).
    Thiết kế: design/ch07.md (đã duyệt 16/12/2026), độ phủ: design/ch07-coverage.md;
    đề nâng cao q37–q46, tl7, tl8: design/ch07-nang-cao.md (đã duyệt 19/12/2026).
+   Câu cơ bản bổ sung từ q47: design/ch07-co-ban.md (đã duyệt 30/12/2026), kiểm: web/tools/check-co-ban.js.
+   adv: true là câu thuộc phần nâng cao, không nằm trong phần luyện mặc định.
    Kiểm chứng tính toán: web/tools/check-ch07.js.
    Quy ước: "#" đáy stack, "$" cuối xâu vào (EOF), đỉnh stack bên trái;
    "push" giữ theo slide với nghĩa khớp ký hiệu kết thúc ở đỉnh stack rồi lấy ra;
@@ -901,7 +903,7 @@ A'' → {{b3}}`,
     explanation: "Vết: `S #` → `S → xAB` → `x A B #` push → `A B #` → `A → yC` → `y C B #` push → `C B #` → `C → w` → `w B #` push → `B #` → `B → z` → `z #` push → `#` nhận. Các sản xuất xuất hiện theo đúng thứ tự suy dẫn trái: đó là nghĩa của chữ L thứ hai trong LL(1). Theo dạng đề Stanford CS143 giữa kỳ 2012 bài 4(i); văn phạm do Claude soạn.",
     ref: "Bài 7 tr.4, 23"
   }, {
-    id: "ch7-q38", type: "multi", level: 3, ext: "part", partial: true, tags: ["nhap-nhang-ll1", "xung-dot-ll1", "khu-de-quy-trai"],
+    id: "ch7-q38", type: "multi", level: 3, adv: true, ext: "part", partial: true, tags: ["nhap-nhang-ll1", "xung-dot-ll1", "khu-de-quy-trai"],
     stem: "Chọn **tất cả** các phát biểu **đúng** về quan hệ giữa văn phạm nhập nhằng và bảng phân tích LL(1).",
     options: [
       { id: "a", text: "Nếu văn phạm nhập nhằng thì bảng `M` chắc chắn có ít nhất một ô chứa ≥ 2 sản xuất", why: "Đúng: hai suy dẫn trái khác nhau của cùng một xâu phải rẽ nhánh ở cùng một ký hiệu `A` khi đang xét cùng một token; cả hai sản xuất khi đó đều nằm trong một ô `M[A, a]`." },
@@ -914,7 +916,7 @@ A'' → {{b3}}`,
     explanation: "Văn phạm nhập nhằng không bao giờ là LL(1); khử đệ quy trái hay nhân tử trái không làm hết nhập nhằng. Muốn LL(1) phải viết lại văn phạm theo độ ưu tiên (như `E/T/F` trang 10). **Mở rộng ngoài slide:** slide không phát biểu trực tiếp \"nhập nhằng thì không LL(1)\". Theo dạng đề Stanford CS143 giữa kỳ 2012 bài 4(ii); các văn phạm do Claude soạn.",
     ref: "Bài 7 tr.5, 10, 22"
   }, {
-    id: "ch7-q39", type: "table", level: 3, mode: "set", tags: ["first", "follow", "epsilon"],
+    id: "ch7-q39", type: "table", level: 3, adv: true, mode: "set", tags: ["first", "follow", "epsilon"],
     stem: "Cho văn phạm (ký hiệu đầu `S`):\n```\nS → c A | B d\nA → a S | ε\nB → b A C B | ε\nC → e | ε\n```\nĐiền các tập dưới đây (dạng `{x, y}`, dùng `ε` hoặc `eps` cho xâu rỗng, `$` cho EOF).",
     corner: "Tập", cols: ["Kết quả"],
     rows: ["FIRST(S)", "FIRST(A C B)", "FOLLOW(A)", "FOLLOW(B)", "FOLLOW(C)"],
@@ -922,7 +924,7 @@ A'' → {{b3}}`,
     explanation: "- `FIRST(S)`: từ `c A` có `c`; từ `B d`, `B` rỗng được nên có `FIRST(B)\\{ε} = {b}` và `d` ⇒ `{b, c, d}`.\n- `FIRST(A C B)`: cả ba đều rỗng được ⇒ `{a} ∪ {e} ∪ {b} ∪ {ε} = {a, b, e, ε}`.\n- `FOLLOW(B) = {d}`: từ `S → B d`; trong `B → b A C B`, `B` đứng cuối nên chỉ thêm chính `FOLLOW(B)`.\n- `FOLLOW(C)`: sau `C` là `B` ⇒ `FIRST(B)\\{ε} = {b}`, và `B` rỗng được ⇒ thêm `FOLLOW(B) = {d}` ⇒ `{b, d}`.\n- `FOLLOW(A)` và `FOLLOW(S)` phụ thuộc vòng: `S → c A` cho `FOLLOW(S) ⊆ FOLLOW(A)`, `A → a S` cho `FOLLOW(A) ⊆ FOLLOW(S)`, nên hai tập bằng nhau. Từ `B → b A C B`: `FIRST(C B)\\{ε} = {e, b}` và `C B` rỗng được ⇒ thêm `FOLLOW(B) = {d}`. Cộng `$ ∈ FOLLOW(S)` ⇒ `FOLLOW(A) = {b, d, e, $}`.\n\nLỗi hay gặp: quên `d` trong `FIRST(S)`; dừng `FIRST(A C B)` ở `A`; lấy `FOLLOW(A) = {e}` (quên `C`, rồi `B` rỗng được); dừng tính khi gặp vòng phụ thuộc. Theo dạng đề GATE CS 2021; văn phạm do Claude soạn.",
     ref: "Bài 7 tr.24–25"
   }, {
-    id: "ch7-q40", type: "table", level: 3, mode: "text", tags: ["bang-phan-tich", "follow", "epsilon"],
+    id: "ch7-q40", type: "table", level: 3, adv: true, mode: "text", tags: ["bang-phan-tich", "follow", "epsilon"],
     stem: "Cho văn phạm LL(1) sau (ký hiệu bắt đầu `S`, các sản xuất đã đánh số):\n```\n(1) S → c A      (2) S → B d\n(3) A → a S      (4) A → ε\n(5) B → b A C B  (6) B → ε\n(7) C → e        (8) C → ε\n```\nĐiền 6 ô của bảng `M`: gõ **số sản xuất** hoặc `-` nếu là ô lỗi.",
     corner: "Ô", cols: ["Nội dung"],
     rows: ["M[S, b]", "M[A, e]", "M[A, c]", "M[B, d]", "M[C, b]", "M[B, e]"],
@@ -930,7 +932,7 @@ A'' → {{b3}}`,
     explanation: "- `M[S, b] = (2)`: `FIRST(B d) = {b, d}` chứa `b` (dễ nhầm là lỗi vì `S` không có vế phải nào bắt đầu bằng `b`).\n- `M[A, e] = (4)`: `A → ε` điền vào các cột của `FOLLOW(A) = {b, d, e, $}`.\n- `M[A, c] = -`: `c ∉ FIRST(a S)` và `c ∉ FOLLOW(A)`; không điền `A → ε` vào mọi ô trống.\n- `M[B, d] = (6)`: `FOLLOW(B) = {d}`.\n- `M[C, b] = (8)`: `FOLLOW(C) = {b, d}`.\n- `M[B, e] = -`: `e ∉ FOLLOW(B)`.\nTheo dạng đề GATE CS 2021 (điền các ô đánh số, có lựa chọn ô trống); văn phạm do Claude soạn.",
     ref: "Bài 7 tr.22"
   }, {
-    id: "ch7-q41", type: "single", level: 3, tags: ["nhan-tu-trai", "tien-to-an"],
+    id: "ch7-q41", type: "single", level: 3, adv: true, tags: ["nhan-tu-trai", "tien-to-an"],
     stem: "Cho văn phạm lệnh (ký hiệu kết thúc: `x`, `:=`, `e`, `(`, `)`, `go`):\n```\nSt   → x := e | Call\nCall → x ( ) | go x\n```\nCách viết lại nào **vừa là LL(1) vừa giữ nguyên ngôn ngữ**?",
     options: [
       { id: "a", text: "`St → x St' | go x`, `St' → := e | ( )`", why: "Đúng: thế `Call` vào `St` để lộ tiền tố chung `x`, rồi nhân tử trái. Bảng mới không ô nào có 2 sản xuất." },
@@ -942,7 +944,7 @@ A'' → {{b3}}`,
     explanation: "Tiền tố chung không phải lúc nào cũng nhìn thấy ngay: phải xét `FIRST` của từng vế phải. Ở đây `FIRST(Call) = {x, go}` trùng `x` với `x := e`. Cách sửa: thế `Call` vào (`St → x := e | x ( ) | go x`), rồi nhân tử trái theo giải thuật trang 14. Bài 8 (tự luận `AssignSt`) có dạng này ở mức khó hơn. Theo dạng đề UW CSE 401 (2022) bài 2b; văn phạm do Claude soạn.",
     ref: "Bài 7 tr.11–14, 22"
   }, {
-    id: "ch7-q42", type: "multi", level: 3, partial: true, tags: ["bang-phan-tich", "xung-dot-ll1", "follow", "epsilon"],
+    id: "ch7-q42", type: "multi", level: 3, adv: true, partial: true, tags: ["bang-phan-tich", "xung-dot-ll1", "follow", "epsilon"],
     stem: "Chọn **tất cả** các văn phạm mà bảng `M` **không** có ô nào chứa ≥ 2 sản xuất khác nhau (ký hiệu đầu là ký hiệu bên trái của luật đầu tiên).",
     options: [
       { id: "a", text: "`S → [ A B ]`, `A → x A x | y`, `B → z B z | y`", why: "Đúng: không có sản xuất ε nên `FOLLOW` không dùng khi điền bảng; mỗi ký hiệu có các vế phải bắt đầu bằng ký hiệu kết thúc khác nhau. Bẫy: `y` vừa thuộc `FIRST(A)` vừa thuộc `FOLLOW(A)`, nhưng điều đó chỉ gây xung đột khi `A` rỗng được." },
@@ -955,7 +957,7 @@ A'' → {{b3}}`,
     explanation: "Hai mẹo bị phá: \"có ε là đáng ngờ\" (`P → ( P ) P | ε` và `S → A c B` không xung đột) và \"`FIRST(A) ∩ FOLLOW(A) ≠ ∅` là xung đột\" (`S → [ A B ]` cho thấy điều này chỉ đúng khi `A` rỗng được). Cách chắc chắn là điền các ô liên quan. Văn phạm `S → a S b | b S a | ε` theo dạng một bài tập Polito, trong đó nguồn ghi nhầm văn phạm cùng kiểu là LL(1); văn phạm `S → [ A B ]` theo dạng đề UPC (2022) bài 4. Các văn phạm do Claude soạn.",
     ref: "Bài 7 tr.22, 24–25"
   }, {
-    id: "ch7-q43", type: "single", level: 4, tags: ["nhan-tu-trai", "tien-to-an", "xung-dot-ll1"],
+    id: "ch7-q43", type: "single", level: 4, adv: true, tags: ["nhan-tu-trai", "tien-to-an", "xung-dot-ll1"],
     stem: "Cho `A → x A A y | x A A z | x y | y`. Nhân tử trái đúng giải thuật trang 14 (tiền tố chung dài nhất `x`, rồi lặp lại cho `A'`) được:\n```\nA   → x A' | y\nA'  → A A A'' | y\nA'' → y | z\n```\nKết luận nào **đúng**?",
     options: [
       { id: "a", text: "Chưa LL(1): ô `M[A', y]` chứa `A' → A A A''` và `A' → y`, vì `y ∈ FIRST(A)`", why: "Đúng: `FIRST(A A A'') = FIRST(A) = {x, y}` chứa `y`, trùng với vế phải `y`. Tiền tố chung giờ ẩn sau ký hiệu `A`." },
@@ -967,7 +969,7 @@ A'' → {{b3}}`,
     explanation: "Sau nhân tử trái vẫn phải dựng (ít nhất các ô nghi ngờ của) bảng. Ở đây `FIRST(A) = {x, y}` nên `A' → A A A''` và `A' → y` cùng bắt đầu được bằng `y`. Theo dạng một bài tập Polito (biến đổi văn phạm); văn phạm do Claude soạn. Script kiểm: văn phạm sau nhân tử trái giữ nguyên ngôn ngữ và xung đột duy nhất ở `M[A', y]`.",
     ref: "Bài 7 tr.14, 22"
   }, {
-    id: "ch7-q44", type: "scenario", level: 4, tags: ["nhan-tu-trai", "follow", "bang-phan-tich", "xung-dot-ll1"],
+    id: "ch7-q44", type: "scenario", level: 4, adv: true, tags: ["nhan-tu-trai", "follow", "bang-phan-tich", "xung-dot-ll1"],
     stem: "Văn phạm đường dẫn tệp (ký hiệu kết thúc: `id`, `/`, `.`, `e`; ví dụ xâu `id / id . e`, `id / id / id . e`):\n```\nF → P / P . e\nP → id | id / P\n```\nĐã nhân tử trái `P` thành `P → id P'`, `P' → / P | ε` (giữ nguyên luật của `F`).",
     parts: [{
       type: "single",
@@ -1013,7 +1015,7 @@ A'' → {{b3}}`,
     explanation: "Nhân tử trái chỉ xử lý xung đột kiểu `FIRST`/`FIRST`; xung đột kiểu `FIRST`/`FOLLOW` phải sửa ở luật **dùng** ký hiệu đó. Script kiểm: `F → id / P . e` cùng ngôn ngữ với văn phạm gốc (mọi xâu tới 11 ký hiệu) và LL(1); `F → P / id . e` cùng ngôn ngữ nhưng vẫn xung đột. Theo dạng đề Stanford CS143 giữa kỳ 2012 bài 2 (văn phạm địa chỉ email); văn phạm do Claude soạn.",
     ref: "Bài 7 tr.14, 22, 25"
   }, {
-    id: "ch7-q45", type: "scenario", level: 4, ext: "part", tags: ["khu-de-quy-trai", "nhan-tu-trai", "xung-dot-ll1", "nhap-nhang-ll1"],
+    id: "ch7-q45", type: "scenario", level: 4, adv: true, ext: "part", tags: ["khu-de-quy-trai", "nhan-tu-trai", "xung-dot-ll1", "nhap-nhang-ll1"],
     stem: "Cho văn phạm (ký hiệu bắt đầu `A`):\n```\nA → A b A | A b | c\n```\nThực hiện các biến đổi để thử đưa về LL(1).",
     parts: [{
       type: "single",
@@ -1059,7 +1061,7 @@ A'' → {{b3}}`,
     explanation: "Chuỗi: khử đệ quy trái (α có tiền tố chung) → nhân tử trái cho `A'` → vẫn xung đột ở `M[A', b]` → nguyên nhân sâu là văn phạm gốc nhập nhằng. Muốn LL(1) phải viết lại từ ngôn ngữ: ngôn ngữ ở đây là `c (b | b c)*`, có văn phạm LL(1) `A → c A'`, `A' → b A'' | ε`, `A'' → c A' | A'` (script kiểm: cùng ngôn ngữ, LL(1)). Theo dạng đề Stanford CS143 bài viết số 2 (bài 3b); văn phạm do Claude soạn.",
     ref: "Bài 7 tr.7, 14, 22"
   }, {
-    id: "ch7-q46", type: "multi", level: 4, partial: true, tags: ["follow", "bang-phan-tich", "xung-dot-ll1", "epsilon"],
+    id: "ch7-q46", type: "multi", level: 4, adv: true, partial: true, tags: ["follow", "bang-phan-tich", "xung-dot-ll1", "epsilon"],
     stem: "Cho văn phạm (ký hiệu bắt đầu `S`):\n```\nS → x A y S | y S | ε\nA → S | z\n```\nMột lời giải chép tay có 6 dòng dưới đây. Chọn **tất cả** các dòng **sai**.",
     options: [
       { id: "a", text: "`FIRST(A) = {x, y, z, ε}`", why: "Dòng này đúng: `A → S` cho `FIRST(S) = {x, y, ε}`, cộng `z`." },
@@ -1073,7 +1075,7 @@ A'' → {{b3}}`,
     explanation: "Kết luận đúng: văn phạm **không** LL(1), xung đột duy nhất ở `M[S, y]`. Điểm dễ sai: `FOLLOW` đi qua luật đơn vị `A → S` theo chiều `FOLLOW(A) ⊆ FOLLOW(S)`; và ô chứa cùng một sản xuất hai lần vẫn chỉ là một lựa chọn. Theo dạng đề GATE CS 2012 (`S → aAbB | bAaB | ε`, `A → S`, `B → S`); văn phạm do Claude soạn.",
     ref: "Bài 7 tr.22, 25"
   }, {
-    id: "ch7-tl7", type: "scenario", level: 3, essay: true, tags: ["first", "follow", "bang-phan-tich", "vet-phan-tich", "epsilon"],
+    id: "ch7-tl7", type: "scenario", level: 3, adv: true, essay: true, tags: ["first", "follow", "bang-phan-tich", "vet-phan-tich", "epsilon"],
     stem: "**Tự luận 7.** Cho văn phạm (đánh số sản xuất, ký hiệu bắt đầu `S`):\n```\n(1) S → A x     (2) S → y B S\n(3) A → a B     (4) A → ε\n(5) B → b S c   (6) B → A d\n```\n(1) Tính `FIRST`, `FOLLOW` của `S, A, B`. (2) Dựng bảng `M`, kết luận có LL(1) không. (3) Ghi vết xâu `y b x c a d x`. (4) Ghi vết xâu `y b a x c x`, chỉ ô lỗi và viết thông báo lỗi theo mẫu trang 21. Khi ghi vết, bước 1 là cấu hình ban đầu; mỗi lần thay sản xuất hoặc `push` là một bước.\nHãy giải ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
     parts: [{
       type: "table",
@@ -1107,7 +1109,7 @@ A'' → {{b3}}`,
     explanation: "**Thang điểm (10):** FIRST 1,5 · FOLLOW 2 · bảng 2,5 · kết luận 0,5 · vết (3) 2,5 · lỗi (4) 1. Sai hay gặp: `FIRST(B) = {b}` (quên `B → A d` với `A` rỗng được); `FOLLOW(B)` thiếu `a`, `x`; điền `A → ε` vào mọi ô trống của hàng `A`; quên phần `c S` dưới đỉnh stack ở bước 5–8. Theo dạng đề Stanford CS143 bài viết số 2 (bài 4); văn phạm do Claude soạn.",
     ref: "Bài 7 tr.21–25, 27"
   }, {
-    id: "ch7-tl8", type: "scenario", level: 4, essay: true, tags: ["follow", "bang-phan-tich", "xung-dot-ll1", "nhan-tu-trai", "epsilon"],
+    id: "ch7-tl8", type: "scenario", level: 4, adv: true, essay: true, tags: ["follow", "bang-phan-tich", "xung-dot-ll1", "nhan-tu-trai", "epsilon"],
     stem: "**Tự luận 8 (Sửa ít nhất có thể).** Cho văn phạm khai báo (ký hiệu đầu `P`):\n```\n(1) P  → k L O e\n(2) L  → i L'      (3) L' → , L      (4) L' → ε\n(5) O  → Q R\n(6) Q  → p         (7) Q  → ε\n(8) R  → p q       (9) R  → ε\n```\n(1) Tính `FIRST`, `FOLLOW`. (2) Dựng bảng, chỉ **mọi** ô xung đột. (3) Chỉ sửa các luật của `O`, `Q`, `R` (giữ nguyên `P`, `L`, `L'`) để được LL(1); giải thích vì sao ngôn ngữ của `O` không đổi. (4) Dựng lại các hàng mới của bảng, ghi vết `k i , i p q e` và `k i p p e`.\nHãy giải ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
     parts: [{
       type: "table",
@@ -1140,5 +1142,345 @@ A'' → {{b3}}`,
     solution: "**(1)** `FIRST(P) = {k}`, `FIRST(L) = {i}`, `FIRST(L') = {,, ε}`, `FIRST(O) = FIRST(Q) = FIRST(R) = {p, ε}`. `FOLLOW(P) = {$}`; `FOLLOW(L) = FOLLOW(L') = FIRST(O e)\\{ε} = {p, e}`; `FOLLOW(O) = {e}`; `FOLLOW(Q) = FIRST(R)\\{ε} ∪ FOLLOW(O) = {p, e}`; `FOLLOW(R) = {e}`.\n\n**(2)** Bảng `M` (ghi số sản xuất, ô trống là lỗi):\n```\n     k     i     ,     p          q     e     $\nP    (1)\nL          (2)\nL'               (3)   (4)              (4)\nO                      (5)              (5)\nQ                      (6), (7)         (7)\nR                      (8)              (9)\n```\n`M[Q, p]` chứa `(6) Q → p` và `(7) Q → ε` ⇒ **không LL(1)**. Các ô khác (kể cả `M[L', p] = (4)`, `M[O, p] = (5)`, `M[R, p] = (8)`) chỉ có một sản xuất.\n\n**(3)** Ngôn ngữ của `O`: `Q` chọn `p` hoặc `ε`, `R` chọn `p q` hoặc `ε` ⇒ đúng 4 xâu `ε`, `p`, `p q`, `p p q`. Viết lại: `O → p O' | ε`, `O' → p q | q | ε` (`p O'` sinh `p`, `p p q`, `p q`). `FOLLOW(O') = FOLLOW(O) = {e}`; ba vế phải của `O'` bắt đầu bằng `p`, `q`, rỗng ⇒ không xung đột.\n\n**(4)** Hàng mới: `M[O, p] = O → p O'`, `M[O, e] = O → ε`; `M[O', p] = O' → p q`, `M[O', q] = O' → q`, `M[O', e] = O' → ε`.\n```\nBước | Stack       | Xâu vào          | Hành động\n  1  | P #         | k i , i p q e $  | P → k L O e\n  2  | k L O e #   | k i , i p q e $  | push\n  3  | L O e #     | i , i p q e $    | L → i L'\n  4  | i L' O e #  | i , i p q e $    | push\n  5  | L' O e #    | , i p q e $      | L' → , L\n  6  | , L O e #   | , i p q e $      | push\n  7  | L O e #     | i p q e $        | L → i L'\n  8  | i L' O e #  | i p q e $        | push\n  9  | L' O e #    | p q e $          | L' → ε\n 10  | O e #       | p q e $          | O → p O'\n 11  | p O' e #    | p q e $          | push\n 12  | O' e #      | q e $            | O' → q\n 13  | q e #       | q e $            | push\n 14  | e #         | e $              | push\n 15  | #           | $                | nhận\n```\nVết `k i p p e`:\n```\nBước | Stack       | Xâu vào      | Hành động\n  1  | P #         | k i p p e $  | P → k L O e\n  2  | k L O e #   | k i p p e $  | push\n  3  | L O e #     | i p p e $    | L → i L'\n  4  | i L' O e #  | i p p e $    | push\n  5  | L' O e #    | p p e $      | L' → ε\n  6  | O e #       | p p e $      | O → p O'\n  7  | p O' e #    | p p e $      | push\n  8  | O' e #      | p e $        | O' → p q\n  9  | p q e #     | p e $        | push\n 10  | q e #       | e $          | lỗi M[q, e]\n```\nLỗi ở bước 10: đỉnh stack là `q` nhưng ký hiệu vào là `e`, tức thiếu `q` trước `e`.",
     explanation: "**Thang điểm (10):** (1) 2 · (2) 2 · (3) sửa 2,5, giải thích 1 · (4) bảng 1, vết 1,5. **Cũng chấp nhận:** mọi văn phạm LL(1) cho `O` đúng 4 xâu trên (vd đổi thứ tự `O' → q | p q | ε`). Sai hay gặp: `FOLLOW(Q) = {e}` (quên `R` bắt đầu bằng `p`); báo thêm xung đột ở `M[L', p]` (tưởng có ε là đáng ngờ); sửa `R → q | ε` (đổi ngôn ngữ); báo lỗi ở `M[O', e]` (`O'` đã được thay ở bước 8). Theo dạng đề UPC (2022) bài 5; văn phạm do Claude soạn.",
     ref: "Bài 7 tr.11–14, 22, 25, 27"
+  },
+
+  /* ---- Câu cơ bản bổ sung (mức 1–2), thiết kế: design/ch07-co-ban.md ---- */
+  {
+    id: "ch7-q47", type: "single", level: 1, tags: ["quay-lui"],
+    stem: "Bộ phân tích trên xuống **quay lui** phải quay lui khi nào?",
+    options: [
+      { id: "a", text: "Khi lựa chọn dẫn đến ký hiệu không phù hợp với ký hiệu đang xét", why: "Đúng ý trang 3." },
+      { id: "b", text: "Khi gặp một ký hiệu không kết thúc", why: "Gặp ký hiệu không kết thúc thì chọn một sản xuất để thử, chưa phải quay lui." },
+      { id: "c", text: "Khi gặp một sản xuất có vế phải là `ε`", why: "`ε` là một vế phải bình thường." },
+      { id: "d", text: "Khi đã đọc hết xâu vào và cây đã hoàn chỉnh", why: "Khi đó phân tích đã thành công." }
+    ],
+    answer: ["a"],
+    explanation: "Thử một sản xuất, thấy không khớp thì quay lại thử sản xuất khác.",
+    ref: "Bài 7 tr.3"
+  }, {
+    id: "ch7-q48", type: "single", level: 1, tags: ["tien-dinh", "first"],
+    stem: "Để tránh quay lui, với ký hiệu không kết thúc `A` và ký hiệu xem trước `t`, bộ phân tích cần trả lời câu hỏi nào?",
+    options: [
+      { id: "a", text: "Sản xuất nào của `A` sinh ra được xâu bắt đầu bởi `t`?", why: "Đúng câu hỏi ở trang 3." },
+      { id: "b", text: "`t` có xuất hiện ở đâu đó trong vế phải của `A` không?", why: "`t` nằm giữa hay cuối vế phải không giúp chọn; cần biết `t` có đứng **đầu** xâu sinh ra không." },
+      { id: "c", text: "Sản xuất nào của `A` có vế phải ngắn nhất?", why: "Độ dài vế phải không liên quan đến ký hiệu đang xét." },
+      { id: "d", text: "Sản xuất nào của `A` được viết trước?", why: "Thứ tự viết chỉ dùng khi thử lần lượt, tức là quay lui." }
+    ],
+    answer: ["a"],
+    explanation: "Đây là câu hỏi dẫn tới khái niệm FIRST.",
+    ref: "Bài 7 tr.3"
+  }, {
+    id: "ch7-q49", type: "single", level: 1, tags: ["stack", "tien-dinh"],
+    stem: "Stack của bộ phân tích LL(1) có nguyên mẫu là gì trong bộ phân tích trên xuống quay lui?",
+    options: [
+      { id: "a", text: "Stack D2", why: "Đúng như trang 5: cả hai chứa phần còn phải khớp với xâu vào." },
+      { id: "b", text: "Stack D1", why: "D1 lưu lịch sử để quay lui, mà bộ phân tích tiền định không quay lui." },
+      { id: "c", text: "Băng vào", why: "Băng vào có ở cả hai loại và không phải stack." },
+      { id: "d", text: "Bảng phân tích M", why: "Bảng M là phần mới, bộ phân tích quay lui không có." }
+    ],
+    answer: ["a"],
+    explanation: "Slide tr.5 nêu rõ. D1 lưu vết để quay lui, bộ phân tích tiền định không cần.",
+    ref: "Bài 7 tr.5"
+  }, {
+    id: "ch7-q50", type: "single", level: 1, tags: ["bang-phan-tich", "tien-dinh"],
+    stem: "Theo slide, thành phần **quan trọng nhất** của bộ phân tích cú pháp tiền định là gì?",
+    options: [
+      { id: "a", text: "Bảng phân tích cú pháp", why: "Đúng: câu được tô vàng ở trang 17." },
+      { id: "b", text: "Stack", why: "Stack cần thiết nhưng không chứa thông tin chọn sản xuất." },
+      { id: "c", text: "Băng vào", why: "Băng vào chỉ chứa xâu cần phân tích." },
+      { id: "d", text: "Dòng ra (output)", why: "Dòng ra chỉ ghi kết quả." }
+    ],
+    answer: ["a"],
+    explanation: "Câu được tô vàng ở tr.17.",
+    ref: "Bài 7 tr.17"
+  }, {
+    id: "ch7-q51", type: "multi", level: 1, partial: true, tags: ["ll1"],
+    stem: "Slide nêu những ngôn ngữ nào làm ví dụ cho loại văn phạm LL(1)?",
+    options: [
+      { id: "a", text: "KPL", why: "Có trên trang 17." },
+      { id: "b", text: "PL/0", why: "Có trên trang 17." },
+      { id: "c", text: "Pascal-S", why: "Có trên trang 17." },
+      { id: "d", text: "C++", why: "Slide không nêu; cú pháp C++ phức tạp hơn nhiều so với nhóm \"đơn giản\" này." },
+      { id: "e", text: "Java", why: "Slide không nêu ngôn ngữ này." }
+    ],
+    answer: ["a", "b", "c"],
+    explanation: "Slide gọi đây là \"một số ngôn ngữ lập trình đơn giản\".",
+    ref: "Bài 7 tr.17"
+  }, {
+    id: "ch7-q52", type: "single", level: 1, tags: ["de-quy-trai"],
+    stem: "Đệ quy trái **trực tiếp** và **gián tiếp** khác nhau ở điểm nào?",
+    options: [
+      { id: "a", text: "Số bước suy dẫn để `A` xuất hiện lại ở đầu: một bước hay nhiều bước", why: "Đúng: trực tiếp là một bước, gián tiếp là nhiều bước." },
+      { id: "b", text: "Vị trí của `A` trong vế phải: ở đầu hay ở cuối", why: "`A` ở cuối vế phải là đệ quy **phải**." },
+      { id: "c", text: "Văn phạm có hay không có sản xuất `ε`", why: "Có `ε` hay không không phải tiêu chí phân loại." },
+      { id: "d", text: "Số sản xuất có cùng vế trái `A`", why: "Số sản xuất của `A` không liên quan." }
+    ],
+    answer: ["a"],
+    explanation: "`A` ở cuối vế phải là đệ quy phải.",
+    ref: "Bài 7 tr.6"
+  }, {
+    id: "ch7-q53", type: "single", level: 2, tags: ["khu-de-quy-trai", "epsilon"],
+    stem: "Sau khi khử đệ quy trái `A → A α | β` ta có `A → β A'`, `A' → α A' | ε`. Sản xuất `A' → ε` có tác dụng gì?",
+    options: [
+      { id: "a", text: "Cho phép kết thúc việc lặp `α`", why: "Đúng: không có nó thì `A'` luôn sinh thêm `A'` và không bao giờ dừng." },
+      { id: "b", text: "Cho phép `A` sinh ra xâu rỗng", why: "`A` luôn mở đầu bằng `β`, nên `A' → ε` không tự làm `A` rỗng." },
+      { id: "c", text: "Loại bỏ tiền tố chung giữa `α` và `β`", why: "Đó là việc của nhân tử trái." },
+      { id: "d", text: "Bảo đảm `α` xuất hiện ít nhất một lần", why: "Ngược lại: nhờ `ε`, `α` có thể không xuất hiện lần nào." }
+    ],
+    answer: ["a"],
+    explanation: "`A` luôn bắt đầu bằng `β`; `A'` sinh 0 hay nhiều `α` rồi dừng nhờ `ε`.",
+    ref: "Bài 7 tr.7"
+  }, {
+    id: "ch7-q54", type: "single", level: 1, tags: ["nhan-tu-trai"],
+    stem: "Hai vế phải của cùng một ký hiệu có tiền tố chung. Kỹ thuật nào được dùng để phân tích tiền định được?",
+    options: [
+      { id: "a", text: "Nhân tử trái (left factoring)", why: "Đúng tên kỹ thuật ở trang 11." },
+      { id: "b", text: "Khử đệ quy trái", why: "Kỹ thuật này xử lý luật dạng `A → A α`, không xử lý tiền tố chung." },
+      { id: "c", text: "Quay lui", why: "Quay lui chính là điều phân tích tiền định muốn tránh." },
+      { id: "d", text: "Khử sản xuất `ε`", why: "Không liên quan; nhân tử trái còn có thể thêm sản xuất `ε`." }
+    ],
+    answer: ["a"],
+    explanation: "Khử đệ quy trái xử lý vấn đề khác: lặp vô hạn.",
+    ref: "Bài 7 tr.11–13"
+  }, {
+    id: "ch7-q55", type: "single", level: 1, tags: ["nhan-tu-trai"],
+    stem: "Trong dạng tổng quát `A → α β₁ | α β₂` của phép nhân tử trái, `α` phải thỏa điều kiện gì?",
+    options: [
+      { id: "a", text: "Không rỗng", why: "Đúng: nếu `α` rỗng thì không có tiền tố chung để tách." },
+      { id: "b", text: "Là đúng một ký hiệu kết thúc", why: "`α` có thể gồm nhiều ký hiệu." },
+      { id: "c", text: "Không chứa ký hiệu không kết thúc", why: "`α` có thể chứa ký hiệu không kết thúc, vd `if E then S`." },
+      { id: "d", text: "Rỗng được", why: "Tiền tố chung rỗng thì không cần nhân tử trái." }
+    ],
+    answer: ["a"],
+    explanation: "`α` có thể dài nhiều ký hiệu và chứa ký hiệu không kết thúc, vd `if E then S`.",
+    ref: "Bài 7 tr.12"
+  }, {
+    id: "ch7-q56", type: "single", level: 2, tags: ["nhan-tu-trai"],
+    stem: "Nhân tử trái cho `S → a B | a C` được kết quả nào?",
+    options: [
+      { id: "a", text: "`S → a S'`, `S' → B | C`", why: "Đúng: tách `a`, đưa hai phần còn lại vào `S'`." },
+      { id: "b", text: "`S → a S'`, `S' → B | C | ε`", why: "Thừa `ε`: văn phạm sinh thêm xâu `a` mà văn phạm gốc không có." },
+      { id: "c", text: "`S → S' B | S' C`, `S' → a`", why: "Hai vế phải của `S` vẫn cùng bắt đầu bằng `S'`, chưa giải quyết được gì." },
+      { id: "d", text: "`S → a B C`", why: "Đổi ngôn ngữ: buộc có cả `B` lẫn `C`." }
+    ],
+    answer: ["a"],
+    explanation: "Tiền tố chung là `a`; phần còn lại `B` và `C` trở thành hai vế phải của `S'`. Chỉ thêm `ε` khi có một vế phải đúng bằng tiền tố chung.",
+    ref: "Bài 7 tr.14"
+  }, {
+    id: "ch7-q57", type: "multi", level: 2, partial: true, tags: ["nhan-tu-trai"],
+    stem: "Chọn **tất cả** các tập sản xuất cần nhân tử trái (chữ in hoa là ký hiệu không kết thúc).",
+    options: [
+      { id: "a", text: "`A → x y | x z`", why: "Đúng: chung tiền tố `x`." },
+      { id: "b", text: "`C → id | id ( L )`", why: "Đúng: chung tiền tố `id`; vế phải thứ nhất chính là tiền tố." },
+      { id: "c", text: "`B → x y | z y`", why: "Chỉ chung phần cuối `y`; `x` và `z` ở đầu đã khác nhau." },
+      { id: "d", text: "`D → + T | - T`", why: "Chỉ chung phần cuối `T`; `+` và `-` ở đầu đã khác nhau." }
+    ],
+    answer: ["a", "b"],
+    explanation: "`B` và `D` chỉ có phần **cuối** giống nhau; phần đầu khác nhau nên chọn được ngay.",
+    ref: "Bài 7 tr.12–14"
+  }, {
+    id: "ch7-q58", type: "single", level: 2, tags: ["if-else", "epsilon"],
+    stem: "Văn phạm KPL có `ElseSt ::= KW_ELSE Statement | ε`. Phân tích lệnh `IF a = b THEN x := 1` nằm ngay trước `END`, bộ phân tích dùng sản xuất nào cho `ElseSt`?",
+    options: [
+      { id: "a", text: "`ElseSt ::= ε`", why: "Đúng: từ tố tiếp theo là `END`, không phải `ELSE`." },
+      { id: "b", text: "`ElseSt ::= KW_ELSE Statement`", why: "Chỉ dùng khi từ tố tiếp theo là `ELSE`." },
+      { id: "c", text: "Không dùng sản xuất nào vì `ElseSt` không có trong cây", why: "`IfSt` luôn có `ElseSt` ở cuối vế phải, nên vẫn phải chọn một sản xuất cho nó." },
+      { id: "d", text: "Báo lỗi vì thiếu `ELSE`", why: "Phần `ELSE` không bắt buộc." }
+    ],
+    answer: ["a"],
+    explanation: "`ElseSt` luôn có trong vế phải của `IfSt`, chỉ là sinh ra rỗng.",
+    ref: "Bài 7 tr.15"
+  }, {
+    id: "ch7-q59", type: "single", level: 1, tags: ["bang-phan-tich", "first"],
+    stem: "Bước 2 của giải thuật dựng bảng: với sản xuất `A → α` và mỗi ký hiệu kết thúc `a ∈ FIRST(α)`, thêm `A → α` vào ô nào?",
+    options: [
+      { id: "a", text: "`M[A, a]`", why: "Đúng: hàng là vế trái, cột là ký hiệu xem trước." },
+      { id: "b", text: "`M[a, A]`", why: "Đảo hàng và cột." },
+      { id: "c", text: "`M[α, a]`", why: "Hàng là một ký hiệu ở đỉnh stack, không phải cả vế phải." },
+      { id: "d", text: "`M[A, b]` với mọi `b ∈ FOLLOW(A)`", why: "Đó là bước 3, chỉ dùng khi `ε ∈ FIRST(α)`." }
+    ],
+    answer: ["a"],
+    explanation: "Ô theo FOLLOW là bước 3, chỉ dùng khi `ε ∈ FIRST(α)`.",
+    ref: "Bài 7 tr.22"
+  }, {
+    id: "ch7-q60", type: "single", level: 2, tags: ["bang-phan-tich", "bao-loi"],
+    stem: "Bảng phân tích của `S → aSb | c` có 5 hàng (`S, a, b, c, #`) và 4 cột (`a, b, c, $`). Có bao nhiêu ô **Error**?",
+    options: [
+      { id: "a", text: "14", why: "Đúng: 20 − 2 − 3 − 1 = 14." },
+      { id: "b", text: "15", why: "Quên trừ ô Accept `M[#, $]`." },
+      { id: "c", text: "12", why: "Trừ quá tay: chỉ có 6 ô không phải lỗi." },
+      { id: "d", text: "6", why: "Đó là số ô **không** phải lỗi." }
+    ],
+    answer: ["a"],
+    explanation: "20 ô, trừ 2 ô sản xuất, 3 ô Push và 1 ô Accept.",
+    ref: "Bài 7 tr.20"
+  }, {
+    id: "ch7-q61", type: "single", level: 2, tags: ["vet-phan-tich", "bang-phan-tich"],
+    stem: "Phân tích `aacbb` bằng văn phạm `S → aSb | c`. Khi stack là `Sb#` và phần xâu vào còn lại là `acbb$`, hành động là gì?",
+    options: [
+      { id: "a", text: "Thay `S` bằng `aSb`", why: "Đúng: `M[S, a] = S → aSb`." },
+      { id: "b", text: "Thay `S` bằng `c`", why: "`S → c` nằm ở ô `M[S, c]`, mà đang xét `a`." },
+      { id: "c", text: "Push ký hiệu `a`", why: "`a` chưa ở đỉnh stack; phải thay `S` trước rồi mới push." },
+      { id: "d", text: "Báo lỗi", why: "Ô `M[S, a]` có sản xuất, không phải lỗi." }
+    ],
+    answer: ["a"],
+    explanation: "Đỉnh là `S`, đang xét `a`: tra `M[S, a]`. Push chỉ xảy ra khi `a` đã ở đỉnh stack.",
+    ref: "Bài 7 tr.23"
+  }, {
+    id: "ch7-q62", type: "single", level: 2, tags: ["vet-phan-tich"],
+    stem: "Khi phân tích thành công xâu `aacbb` bằng văn phạm `S → aSb | c`, hành động **Push** được thực hiện bao nhiêu lần?",
+    options: [
+      { id: "a", text: "5", why: "Đúng: xâu có 5 ký hiệu, mỗi ký hiệu khớp một lần." },
+      { id: "b", text: "3", why: "Đó là số lần thay `S`: hai lần `aSb` và một lần `c`." },
+      { id: "c", text: "8", why: "Đó là tổng số lần thay và số lần push." },
+      { id: "d", text: "9", why: "Đó là tổng số dòng vết, kể cả dòng ACCEPT." }
+    ],
+    answer: ["a"],
+    explanation: "Mỗi ký hiệu của xâu vào được khớp đúng một lần. 3 là số lần thay `S`; 8 là cả thay lẫn push; 9 là thêm Accept.",
+    ref: "Bài 7 tr.23"
+  }, {
+    id: "ch7-q63", type: "single", level: 1, tags: ["first"],
+    stem: "Với ký hiệu **kết thúc** `+`, `FIRST(+)` bằng gì?",
+    options: [
+      { id: "a", text: "`{+}`", why: "Đúng: FIRST của ký hiệu kết thúc là chính nó." },
+      { id: "b", text: "`{+, ε}`", why: "Ký hiệu kết thúc không sinh ra xâu rỗng." },
+      { id: "c", text: "`∅`", why: "FIRST được định nghĩa cho cả ký hiệu kết thúc." },
+      { id: "d", text: "`{ε}`", why: "`+` không sinh ra `ε`." }
+    ],
+    answer: ["a"],
+    explanation: "Quy tắc thứ nhất của tr.24.",
+    ref: "Bài 7 tr.24"
+  }, {
+    id: "ch7-q64", type: "single", level: 2, tags: ["first", "epsilon"],
+    stem: "Cho `A → x B | ε`. `FIRST(A)` bằng gì?",
+    options: [
+      { id: "a", text: "`{x, ε}`", why: "Đúng: `x` từ vế phải thứ nhất, `ε` từ vế phải thứ hai." },
+      { id: "b", text: "`{x}`", why: "Thiếu `ε` do sản xuất `A → ε`." },
+      { id: "c", text: "`{ε}`", why: "Thiếu `x` do sản xuất `A → x B`." },
+      { id: "d", text: "`{x, ε}` cùng mọi ký hiệu trong `FIRST(B)`", why: "`x` không rỗng được, nên không bao giờ xét tới `B`." }
+    ],
+    answer: ["a"],
+    explanation: "`x` là ký hiệu kết thúc nên dừng ở `x`, không xét `B`.",
+    ref: "Bài 7 tr.24"
+  }, {
+    id: "ch7-q65", type: "single", level: 2, tags: ["first", "epsilon"],
+    stem: "Cho `S → A y`, `A → x | ε`. `FIRST(S)` bằng gì?",
+    options: [
+      { id: "a", text: "`{x, y}`", why: "Đúng: `x` từ `A`; khi `A` rỗng thì `y` đứng đầu." },
+      { id: "b", text: "`{x, y, ε}`", why: "`S` luôn có `y` ở cuối nên không rỗng được." },
+      { id: "c", text: "`{x, ε}`", why: "Khi `A` rỗng, ký hiệu đứng đầu là `y`, không phải `ε`." },
+      { id: "d", text: "`{x}`", why: "Quên trường hợp `A` rỗng." }
+    ],
+    answer: ["a"],
+    explanation: "`A` rỗng được nên xét tiếp `y`; `S` luôn chứa `y` nên không có `ε`.",
+    ref: "Bài 7 tr.24"
+  }, {
+    id: "ch7-q66", type: "single", level: 2, tags: ["follow"],
+    stem: "Cho văn phạm `S → ( S ) | x` với `S` là ký hiệu đầu. `FOLLOW(S)` bằng gì?",
+    options: [
+      { id: "a", text: "`{$, )}`", why: "Đúng: `$` do là ký hiệu đầu, `)` do sản xuất `S → ( S )`." },
+      { id: "b", text: "`{$}`", why: "Quên `)` đứng ngay sau `S` trong vế phải." },
+      { id: "c", text: "`{)}`", why: "Quên `$` của ký hiệu đầu." },
+      { id: "d", text: "`{$, ), ε}`", why: "FOLLOW không bao giờ chứa `ε`." }
+    ],
+    answer: ["a"],
+    explanation: "`$` vì `S` là ký hiệu đầu, `)` vì `)` đứng ngay sau `S`.",
+    ref: "Bài 7 tr.25"
+  }, {
+    id: "ch7-q67", type: "single", level: 1, tags: ["follow"],
+    stem: "Văn phạm có sản xuất `A → α B` (`B` đứng cuối). Quy tắc tính FOLLOW cho kết luận nào?",
+    options: [
+      { id: "a", text: "Mọi ký hiệu của `FOLLOW(A)` thuộc `FOLLOW(B)`", why: "Đúng quy tắc 3 ở trang 25." },
+      { id: "b", text: "Mọi ký hiệu của `FOLLOW(B)` thuộc `FOLLOW(A)`", why: "Ngược chiều truyền." },
+      { id: "c", text: "Mọi ký hiệu của `FIRST(A)` thuộc `FOLLOW(B)`", why: "FIRST của `A` nói về phần **đầu** của `A`, không nói về phần theo sau `B`." },
+      { id: "d", text: "Mọi ký hiệu của `FIRST(B)` thuộc `FOLLOW(A)`", why: "Hai tập này không có quan hệ như vậy." }
+    ],
+    answer: ["a"],
+    explanation: "Cái gì theo sau `A` thì cũng theo sau `B`, vì `B` ở cuối `A`.",
+    ref: "Bài 7 tr.25"
+  }, {
+    id: "ch7-q68", type: "single", level: 1, tags: ["follow"],
+    stem: "Theo quy tắc khởi tạo, `$` được đưa ngay vào FOLLOW của ký hiệu nào?",
+    options: [
+      { id: "a", text: "Ký hiệu đầu của văn phạm", why: "Đúng quy tắc 1: sau cả xâu là hết đầu vào." },
+      { id: "b", text: "Mọi ký hiệu không kết thúc", why: "`$` chỉ tới ký hiệu khác qua quy tắc 3, không tự động." },
+      { id: "c", text: "Mọi ký hiệu rỗng được", why: "Rỗng được không phải lý do có `$` trong FOLLOW." },
+      { id: "d", text: "Ký hiệu đứng cuối mỗi vế phải", why: "Ký hiệu cuối vế phải nhận FOLLOW của vế trái, có `$` hay không tùy vế trái." }
+    ],
+    answer: ["a"],
+    explanation: "Các ký hiệu khác chỉ có `$` khi được truyền từ quy tắc 3. Slide tr.25 ghi `ε (EOF)`, đúng phải là `$`.",
+    ref: "Bài 7 tr.25"
+  }, {
+    id: "ch7-q69", type: "single", level: 2, tags: ["bang-phan-tich", "first"],
+    stem: "Cho `A → x | B`, biết `FIRST(B) = {y, z}`. Trên hàng `A`, sản xuất `A → B` được điền vào những cột nào?",
+    options: [
+      { id: "a", text: "`y` và `z`", why: "Đúng: hai cột trong `FIRST(B)`." },
+      { id: "b", text: "`x`, `y` và `z`", why: "Cột `x` dành cho `A → x`." },
+      { id: "c", text: "Chỉ cột `y`", why: "Phải điền vào **mọi** ký hiệu của `FIRST(B)`." },
+      { id: "d", text: "Các cột thuộc `FOLLOW(A)`", why: "Chỉ dùng FOLLOW khi vế phải sinh được `ε`." }
+    ],
+    answer: ["a"],
+    explanation: "Điền theo FIRST của vế phải `B`; `B` không rỗng được nên không dùng FOLLOW.",
+    ref: "Bài 7 tr.22"
+  }, {
+    id: "ch7-q70", type: "single", level: 2, tags: ["bang-phan-tich", "bieu-thuc"],
+    stem: "Văn phạm biểu thức `E → T E'`, `E' → + T E' | ε`, `T → F T'`, `T' → * F T' | ε`, `F → ( E ) | id`. Sản xuất `T → F T'` nằm ở những ô nào của bảng?",
+    options: [
+      { id: "a", text: "`M[T, (]` và `M[T, id]`", why: "Đúng: hàng `T`, các cột của `FIRST(F T')`." },
+      { id: "b", text: "`M[T, *]` và `M[T, id]`", why: "`*` thuộc `FIRST(T')`, nhưng `F` không rỗng nên không xét tới `T'`." },
+      { id: "c", text: "`M[T, +]`, `M[T, )]` và `M[T, $]`", why: "Đó là các cột của `T' → ε`, và thuộc hàng `T'`." },
+      { id: "d", text: "`M[F, (]` và `M[F, id]`", why: "Hàng phải là vế trái `T`, không phải `F`." }
+    ],
+    answer: ["a"],
+    explanation: "`FIRST(F T') = FIRST(F) = {(, id}`.",
+    ref: "Bài 7 tr.28–29"
+  }, {
+    id: "ch7-q71", type: "single", level: 2, tags: ["bang-phan-tich", "follow", "bieu-thuc"],
+    stem: "Văn phạm biểu thức `E → T E'`, `E' → + T E' | ε`, `T → F T'`, `T' → * F T' | ε`, `F → ( E ) | id`. Khi đỉnh stack là `T'` và đang xét `+`, bảng cho hành động nào?",
+    options: [
+      { id: "a", text: "`T' → ε`, vì `+ ∈ FOLLOW(T')`", why: "Đúng: `+` theo sau một số hạng." },
+      { id: "b", text: "Báo lỗi, vì `+ ∉ FIRST(T')`", why: "Không thuộc FIRST nhưng `T'` có vế phải `ε`, nên phải xét cả FOLLOW." },
+      { id: "c", text: "`T' → * F T'`", why: "Sản xuất này nằm ở cột `*`." },
+      { id: "d", text: "`E' → + T E'`", why: "Sản xuất này thuộc hàng `E'`; đỉnh stack đang là `T'`." }
+    ],
+    answer: ["a"],
+    explanation: "Số hạng đã hết; bỏ `T'` để `E'` xử lý dấu `+`.",
+    ref: "Bài 7 tr.29"
+  }, {
+    id: "ch7-q72", type: "single", level: 2, tags: ["vet-phan-tich", "epsilon"],
+    stem: "Stack là `T' E' #`, xâu vào còn `$`. Sau khi áp dụng `T' → ε`, cấu hình mới là gì?",
+    options: [
+      { id: "a", text: "Stack `E' #`, xâu vào `$`", why: "Đúng: chỉ bỏ `T'`." },
+      { id: "b", text: "Stack `ε E' #`, xâu vào `$`", why: "`ε` không phải ký hiệu nên không được ghi vào stack." },
+      { id: "c", text: "Stack `#`, xâu vào `$`", why: "Chỉ bỏ `T'`; `E'` cần thêm một bước nữa." },
+      { id: "d", text: "Stack `T' E' #`, xâu vào rỗng", why: "Stack phải thay đổi, còn đầu đọc giữ nguyên." }
+    ],
+    answer: ["a"],
+    explanation: "Thay bằng `ε` là chỉ bỏ `T'`; đầu đọc không dịch.",
+    ref: "Bài 7 tr.30"
+  }, {
+    id: "ch7-q73", type: "single", level: 2, tags: ["vet-phan-tich", "epsilon", "bieu-thuc"],
+    stem: "Văn phạm biểu thức `E → T E'`, `E' → + T E' | ε`, `T → F T'`, `T' → * F T' | ε`, `F → ( E ) | id`. Đã đọc hết xâu (đang xét `$`) nhưng stack còn `E' #`. Kết luận nào đúng?",
+    options: [
+      { id: "a", text: "Chưa chấp nhận; phải áp dụng `E' → ε` rồi mới chấp nhận", why: "Đúng: `$ ∈ FOLLOW(E')` nên `M[E', $] = E' → ε`." },
+      { id: "b", text: "Chấp nhận ngay vì đã đọc hết xâu", why: "Đọc hết xâu chưa đủ; stack phải chỉ còn `#`." },
+      { id: "c", text: "Báo lỗi vì stack chưa rỗng", why: "`E'` rỗng được nên chưa phải lỗi." },
+      { id: "d", text: "Quay lui để chọn sản xuất khác cho `E`", why: "Bộ phân tích tiền định không quay lui." }
+    ],
+    answer: ["a"],
+    explanation: "Chỉ chấp nhận khi đỉnh stack là `#` và đang xét `$`.",
+    ref: "Bài 7 tr.27, 30"
+  }, {
+    id: "ch7-q74", type: "single", level: 1, tags: ["vet-phan-tich", "stack"],
+    stem: "Khi bắt đầu phân tích xâu `w` với ký hiệu đầu `S`, stack và xâu vào là gì (đỉnh stack viết bên trái)?",
+    options: [
+      { id: "a", text: "Stack `S #`, xâu vào `w $`", why: "Đúng: đỉnh là `S`, đáy là `#`." },
+      { id: "b", text: "Stack `#`, xâu vào `w $`", why: "Thiếu ký hiệu đầu: không có gì để suy dẫn." },
+      { id: "c", text: "Stack `w #`, xâu vào `S $`", why: "Đảo vai trò của stack và xâu vào." },
+      { id: "d", text: "Stack `S $`, xâu vào `w #`", why: "Đảo chỗ `#` và `$`." }
+    ],
+    answer: ["a"],
+    explanation: "`#` là đáy stack, `$` là cuối xâu vào.",
+    ref: "Bài 7 tr.19, 23"
   }]
 });
