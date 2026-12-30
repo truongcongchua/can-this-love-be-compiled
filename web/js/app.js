@@ -58,6 +58,16 @@
   const PHASES = [[[1, 2], 'Tổng quan'], [[3, 4], 'Văn phạm'], [[5], 'Từ vựng'], [[6, 7, 8, 9], 'Cú pháp'], [[10], 'Ngữ nghĩa'], [[11, 12, 13], 'Sinh mã']];
   const phase = id => (PHASES.find(p => p[0].includes(id)) || [])[1];
 
+  // Tiến độ một chương: số câu đã làm và tỉ lệ đúng (null nếu chưa làm câu nào)
+  function chProgress(c) {
+    const stats = c.questions.map(q => Store.stat(q.id)).filter(Boolean);
+    return { done: stats.length, total: c.questions.length, acc: stats.length ? pct(stats.filter(s => !s.wrong).length, stats.length) : null };
+  }
+  const chHead = c => h('div', { class: 'd-flex align-items-center gap-2 text-secondary' },
+    h('span', { class: 'avatar avatar-sm bg-primary-lt' }, String(c.id)), 'Chương ' + c.id + (phase(c.id) ? ' · ' + phase(c.id) : ''));
+  const chBar = (c, p) => [bar(pct(p.done, p.total), 'Tiến độ chương ' + c.id),
+    h('div', { class: 'text-secondary small' }, p.done + '/' + p.total + ' câu đã làm' + (p.acc != null ? ' · đúng ' + p.acc + '%' : ''))];
+
   /* ---------- header: menu di động, mục đang chọn ---------- */
   const topEl = document.getElementById('top');
   const menuBtn = document.getElementById('menuBtn');
@@ -73,7 +83,7 @@
     const fromExam = session && session.examSet && (name === 'quiz' || name === 'result');
     const fromMock = session && session.isMock && (name === 'quiz' || name === 'result');
     const exportFrom = name === 'export' && exportPayload && exportPayload.from === 'exams' ? 'exams' : 'config';
-    const key = fromChapter || (name === 'config' && arg) ? '-' : fromExam ? 'exams' : fromMock ? 'quick'
+    const key = fromChapter || name === 'chapter' || (name === 'config' && arg) ? 'chapters' : fromExam ? 'exams' : fromMock ? 'quick'
       : name === 'export' ? exportFrom : name === 'notes' ? '' : (name === 'quiz' || name === 'result' ? 'config' : name);
     topEl.querySelectorAll('nav a').forEach(a => {
       const on = a.dataset.r === key;
@@ -99,16 +109,11 @@
 
     const cards = chapters.map(c => {
       const qs = c.questions;
-      const done = qs.filter(q => Store.stat(q.id)).length;
-      const stats = qs.map(q => Store.stat(q.id)).filter(Boolean);
-      const acc = stats.length ? pct(stats.filter(s => !s.wrong).length, stats.length) : null;
       return h('div', { class: 'col-sm-6 col-lg-4 col-xl-3', 'data-t': (c.id + ' ' + c.title).toLowerCase() },
         h('a', { class: 'card card-link h-100', href: '#/notes/' + c.id }, h('div', { class: 'card-body d-flex flex-column gap-2' },
-          h('div', { class: 'd-flex align-items-center gap-2 text-secondary' },
-            h('span', { class: 'avatar avatar-sm bg-primary-lt' }, String(c.id)), 'Chương ' + c.id + (phase(c.id) ? ' · ' + phase(c.id) : '')),
+          chHead(c),
           h('h3', { class: 'card-title mb-auto' }, c.title),
-          bar(pct(done, qs.length), 'Tiến độ chương ' + c.id),
-          h('div', { class: 'text-secondary small' }, done + '/' + qs.length + ' câu đã làm' + (acc != null ? ' · đúng ' + acc + '%' : ''))),
+          chBar(c, chProgress(c))),
           h('div', { class: 'card-footer d-flex justify-content-between text-secondary small py-2' },
             h('span', { class: 'd-flex align-items-center gap-1' }, ico('book-open'), c.notes.length + ' mục kiến thức'),
             h('span', { class: 'd-flex align-items-center gap-1' }, ico('list-checks'), qs.length + ' câu hỏi'))));
@@ -153,6 +158,21 @@
           qcard('#/config', 'shuffle', 'Bộ trộn & Xuất đề', 'Chọn nguồn, phân phối mức độ, xuất PDF/MD/JSON.'),
           qcard('#/quick/mock', 'clock', 'Thi thử nhanh', '40 câu chuẩn phân phối mức độ, chấm cuối bài.'),
           qcard('#/quick/wrong', 'arrow-counter-clockwise', 'Ôn câu sai', wrong ? wrong + ' câu bạn đã làm sai.' : 'Chưa có câu sai nào.'))))));
+  }
+
+  /* ---------- Luyện theo chương ---------- */
+  function chaptersPage() {
+    const cards = DATA.list().map(c => h('div', { class: 'col-sm-6 col-lg-4' },
+      h('div', { class: 'card h-100' }, h('div', { class: 'card-body d-flex flex-column gap-2' },
+        chHead(c),
+        h('h2', { class: 'card-title mb-auto' }, c.title),
+        chBar(c, chProgress(c)),
+        h('div', { class: 'btn-list mt-2' },
+          h('a', { class: 'btn btn-primary', href: '#/chapter/' + c.id, 'aria-label': 'Làm quiz chương ' + c.id }, 'Làm quiz'),
+          h('a', { class: 'btn', href: '#/config/' + c.id, 'aria-label': 'Tuỳ chỉnh quiz chương ' + c.id, title: 'Chọn mức độ, loại câu, số câu, chế độ…' }, withIco('sliders-horizontal', 'Tuỳ chỉnh')))))));
+    show(page('Luyện theo chương', 'Luyện theo chương',
+      h('p', { class: 'text-secondary' }, '"Làm quiz" mở toàn bộ câu của chương, xem đáp án ngay sau mỗi câu. "Tuỳ chỉnh" để chọn mức độ, loại câu và số câu.'),
+      h('div', { class: 'row row-cards' }, cards)));
   }
 
   /* ---------- Kiến thức chương ---------- */
@@ -495,22 +515,33 @@
   }
 
   /* ---------- bài làm dở ---------- */
+  const quizTitle = s => {
+    const t = s.title || (s.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra');
+    return s.chapter ? 'Chương ' + s.chapter + ': ' + t : t;
+  };
   function resumeCard() {
-    const snap = Store.active();
-    if (!snap) return null;
-    const total = snap.ids.length, done = Object.keys(snap.results || {}).length;
-    return h('div', { class: 'card mb-3' }, h('div', { class: 'card-body d-flex flex-wrap gap-3 align-items-center justify-content-between' },
-      h('div', null, h('b', null, 'Bài đang làm dở'),
+    const drafts = Store.drafts();
+    if (!drafts.length) return null;
+    return h('div', { class: 'card mb-3' },
+      h('div', { class: 'card-header' }, h('h3', { class: 'card-title' }, 'Bài đang làm dở (' + drafts.length + ')')),
+      h('div', { class: 'list-group list-group-flush' }, drafts.map(draftRow)));
+  }
+  function draftRow(snap) {
+    const name = quizTitle(snap), total = snap.ids.length;
+    const done = snap.answered != null ? snap.answered : Object.keys(snap.responses || {}).length;
+    const drop = () => { Store.removeDraft(snap.id); if (session && session.id === snap.id) session = null; route(); };
+    return h('div', { class: 'list-group-item d-flex flex-wrap gap-3 align-items-center justify-content-between' },
+      h('div', null, h('b', null, name),
         h('div', { class: 'text-secondary' },
-          (snap.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra') + ' · câu ' + (snap.idx + 1) + '/' + total + ' · đã chấm ' + done +
-          ' · ' + fmtTime(snap.elapsed || 0) + ' · lưu lúc ' + new Date(snap.savedAt).toLocaleString('vi-VN'))),
+          (snap.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra') + ' · đã trả lời ' + done + '/' + total +
+          ' · đang ở câu ' + (snap.idx + 1) + ' · ' + fmtTime(snap.elapsed || 0) + ' · lưu lúc ' + new Date(snap.savedAt).toLocaleString('vi-VN'))),
       h('div', { class: 'btn-list' },
-        h('button', { type: 'button', class: 'btn btn-primary', onclick: () => {
+        h('button', { type: 'button', class: 'btn btn-primary', 'aria-label': 'Tiếp tục ' + name, onclick: () => {
           const s = Engine.Session.restore(snap, DATA.allQuestions());
-          if (!s) { Store.clearActive(); return route(); }
+          if (!s) return drop();
           session = s; location.hash = '#/quiz'; if (location.hash === '#/quiz') route();
         } }, 'Tiếp tục'),
-        h('button', { type: 'button', class: 'btn', onclick: () => { if (confirm('Bỏ bài đang làm dở?')) { Store.clearActive(); route(); } } }, 'Bỏ bài này'))));
+        h('button', { type: 'button', class: 'btn', 'aria-label': 'Bỏ bài ' + name, onclick: () => { if (confirm('Bỏ bài đang làm dở "' + name + '"?')) drop(); } }, 'Bỏ bài này')));
   }
 
   function start(questions, mode, meta) {
@@ -574,7 +605,10 @@
           : h('button', { type: 'button', class: s.mode === 'practice' && graded ? 'btn btn-primary' : 'btn', onclick: () => go(s.idx + 1) }, ['Câu tiếp ', ico('arrow-right')])
       ].filter(Boolean));
     }
-    const persist = () => { if (!s.end) Store.saveActive(s.snapshot()); };
+    const persist = () => { // chỉ lưu khi đã trả lời ít nhất một câu
+      if (s.end) return;
+      if (s.answeredCount()) Store.saveDraft(s.snapshot()); else Store.removeDraft(s.id);
+    };
     function go(i) {
       s.idx = i;
       const q = s.questions[i];
@@ -609,12 +643,11 @@
       else if (e.key === 'b' || e.key === 'B') { Store.toggleBookmark(s.questions[s.idx].id); paintActions(); }
     }
     document.addEventListener('keydown', onKey);
-    const qTitle = s.title || (s.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra');
     const examBar = s.examSet ? h('div', { class: 'btn-list mb-3' }, h('a', { class: 'btn', href: '#/exams' }, withIco('arrow-left', 'Về danh sách đề cũ'))) : null;
     const quizCrumb = s.chapter ? chapterCrumb(s, 'Quiz')
       : s.examSet ? h('span', null, h('a', { href: '#/exams' }, 'Đề cũ'), ' / Làm bài')
       : s.isMock ? 'Thi thử' : 'Trộn đề';
-    show(page(s.chapter ? 'Chương ' + s.chapter + ': ' + qTitle : qTitle,
+    show(page(quizTitle(s),
       quizCrumb,
       s.chapter ? chapterBar(s) : examBar,
       h('div', { class: 'row g-3' },
@@ -831,6 +864,7 @@
       case 'config': return config(arg ? +arg : null);
       case 'export': return exportPage();
       case 'quick': return quick(arg);
+      case 'chapters': return chaptersPage();
       case 'chapter': return chapterQuiz(+arg);
       case 'quiz': return quiz();
       case 'result': return result();
