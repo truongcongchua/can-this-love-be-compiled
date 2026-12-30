@@ -188,7 +188,7 @@ ok(ch12.notes.length === 6, 'Có đúng 6 thẻ kiến thức (K1..K6)');
 const allQs = ch12.questions;
 const nonEssay = allQs.filter(q => !q.essay);
 const essays = allQs.filter(q => q.essay);
-ok(nonEssay.length === 34, 'Có đúng 34 câu trắc nghiệm');
+ok(nonEssay.length === 52, 'Có đúng 52 câu trắc nghiệm');
 ok(essays.length === 5, 'Có đúng 5 bài tự luận');
 
 const byLevel = { 1: 0, 2: 0, 3: 0, 4: 0 };
@@ -197,10 +197,10 @@ for (const q of nonEssay) {
   byLevel[q.level]++;
   byType[q.type] = (byType[q.type] || 0) + 1;
 }
-ok(byLevel[1] === 5 && byLevel[2] === 7 && byLevel[3] === 14 && byLevel[4] === 8,
-  'Phân bố mức 1/2/3/4 = 5/7/14/8 (hiện: ' + JSON.stringify(byLevel) + ')');
-ok(byType.single === 10 && byType.multi === 5 && byType.table === 10 && byType.order === 2 && byType.cloze === 3 && byType.scenario === 4,
-  'Phân bố loại = 10 single, 5 multi, 10 table, 2 order, 3 cloze, 4 scenario');
+ok(byLevel[1] === 11 && byLevel[2] === 19 && byLevel[3] === 14 && byLevel[4] === 8,
+  'Phân bố mức 1/2/3/4 = 11/19/14/8 (hiện: ' + JSON.stringify(byLevel) + ')');
+ok(byType.single === 24 && byType.multi === 9 && byType.table === 10 && byType.order === 2 && byType.cloze === 3 && byType.scenario === 4,
+  'Phân bố loại = 24 single, 9 multi, 10 table, 2 order, 3 cloze, 4 scenario');
 
 // Kiểm tra ID tự kiểm tra và lỗi **...*...** bằng đúng hàm U.md của web/js/util.js
 vm.runInThisContext(fs.readFileSync(path.join(root, 'js/util.js'), 'utf8'), { filename: 'util.js' });

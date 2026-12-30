@@ -1,6 +1,8 @@
 /* Bài 12 – Tối ưu mã (Slides/unit12.pdf, 34 trang).
    Thiết kế: design/ch12.md (đã duyệt 17/12/2026), độ phủ: design/ch12-coverage.md;
    đề nâng cao q25–q34, tl4, tl5: design/ch12-nang-cao.md (đã duyệt 22/12/2026).
+   Câu cơ bản bổ sung từ q35: design/ch12-co-ban.md (đã duyệt 30/12/2026), kiểm: web/tools/check-co-ban.js.
+   adv: true là câu thuộc phần nâng cao, không nằm trong phần luyện mặc định.
    Kiểm chứng tính toán: web/tools/check-ch12.js.
    Quy ước: giữ "=" khi trích ví dụ slide tr.12–34; dùng ":=" cho các ví dụ mới (hai ký hiệu tương đương);
    cung trên CFG viết "B1 → B2". Câu essay: true là bài tự luận từng bước (lời giải đầy đủ ở explanation). */
@@ -487,7 +489,7 @@ B4: a[{{b3}}] := z`,
 
   /* ======================= ĐỀ NÂNG CAO q25–q34 (design/ch12-nang-cao.md, duyệt 22/12/2026) ======================= */
   {
-    id: "ch12-q25", type: "table", level: 3, mode: "text", tags: ["khoi-co-ban", "leader", "cfg", "ma-khong-den-duoc"],
+    id: "ch12-q25", type: "table", level: 3, adv: true, mode: "text", tags: ["khoi-co-ban", "leader", "cfg", "ma-khong-den-duoc"],
     stem: "Cho đoạn mã ba địa chỉ:\n```\n(1)  i := n\n(2)  if i <= 0 goto (10)\n(3)  i := i - 2\n(4)  if i > 5 goto (3)\n(5)  goto (8)\n(6)  i := i + 1\n(7)  goto (2)\n(8)  if i > 0 goto (2)\n(9)  goto (10)\n(10) m := i\n```\nChia khối cơ bản và dựng CFG (cung từ một khối về **chính nó** cũng tính là một cung). Sau đó tối ưu hai bước:\n- **Bước 1:** xóa mọi khối không đến được.\n- **Bước 2:** xóa mọi lệnh `goto` không điều kiện nhảy tới đúng lệnh đứng ngay sau nó.\n\nSau mỗi bước, chia khối lại từ đầu. Điền **số khối** và **số cung**.",
     corner: "Thời điểm", cols: ["Số khối", "Số cung"],
     rows: ["Ban đầu", "Sau bước 1", "Sau bước 2"],
@@ -495,7 +497,7 @@ B4: a[{{b3}}] := z`,
     explanation: "**Ban đầu.** Các khối: `B1` (1), `B2` (2), `B3` (3–4), `B4` (5), `B5` (6–7), `B6` (8), `B7` (9), `B8` (10). Các cung: `B1 → B2`, `B2 → B3`, `B2 → B8`, `B3 → B3`, `B3 → B4`, `B4 → B6`, `B5 → B2`, `B6 → B2`, `B6 → B7`, `B7 → B8`: 8 khối, 10 cung. Hay quên cung tự lặp `B3 → B3`, hoặc nối thừa `B4 → B5` dù `B4` kết thúc bằng `goto`.\n\n**Bước 1.** `B5` không có cung **vào** (có nhảy **đi** về `(2)` không làm nó đến được). Xóa `(6)`, `(7)` và cung `B5 → B2`: 7 khối, 9 cung.\n\n**Bước 2.** `(9)` nhảy tới lệnh kế `(10)`. Sau bước 1 thì `(5) goto (8)` cũng nhảy tới lệnh kế. Xóa cả hai, còn các dòng 1, 2, 3, 4, 8, 10: khối 1 · 2 · 3–4 · 8 · 10, tức 5 khối, 7 cung.\n\nTheo dạng đề IIT Madras 2019, đoạn mã do Claude soạn.",
     ref: "Bài 12 tr.6, 8–9, 18"
   }, {
-    id: "ch12-q26", type: "table", level: 3, mode: "text", tags: ["toi-uu-cuc-bo", "peephole", "ma-chet"],
+    id: "ch12-q26", type: "table", level: 3, adv: true, mode: "text", tags: ["toi-uu-cuc-bo", "peephole", "ma-chet"],
     stem: "Mỗi hàng thay đoạn mã bên trái mũi tên `⟹` bằng đoạn bên phải. Biến là số nguyên, không tràn số; các biến khác tên là các ô nhớ khác nhau. Điền:\n- `LUON`: luôn tương đương với **mọi** biến.\n- `TAM`: chỉ tương đương khi `t` **không** được dùng sau đoạn mã.\n- `SAI`: sai kể cả khi `t` không được dùng nữa.",
     corner: "Phép thay", cols: ["Mã"],
     rows: [
@@ -510,7 +512,7 @@ B4: a[{{b3}}] := z`,
     explanation: "- **Hàng 1 `LUON`:** sau `x := y`, lệnh `y := x` ghi lại đúng giá trị `y` đang có.\n- **Hàng 2 `TAM`:** `x` đúng, nhưng `t` không còn được gán.\n- **Hàng 3 `SAI`:** đây là phép hoán đổi. Sau `x := y` thì giá trị cũ của `x` đã mất, nên `y` không nhận được nó.\n- **Hàng 4 `LUON`:** cộng dồn hai hằng; không ai đọc giá trị ở giữa.\n- **Hàng 5 `SAI`:** phủ định của `<` là `>=`. Khi `a = b`, bản gốc tới `L2` còn bản mới rơi xuống `L1`.\n- **Hàng 6 `TAM`:** `y` đều bằng `4x`, nhưng `t` mất giá trị.\n\nMột phần theo dạng đề IIT Madras 2019, còn lại do Claude soạn.",
     ref: "Bài 12 tr.4–7"
   }, {
-    id: "ch12-q27", type: "order", level: 3, tags: ["toi-uu-dong-dieu-khien", "gap-hang", "truyen-hang", "ma-khong-den-duoc"],
+    id: "ch12-q27", type: "order", level: 3, adv: true, tags: ["toi-uu-dong-dieu-khien", "gap-hang", "truyen-hang", "ma-khong-den-duoc"],
     stem: "Sau đoạn mã dưới đây `flag`, `n`, `r` đều còn được dùng, và không chỗ nào khác nhảy tới `L1`.\n```\n    flag := 3 - 3\n    n := a\n    if flag <> 0 goto L1\n    goto L2\nL1: n := n + b\nL2: r := n * 2\n```\nMỗi bước tối ưu chỉ làm được khi bước trước đã tạo ra điều kiện cho nó. Xếp 5 bước theo đúng thứ tự.",
     items: [
       { id: "s1", text: "Gấp hằng: `flag := 0`" },
@@ -523,7 +525,7 @@ B4: a[{{b3}}] := z`,
     explanation: "- `L1` tuy đứng sau `goto L2` nhưng có nhãn, và lệnh `if` còn nhảy tới nó. Phải xóa `if` trước thì `L1` mới không đến được.\n- `goto L2` chỉ nhảy tới lệnh kế tiếp **sau khi** lệnh ở `L1` đã bị xóa.\n\nKết quả không còn nhánh nào:\n```\nflag := 0\nn := a\nr := n * 2\n```\nDo Claude soạn.",
     ref: "Bài 12 tr.6–7"
   }, {
-    id: "ch12-q28", type: "table", level: 3, mode: "text", tags: ["cse", "copy-propagation", "gia-tri-trung"],
+    id: "ch12-q28", type: "table", level: 3, adv: true, mode: "text", tags: ["cse", "copy-propagation", "gia-tri-trung"],
     stem: "Cho khối cơ bản:\n```\n(1)  d := b\n(2)  t1 := b * c\n(3)  t2 := d * c\n(4)  b := t1 - a\n(5)  t3 := b * c\n(6)  t4 := d * c\n(7)  e := b\n(8)  t5 := c * e\n(9)  b := d\n(10) t6 := b * c\n```\nKết hợp loại biểu thức con chung, truyền bản sao và tính giao hoán của phép nhân. Với mỗi lệnh trong bảng, ghi biến tạm **sớm nhất** ở phía trên **luôn** có cùng giá trị với nó, với mọi `a, b, c` ban đầu (vd `T1`, `T3`). Nếu không có, ghi `MOI`.",
     corner: "Lệnh", cols: ["Trùng với"],
     rows: ["(3) t2 := d * c", "(5) t3 := b * c", "(6) t4 := d * c", "(8) t5 := c * e", "(10) t6 := b * c"],
@@ -531,7 +533,7 @@ B4: a[{{b3}}] := z`,
     explanation: "Gọi `b₀` là giá trị ban đầu của `b`, `b₁` là giá trị sau lệnh `(4)`.\n- `t1` là `b₀ * c`.\n- `(3)`: `d` là bản sao của `b₀` ⇒ `T1`.\n- `(5)`: chữ `b * c` giống hệt `(2)`, nhưng `b` giờ là `b₁` ⇒ `MOI`.\n- `(6)`: `d` vẫn giữ `b₀` ⇒ `T1`.\n- `(8)`: `e` là `b₁`, chỉ đổi chỗ hai toán hạng ⇒ `T3`.\n- `(10)`: lệnh `(9)` trả `b` về `b₀` ⇒ `T1`.\n\nGiống nhau về **chữ** không bảo đảm cùng **giá trị**, và ngược lại. Theo dạng đề UPC 2022 và GATE 2014, đoạn mã do Claude soạn.",
     ref: "Bài 12 tr.12, 14"
   }, {
-    id: "ch12-q29", type: "table", level: 3, mode: "text", tags: ["cse", "mang-trung-o"],
+    id: "ch12-q29", type: "table", level: 3, adv: true, mode: "text", tags: ["cse", "mang-trung-o"],
     stem: "Hai mảng `a` và `b` không chồng lên nhau. `i` và `j` **không biết** có bằng nhau hay không.\n```\n(1) t1 := a[i]\n(2) b[j] := t1\n(3) t2 := a[i]\n(4) a[j] := x\n(5) t3 := a[i]\n(6) k := j + 1\n(7) a[k] := y\n(8) t4 := a[j]\n(9) t5 := a[k]\n```\nCó thể thay mỗi lệnh đọc mảng dưới đây bằng biến nào mà vẫn đúng với **mọi** giá trị đầu vào? Ghi `T1`, `X`, `Y`, hoặc `DOC` nếu buộc phải đọc lại mảng.",
     corner: "Lệnh", cols: ["Thay bằng"],
     rows: ["(3) t2 := a[i]", "(5) t3 := a[i]", "(8) t4 := a[j]", "(9) t5 := a[k]"],
@@ -539,7 +541,7 @@ B4: a[{{b3}}] := z`,
     explanation: "- `(3)`: lệnh `(2)` ghi vào mảng **khác**, nên `a[i]` chưa đổi ⇒ `T1`.\n- `(5)`: lệnh `(4)` ghi `a[j]`. Nếu `i = j` thì `a[i]` là `x`, nếu `i ≠ j` thì vẫn là `t1`; không biến nào đúng trong cả hai trường hợp ⇒ `DOC`.\n- `(8)`: `k = j + 1` nên chắc chắn khác `j`; lệnh `(7)` không đụng tới `a[j]` ⇒ `X`.\n- `(9)`: đọc lại đúng ô vừa ghi ⇒ `Y`.\n\nMột trình biên dịch đơn giản chỉ biết \"vừa có lệnh ghi vào `a`\" sẽ đọc lại cả ở `(8)`: vẫn đúng, chỉ kém tối ưu hơn. Do Claude soạn.",
     ref: "Bài 12 tr.12, 25–31"
   }, {
-    id: "ch12-q30", type: "cloze", level: 3, tags: ["giam-chi-phi", "bien-cam-ung"],
+    id: "ch12-q30", type: "cloze", level: 3, adv: true, tags: ["giam-chi-phi", "bien-cam-ung"],
     stem: "Chỉ `s` còn được dùng sau vòng lặp:\n```\nB1: i := 2\n    s := 0\nB2: t1 := 4 * i\n    t2 := 60 - t1\n    t3 := a[t2]\n    s := s + t3\n    i := i + 3\n    if i < 14 goto B2\n```\nÁp dụng **giảm chi phí** cho `t2` rồi loại `i` và `t1`. Hoàn thành đoạn mã tương đương:",
     code: `B1: s := 0
     t2 := {{b1}}
@@ -555,7 +557,7 @@ B2: t3 := a[t2]
     explanation: "Trong vòng lặp luôn có `t2 = 60 - 4 * i`.\n- **Giá trị đầu:** `i = 2` nên `t2 = 60 - 8 = 52` (không phải 60, vì `i` không bắt đầu từ 0).\n- **Bước:** `i` tăng 3 thì `4 * i` tăng 12, nên `t2` **giảm** 12.\n- **Điều kiện:** `i < 14` tương đương `4 * i < 56`, tức `60 - 4 * i > 4`. Hệ số của `i` âm nên dấu so sánh **đảo chiều**.\n\n`t2` lần lượt là 52, 40, 28, 16 rồi 4 thì dừng. Nếu viết `t2 >= 4` sẽ thừa một vòng khi `t2 = 4`.\n\nTheo dạng đề Purdue ECE573 2009, đoạn mã do Claude soạn.",
     ref: "Bài 12 tr.33–34"
   }, {
-    id: "ch12-q31", type: "table", level: 3, ext: true, mode: "text", tags: ["bat-bien-vong-lap", "cfg"],
+    id: "ch12-q31", type: "table", level: 3, adv: true, ext: true, mode: "text", tags: ["bat-bien-vong-lap", "cfg"],
     stem: "**Lệnh bất biến của vòng lặp.** Chỉ `res` còn được dùng sau `B6`.\n```\nB1: i := 0\n    s := 0\n    k := 7\nB2: if i >= n goto B6\nB3: t1 := x * y\n    t2 := t1 + i\n    t3 := t1 - 2\n    s := s + k\n    k := x + 1\n    d := 0\n    if t2 > 20 goto B5\nB4: d := y - 1\nB5: s := s + d\n    s := s + t3\n    i := i + 1\n    goto B2\nB6: res := s\n```\nTa muốn chuyển **từng** lệnh dưới đây lên cuối `B1` để chỉ tính một lần (khi xét `t3`, coi như `t1` đã được chuyển). Điền:\n- `DOI`: vế phải thay đổi giữa các vòng.\n- `CAM`: vế phải không đổi, nhưng chuyển đi làm sai kết quả.\n- `DUOC`: chuyển được.",
     corner: "Lệnh", cols: ["Mã"],
     rows: ["t1 := x * y", "t2 := t1 + i", "t3 := t1 - 2", "k := x + 1", "d := y - 1"],
@@ -563,7 +565,7 @@ B2: t3 := a[t2]
     explanation: "- `t1` `DUOC`: `x`, `y` không đổi trong vòng, `t1` chỉ được gán ở một chỗ và không bị đọc trước khi gán.\n- `t2` `DOI`: `i` tăng mỗi vòng.\n- `t3` `DUOC`: `t1` tuy được gán trong vòng nhưng luôn là cùng một giá trị.\n- `k` `CAM`: ở vòng đầu, `s := s + k` cần `k = 7`; chuyển lên thì nó đọc `x + 1`.\n- `d` `CAM`: `d` còn được gán `0` trong vòng, nên giá trị chuyển lên bị ghi đè trước khi tới `B5`.\n\nVế phải không đổi là **chưa đủ**: còn phải xem biến đích có được gán ở chỗ khác, hoặc bị đọc trước lệnh đó hay không. Slide chỉ đưa phép tính ra trước vòng lặp khi giảm chi phí (tr.34). Theo dạng đề Purdue 2009 và Oslo 2013, đoạn mã do Claude soạn.",
     ref: "Bài 12 tr.15, 33 (mở rộng ngoài slide)"
   }, {
-    id: "ch12-q32", type: "table", level: 4, mode: "text", tags: ["khoi-co-ban", "cse", "truyen-hang", "copy-propagation", "ma-chet"],
+    id: "ch12-q32", type: "table", level: 4, adv: true, mode: "text", tags: ["khoi-co-ban", "cse", "truyen-hang", "copy-propagation", "ma-chet"],
     stem: "Chỉ `p` còn được dùng sau khối cơ bản:\n```\na := m - n\nk := 1 + 1\nb := m - n\nc := b * k\nd := a * 2\ne := c - d\np := e + a\n```\n**Một lượt** tối ưu gồm 5 phép, mỗi phép quét cả khối đúng một lần, theo thứ tự:\n1. Giản lược đại số: `x + 0`, `0 + x`, `x - 0`, `x * 1` thành `x`; `x - x` thành `0`.\n2. Gấp hằng: vế phải gồm hai hằng thì tính luôn.\n3. Loại biểu thức con chung: vế phải **giống hệt về mặt chữ** với một lệnh phía trên (toán hạng chưa đổi) thì thay bằng biến của lệnh đó.\n4. Truyền hằng và truyền bản sao, từ trên xuống.\n5. Loại mã chết, từ dưới lên.\n\nĐiền **số lệnh** và **số phép nhân** còn lại sau mỗi lượt.",
     corner: "Sau", cols: ["Số lệnh", "Số phép nhân"],
     rows: ["Lượt 1", "Lượt 2", "Lượt 3"],
@@ -571,7 +573,7 @@ B2: t3 := a[t2]
     explanation: "**Lượt 1:** gấp `k := 2`; `b := m - n` thành `b := a`; truyền xuống được `c := a * 2`; xóa `k`, `b`.\n```\na := m - n\nc := a * 2\nd := a * 2\ne := c - d\np := e + a\n```\n`c` và `d` giờ mới giống nhau, nhưng phép 3 của lượt này đã chạy xong (lúc đó còn là `b * k` và `a * 2`).\n\n**Lượt 2:** `d := c`; truyền xuống được `e := c - c`; xóa `d`. Phép đại số đã chạy trước nên chưa thấy `c - c`.\n```\na := m - n\nc := a * 2\ne := c - c\np := e + a\n```\n**Lượt 3:** `e := 0`; truyền xuống được `p := 0 + a`; xóa `e`, `c`.\n```\na := m - n\np := 0 + a\n```\nLượt 4 chỉ đổi `p := 0 + a` thành `p := a`. Đây là lý do slide tr.4 nói quá trình tối ưu có thể lặp lại một số lần. Theo dạng đề Stanford CS143 WA4, đoạn mã do Claude soạn.",
     ref: "Bài 12 tr.4, 7, 10, 12–14"
   }, {
-    id: "ch12-q33", type: "scenario", level: 4, tags: ["cse", "cfg"],
+    id: "ch12-q33", type: "scenario", level: 4, adv: true, tags: ["cse", "cfg"],
     stem: "Cho CFG có vòng lặp, chỉ `res` còn được dùng sau `B5`. Phần `[X]` thay đổi theo từng ý.\n```\nB1: i := 0\n    s := 0\n    t := a * b\nB2: if i >= n goto B5\nB3: u := a * b\n    s := s + u\n    i := i + 1\n    if u > 20 goto B2\nB4: [X]\n    goto B2\nB5: v := a * b\n    res := s + v\n```",
     parts: [{
       type: "single",
@@ -621,7 +623,7 @@ B2: t3 := a[t2]
     explanation: "CSE toàn cục không cấm việc sửa toán hạng trong vòng lặp. Điều kiện là trên **mọi** đường tới chỗ dùng, biểu thức đã được tính lại sau lần sửa cuối, và kết quả nằm trong **cùng một biến**. Do Claude soạn.",
     ref: "Bài 12 tr.25–31"
   }, {
-    id: "ch12-q34", type: "multi", level: 4, ext: "part", partial: true, tags: ["ma-chet", "cfg"],
+    id: "ch12-q34", type: "multi", level: 4, adv: true, ext: "part", partial: true, tags: ["ma-chet", "cfg"],
     stem: "Chỉ `res` còn được dùng sau `B6`:\n```\nB1: i := 0\n    prev := 0\n    cnt := 0\n    r := 0\nB2: if i >= n goto B6\nB3: w := x - i\n    cur := x + i\n    r := r + prev\n    cnt := cnt + 1\n    if cur > 8 goto B5\nB4: w := cur * 2\n    r := r + w\nB5: prev := cur\n    i := i + 1\n    goto B2\nB6: res := r\n```\nXét từng phương án **riêng rẽ**. Xóa lệnh nào mà `res` vẫn đúng với mọi `x`, `n`? Chọn **tất cả**.",
     options: [
       { id: "a", text: "`w := x - i` ở `B3`", why: "Xóa được: đi qua `B4` thì `w` bị ghi đè trước khi đọc; đi thẳng tới `B5` thì không ai đọc `w`." },
@@ -760,7 +762,7 @@ B2: t3 := a[t2]
     explanation: "**Dễ mất điểm:** xóa `i` mà quên đổi điều kiện của vòng lặp; tăng `t1` thêm 1 thay vì 4; thay `t5 := a[t4]` khi giữa hai lần đọc có lệnh ghi vào `a` (ở đây không có nên thay được).",
     ref: "Bài 12 tr.25–34"
   }, {
-    id: "ch12-tl4", type: "scenario", level: 4, ext: "part", essay: true, tags: ["khoi-co-ban", "leader", "cfg", "cse", "bat-bien-vong-lap", "bien-cam-ung"],
+    id: "ch12-tl4", type: "scenario", level: 4, adv: true, ext: "part", essay: true, tags: ["khoi-co-ban", "leader", "cfg", "cse", "bat-bien-vong-lap", "bien-cam-ung"],
     stem: "**Tự luận 4 (Trọn quy trình tối ưu một vòng lặp).** Mảng `a` có phần tử 8 byte; sau lệnh `(18)` chỉ `a` và `res` còn được dùng.\n```\n(1)  i := 0\n(2)  s := 0\n(3)  w := 2 * 4\n(4)  if i >= n goto (18)\n(5)  t1 := w * i\n(6)  t2 := a[t1]\n(7)  t3 := x * y\n(8)  t4 := t2 - t3\n(9)  if t4 < 0 goto (12)\n(10) s := s + t4\n(11) goto (15)\n(12) t5 := w * i\n(13) t6 := x * y\n(14) a[t5] := t6\n(15) t7 := i + 1\n(16) i := t7\n(17) goto (4)\n(18) res := s\n```\n(1) Tìm các lệnh đầu, ghi quy tắc `(i)`, `(ii)`, `(iii)`. (2) Liệt kê khối cơ bản và cung của CFG. (3) Tối ưu trong khối và toàn cục (hằng, biểu thức con chung, bản sao, mã chết), chưa đụng tới vòng lặp. (4) Đưa lệnh bất biến ra ngoài và khử phép nhân theo `i`. Quy tắc: lệnh có vế phải không đổi suốt vòng lặp và biến đích chỉ được gán ở một chỗ thì tính một lần ở `B1`. (5) Với `n = 3`, `x = 2`, `y = 3`, ba phần tử của `a` là `9, 2, 7`: tính `res`, mảng `a` cuối, và số phép nhân đã thực hiện trước và sau tối ưu.",
     parts: [{
       type: "single",
@@ -800,7 +802,7 @@ B2: t3 := a[t2]
     explanation: "**Thang điểm (10):**\n- (1) 2đ: đủ 7 lệnh đầu kèm quy tắc. Chỉ ghi một quy tắc ở `(12)`, `(18)`: trừ 0,25 mỗi lệnh.\n- (2) 2đ: đủ 7 khối, 8 cung; vẽ hình cũng được.\n- (3) 2đ: truyền `w`, dùng lại `t1`, `t3` ở `B5`, loại `t7`. Để việc loại `t7` sang ý (4) cũng được.\n- (4) 2,5đ: bất biến 0,5; khởi tạo và bước 1; điều kiện mới 1. Chấp nhận `lim := 8 * n`.\n- (5) 1,5đ: mỗi kết quả 0,5. Chấp nhận **2** phép nhân sau tối ưu nếu dùng `lim := 8 * n`.\n\n**Sai hay gặp:** coi `(9)` là lệnh đầu; quên `(15)`; cho rằng `B5` không dùng lại được kết quả của `B3`; cận `4n`.\n\nTheo dạng đề UPC 2022, đoạn mã do Claude soạn.\n\nKhi `n = 0`, bản tối ưu vẫn nhân `x * y` một lần còn bản gốc thì không. Kết quả không đổi, và slide tr.2 chỉ đòi nhanh hơn ở mức **trung bình**.",
     ref: "Bài 12 tr.8–9, 12–15, 18, 25–34 (ý 4 có phần mở rộng ngoài slide)"
   }, {
-    id: "ch12-tl5", type: "scenario", level: 4, essay: true, tags: ["phan-vi-du", "cse", "ma-chet", "bien-cam-ung"],
+    id: "ch12-tl5", type: "scenario", level: 4, adv: true, essay: true, tags: ["phan-vi-du", "cse", "ma-chet", "bien-cam-ung"],
     stem: "**Tự luận 5 (Tìm phản ví dụ cho phép tối ưu sai).** Phần tử mảng 4 byte, `n ≥ 1`, hai mảng `a`, `b` không chồng lên nhau; sau `B6` thì `a`, `b`, `c`, `res` đều còn được dùng.\n```\nB1: c := 0\n    m := a[0]\n    i := 1\nB2: if i >= n goto B6\nB3: t1 := 4 * i\n    t2 := a[t1]\n    if t2 <= m goto B5\nB4: m := t2\n    t3 := 4 * i\n    a[t3] := c\n    c := c + 1\nB5: t4 := 4 * i\n    t5 := a[t4]\n    b[t4] := t5\n    i := i + 1\n    goto B2\nB6: res := m\n```\nMột bạn đề xuất 5 sửa đổi, **mỗi cái áp dụng riêng lên bản gốc**:\n- **A.** Ở `B4`, xóa `t3 := 4 * i`, ghi `a[t1] := c`.\n- **B.** Ở `B5`, xóa `t4 := 4 * i`, dùng `t1`.\n- **C.** Ở `B5`, thay `t5 := a[t4]` bằng `t5 := t2`.\n- **D.** Bỏ `i`: `B1` có `t1 := 0; lim := 4 * n`; `B2` thành `if t1 >= lim goto B6`; cuối `B5` là `t1 := t1 + 4`; mọi `4 * i` thay bằng `t1`.\n- **E.** Ở `B4`, xóa `m := t2` vì từ đó tới hết `B5` không có lệnh nào đọc `m`.\n\n(1) Với từng cái, nói đúng hay sai. Nếu sai, đưa **một đầu vào cụ thể** (`n` và các phần tử của `a`; ban đầu `b` toàn 0) cùng kết quả của hai bản, và cách sửa. (2) Viết bản cuối gồm A, B và D đã sửa.",
     parts: [{
       type: "single",
@@ -839,5 +841,228 @@ B2: t3 := a[t2]
     solution: "**(1) Xét từng đề xuất**\n- **A đúng**: `i` không đổi từ `B3` tới `B4`.\n- **B đúng**: mọi đường vào `B5` đều qua `B3`, `i` chưa đổi.\n- **C sai**: `B4` ghi vào đúng ô mà `B5` đọc. Với `n = 2`, `a` là `1, 5`: bản gốc cho `b` là `0, 0`, bản sửa cho `0, 5`. Sửa: giữ lệnh đọc mảng.\n- **D sai**: `i` bắt đầu từ 1 chứ không từ 0. Với `n = 1`, `a` là `3`: bản gốc không chạy vòng nào, `b` là `0`; bản sửa chạy một vòng, `b` là `3`. Sửa: `t1 := 4`.\n- **E sai**: `m` được đọc ở `B3` của vòng sau và ở `B6`. Với `n = 2`, `a` là `1, 5`: `res` là 5 ở bản gốc, 1 ở bản sửa. Sửa: giữ lệnh.\n\n**(2) Bản cuối**:\n```\nB1: c := 0\n    m := a[0]\n    t1 := 4\n    lim := 4 * n\nB2: if t1 >= lim goto B6\nB3: t2 := a[t1]\n    if t2 <= m goto B5\nB4: m := t2\n    a[t1] := c\n    c := c + 1\nB5: t5 := a[t1]\n    b[t1] := t5\n    t1 := t1 + 4\n    goto B2\nB6: res := m\n```",
     explanation: "**Chấm từng ý:**\n- C: **Cũng chấp nhận:** thêm `t2 := c` vào `B4`, trước `c := c + 1`, rồi mới thay; mọi đầu vào khác có đi qua `B4` với `t2` khác `c`.\n- D: **Cũng chấp nhận:** mọi đầu vào có `a[0]` khác 0.\n- E: **Cũng chấp nhận:** mọi đầu vào có phần tử lớn hơn `a[0]`. Chỉ nêu lý do mà không có đầu vào: 1đ.\n- Ý 2: Chấp nhận tên biến khác và `lim := n << 2`.\n\n**Sai hay gặp:** đưa đầu vào không đi qua `B4` cho C (vd `a` là `5, 1`), nên hai bản cho kết quả giống nhau; cho rằng D sai ở điều kiện `lim`.\n\nDo Claude soạn.",
     ref: "Bài 12 tr.2, 7, 12, 25–34"
+  },
+
+  /* ---- Câu cơ bản bổ sung (mức 1–2), thiết kế: design/ch12-co-ban.md ---- */
+  {
+    id: "ch12-q35", type: "single", level: 1, tags: ["cfg", "khoi-co-ban"],
+    stem: "Trong mức tối ưu trên **đồ thị**, mỗi đỉnh của đồ thị là gì?",
+    options: [
+      { id: "a", text: "Một khối cơ bản", why: "Đúng như trang 3." },
+      { id: "b", text: "Một biến của chương trình", why: "Biến nằm trong các lệnh, không phải đỉnh." },
+      { id: "c", text: "Một lệnh ba địa chỉ", why: "Các lệnh được gom thành khối trước khi dựng đồ thị." },
+      { id: "d", text: "Một chương trình con", why: "Đồ thị này biểu diễn dòng điều khiển giữa các khối." }
+    ],
+    answer: ["a"],
+    explanation: "Cung của đồ thị cho biết khối nào có thể chạy ngay sau khối nào.",
+    ref: "Bài 12 tr.3"
+  }, {
+    id: "ch12-q36", type: "multi", level: 1, partial: true, tags: ["toi-uu-cuc-bo"],
+    stem: "Theo slide, những xu hướng nào thuộc **tối ưu cục bộ**?",
+    options: [
+      { id: "a", text: "Loại bỏ lệnh dư thừa", why: "Có trên trang 5." },
+      { id: "b", text: "Giản lược biểu thức đại số", why: "Có trên trang 5." },
+      { id: "c", text: "Sử dụng các đặc trưng ngôn ngữ", why: "Có trên trang 5." },
+      { id: "d", text: "Xây dựng bảng ký hiệu", why: "Việc này thuộc phân tích ngữ nghĩa." },
+      { id: "e", text: "Khử đệ quy trái", why: "Đây là phép biến đổi văn phạm." }
+    ],
+    answer: ["a", "b", "c"],
+    explanation: "Mục còn lại trên slide là thông tin dòng điều khiển.",
+    ref: "Bài 12 tr.5"
+  }, {
+    id: "ch12-q37", type: "multi", level: 2, partial: true, tags: ["gap-hang"],
+    stem: "Những lệnh nào có thể **gấp hằng** (constant folding) ngay, không cần biết thêm gì?",
+    options: [
+      { id: "a", text: "`a := 4 * 8`", why: "Hai toán hạng đều là hằng: thành `a := 32`." },
+      { id: "b", text: "`b := 10 - 3`", why: "Hai toán hạng đều là hằng: thành `b := 7`." },
+      { id: "c", text: "`c := n + 0`", why: "Đây là giản lược đại số, giá trị vẫn phụ thuộc `n`." },
+      { id: "d", text: "`d := n * 2`", why: "Có thể giảm chi phí, nhưng `n` chưa phải hằng." },
+      { id: "e", text: "`e := n`", why: "Không có phép toán nào để tính trước." }
+    ],
+    answer: ["a", "b"],
+    explanation: "Gấp hằng cần **mọi** toán hạng là hằng.",
+    ref: "Bài 12 tr.6–7"
+  }, {
+    id: "ch12-q38", type: "multi", level: 2, partial: true, tags: ["gian-luoc-dai-so"],
+    stem: "Những lệnh nào **không có tác dụng** và bỏ được theo cách giản lược biểu thức đại số?",
+    options: [
+      { id: "a", text: "`y := y + 0`", why: "Cộng 0 không đổi giá trị." },
+      { id: "b", text: "`y := y * 1`", why: "Nhân 1 không đổi giá trị." },
+      { id: "c", text: "`y := y / 1`", why: "Chia 1 không đổi giá trị." },
+      { id: "d", text: "`y := y * 0`", why: "Làm `y` bằng 0." },
+      { id: "e", text: "`y := 0 - y`", why: "Đổi dấu `y`." },
+      { id: "f", text: "`y := y + 1`", why: "Tăng `y`." }
+    ],
+    answer: ["a", "b", "c"],
+    explanation: "Chỉ bỏ được lệnh giữ nguyên giá trị của `y`.",
+    ref: "Bài 12 tr.7"
+  }, {
+    id: "ch12-q39", type: "single", level: 2, tags: ["giam-chi-phi"],
+    stem: "Giảm chi phí cho lệnh `y := y * 8` (số nguyên) bằng phép dịch bit, ta được lệnh nào?",
+    options: [
+      { id: "a", text: "`y := y << 3`", why: "Đúng: dịch trái 3 bit là nhân với 2³ = 8." },
+      { id: "b", text: "`y := y << 8`", why: "Dịch trái 8 bit là nhân với 256." },
+      { id: "c", text: "`y := y << 4`", why: "Dịch trái 4 bit là nhân với 16." },
+      { id: "d", text: "`y := y >> 3`", why: "Dịch phải là chia, không phải nhân." }
+    ],
+    answer: ["a"],
+    explanation: "Dịch trái `k` bit là nhân với 2 mũ `k`.",
+    ref: "Bài 12 tr.7"
+  }, {
+    id: "ch12-q40", type: "single", level: 1, tags: ["ma-chet"],
+    stem: "Lệnh `x := 32` là **mã chết** khi nào?",
+    options: [
+      { id: "a", text: "Khi giá trị này của `x` không được dùng ở lệnh nào sau đó", why: "Đúng ý trang 7." },
+      { id: "b", text: "Khi dòng điều khiển không bao giờ đi tới lệnh đó", why: "Đó là **mã không đến được**." },
+      { id: "c", text: "Khi `x` được gán bằng một hằng số", why: "Gán hằng vẫn có ích nếu `x` còn được dùng." },
+      { id: "d", text: "Khi `x` được dùng ở nhiều lệnh sau đó", why: "Lúc này lệnh rất cần thiết." }
+    ],
+    answer: ["a"],
+    explanation: "Mã chết vẫn được thực hiện nhưng kết quả không ai dùng; mã không đến được thì không bao giờ chạy.",
+    ref: "Bài 12 tr.7"
+  }, {
+    id: "ch12-q41", type: "multi", level: 2, partial: true, tags: ["ma-khong-den-duoc"],
+    stem: "Cho đoạn mã, không chỗ nào khác nhảy vào giữa đoạn:\n```\ngoto L3\ny := 2\nz := 3\nL3: w := 4\n```\nNhững lệnh nào là **mã không đến được**?",
+    options: [
+      { id: "a", text: "`y := 2`", why: "Nằm ngay sau `goto` và không có nhãn." },
+      { id: "b", text: "`z := 3`", why: "Chỉ tới được từ `y := 2`, mà lệnh đó không bao giờ chạy." },
+      { id: "c", text: "`w := 4`", why: "Có nhãn `L3`, là đích của `goto L3`." },
+      { id: "d", text: "`goto L3`", why: "Lệnh này chạy đầu tiên." }
+    ],
+    answer: ["a", "b"],
+    explanation: "Sau `goto`, mọi lệnh không có nhãn đều bị bỏ qua cho tới nhãn kế tiếp.",
+    ref: "Bài 12 tr.6"
+  }, {
+    id: "ch12-q42", type: "single", level: 1, tags: ["khoi-co-ban"],
+    stem: "Giải thuật phân chia khối cơ bản cho **đầu ra** là gì?",
+    options: [
+      { id: "a", text: "Danh sách các khối cơ bản, kèm mã ba địa chỉ của từng khối", why: "Đúng như trang 9." },
+      { id: "b", text: "Dãy lệnh ba địa chỉ đã được tối ưu", why: "Giải thuật chỉ chia, chưa tối ưu." },
+      { id: "c", text: "Danh sách các lệnh nhảy cùng địa chỉ đích của chúng", why: "Lệnh nhảy chỉ dùng để tìm lệnh đầu." },
+      { id: "d", text: "Mã đích của từng khối", why: "Sinh mã đích là bước sau." }
+    ],
+    answer: ["a"],
+    explanation: "Đầu vào là dãy lệnh ba địa chỉ; đầu ra là các khối.",
+    ref: "Bài 12 tr.9"
+  }, {
+    id: "ch12-q43", type: "single", level: 2, tags: ["leader", "khoi-co-ban"],
+    stem: "Chương trình có 12 lệnh, trong đó lệnh `(7)` là `goto (3)`. Riêng lệnh `(7)` làm cho những lệnh nào trở thành **lệnh đầu**?",
+    options: [
+      { id: "a", text: "Lệnh `(3)` và lệnh `(8)`", why: "Đúng: đích nhảy và lệnh ngay sau `goto`." },
+      { id: "b", text: "Lệnh `(3)` và lệnh `(7)`", why: "Lệnh nhảy kết thúc khối, bản thân nó không vì thế mà là lệnh đầu." },
+      { id: "c", text: "Chỉ lệnh `(3)`", why: "Còn quy tắc về lệnh ngay sau `goto`." },
+      { id: "d", text: "Lệnh `(1)` và lệnh `(3)`", why: "Lệnh `(1)` là lệnh đầu nhưng không phải do lệnh `(7)`." }
+    ],
+    answer: ["a"],
+    explanation: "Mỗi lệnh nhảy cho hai lệnh đầu: đích của nó và lệnh đứng ngay sau nó.",
+    ref: "Bài 12 tr.9"
+  }, {
+    id: "ch12-q44", type: "single", level: 2, tags: ["leader", "khoi-co-ban"],
+    stem: "Đoạn mã sau có bao nhiêu khối cơ bản?\n```\n(1) i := 1\n(2) x := x * i\n(3) i := i + 1\n(4) if i <= 5 goto (2)\n(5) y := x\n```",
+    options: [
+      { id: "a", text: "3 khối", why: "Đúng: `(1)`, `(2)`–`(4)`, `(5)`." },
+      { id: "b", text: "1 khối", why: "Có lệnh nhảy và đích nhảy nên phải chia." },
+      { id: "c", text: "2 khối", why: "Thường do quên tách `(1)` khỏi `(2)`." },
+      { id: "d", text: "5 khối", why: "Mỗi lệnh một khối là chia quá nhỏ." }
+    ],
+    answer: ["a"],
+    explanation: "Các lệnh đầu là `(1)`, `(2)` (đích nhảy) và `(5)` (sau lệnh nhảy).",
+    ref: "Bài 12 tr.9, 11"
+  }, {
+    id: "ch12-q45", type: "single", level: 2, tags: ["cse"],
+    stem: "Loại biểu thức con chung trong đoạn sau:\n```\nt1 = j * 4\nt2 = p[t1]\nt3 = j * 4\nq[t3] = t2\n```\nLệnh cuối trở thành gì?",
+    options: [
+      { id: "a", text: "`q[t1] = t2`", why: "Đúng: `t3` bằng `t1` nên dùng luôn `t1`." },
+      { id: "b", text: "`q[t3] = t2`", why: "Nếu giữ `t3` thì không bỏ được lệnh `t3 = j * 4`." },
+      { id: "c", text: "`q[t2] = t1`", why: "Đảo chỉ số với giá trị." },
+      { id: "d", text: "`q[j] = t2`", why: "Chỉ số là `j * 4`, không phải `j`." }
+    ],
+    answer: ["a"],
+    explanation: "`j` không đổi giữa hai lần tính, nên lệnh `t3 = j * 4` bỏ được.",
+    ref: "Bài 12 tr.12"
+  }, {
+    id: "ch12-q46", type: "single", level: 2, tags: ["cse"],
+    stem: "Biểu thức `a + b` được tính ở hai lệnh trong cùng một khối. Điều kiện nào **phải có** để lần thứ hai dùng lại được kết quả lần thứ nhất?",
+    options: [
+      { id: "a", text: "`a` và `b` không bị gán lại giữa hai lần tính", why: "Đúng: giá trị biểu thức chưa đổi." },
+      { id: "b", text: "Hai lệnh đứng liền nhau trong khối", why: "Đứng xa nhau vẫn được, miễn là toán hạng chưa đổi." },
+      { id: "c", text: "`a` và `b` đều là hằng số đã biết", why: "Đó là điều kiện của gấp hằng." },
+      { id: "d", text: "Hai kết quả được gán cho cùng một biến", why: "Tên biến nhận kết quả không quan trọng." }
+    ],
+    answer: ["a"],
+    explanation: "Kết quả lần đầu cũng phải còn được giữ trong một biến.",
+    ref: "Bài 12 tr.12"
+  }, {
+    id: "ch12-q47", type: "single", level: 2, tags: ["truyen-hang"],
+    stem: "Áp dụng riêng bước **truyền hằng** cho đoạn `n = 8`, `t1 = n + m` (`m` chưa biết). Lệnh thứ hai trở thành gì?",
+    options: [
+      { id: "a", text: "`t1 = 8 + m`", why: "Đúng: thay `n` bằng giá trị của nó." },
+      { id: "b", text: "`t1 = 8`", why: "`m` chưa biết nên không tính được tổng." },
+      { id: "c", text: "`t1 = n + 8`", why: "Thay nhầm `m`." },
+      { id: "d", text: "Lệnh bị xóa", why: "Truyền hằng chỉ thay biến bằng hằng, không xóa lệnh." }
+    ],
+    answer: ["a"],
+    explanation: "Muốn gấp hằng tiếp thì phải biết cả `m`.",
+    ref: "Bài 12 tr.13"
+  }, {
+    id: "ch12-q48", type: "single", level: 2, tags: ["cfg"],
+    stem: "Trong đồ thị dòng điều khiển, một khối **không** kết thúc bằng lệnh nhảy (và không phải khối cuối chương trình) có mấy cung đi ra?",
+    options: [
+      { id: "a", text: "1 cung, tới khối đứng ngay sau", why: "Đúng: điều khiển đi tiếp xuống dưới." },
+      { id: "b", text: "0 cung", why: "Không có lệnh nhảy thì vẫn chạy tiếp sang khối sau." },
+      { id: "c", text: "2 cung", why: "Hai cung là trường hợp nhảy có điều kiện." },
+      { id: "d", text: "1 cung, quay lại chính nó", why: "Muốn quay lại phải có lệnh nhảy." }
+    ],
+    answer: ["a"],
+    explanation: "Ví dụ `B1` của Quick Sort đi thẳng sang `B2`.",
+    ref: "Bài 12 tr.18"
+  }, {
+    id: "ch12-q49", type: "single", level: 1, tags: ["khoi-co-ban"],
+    stem: "Mã ba địa chỉ của Quick Sort trên slide (30 lệnh) được chia thành bao nhiêu khối cơ bản?",
+    options: [
+      { id: "a", text: "6 khối", why: "Đúng: từ `B1` tới `B6`." },
+      { id: "b", text: "4 khối", why: "Thiếu hai khối sau lệnh `if i >= j`." },
+      { id: "c", text: "5 khối", why: "Đếm thiếu một khối, thường là `B4` chỉ có một lệnh." },
+      { id: "d", text: "30 khối", why: "Đó là số lệnh." }
+    ],
+    answer: ["a"],
+    explanation: "Các lệnh đầu là `(1)`, `(5)`, `(9)`, `(13)`, `(14)`, `(23)`.",
+    ref: "Bài 12 tr.17–18"
+  }, {
+    id: "ch12-q50", type: "single", level: 2, tags: ["giam-chi-phi", "vong-lap"],
+    stem: "Một vòng lặp dùng `t = 4 * i`, và mỗi vòng `i` tăng **2**. Sau khi giảm chi phí, trong vòng lặp `t` được cập nhật thế nào?",
+    options: [
+      { id: "a", text: "`t = t + 8`", why: "Đúng: `4 * (i + 2) = 4 * i + 8`." },
+      { id: "b", text: "`t = t + 4`", why: "Đúng khi `i` tăng 1, như ví dụ trên slide." },
+      { id: "c", text: "`t = t + 2`", why: "Đó là mức tăng của `i`, chưa nhân 4." },
+      { id: "d", text: "`t = t * 2`", why: "Thay phép nhân này bằng phép nhân khác, và sai giá trị." }
+    ],
+    answer: ["a"],
+    explanation: "Mức tăng của `t` bằng 4 lần mức tăng của `i`.",
+    ref: "Bài 12 tr.33–34"
+  }, {
+    id: "ch12-q51", type: "single", level: 2, tags: ["copy-propagation", "ma-chet"],
+    stem: "Trong khối `B5` của Quick Sort, sau khi thay `a[t4] = x` bằng `a[t4] = t3`, vì sao bỏ được lệnh `x = t3`?",
+    options: [
+      { id: "a", text: "Vì `x` không còn được dùng nữa", why: "Đúng: lệnh trở thành mã chết." },
+      { id: "b", text: "Vì `t3` đã bị gán lại", why: "Nếu `t3` bị gán lại thì phép thay thế này đã sai." },
+      { id: "c", text: "Vì lệnh `x = t3` không bao giờ được chạy tới", why: "Lệnh nằm ngay trong `B5` nên vẫn chạy tới." },
+      { id: "d", text: "Vì `x` và `t3` là hằng số", why: "Cả hai đều lấy giá trị từ mảng." }
+    ],
+    answer: ["a"],
+    explanation: "Truyền bản sao thường tạo ra mã chết để bước sau xóa.",
+    ref: "Bài 12 tr.31–32"
+  }, {
+    id: "ch12-q52", type: "single", level: 1, tags: ["toi-uu-cuc-bo"],
+    stem: "**Tối ưu cục bộ** cải tiến mã bằng cách nào?",
+    options: [
+      { id: "a", text: "Xét một dãy lệnh ngắn và thay bằng đoạn hiệu quả hơn", why: "Đúng như trang 3 và 4." },
+      { id: "b", text: "Dựng đồ thị của toàn bộ chương trình rồi tìm đường ngắn nhất", why: "Đồ thị là mức tối ưu tổng quát nhất, và không tìm đường ngắn nhất." },
+      { id: "c", text: "Viết lại giải thuật của chương trình nguồn", why: "Đó là việc của người lập trình." },
+      { id: "d", text: "Chọn thanh ghi cho từng biến", why: "Đó là việc khi sinh mã đích." }
+    ],
+    answer: ["a"],
+    explanation: "Cửa sổ nhỏ trượt dần theo mã, gặp chỗ thay được thì thay.",
+    ref: "Bài 12 tr.3–4"
   }]
 });
