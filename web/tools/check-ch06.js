@@ -204,6 +204,7 @@ ch6.notes.forEach((n, i) => {
 ch6.questions.forEach(q => {
   checkBold(q.stem, q.id + '.stem');
   checkBold(q.explanation, q.id + '.explanation');
+  if (q.solution) checkBold(q.solution, q.id + '.solution');
   (q.options || []).forEach(o => { checkBold(o.text, `${q.id}.${o.id}.text`); checkBold(o.why, `${q.id}.${o.id}.why`); });
   (q.parts || []).forEach((pt, idx) => {
     checkBold(pt.stem, `${q.id}#${idx + 1}.stem`);

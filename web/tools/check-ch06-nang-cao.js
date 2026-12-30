@@ -189,7 +189,7 @@ check('dữ liệu q27', Q_('q27').blanks.map(b => b.answer), ['3', 'dc#', '234'
 check('dữ liệu q30', picked(Q_('q30')), ['`' + run(A, 'abab').h + '`']);
 check('dữ liệu q34', Object.values(Q_('q34').answer), [st(N, 'abce'), st(F, 'abce'), st(N, 'abcd'), st(F, 'abcd')].map(x => String(x[0])));
 for (const [id, r] of [['tl4', t4], ['tl5', r5]]) {
-  const rows = [...Q_(id).explanation.matchAll(/\((?:q|b|t),\d+,[^\n]*\)/g)].map(m => bare(m[0])).filter(x => x.split(',').length === 4);
+  const rows = [...Q_(id).solution.matchAll(/\((?:q|b|t),\d+,[^\n]*\)/g)].map(m => bare(m[0])).filter(x => x.split(',').length === 4);
   check('dữ liệu vết ' + id, rows.slice(-r.trace.length), r.trace);
 }
 
