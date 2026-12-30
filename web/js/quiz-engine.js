@@ -216,6 +216,7 @@
   /* ---- phiên làm bài ---- */
   class Session {
     constructor(questions, mode, meta) {
+      this.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); // mã lượt làm
       this.questions = questions;
       this.mode = mode;               // 'practice' | 'test'
       this.idx = 0;
@@ -234,6 +235,7 @@
     /* Ảnh chụp để lưu/khôi phục bài làm dở. */
     snapshot() {
       return {
+        id: this.id, answered: this.answeredCount(),
         ids: this.questions.map(q => q.id), mode: this.mode, idx: this.idx,
         chapter: this.chapter || null, examSet: this.examSet || null, isMock: !!this.isMock,
         title: this.title || null, timeLimit: this.timeLimit || 0,
@@ -253,6 +255,7 @@
         if (snap.responses[old] != null) s.responses[n] = snap.responses[old];
         if (snap.results[old]) s.results[n] = snap.results[old];
       });
+      s.id = snap.id;
       const at = keep.indexOf(snap.idx);
       s.idx = at >= 0 ? at : 0;
       s.start = Date.now() - (snap.elapsed || 0);
@@ -273,10 +276,11 @@
       if (typeof r === 'object') return Object.keys(r).length > 0;
       return true;
     }
+    answeredCount() { return this.questions.filter((_, i) => this.answered(i)).length; }
     finish() {
       this.questions.forEach((_, i) => this.submit(i));
       this.end = Date.now();
-      if (window.Store) Store.clearActive();
+      if (window.Store) Store.removeDraft(this.id);
       const sum = { total: this.questions.length, score: 0, byLevel: {}, byChapter: {} };
       this.questions.forEach((q, i) => {
         const s = this.results[i].score;

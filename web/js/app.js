@@ -495,22 +495,33 @@
   }
 
   /* ---------- bài làm dở ---------- */
+  const quizTitle = s => {
+    const t = s.title || (s.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra');
+    return s.chapter ? 'Chương ' + s.chapter + ': ' + t : t;
+  };
   function resumeCard() {
-    const snap = Store.active();
-    if (!snap) return null;
-    const total = snap.ids.length, done = Object.keys(snap.results || {}).length;
-    return h('div', { class: 'card mb-3' }, h('div', { class: 'card-body d-flex flex-wrap gap-3 align-items-center justify-content-between' },
-      h('div', null, h('b', null, 'Bài đang làm dở'),
+    const drafts = Store.drafts();
+    if (!drafts.length) return null;
+    return h('div', { class: 'card mb-3' },
+      h('div', { class: 'card-header' }, h('h3', { class: 'card-title' }, 'Bài đang làm dở (' + drafts.length + ')')),
+      h('div', { class: 'list-group list-group-flush' }, drafts.map(draftRow)));
+  }
+  function draftRow(snap) {
+    const name = quizTitle(snap), total = snap.ids.length;
+    const done = snap.answered != null ? snap.answered : Object.keys(snap.responses || {}).length;
+    const drop = () => { Store.removeDraft(snap.id); if (session && session.id === snap.id) session = null; route(); };
+    return h('div', { class: 'list-group-item d-flex flex-wrap gap-3 align-items-center justify-content-between' },
+      h('div', null, h('b', null, name),
         h('div', { class: 'text-secondary' },
-          (snap.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra') + ' · câu ' + (snap.idx + 1) + '/' + total + ' · đã chấm ' + done +
-          ' · ' + fmtTime(snap.elapsed || 0) + ' · lưu lúc ' + new Date(snap.savedAt).toLocaleString('vi-VN'))),
+          (snap.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra') + ' · đã trả lời ' + done + '/' + total +
+          ' · đang ở câu ' + (snap.idx + 1) + ' · ' + fmtTime(snap.elapsed || 0) + ' · lưu lúc ' + new Date(snap.savedAt).toLocaleString('vi-VN'))),
       h('div', { class: 'btn-list' },
-        h('button', { type: 'button', class: 'btn btn-primary', onclick: () => {
+        h('button', { type: 'button', class: 'btn btn-primary', 'aria-label': 'Tiếp tục ' + name, onclick: () => {
           const s = Engine.Session.restore(snap, DATA.allQuestions());
-          if (!s) { Store.clearActive(); return route(); }
+          if (!s) return drop();
           session = s; location.hash = '#/quiz'; if (location.hash === '#/quiz') route();
         } }, 'Tiếp tục'),
-        h('button', { type: 'button', class: 'btn', onclick: () => { if (confirm('Bỏ bài đang làm dở?')) { Store.clearActive(); route(); } } }, 'Bỏ bài này'))));
+        h('button', { type: 'button', class: 'btn', 'aria-label': 'Bỏ bài ' + name, onclick: () => { if (confirm('Bỏ bài đang làm dở "' + name + '"?')) drop(); } }, 'Bỏ bài này')));
   }
 
   function start(questions, mode, meta) {
@@ -574,7 +585,10 @@
           : h('button', { type: 'button', class: s.mode === 'practice' && graded ? 'btn btn-primary' : 'btn', onclick: () => go(s.idx + 1) }, ['Câu tiếp ', ico('arrow-right')])
       ].filter(Boolean));
     }
-    const persist = () => { if (!s.end) Store.saveActive(s.snapshot()); };
+    const persist = () => { // chỉ lưu khi đã trả lời ít nhất một câu
+      if (s.end) return;
+      if (s.answeredCount()) Store.saveDraft(s.snapshot()); else Store.removeDraft(s.id);
+    };
     function go(i) {
       s.idx = i;
       const q = s.questions[i];
@@ -609,12 +623,11 @@
       else if (e.key === 'b' || e.key === 'B') { Store.toggleBookmark(s.questions[s.idx].id); paintActions(); }
     }
     document.addEventListener('keydown', onKey);
-    const qTitle = s.title || (s.mode === 'practice' ? 'Luyện tập' : 'Kiểm tra');
     const examBar = s.examSet ? h('div', { class: 'btn-list mb-3' }, h('a', { class: 'btn', href: '#/exams' }, withIco('arrow-left', 'Về danh sách đề cũ'))) : null;
     const quizCrumb = s.chapter ? chapterCrumb(s, 'Quiz')
       : s.examSet ? h('span', null, h('a', { href: '#/exams' }, 'Đề cũ'), ' / Làm bài')
       : s.isMock ? 'Thi thử' : 'Trộn đề';
-    show(page(s.chapter ? 'Chương ' + s.chapter + ': ' + qTitle : qTitle,
+    show(page(quizTitle(s),
       quizCrumb,
       s.chapter ? chapterBar(s) : examBar,
       h('div', { class: 'row g-3' },
