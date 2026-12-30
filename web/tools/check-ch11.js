@@ -824,7 +824,7 @@ console.log('Đối chiếu đáp án trong web/data/ch11.js');
     const strip = c => { const used = c.filter(x => x.s).map(x => x.s).join(' '); return c.filter(x => x.s || new RegExp('\\b' + x.l + '\\b').test(used)); };
     eq(canon(strip(code)), canon(strip(dich(src))), id + ': mã trong lời giải trùng mã do bộ dịch sinh từ đề');
   }
-  ['q35', 'q37', 'q38', 'q39', 'tl5'].forEach(id => ok(/mở rộng ngoài slide/i.test(Q(id).stem) && /mở rộng ngoài slide/.test(Q(id).ref), id + ': có nhãn "mở rộng ngoài slide" ở đề và ref'));
+  ['q35', 'q37', 'q38', 'q39', 'tl5'].forEach(id => ok(Q(id).ext === true && /mở rộng ngoài slide/.test(Q(id).ref), id + ': có nhãn "mở rộng ngoài slide" (trường ext) và ref'));
 }
 }
 

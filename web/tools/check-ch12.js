@@ -800,7 +800,7 @@ console.log('Đáp án trong ch12.js');
   ok(!differs(blk(Q.q34.stem), blk(Q.q34.stem).replace('w := x - i\n', '').replace(/ *cnt := .*\n/g, ''), () => [{ x: rnd(-3, 9), n: rnd(0, 6), w: 5 }, {}], ['res'], []), 'q34: xóa (a) và (b) trên mã trong đề');
   const x33 = X => blk(Q.q33.stem).replace('[X]', X); eq([run(x33('t := a * b; a := a + 1'), { a: 1, b: 2, n: 2 }).e.res, run(x33('a := a + 1; w := a * b'), { a: 1, b: 2, n: 3 }).mul], [12, 8], 'q33: chạy mã trong đề');
   const p25 = blk(Q.q25.stem).split('\n').map(l => { const m = l.match(/^\((\d+)\)\s*(.*)$/); return [+m[1], m[2]]; }), g25 = cfg(p25); eq([g25.lead.length, g25.edges.length], [8, 10], 'q25: mã trong đề');
-  ['q31', 'tl4'].forEach(id => ok(/mở rộng ngoài slide/i.test(Q[id].stem) && /mở rộng ngoài slide/.test(Q[id].ref), id + ': có nhãn mở rộng ngoài slide'));
+  ['q31', 'tl4'].forEach(id => ok(Q[id].ext && /mở rộng ngoài slide/.test(Q[id].ref), id + ': có nhãn mở rộng ngoài slide (trường ext)'));
 }
 }
 

@@ -622,7 +622,7 @@ DATA.add({
     explanation: "`(q,3,S₁cA₁a, d#)` gặp `b` → `b`; lùi `a`, đổi sang `A → ab`, khớp `a`, `b`, `d`. `h = 13`.\n\nTheo dạng câu hỏi trên comp.compilers 94-10-151 (với bộ phân tích đệ quy xuống không quay lại hàm đã trả về, xâu này bị từ chối).",
     ref: "Bài 6 tr.9, 22"
   }, {
-    id: "ch6-q26", type: "scenario", level: 4, tags: ["quay-lui", "quay-lui-cuc-bo"],
+    id: "ch6-q26", type: "scenario", level: 4, ext: "part", tags: ["quay-lui", "quay-lui-cuc-bo"],
     stem: "Cho văn phạm:\n```\n1. S → a S a\n2. S → a a\n```",
     parts: [{
       type: "single",
@@ -637,7 +637,7 @@ DATA.add({
       explanation: "Giải thuật đi sâu bằng `S → aSa`, rồi quay lui đổi sang `S → aa` ở đúng tầng cho đến khi khớp hết 6 ký hiệu."
     }, {
       type: "multi", partial: true,
-      stem: "**Mở rộng ngoài slide.** Xét một bộ phân tích khác: mỗi ký hiệu không kết thúc là một hàm; hàm thử các vế phải theo thứ tự, **trả về ngay** ở vế đầu tiên khớp, và nơi gọi **không được** yêu cầu hàm đó thử vế khác. Với những `n` nào dưới đây, xâu `aⁿ` được đoán nhận (đọc hết xâu)?",
+      ext: true, stem: "Xét một bộ phân tích khác: mỗi ký hiệu không kết thúc là một hàm; hàm thử các vế phải theo thứ tự, **trả về ngay** ở vế đầu tiên khớp, và nơi gọi **không được** yêu cầu hàm đó thử vế khác. Với những `n` nào dưới đây, xâu `aⁿ` được đoán nhận (đọc hết xâu)?",
       options: [
         { id: "a", text: "`n = 2`", why: "Đúng: `aSa` thất bại, `aa` khớp." },
         { id: "b", text: "`n = 3`", why: "Sai: mọi xâu sinh ra đều có độ dài chẵn." },
@@ -727,7 +727,7 @@ DATA.add({
     explanation: "Giải thuật không dừng khi có `A ⇒⁺ Aα` trên đường thử, kể cả qua sản xuất đơn hoặc qua ký hiệu sinh `ε`.",
     ref: "Bài 6 tr.10, 14"
   }, {
-    id: "ch6-q32", type: "scenario", level: 4, tags: ["quay-lui", "hinh-trang"],
+    id: "ch6-q32", type: "scenario", level: 4, ext: "part", tags: ["quay-lui", "hinh-trang"],
     stem: "Cho văn phạm và xâu sai `w = i=v+;`:\n```\n1. S → i = E ;\n2. E → v + E\n3. E → v\n```",
     parts: [{
       type: "single",
@@ -753,7 +753,7 @@ DATA.add({
       explanation: "Vết có 21 hình trạng; chỗ tiến xa nhất là `i = 5`, đúng vị trí thiếu `v`."
     }, {
       type: "single",
-      stem: "**Mở rộng ngoài slide.** Muốn vẫn quay lui mà báo lỗi gần đúng chỗ, nên làm gì?",
+      ext: true, stem: "Muốn vẫn quay lui mà báo lỗi gần đúng chỗ, nên làm gì?",
       options: [
         { id: "a", text: "Ghi lại `i` lớn nhất từng gặp lỗi khớp, khi thất bại thì báo ở đó", why: "Đúng: vị trí xa nhất đã tới thường là chỗ sai." },
         { id: "b", text: "Báo lỗi ngay ở lần `SAI` đầu tiên", why: "Sai: `SAI` là chuyện bình thường khi thử nhánh; xâu đúng cũng bị báo lỗi." },

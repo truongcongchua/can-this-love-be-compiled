@@ -569,7 +569,7 @@ DATA.add({
     explanation: "Số suy dẫn không nói gì về nhập nhằng. Mỗi cây ứng với đúng một suy dẫn trái; ở đây có 1 cây nên có 1 suy dẫn trái, dù có tới 6 suy dẫn. Câu do Claude soạn.",
     ref: "Bài 3 tr.16–20"
   }, {
-    id: "ch3-q39", type: "single", level: 2, tags: ["cay-suy-dan", "ket-hop", "nang-cao"],
+    id: "ch3-q39", type: "single", level: 2, ext: "part", tags: ["cay-suy-dan", "ket-hop", "nang-cao"],
     stem: "Văn phạm phép gán (ký hiệu bắt đầu `A`): `A → id = A | E`, `E → E + id | id`. Cây suy dẫn duy nhất của xâu `id = id = id + id` nhóm các phần như thế nào?",
     options: [
       { id: "a", text: "`id = ( id = ( id + id ) )`", why: "Đúng: A → id = A đệ quy phải, nên vế phải của `=` thứ nhất lại là một A chứa `=` thứ hai; phép `+` nằm trong E ở tầng sâu nhất." },
@@ -594,7 +594,7 @@ DATA.add({
     explanation: "Với văn phạm này, một xâu có hai cây khi và chỉ khi có **hai toán tử nằm cùng một cấp ngoặc** (cùng ở ngoài, hoặc cùng ở trong một cặp ngoặc). Đây không phải mẹo mà là tiêu chí đúng: hai toán tử cùng cấp luôn nhóm được hai cách. Theo dạng đề EDAN65 (Lund) 2025, mục 2; xâu do Claude chọn.",
     ref: "Bài 3 tr.20"
   }, {
-    id: "ch3-q37", type: "table", level: 3, mode: "text", tags: ["de-quy", "ket-hop", "nang-cao"],
+    id: "ch3-q37", type: "table", level: 3, ext: true, mode: "text", tags: ["de-quy", "ket-hop", "nang-cao"],
     stem: "Giả sử các luật dưới đây nằm trong những văn phạm **không nhập nhằng**. Với mỗi luật, toán tử trong luật được nhóm theo kiểu nào? Gõ mã: `T` = kết hợp trái (`a op b op c` = `(a op b) op c`), `P` = kết hợp phải (`a op (b op c)`), `K` = luật không quyết định tính kết hợp. (`->` là toán tử kiểu hàm, như trong `int -> int -> int`.)",
     corner: "Luật", cols: ["Mã"],
     rows: ["E → E - T", "T → F ** T", "C → B -> C", "F → ( E )", "T → T / F"],
@@ -602,7 +602,7 @@ DATA.add({
     explanation: "- `E → E - T`: đệ quy **trái**, phép bên trái nằm sâu hơn nên tính trước: `T`.\n- `T → F ** T`: đệ quy **phải**: `P`.\n- `C → B -> C`: đệ quy phải, `int -> int -> int` = `int -> (int -> int)`: `P`.\n- `F → ( E )`: đệ quy **giữa**; luật chỉ tạo ngoặc, không có toán tử hai ngôi lặp lại nên không quyết định gì về kết hợp: `K`.\n- `T → T / F`: đệ quy trái: `T`.\n\n**Mở rộng ngoài slide**: slide không dùng từ \"kết hợp trái/phải\" (xem K8). Câu do Claude soạn.",
     ref: "Bài 3 tr.21–22 (mở rộng)"
   }, {
-    id: "ch3-q41", type: "multi", level: 3, partial: true, tags: ["thiet-ke-van-pham", "nang-cao"],
+    id: "ch3-q41", type: "multi", level: 3, ext: true, partial: true, tags: ["thiet-ke-van-pham", "nang-cao"],
     stem: "Ngôn ngữ danh sách tham số gồm các xâu `( )`, `( a )`, `( a , a )`, `( a , a , a )`, … (không có dấu phẩy thừa ở đầu, ở cuối hay hai dấu phẩy liền nhau). Ký hiệu bắt đầu là `P`. Chọn **tất cả** các văn phạm sinh **đúng** ngôn ngữ này (không thừa, không thiếu xâu nào).",
     options: [
       { id: "a", text: "`P → ( ) | ( L )`, `L → a | L , a`", why: "Đúng: L sinh `a`, `a , a`, … (ít nhất một `a`); `( )` có luật riêng." },
@@ -629,7 +629,7 @@ DATA.add({
     explanation: "Đặt bốn toán hạng là a, b, c, d. Mỗi cây ứng với một cách đặt ngoặc đầy đủ:\n```\n((a + b) + c) + d\n(a + (b + c)) + d\n(a + b) + (c + d)\na + ((b + c) + d)\na + (b + (c + d))\n```\nĐếm có hệ thống: chọn phép `+` ở gốc (3 cách), rồi nhân số cây của hai bên: 1·2 + 1·1 + 2·1 = 5. Với 5 toán hạng có 14 cây. Câu do Claude soạn.",
     ref: "Bài 3 tr.18–20"
   }, {
-    id: "ch3-q43", type: "single", level: 3, tags: ["ngon-ngu", "thiet-ke-van-pham", "nang-cao"],
+    id: "ch3-q43", type: "single", level: 3, ext: true, tags: ["ngon-ngu", "thiet-ke-van-pham", "nang-cao"],
     stem: "Văn phạm `S → a S b | a S | ε` sinh ra ngôn ngữ nào?",
     options: [
       { id: "a", text: "{ aⁿbᵐ | n ≥ m ≥ 0 }", why: "Đúng: mỗi lần dùng S → aSb thêm một cặp a, b; S → aS thêm một `a` lẻ. Số `a` luôn ≥ số `b`." },
@@ -641,7 +641,7 @@ DATA.add({
     explanation: "Các `a` luôn đứng trước các `b` (mọi `a` sinh ở bên trái S, mọi `b` ở bên phải). Mỗi `b` sinh cùng một `a` qua S → aSb, còn S → aS sinh thêm `a`. Vậy L = { aⁿbᵐ | n ≥ m ≥ 0 }. **Mở rộng ngoài slide** (xác định ngôn ngữ của văn phạm). Câu do Claude soạn.",
     ref: "Bài 3 tr.14"
   }, {
-    id: "ch3-q44", type: "single", level: 3, tags: ["nhap-nhang", "ket-hop", "nang-cao"],
+    id: "ch3-q44", type: "single", level: 3, ext: true, tags: ["nhap-nhang", "ket-hop", "nang-cao"],
     stem: "Viết lại `E → E + E | E ** E | ( E ) | ID` thành văn phạm **không nhập nhằng**, sinh cùng ngôn ngữ, trong đó `**` có ưu tiên cao hơn `+`, `**` kết hợp **phải** và `+` kết hợp **trái**. Chọn văn phạm đúng (mọi bản đều có `F → ( E ) | ID`).",
     options: [
       { id: "a", text: "`E → E + T | T`, `T → F ** T | F`", why: "Đúng: `**` ở tầng sâu hơn nên ưu tiên cao hơn; T → F ** T đệ quy phải, E → E + T đệ quy trái." },
@@ -654,7 +654,7 @@ DATA.add({
     explanation: "Ưu tiên quyết định **tầng** (tr.21); tính kết hợp quyết định **phía đệ quy**: đệ quy trái cho kết hợp trái, đệ quy phải cho kết hợp phải (K8). Ý về tính kết hợp là **mở rộng ngoài slide**. Theo dạng đề EDAN65 (Lund) 2025, mục 2.",
     ref: "Bài 3 tr.21 (mở rộng)"
   }, {
-    id: "ch3-q45", type: "cloze", level: 3, tags: ["khu-de-quy-trai", "ket-hop", "nang-cao"],
+    id: "ch3-q45", type: "cloze", level: 3, ext: true, tags: ["khu-de-quy-trai", "ket-hop", "nang-cao"],
     stem: "Văn phạm `E → E & T | T`, `T → F # T | F`, `F → ( E ) | ID` (hai toán tử `&` và `#`). Khử đệ quy trái **ở những luật cần khử**, giữ nguyên các luật còn lại.",
     code: "E  → T {{b1}}\nE' → & T E' | {{b2}}\nT  → {{b3}}\nF  → ( E ) | ID",
     blanks: [
@@ -665,7 +665,7 @@ DATA.add({
     explanation: "- [1] Công thức tr.24 với α = `& T`, β = `T`: `E → T E'`.\n- [2] `E' → & T E' | ε`. Chọn `T E'` thì sai ngôn ngữ; chọn `& T` thì E' không thể rỗng, mất xâu `ID`.\n- [3] `T → F # T | F` là đệ quy **phải**, không cần khử: **giữ nguyên**. `T # F | F` lại tạo đệ quy trái (và đổi `#` thành kết hợp trái); `F # F | F` mất xâu `ID # ID # ID`.\n\nTách tiền tố chung (`T → F T'`, `T' → # T | ε`) cũng là một cách viết đúng nhưng không bắt buộc. **Mở rộng ngoài slide** (tính kết hợp). Câu do Claude soạn.",
     ref: "Bài 3 tr.24"
   }, {
-    id: "ch3-q51", type: "multi", level: 3, partial: true, tags: ["chinh-quy", "chomsky", "nang-cao"],
+    id: "ch3-q51", type: "multi", level: 3, ext: true, partial: true, tags: ["chinh-quy", "chomsky", "nang-cao"],
     stem: "Văn phạm `S → S c B | B`, `B → a B | b` (ký hiệu bắt đầu `S`). Chọn **tất cả** các biểu thức chính quy biểu diễn **đúng bằng** ngôn ngữ của văn phạm. (Ký hiệu như Bài 5: `+` là phép hợp, `*` là bao đóng.)",
     options: [
       { id: "a", text: "`a*b(ca*b)*`", why: "Đúng: B sinh a*b; S sinh B, rồi lặp lại `c B`." },
@@ -679,7 +679,7 @@ DATA.add({
     explanation: "B → aB | b sinh a*b. S → ScB | B sinh B (c B)*, tức a*b(ca*b)*. Một văn phạm phi ngữ cảnh vẫn có thể sinh ngôn ngữ **chính quy** (chính quy ⊂ phi ngữ cảnh, tr.7). Biểu thức chính quy học ở Bài 5 tr.33–34; câu này là **mở rộng ngoài slide** Bài 3. Theo dạng đề Oslo INF5110 (2011 #10c, 2012 #14c, 2013 #16a); văn phạm do Claude soạn.",
     ref: "Bài 3 tr.7–9; Bài 5 tr.33–34"
   }, {
-    id: "ch3-q52", type: "table", level: 3, mode: "text", tags: ["chinh-quy", "chomsky", "nang-cao"],
+    id: "ch3-q52", type: "table", level: 3, ext: true, mode: "text", tags: ["chinh-quy", "chomsky", "nang-cao"],
     stem: "Với mỗi văn phạm (ký hiệu bắt đầu `S`), gõ mã của biểu thức chính quy biểu diễn **đúng bằng** ngôn ngữ của văn phạm, hoặc `N` nếu ngôn ngữ **không chính quy**. Mã: `X` = `a*bc*`, `Y` = `a*ba*b`, `Z` = `(a+b)*a`, `W` = `a(aa)*`, `N` = không chính quy. Một mã có thể dùng nhiều lần. (`+` là phép hợp, như Bài 5.)",
     corner: "Văn phạm", cols: ["Mã"],
     rows: ["G1: S → a S | S c | b", "G2: S → A A, A → a A | b", "G3: S → a S | b S | a", "G4: S → a S c | T, T → b T | ε", "G5: S → T a, T → a T | b T | ε", "G6: S → a S a | a"],
@@ -687,7 +687,7 @@ DATA.add({
     explanation: "- G1: `a` thêm bên trái, `c` thêm bên phải một cách độc lập: a*bc* (`X`). Đệ quy hai phía mà vẫn chính quy.\n- G2: mỗi A là a*b, hai A nối nhau: a*ba*b (`Y`).\n- G3: xâu bất kỳ trên {a, b} kết thúc bằng `a`: (a+b)*a (`Z`).\n- G4: aⁿ b* cⁿ, số `c` phải bằng số `a`: phải **đếm** một số không bị chặn, ôtômat hữu hạn không làm được (`N`).\n- G5: T sinh (a+b)*, rồi thêm `a` cuối: cũng (a+b)*a (`Z`). Hai văn phạm khác nhau có thể cùng ngôn ngữ.\n- G6: thêm `a` hai bên mỗi lần nên số `a` luôn lẻ: a(aa)* (`W`). Đệ quy giữa mà vẫn chính quy, vì chỉ cần nhớ chẵn hay lẻ. Lưu ý a(aa)* là tập con thực sự của (a+b)*a nên `Z` sai.\n\nBài học: hình thức đệ quy của luật không quyết định lớp ngôn ngữ; điều quyết định là có phải nhớ một số **không bị chặn** hay không (lập luận trực giác; chứng minh chặt cần bổ đề bơm, ngoài chương trình). **Mở rộng ngoài slide**. Theo dạng đề Oslo INF5110; văn phạm do Claude soạn.",
     ref: "Bài 3 tr.7–9; Bài 5 tr.33–34"
   }, {
-    id: "ch3-q53", type: "single", level: 3, tags: ["chinh-quy", "chomsky", "nang-cao"],
+    id: "ch3-q53", type: "single", level: 3, ext: true, tags: ["chinh-quy", "chomsky", "nang-cao"],
     stem: "Văn phạm khối lồng nhau `B → begin B end | x` sinh ngôn ngữ { beginⁿ x endⁿ | n ≥ 0 }. Phát biểu nào đúng?",
     options: [
       { id: "a", text: "Không chính quy: muốn đoán nhận, ôtômat phải nhớ còn bao nhiêu `begin` chưa đóng; số này không bị chặn, mà ôtômat hữu hạn chỉ có hữu hạn trạng thái", why: "Đúng: đây là lập luận trực giác \"phải đếm\"." },
@@ -700,7 +700,7 @@ DATA.add({
     explanation: "Ngôn ngữ lập trình là phi ngữ cảnh chứ không chính quy chính vì các cấu trúc lồng nhau như begin … end, ngoặc: ôtômat **đẩy xuống** dùng ngăn xếp để đếm, ôtômat **hữu hạn** thì không (tr.9). Lập luận ở đây là trực giác; chứng minh chặt cần bổ đề bơm (ngoài chương trình). **Mở rộng ngoài slide**. Theo dạng đề Oslo INF5110; văn phạm do Claude soạn.",
     ref: "Bài 3 tr.7–9"
   }, {
-    id: "ch3-q46", type: "scenario", level: 4, tags: ["nhap-nhang", "thiet-ke-van-pham", "nang-cao"],
+    id: "ch3-q46", type: "scenario", level: 4, ext: true, tags: ["nhap-nhang", "thiet-ke-van-pham", "nang-cao"],
     stem: "Văn phạm `S → a S b | a S | ε`.",
     parts: [{
       type: "single",
@@ -790,7 +790,7 @@ DATA.add({
     explanation: "Đã kiểm bằng script: hai văn phạm đúng sinh cùng ngôn ngữ với văn phạm gốc và không nhập nhằng với mọi câu tới 11 token; với câu ở ý 1, cây duy nhất có if ngoài dùng `U → if E then S`, tức `else` thuộc if trong. Lập luận tổng quát: M không chứa if mở, nên `else` sau một M không thể thuộc if nào bên trong M. Theo bài giảng L04 EDAN65 (Lund) 2025 (ví dụ if-else treo); các phương án do Claude soạn.",
     ref: "Bài 3 tr.20"
   }, {
-    id: "ch3-q49", type: "scenario", level: 4, tags: ["khu-de-quy-trai", "ket-hop", "nang-cao"],
+    id: "ch3-q49", type: "scenario", level: 4, ext: true, tags: ["khu-de-quy-trai", "ket-hop", "nang-cao"],
     stem: "Văn phạm `E → E - T | T`, `T → num` và biểu thức `8 - 3 - 2`.",
     parts: [{
       type: "single",
@@ -836,7 +836,7 @@ DATA.add({
     explanation: "Đã kiểm bằng script: cây gốc cho 3, hàm bám cây mới theo đúng quy tắc trong đề trả về 7, và hai văn phạm cùng ngôn ngữ. Đề ghi rõ quy tắc tính để chỉ có một đáp án. **Mở rộng ngoài slide** (tính kết hợp). Theo bài giảng L04 EDAN65 (Lund) 2025: sau khi viết lại văn phạm, cây khác cây mong muốn nên phải dựng cây cú pháp riêng.",
     ref: "Bài 3 tr.24–25 (mở rộng)"
   }, {
-    id: "ch3-q50", type: "scenario", level: 4, tags: ["de-quy", "khu-de-quy-trai", "nhap-nhang", "nang-cao"],
+    id: "ch3-q50", type: "scenario", level: 4, ext: true, tags: ["de-quy", "khu-de-quy-trai", "nhap-nhang", "nang-cao"],
     stem: "Văn phạm `S → A S a | b`, `A → c | ε` (ký hiệu bắt đầu `S`). Văn phạm sinh ngôn ngữ { cᵏ b aⁿ | k ≤ n }.",
     parts: [{
       type: "single",
@@ -1049,7 +1049,7 @@ DATA.add({
     explanation: "Văn phạm không nhập nhằng cho cùng ngôn ngữ `a⁺`: `S → aS | a`.\n\n**Sai hay gặp:** cho rằng khử đệ quy trái xong là hết nhập nhằng.",
     ref: "Bài 3 tr.20–25"
   }, {
-    id: "ch3-tl6", type: "scenario", level: 4, essay: true, tags: ["nhap-nhang", "ket-hop", "khu-de-quy-trai", "nang-cao"],
+    id: "ch3-tl6", type: "scenario", level: 4, ext: true, essay: true, tags: ["nhap-nhang", "ket-hop", "khu-de-quy-trai", "nang-cao"],
     stem: "**Tự luận (10 điểm).** Cho văn phạm `E → E - E | E * E | E ^ E | ( E ) | num`.\n(1) Chứng minh văn phạm nhập nhằng.\n(2) Viết văn phạm không nhập nhằng sinh cùng ngôn ngữ, với ưu tiên `^` > `*` > `-`; `^` kết hợp phải; `*` và `-` kết hợp trái.\n(3) Vẽ cây của `600 - 1 * 2 ^ 3 ^ 2 - 10` theo văn phạm ở (2) và tính giá trị.\n(4) Khử đệ quy trái văn phạm ở (2).\nHãy làm ra giấy trước, rồi trả lời các câu kiểm tra dưới đây và đối chiếu lời giải.",
     parts: [{
       type: "single",
@@ -1096,7 +1096,7 @@ DATA.add({
     explanation: "**Thang điểm (10):** (1) 2; (2) 3: đúng thứ tự ưu tiên, `^` đệ quy phải, `-` và `*` đệ quy trái, mỗi ý 1; (3) 2: cây 1, giá trị 1; (4) 3, trừ điểm nếu khử cả luật `F → P ^ F` như thể nó đệ quy trái.\n\n**Cũng chấp nhận:** ở (1) xâu bất kỳ có ít nhất hai toán tử cùng cấp ngoặc, trình bày bằng hai cây; ở (2) tên ký hiệu khác, EBNF nếu nói rõ cách nhóm; ở (3) cây vẽ thụt lề hoặc biểu thức ngoặc đầy đủ; ở (4) tách tiền tố chung `F → P F'`, `F' → ^ F | ε`.\n\n**Sai hay gặp:** 526 (coi `^` kết hợp trái), 98 (coi `-` kết hợp phải); đặt `^` ở tầng gần gốc hơn `*` (đảo ưu tiên).\n\nĐã kiểm bằng script: văn phạm (2) và (4) cùng ngôn ngữ với văn phạm gốc, không nhập nhằng với mọi xâu tới 7 token; biểu thức có đúng một cây, giá trị 78. **Mở rộng ngoài slide** (tính kết hợp). Theo dạng đề EDAN65 (Lund) 2025 mục 2 và Oslo INF5110 2012 #14a–b; văn phạm do Claude soạn.",
     ref: "Bài 3 tr.20–25 (mở rộng)"
   }, {
-    id: "ch3-tl7", type: "scenario", level: 4, essay: true, tags: ["nhap-nhang", "thiet-ke-van-pham", "nang-cao"],
+    id: "ch3-tl7", type: "scenario", level: 4, ext: true, essay: true, tags: ["nhap-nhang", "thiet-ke-van-pham", "nang-cao"],
     stem: "**Tự luận (8 điểm).** Cho văn phạm (ký hiệu bắt đầu `S`; `E`, `other` là ký hiệu kết thúc)\n```\nS → if E then S | if E then S else S | while E do S | other\n```\n(1) Chứng minh văn phạm nhập nhằng bằng một câu **có dùng `while`**.\n(2) Viết văn phạm không nhập nhằng sinh cùng ngôn ngữ, theo quy tắc `else` gắn với `if` chưa có else gần nhất.\n(3) Vẽ cây của `if E then while E do if E then other else other` theo văn phạm ở (2).\nHãy làm ra giấy trước, rồi trả lời các câu kiểm tra dưới đây và đối chiếu lời giải.",
     parts: [{
       type: "single",

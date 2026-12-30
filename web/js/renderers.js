@@ -208,10 +208,13 @@
     const el = h('div', { class: 'question' });
     if (!ctx.nested) {
       el.append(h('div', { class: 'badges-list' },
+        U.extBadge(q),
         h('span', { class: 'badge ' + U.LEVEL_BADGE[q.level] }, LEVELS[q.level]),
         h('span', { class: 'badge' }, TYPES[q.type]),
         h('span', { class: 'badge' }, 'Chương ' + q.chapter),
         q.bank === 'exam' ? h('span', { class: 'badge bg-purple-lt' }, 'Đề cũ') : null));
+    } else if (q.ext) {
+      el.append(h('div', { class: 'badges-list' }, U.extBadge(q)));
     }
     el.append(h('div', { class: 'stem', html: md(q.stem) }));
     if (q.code && q.type !== 'cloze') el.append(h('div', { html: md('```\n' + q.code + '\n```') }));

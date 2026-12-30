@@ -555,8 +555,8 @@ B2: t3 := a[t2]
     explanation: "Trong vòng lặp luôn có `t2 = 60 - 4 * i`.\n- **Giá trị đầu:** `i = 2` nên `t2 = 60 - 8 = 52` (không phải 60, vì `i` không bắt đầu từ 0).\n- **Bước:** `i` tăng 3 thì `4 * i` tăng 12, nên `t2` **giảm** 12.\n- **Điều kiện:** `i < 14` tương đương `4 * i < 56`, tức `60 - 4 * i > 4`. Hệ số của `i` âm nên dấu so sánh **đảo chiều**.\n\n`t2` lần lượt là 52, 40, 28, 16 rồi 4 thì dừng. Nếu viết `t2 >= 4` sẽ thừa một vòng khi `t2 = 4`.\n\nTheo dạng đề Purdue ECE573 2009, đoạn mã do Claude soạn.",
     ref: "Bài 12 tr.33–34"
   }, {
-    id: "ch12-q31", type: "table", level: 3, mode: "text", tags: ["bat-bien-vong-lap", "cfg"],
-    stem: "**(Mở rộng ngoài slide: lệnh bất biến của vòng lặp)** Chỉ `res` còn được dùng sau `B6`.\n```\nB1: i := 0\n    s := 0\n    k := 7\nB2: if i >= n goto B6\nB3: t1 := x * y\n    t2 := t1 + i\n    t3 := t1 - 2\n    s := s + k\n    k := x + 1\n    d := 0\n    if t2 > 20 goto B5\nB4: d := y - 1\nB5: s := s + d\n    s := s + t3\n    i := i + 1\n    goto B2\nB6: res := s\n```\nTa muốn chuyển **từng** lệnh dưới đây lên cuối `B1` để chỉ tính một lần (khi xét `t3`, coi như `t1` đã được chuyển). Điền:\n- `DOI`: vế phải thay đổi giữa các vòng.\n- `CAM`: vế phải không đổi, nhưng chuyển đi làm sai kết quả.\n- `DUOC`: chuyển được.",
+    id: "ch12-q31", type: "table", level: 3, ext: true, mode: "text", tags: ["bat-bien-vong-lap", "cfg"],
+    stem: "**Lệnh bất biến của vòng lặp.** Chỉ `res` còn được dùng sau `B6`.\n```\nB1: i := 0\n    s := 0\n    k := 7\nB2: if i >= n goto B6\nB3: t1 := x * y\n    t2 := t1 + i\n    t3 := t1 - 2\n    s := s + k\n    k := x + 1\n    d := 0\n    if t2 > 20 goto B5\nB4: d := y - 1\nB5: s := s + d\n    s := s + t3\n    i := i + 1\n    goto B2\nB6: res := s\n```\nTa muốn chuyển **từng** lệnh dưới đây lên cuối `B1` để chỉ tính một lần (khi xét `t3`, coi như `t1` đã được chuyển). Điền:\n- `DOI`: vế phải thay đổi giữa các vòng.\n- `CAM`: vế phải không đổi, nhưng chuyển đi làm sai kết quả.\n- `DUOC`: chuyển được.",
     corner: "Lệnh", cols: ["Mã"],
     rows: ["t1 := x * y", "t2 := t1 + i", "t3 := t1 - 2", "k := x + 1", "d := y - 1"],
     answer: { "0|0": "DUOC", "1|0": "DOI", "2|0": "DUOC", "3|0": "CAM", "4|0": "CAM" },
@@ -621,7 +621,7 @@ B2: t3 := a[t2]
     explanation: "CSE toàn cục không cấm việc sửa toán hạng trong vòng lặp. Điều kiện là trên **mọi** đường tới chỗ dùng, biểu thức đã được tính lại sau lần sửa cuối, và kết quả nằm trong **cùng một biến**. Do Claude soạn.",
     ref: "Bài 12 tr.25–31"
   }, {
-    id: "ch12-q34", type: "multi", level: 4, partial: true, tags: ["ma-chet", "cfg"],
+    id: "ch12-q34", type: "multi", level: 4, ext: "part", partial: true, tags: ["ma-chet", "cfg"],
     stem: "Chỉ `res` còn được dùng sau `B6`:\n```\nB1: i := 0\n    prev := 0\n    cnt := 0\n    r := 0\nB2: if i >= n goto B6\nB3: w := x - i\n    cur := x + i\n    r := r + prev\n    cnt := cnt + 1\n    if cur > 8 goto B5\nB4: w := cur * 2\n    r := r + w\nB5: prev := cur\n    i := i + 1\n    goto B2\nB6: res := r\n```\nXét từng phương án **riêng rẽ**. Xóa lệnh nào mà `res` vẫn đúng với mọi `x`, `n`? Chọn **tất cả**.",
     options: [
       { id: "a", text: "`w := x - i` ở `B3`", why: "Xóa được: đi qua `B4` thì `w` bị ghi đè trước khi đọc; đi thẳng tới `B5` thì không ai đọc `w`." },
@@ -760,8 +760,8 @@ B2: t3 := a[t2]
     explanation: "**Dễ mất điểm:** xóa `i` mà quên đổi điều kiện của vòng lặp; tăng `t1` thêm 1 thay vì 4; thay `t5 := a[t4]` khi giữa hai lần đọc có lệnh ghi vào `a` (ở đây không có nên thay được).",
     ref: "Bài 12 tr.25–34"
   }, {
-    id: "ch12-tl4", type: "scenario", level: 4, essay: true, tags: ["khoi-co-ban", "leader", "cfg", "cse", "bat-bien-vong-lap", "bien-cam-ung"],
-    stem: "**Tự luận 4 (Trọn quy trình tối ưu một vòng lặp).** Mảng `a` có phần tử 8 byte; sau lệnh `(18)` chỉ `a` và `res` còn được dùng.\n```\n(1)  i := 0\n(2)  s := 0\n(3)  w := 2 * 4\n(4)  if i >= n goto (18)\n(5)  t1 := w * i\n(6)  t2 := a[t1]\n(7)  t3 := x * y\n(8)  t4 := t2 - t3\n(9)  if t4 < 0 goto (12)\n(10) s := s + t4\n(11) goto (15)\n(12) t5 := w * i\n(13) t6 := x * y\n(14) a[t5] := t6\n(15) t7 := i + 1\n(16) i := t7\n(17) goto (4)\n(18) res := s\n```\n(1) Tìm các lệnh đầu, ghi quy tắc `(i)`, `(ii)`, `(iii)`. (2) Liệt kê khối cơ bản và cung của CFG. (3) Tối ưu trong khối và toàn cục (hằng, biểu thức con chung, bản sao, mã chết), chưa đụng tới vòng lặp. (4) Đưa lệnh bất biến ra ngoài và khử phép nhân theo `i`. Quy tắc **(mở rộng ngoài slide)**: lệnh có vế phải không đổi suốt vòng lặp và biến đích chỉ được gán ở một chỗ thì tính một lần ở `B1`. (5) Với `n = 3`, `x = 2`, `y = 3`, ba phần tử của `a` là `9, 2, 7`: tính `res`, mảng `a` cuối, và số phép nhân đã thực hiện trước và sau tối ưu.",
+    id: "ch12-tl4", type: "scenario", level: 4, ext: "part", essay: true, tags: ["khoi-co-ban", "leader", "cfg", "cse", "bat-bien-vong-lap", "bien-cam-ung"],
+    stem: "**Tự luận 4 (Trọn quy trình tối ưu một vòng lặp).** Mảng `a` có phần tử 8 byte; sau lệnh `(18)` chỉ `a` và `res` còn được dùng.\n```\n(1)  i := 0\n(2)  s := 0\n(3)  w := 2 * 4\n(4)  if i >= n goto (18)\n(5)  t1 := w * i\n(6)  t2 := a[t1]\n(7)  t3 := x * y\n(8)  t4 := t2 - t3\n(9)  if t4 < 0 goto (12)\n(10) s := s + t4\n(11) goto (15)\n(12) t5 := w * i\n(13) t6 := x * y\n(14) a[t5] := t6\n(15) t7 := i + 1\n(16) i := t7\n(17) goto (4)\n(18) res := s\n```\n(1) Tìm các lệnh đầu, ghi quy tắc `(i)`, `(ii)`, `(iii)`. (2) Liệt kê khối cơ bản và cung của CFG. (3) Tối ưu trong khối và toàn cục (hằng, biểu thức con chung, bản sao, mã chết), chưa đụng tới vòng lặp. (4) Đưa lệnh bất biến ra ngoài và khử phép nhân theo `i`. Quy tắc: lệnh có vế phải không đổi suốt vòng lặp và biến đích chỉ được gán ở một chỗ thì tính một lần ở `B1`. (5) Với `n = 3`, `x = 2`, `y = 3`, ba phần tử của `a` là `9, 2, 7`: tính `res`, mảng `a` cuối, và số phép nhân đã thực hiện trước và sau tối ưu.",
     parts: [{
       type: "single",
       stem: "(1)–(2) CFG có bao nhiêu khối và bao nhiêu cung?",

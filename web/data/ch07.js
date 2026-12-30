@@ -901,7 +901,7 @@ A'' → {{b3}}`,
     explanation: "Vết: `S #` → `S → xAB` → `x A B #` push → `A B #` → `A → yC` → `y C B #` push → `C B #` → `C → w` → `w B #` push → `B #` → `B → z` → `z #` push → `#` nhận. Các sản xuất xuất hiện theo đúng thứ tự suy dẫn trái: đó là nghĩa của chữ L thứ hai trong LL(1). Theo dạng đề Stanford CS143 giữa kỳ 2012 bài 4(i); văn phạm do Claude soạn.",
     ref: "Bài 7 tr.4, 23"
   }, {
-    id: "ch7-q38", type: "multi", level: 3, partial: true, tags: ["nhap-nhang-ll1", "xung-dot-ll1", "khu-de-quy-trai"],
+    id: "ch7-q38", type: "multi", level: 3, ext: "part", partial: true, tags: ["nhap-nhang-ll1", "xung-dot-ll1", "khu-de-quy-trai"],
     stem: "Chọn **tất cả** các phát biểu **đúng** về quan hệ giữa văn phạm nhập nhằng và bảng phân tích LL(1).",
     options: [
       { id: "a", text: "Nếu văn phạm nhập nhằng thì bảng `M` chắc chắn có ít nhất một ô chứa ≥ 2 sản xuất", why: "Đúng: hai suy dẫn trái khác nhau của cùng một xâu phải rẽ nhánh ở cùng một ký hiệu `A` khi đang xét cùng một token; cả hai sản xuất khi đó đều nằm trong một ô `M[A, a]`." },
@@ -1013,7 +1013,7 @@ A'' → {{b3}}`,
     explanation: "Nhân tử trái chỉ xử lý xung đột kiểu `FIRST`/`FIRST`; xung đột kiểu `FIRST`/`FOLLOW` phải sửa ở luật **dùng** ký hiệu đó. Script kiểm: `F → id / P . e` cùng ngôn ngữ với văn phạm gốc (mọi xâu tới 11 ký hiệu) và LL(1); `F → P / id . e` cùng ngôn ngữ nhưng vẫn xung đột. Theo dạng đề Stanford CS143 giữa kỳ 2012 bài 2 (văn phạm địa chỉ email); văn phạm do Claude soạn.",
     ref: "Bài 7 tr.14, 22, 25"
   }, {
-    id: "ch7-q45", type: "scenario", level: 4, tags: ["khu-de-quy-trai", "nhan-tu-trai", "xung-dot-ll1", "nhap-nhang-ll1"],
+    id: "ch7-q45", type: "scenario", level: 4, ext: "part", tags: ["khu-de-quy-trai", "nhan-tu-trai", "xung-dot-ll1", "nhap-nhang-ll1"],
     stem: "Cho văn phạm (ký hiệu bắt đầu `A`):\n```\nA → A b A | A b | c\n```\nThực hiện các biến đổi để thử đưa về LL(1).",
     parts: [{
       type: "single",
@@ -1047,7 +1047,7 @@ A'' → {{b3}}`,
       answer: ["a"], explanation: "Xung đột là hai sản xuất **khác nhau** trong một ô. Script kiểm: xung đột duy nhất là `M[A', b]`."
     }, {
       type: "single",
-      stem: "(d) Vì sao không cách khử đệ quy trái hay nhân tử trái nào làm văn phạm này thành LL(1)?",
+      ext: true, stem: "(d) Vì sao không cách khử đệ quy trái hay nhân tử trái nào làm văn phạm này thành LL(1)?",
       options: [
         { id: "a", text: "Văn phạm gốc nhập nhằng; xâu ngắn nhất có hai cây là `c b c b`", why: "Đúng: `c b c b` = `(c b c) b` theo `A → A b`, hoặc `c b (c b)` theo `A → A b A`. Văn phạm nhập nhằng thì luôn có ô xung đột." },
         { id: "b", text: "Văn phạm gốc nhập nhằng; xâu ngắn nhất có hai cây là `c b c`", why: "`c b c` chỉ có một cây (`A → A b A`)." },

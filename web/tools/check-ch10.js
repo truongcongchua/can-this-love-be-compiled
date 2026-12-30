@@ -521,7 +521,7 @@ console.log('7. Đề nâng cao q37–q46, tl6, tl7 (design/ch10-nang-cao.md)');
   eq(col0('q37'), ['71', '13', 'err', '17'], 'q37 trong file'); eq(Q['ch10-q38'].answerOrder, ['zi', 'zs', 'xi', 'xs', 'yi', 'ys', 'ss'], 'q38 trong file');
   eq(col0('q39'), ['MOT', 'TH', 'NHIEU', 'VONG', 'NHIEU'], 'q39 trong file'); eq(col0('q40'), ['1', '3', '2', 'err'], 'q40 trong file');
   eq(col0('q41'), ['CA', 'CT', 'CT', 'KO', 'CT'], 'q41 trong file'); eq(col0('q42'), ['19', '4', '26', '13'], 'q42 trong file');
-  ['q38', 'q39', 'q41', 'q45'].forEach(id => ok(/mở rộng ngoài slide/i.test(Q['ch10-' + id].stem) && /mở rộng ngoài slide/.test(Q['ch10-' + id].ref), id + ': có nhãn "mở rộng ngoài slide" ở đề và ref'));
+  ['q38', 'q39', 'q41', 'q45'].forEach(id => ok(Q['ch10-' + id].ext === true && /mở rộng ngoài slide/.test(Q['ch10-' + id].ref), id + ': có nhãn "mở rộng ngoài slide" (trường ext) và ref'));
 
 /* ---------- Văn phạm thuộc tính ----------
    Nút: {p: tên sản xuất, k: [con], ...thuộc tính lá}. Luật: ['0.val', ['1.val','2.val'], fn], 0 = vế trái. */

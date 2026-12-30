@@ -386,8 +386,8 @@ temp1 := id3 * {{b3}}
     explanation: "1. **TV:** `G` không phải chữ số hệ 16.\n2. **CP:** có khoảng trắng nên thành hai từ tố `>` và `=`. Từng từ tố đều hợp lệ, nhưng không được đứng liền nhau.\n3. **NN:** đúng dạng lời gọi hàm, chỉ sai số tham số.\n4. **CP:** `var` là từ tố hợp lệ (từ khóa), nhưng lệnh gán phải bắt đầu bằng định danh.\n5. **CHAY:** đúng cú pháp, đúng kiểu; mẫu số bằng 0 chỉ lộ khi chạy.\n6. **TV:** chuỗi không đóng.\n\nTheo dạng đề Princeton COS 320 (giữa kỳ 2017, câu 5), ví dụ do Claude soạn.",
     ref: "Bài 2 tr.3, 6–15"
   }, {
-    id: "ch2-q23", type: "scenario", level: 4, tags: ["nang-cao", "ranh-gioi-pha", "tu-to-lexeme", "cac-pha-bien-dich"],
-    stem: "(Mở rộng ngoài slide; đề đã nêu đủ quy tắc cần dùng.)\nBộ từ vựng của một ngôn ngữ bỏ mọi khoảng trắng và dấu xuống dòng, không gửi chúng sang pha sau. Người ta thêm hai quy tắc:\n- **QT1:** nếu từ tố cuối dòng là định danh, số hoặc `)` thì tự chèn `;` vào cuối dòng.\n- **QT2:** lệnh `if` không có `else` được coi như có nhánh `else` rỗng.",
+    id: "ch2-q23", type: "scenario", level: 4, ext: true, tags: ["nang-cao", "ranh-gioi-pha", "tu-to-lexeme", "cac-pha-bien-dich"],
+    stem: "(Đề đã nêu đủ quy tắc cần dùng.)\nBộ từ vựng của một ngôn ngữ bỏ mọi khoảng trắng và dấu xuống dòng, không gửi chúng sang pha sau. Người ta thêm hai quy tắc:\n- **QT1:** nếu từ tố cuối dòng là định danh, số hoặc `)` thì tự chèn `;` vào cuối dòng.\n- **QT2:** lệnh `if` không có `else` được coi như có nhánh `else` rỗng.",
     parts: [{
       type: "single",
       stem: "(a) Nên cài mỗi quy tắc ở pha nào?",
@@ -421,8 +421,8 @@ temp1 := id3 * {{b3}}
     explanation: "Một quy tắc ở pha từ vựng có thể làm lộ lỗi ở pha cú pháp: bộ từ vựng chèn `;` mà không biết câu lệnh đã hết hay chưa.\n\nTheo dạng đề Toronto CSC488 (giữa kỳ 2015, câu 3), tình huống và ví dụ do Claude soạn.",
     ref: "Bài 2 tr.2–3, 6, 8"
   }, {
-    id: "ch2-q24", type: "scenario", level: 4, tags: ["nang-cao", "ranh-gioi-pha", "tu-to-lexeme", "bnf"],
-    stem: "(Mở rộng ngoài slide; đề đã nêu đủ quy tắc cần dùng.)\nMột ngôn ngữ **không dành riêng** từ khóa: được đặt tên biến là `if`, `then`. Văn phạm:\n```\n<stmt>   → if <cond> then <assign> | <assign>\n<cond>   → id = id\n<assign> → id := id\n```\nXét câu:\n```\nif if = then then then := if\n```",
+    id: "ch2-q24", type: "scenario", level: 4, ext: true, tags: ["nang-cao", "ranh-gioi-pha", "tu-to-lexeme", "bnf"],
+    stem: "(Đề đã nêu đủ quy tắc cần dùng.)\nMột ngôn ngữ **không dành riêng** từ khóa: được đặt tên biến là `if`, `then`. Văn phạm:\n```\n<stmt>   → if <cond> then <assign> | <assign>\n<cond>   → id = id\n<assign> → id := id\n```\nXét câu:\n```\nif if = then then then := if\n```",
     parts: [{
       type: "single",
       stem: "(a) Vai trò của sáu từ `if`/`then`, theo thứ tự xuất hiện, là gì? (`TK` = từ khóa, `DD` = định danh)",

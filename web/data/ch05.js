@@ -590,8 +590,8 @@ DATA.add({
     explanation: "Đọc thêm bit `b` thì giá trị `v` thành `2v + b`, nên từ `ri` sang trạng thái ứng với `(2i + b) mod 5`. Ví dụ `δ(r3, 1)`: `2*3 + 1 = 7`, dư 2, nên là `r2`.\n\nThử `111` (= 7): `r0 → r1 → r3 → r2`, chấp nhận.\n\n**Sai hay gặp:** cộng chữ số (`δ(r1, 0) = r1`). Cách đó sai ngay với `10`, tức số 2.\n\nMẹo thiết kế: viết **ý nghĩa của từng trạng thái** trước, rồi mới suy ra các cung. Câu do Claude soạn.",
     ref: "Bài 5 tr.12–13"
   }, {
-    id: "ch5-q30", type: "multi", level: 3, partial: true, tags: ["nang-cao", "otomat-huu-han", "ohd", "tap-con"],
-    stem: "**(Mở rộng ngoài slide: so sánh ÔHK và ÔHĐ)** Chọn **tất cả** phát biểu đúng.",
+    id: "ch5-q30", type: "multi", level: 3, ext: true, partial: true, tags: ["nang-cao", "otomat-huu-han", "ohd", "tap-con"],
+    stem: "**So sánh ÔHK và ÔHĐ.** Chọn **tất cả** phát biểu đúng.",
     options: [
       { id: "a", text: "Dựng tập con từ một ÔHK có `n` trạng thái cho ÔHĐ có nhiều nhất `2ⁿ` trạng thái (kể cả tập rỗng)", why: "Đúng: mỗi trạng thái của ÔHĐ là một tập con của `n` trạng thái." },
       { id: "b", text: "Dựng tập con từ một ÔHK có `n` trạng thái luôn cho ÔHĐ có **nhiều hơn** `n` trạng thái", why: "Sai: ÔHK có hai trạng thái `0`, `1` với `δ(0, a) = {0, 1}`, `F = {1}` chỉ cho hai tập đến được là `{0}` và `{0, 1}`." },
@@ -603,16 +603,16 @@ DATA.add({
     explanation: "ÔHĐ và ÔHK nhận cùng một lớp ngôn ngữ, nhưng ÔHĐ có thể cần nhiều trạng thái hơn (tối đa `2ⁿ`) và có những phép biến đổi chỉ đúng cho một loại.\n\n**Mở rộng ngoài slide:** tr.11 và tr.30 chỉ nêu tên các loại ôtômat và các bước biến đổi. Theo dạng Stanford CS143 (giữa kỳ 2008 câu 4, giữa kỳ 2025 câu 1) và USF 2024 câu 5.",
     ref: "Bài 5 tr.11, 30 (mở rộng ngoài slide)"
   }, {
-    id: "ch5-q31", type: "table", level: 3, mode: "text", tags: ["nang-cao", "otomat-huu-han", "bo-sinh-pttv", "tap-con"],
-    stem: "**(Mở rộng ngoài slide: bước ε-ÔHK → ÔHĐ)** Cho ε-ÔHK có trạng thái đầu `0`, `F = {4}` và các cung:\n```\n0 --ε--> 1      0 --ε--> 2\n1 --a--> 1      1 --b--> 3\n2 --b--> 2      2 --a--> 4\n3 --ε--> 0\n```\nVới tập trạng thái `T`: **ε-bao đóng** của `T` gồm `T` và mọi trạng thái đến được từ `T` chỉ bằng cung `ε`; `δ(T, x)` là tập đến được khi đi **một** cung `x` từ `T`, rồi lấy ε-bao đóng.\n\nGhi mỗi tập bằng các chữ số tăng dần, viết liền (ví dụ `{0, 3}` ghi `03`).",
+    id: "ch5-q31", type: "table", level: 3, ext: true, mode: "text", tags: ["nang-cao", "otomat-huu-han", "bo-sinh-pttv", "tap-con"],
+    stem: "**Bước ε-ÔHK → ÔHĐ.** Cho ε-ÔHK có trạng thái đầu `0`, `F = {4}` và các cung:\n```\n0 --ε--> 1      0 --ε--> 2\n1 --a--> 1      1 --b--> 3\n2 --b--> 2      2 --a--> 4\n3 --ε--> 0\n```\nVới tập trạng thái `T`: **ε-bao đóng** của `T` gồm `T` và mọi trạng thái đến được từ `T` chỉ bằng cung `ε`; `δ(T, x)` là tập đến được khi đi **một** cung `x` từ `T`, rồi lấy ε-bao đóng.\n\nGhi mỗi tập bằng các chữ số tăng dần, viết liền (ví dụ `{0, 3}` ghi `03`).",
     corner: "Tập", cols: ["Các trạng thái"],
     rows: ["A = ε-bao đóng của {0}", "B = δ(A, a)", "C = δ(A, b)", "D = δ(B, a)", "δ(C, a)"],
     answer: { "0|0": "012", "1|0": "14", "2|0": "0123", "3|0": "1", "4|0": "14" },
     explanation: "- `A`: từ `0` theo `ε` tới `1` và `2`, kể cả chính `0`: `012`.\n- `B`: từ `1` theo `a` về `1`, từ `2` theo `a` tới `4`: `14`.\n- `C`: từ `1` theo `b` tới `3`, từ `2` theo `b` về `2`; rồi `3 → 0 → 1, 2` bằng `ε`: `0123`. Quên bao đóng sẽ ra `23`; chỉ lấy một bước `ε` sẽ ra `023`.\n- `D`: chỉ `1` có cung `a` (trạng thái `4` không có cung ra): `1`.\n- `δ(C, a)`: giống `B`, là `14`.\n\nÔHĐ thu được có 4 trạng thái, chỉ `14` là kết thúc. Ngôn ngữ là `(ε + (a + b)*b)a`: xâu `a`, hoặc xâu kết thúc bằng `ba`.\n\n**Mở rộng ngoài slide:** tr.30 chỉ nêu tên bước này. Theo dạng Stanford CS143 (2012, PS1 bài 1).",
     ref: "Bài 5 tr.30 (mở rộng ngoài slide)"
   }, {
-    id: "ch5-q32", type: "table", level: 4, mode: "text", tags: ["nang-cao", "otomat-huu-han", "ohd", "toi-thieu-hoa"],
-    stem: "**(Mở rộng ngoài slide: tối thiểu hóa ÔHĐ)** Cho ÔHĐ có trạng thái đầu `A`, `F = {E}` và hàm chuyển:\n```\n     a   b\nA    B   F\nB    D   B\nC    D   C\nD    E   C\nE    C   B\nF    C   A\n```\nXâu `w` **phân biệt** hai trạng thái nếu đọc `w` từ hai trạng thái đó thì đúng **một** bên dừng ở trạng thái kết thúc. Hai trạng thái **tương đương** nếu không có xâu nào phân biệt chúng; ÔHĐ tối thiểu gộp các trạng thái tương đương.\n\nVới mỗi cặp, ghi **độ dài** xâu phân biệt ngắn nhất (`ε` có độ dài 0), hoặc `TD` nếu tương đương. Hàng cuối ghi một số.",
+    id: "ch5-q32", type: "table", level: 4, ext: true, mode: "text", tags: ["nang-cao", "otomat-huu-han", "ohd", "toi-thieu-hoa"],
+    stem: "**Tối thiểu hóa ÔHĐ.** Cho ÔHĐ có trạng thái đầu `A`, `F = {E}` và hàm chuyển:\n```\n     a   b\nA    B   F\nB    D   B\nC    D   C\nD    E   C\nE    C   B\nF    C   A\n```\nXâu `w` **phân biệt** hai trạng thái nếu đọc `w` từ hai trạng thái đó thì đúng **một** bên dừng ở trạng thái kết thúc. Hai trạng thái **tương đương** nếu không có xâu nào phân biệt chúng; ÔHĐ tối thiểu gộp các trạng thái tương đương.\n\nVới mỗi cặp, ghi **độ dài** xâu phân biệt ngắn nhất (`ε` có độ dài 0), hoặc `TD` nếu tương đương. Hàng cuối ghi một số.",
     corner: "Cặp", cols: ["Kết quả"],
     rows: ["D, E", "B, D", "A, B", "B, C", "A, F", "Số trạng thái của ÔHĐ tối thiểu"],
     answer: { "0|0": "0", "1|0": "1", "2|0": "2", "3|0": "TD", "4|0": "TD", "5|0": "4" },
@@ -662,8 +662,8 @@ DATA.add({
     explanation: "- `12ab`: hết chữ số thì kết thúc số `12`, rồi `ab` là định danh. Scanner không báo lỗi; hai từ tố đứng cạnh nhau là chuyện của bộ phân tích cú pháp.\n- `x:==1`: `:=` rồi `=`.\n- `a<>b`: KPL viết khác là `!=`, nên `<>` là hai từ tố `<` và `>`.\n- `(.)`: ghép từ **trái**: `(.` rồi `)`. Không phải `(` rồi `.)`.\n- `(..)`: `(.` rồi `.)`.\n- `(*)`: `(*` mở chú thích; dấu `*` đó đã dùng rồi, không ghép với `)` để đóng. Hết tệp nên báo `ERR_ENDOFCOMMENT`.\n\nCâu do Claude soạn; đáp án chạy bằng chính `1_Scanner`.",
     ref: "Bài 5 tr.15–16, 21–23; 1_Scanner"
   }, {
-    id: "ch5-q37", type: "table", level: 3, mode: "text", tags: ["nang-cao", "flex", "khop-dai-nhat"],
-    stem: "**(Mở rộng ngoài slide: chi phí của khớp dài nhất)** Bộ quét có 3 luật: `a*b`, `a`, `c`. Với mỗi từ tố, nó đọc từng ký tự kể từ đầu từ tố và dừng khi:\n- không luật nào còn có thể khớp dài hơn; hoặc\n- ký tự vừa đọc làm mọi luật thất bại (ký tự này **có tính** một lần đọc); hoặc\n- hết đầu vào (**không tính** là một lần đọc).\n\nSau đó nó quay lại ngay sau từ tố dài nhất đã khớp. Ký tự phải đọc lại thì tính thêm lần nữa. Điền **tổng số lần đọc ký tự**.",
+    id: "ch5-q37", type: "table", level: 3, ext: true, mode: "text", tags: ["nang-cao", "flex", "khop-dai-nhat"],
+    stem: "**Chi phí của khớp dài nhất.** Bộ quét có 3 luật: `a*b`, `a`, `c`. Với mỗi từ tố, nó đọc từng ký tự kể từ đầu từ tố và dừng khi:\n- không luật nào còn có thể khớp dài hơn; hoặc\n- ký tự vừa đọc làm mọi luật thất bại (ký tự này **có tính** một lần đọc); hoặc\n- hết đầu vào (**không tính** là một lần đọc).\n\nSau đó nó quay lại ngay sau từ tố dài nhất đã khớp. Ký tự phải đọc lại thì tính thêm lần nữa. Điền **tổng số lần đọc ký tự**.",
     corner: "Đầu vào", cols: ["Số lần đọc"],
     rows: ["aaaaab", "aaaaaa", "aaac", "aabaa"],
     answer: { "0|0": "6", "1|0": "21", "2|0": "10", "3|0": "6" },
@@ -912,7 +912,7 @@ DATA.add({
     explanation: "**Dễ mất điểm:** đặt `{IDENT}` trước các từ khóa (khi đó `IF` thành định danh); viết chú thích là `\"(*\".*\"*)\"` (nuốt từ chú thích đầu tới chú thích cuối trên dòng và không qua được xuống dòng); thiếu một trong hai dấu `%%`.",
     ref: "Bài 5 tr.15, 38–47"
   }, {
-    id: "ch5-tl5", type: "scenario", level: 3, essay: true, tags: ["nang-cao", "otomat-huu-han", "ohd", "bieu-thuc-chinh-quy", "toi-thieu-hoa"],
+    id: "ch5-tl5", type: "scenario", level: 3, ext: "part", essay: true, tags: ["nang-cao", "otomat-huu-han", "ohd", "bieu-thuc-chinh-quy", "toi-thieu-hoa"],
     stem: "**Tự luận 5 (ÔHĐ theo ý nghĩa trạng thái).** Cho `L` gồm các xâu trên `Σ = {a, b}` có **số chữ `a` chẵn** (kể cả 0) và **kết thúc bằng `b`**.\n(1) Dựng ÔHĐ đầy đủ nhận `L`; ghi ý nghĩa của từng trạng thái.\n(2) Viết biểu thức chính quy cho `L`.\n(3) Giải thích vì sao không có ÔHĐ đầy đủ nào ít trạng thái hơn.\n(4) Từ ÔHĐ ở (1), suy ra ÔHĐ nhận phần bù của `L`.\nHãy tự làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.\n\n**Thang điểm (10):** (1) 4; (2) 3; (3) 2; (4) 1.",
     parts: [{
       type: "single",

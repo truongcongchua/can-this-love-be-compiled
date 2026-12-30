@@ -929,9 +929,9 @@ void compileBody(void) {
     explanation: "- **(1) `BANG`:** token lạ được bỏ qua ở `compilePs2`, nhưng `eat(SB_RPAR)` trong `compileFn` vẫn chặn. Chỉ khác chỗ báo lỗi.\n- **(2) `THIEU`:** `,` rơi vào `default: error`, nên `fn ( a , b ) c` bị từ chối. Bỏ **cả** phép kiểm thì được như (1); bỏ **một nhãn** mà giữ `default: error` thì sai.\n- **(3) `THUA`:** `compilePs` rỗng được, nên nhận dấu phẩy cuối: `fn ( a , ) b`. Xâu đúng vẫn được nhận.\n- **(4) `CA`:** từ chối `fn ( a , b ) c`; lại nhận `fn ( a = 1 b ) c`. Với `fn ( a b ) c` thì `compileDef` chặn trước vì `id` không thuộc `FOLLOW(Def)`.\n- **(5) `BANG`:** token khác `num`, `id` bị `eat(TK_ID)` chặn; chỉ đổi thông báo lỗi.\n\nDạng đề: theo UPC bài 9 (bỏ phép kiểm thừa); ví dụ do Claude soạn.",
     ref: "Bài 9 tr.7–16"
   }, {
-    id: "ch9-q38", type: "scenario", level: 4,
+    id: "ch9-q38", type: "scenario", level: 4, ext: true,
     tags: ["tinh-gia-tri", "vong-lap-so-do", "de-quy"],
-    stem: "**Mở rộng ngoài slide.** Máy tính bỏ túi có hai phép toán: `div` (chia nguyên) kết hợp **trái** và `^` (lũy thừa) kết hợp **phải**, `^` ưu tiên cao hơn. Mỗi thủ tục trả về giá trị của đoạn nó vừa phân tích. `compileF()` đọc một số và trả về giá trị của số đó; `ipow(a, b)` tính `a` lũy thừa `b`. Hàm sau viết đúng:\n```c\nint compileT(void) {\n  int b = compileF();\n  if (lookAhead->tokenType == SB_POW) { eat(SB_POW); return ipow(b, compileT()); }\n  return b;\n}\n```",
+    stem: "Máy tính bỏ túi có hai phép toán: `div` (chia nguyên) kết hợp **trái** và `^` (lũy thừa) kết hợp **phải**, `^` ưu tiên cao hơn. Mỗi thủ tục trả về giá trị của đoạn nó vừa phân tích. `compileF()` đọc một số và trả về giá trị của số đó; `ipow(a, b)` tính `a` lũy thừa `b`. Hàm sau viết đúng:\n```c\nint compileT(void) {\n  int b = compileF();\n  if (lookAhead->tokenType == SB_POW) { eat(SB_POW); return ipow(b, compileT()); }\n  return b;\n}\n```",
     parts: [{
       type: "single",
       stem: "(1) Một bạn viết:\n```c\nint compileE(void) {\n  int v = compileT();\n  if (lookAhead->tokenType == KW_DIV) { eat(KW_DIV); return v / compileE(); }\n  return v;\n}\n```\nVới `64 div 8 div 4`, `compileE()` trả về giá trị nào?",
@@ -969,9 +969,9 @@ void compileBody(void) {
     explanation: "Mọi phiên bản nhận **cùng một tập xâu**; chỉ giá trị tính ra khác nhau. Vì vậy chuyển đổi giữa đệ quy phải và vòng lặp (tr.15–17) an toàn khi parser chỉ đoán nhận, nhưng phải để ý tính kết hợp khi có tính giá trị hoặc dựng cây.\n\nDạng đề: theo Cambridge 1997 (Paper 3, câu 4) và Berkeley CS164 1997 (bài 4); ví dụ do Claude soạn.",
     ref: "Bài 9 tr.15–17 (mở rộng)"
   }, {
-    id: "ch9-q39", type: "table", level: 4, mode: "text",
+    id: "ch9-q39", type: "table", level: 4, ext: true, mode: "text",
     tags: ["phuc-hoi-loi", "bao-loi-cu-phap", "eat-scan"],
-    stem: "**Mở rộng ngoài slide.** Trong slide và `2_Parser`, gặp lỗi là dừng. Ở đây bộ phân tích **chạy tiếp** sau lỗi để báo được nhiều lỗi trong một lần:\n```\nProg → begin Cmd { ; Cmd } end        ({ x }: lặp 0 hay nhiều lần)\nCmd  → id := Val | print Val\nVal  → num | id\n```\nQuy ước:\n- `error(MÃ)` in một lỗi rồi trả về. `skipTo(SB_SEMI, KW_END)` bỏ qua token cho tới khi `lookAhead` là `;` hoặc `end`; nếu đang là sẵn thì không bỏ gì.\n- **Kiểu A:** `eat` không khớp thì in một lỗi và **không** đọc tiếp (coi như đã chèn token còn thiếu).\n- **Kiểu B:** `eat` không khớp thì in một lỗi rồi gọi `scan()` (coi token hiện tại là token gõ nhầm).\n\nĐiền **tổng số lỗi được in** với từng kiểu.",
+    stem: "Trong slide và `2_Parser`, gặp lỗi là dừng. Ở đây bộ phân tích **chạy tiếp** sau lỗi để báo được nhiều lỗi trong một lần:\n```\nProg → begin Cmd { ; Cmd } end        ({ x }: lặp 0 hay nhiều lần)\nCmd  → id := Val | print Val\nVal  → num | id\n```\nQuy ước:\n- `error(MÃ)` in một lỗi rồi trả về. `skipTo(SB_SEMI, KW_END)` bỏ qua token cho tới khi `lookAhead` là `;` hoặc `end`; nếu đang là sẵn thì không bỏ gì.\n- **Kiểu A:** `eat` không khớp thì in một lỗi và **không** đọc tiếp (coi như đã chèn token còn thiếu).\n- **Kiểu B:** `eat` không khớp thì in một lỗi rồi gọi `scan()` (coi token hiện tại là token gõ nhầm).\n\nĐiền **tổng số lỗi được in** với từng kiểu.",
     code: `void compileProg(void) {
   eat(KW_BEGIN); compileCmd();
   while (lookAhead->tokenType == SB_SEMI) { eat(SB_SEMI); compileCmd(); }

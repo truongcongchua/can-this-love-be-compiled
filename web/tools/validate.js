@@ -21,6 +21,8 @@ function check(q, id, nested) {
     if (![1, 2, 3, 4].includes(q.level)) err(id, 'level không hợp lệ');
   }
   if (!q.stem) err(id, 'thiếu stem');
+  if (q.ext !== undefined && q.ext !== true && q.ext !== 'part') err(id, "ext phải là true hoặc 'part'");
+  if (/mở rộng (một phần )?ngoài slide/i.test(q.stem || '')) err(id, 'ghi "mở rộng ngoài slide" bằng trường ext (nhãn đầu câu), không viết trong stem');
   if (!q.explanation && !nested) err(id, 'thiếu explanation');
   if (q.essay && !q.solution) err(id, 'bài tự luận thiếu solution (bài làm mẫu)');
   if (q.solution) {

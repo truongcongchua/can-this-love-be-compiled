@@ -594,8 +594,8 @@ L4:`,
     explanation: "**Bộ ba:** `d - e` về dòng `(0)`, `a + b` về dòng `(1)`, phép nhân về dòng `(2)`. Mọi tham chiếu tới các dòng này phải sửa: phép nhân dùng `(1)`, phép chia dùng `(2)` và `(0)`. Lệnh gán vẫn dùng `(3)`.\n\n**Bộ ba gián tiếp:** 5 bộ ba `(10)`–`(14)` giữ nguyên nội dung, chỉ đổi thứ tự con trỏ thành `(12)`, `(10)`, `(11)`, `(13)`, `(14)`.\n\n**Bộ bốn** cũng chỉ đổi thứ tự dòng, vì kết quả được gọi bằng tên `t1`, `t2`, `t3`.\n\n**Lỗi hay gặp:** đổi chỗ dòng mà giữ số cũ trong ngoặc, khi đó phép nhân lấy `d - e` thay cho `a + b`. (Câu do Claude soạn.)",
     ref: "Bài 11 tr.13–15"
   }, {
-    id: "ch11-q35", type: "cloze", level: 3, tags: ["mang-hai-chieu", "tap-lenh-3ac"],
-    stem: "**Mở rộng ngoài slide.** Slide tr.8 chỉ có lệnh lấy phần tử mảng một chỉ số. Cho mảng hai chiều `M : array[1..10, 1..20]` (10 hàng, 20 cột), lưu **theo hàng**, mỗi phần tử 4 byte. Trong mã ba địa chỉ, `M[t]` lấy phần tử nằm cách đầu mảng `t` **byte**; phần tử `M[1, 1]` cách đầu mảng 0 byte.\n\nHoàn thành mã cho `x := M[i, j]`.",
+    id: "ch11-q35", type: "cloze", level: 3, ext: true, tags: ["mang-hai-chieu", "tap-lenh-3ac"],
+    stem: "Slide tr.8 chỉ có lệnh lấy phần tử mảng một chỉ số. Cho mảng hai chiều `M : array[1..10, 1..20]` (10 hàng, 20 cột), lưu **theo hàng**, mỗi phần tử 4 byte. Trong mã ba địa chỉ, `M[t]` lấy phần tử nằm cách đầu mảng `t` **byte**; phần tử `M[1, 1]` cách đầu mảng 0 byte.\n\nHoàn thành mã cho `x := M[i, j]`.",
     code: `t1 := i * {{b1}}
 t2 := t1 + j
 t3 := t2 * {{b2}}
@@ -622,17 +622,17 @@ x := {{b4}}`,
     explanation: "Đọc từ các lệnh `goto`:\n- Mọi đường đi đều về `L1`, và chỉ `L1` thoát ra `L0`: đây là `while x > 0`.\n- `x >= y` đúng thì tới `L3`, sai thì tới `L4`, hai khối tách nhau bởi `goto L1`: đây là `if-then-else` làm thân vòng lặp (`S₁.next = begin = L1`).\n- Ở `L4`, `y > z` sai về luôn `L1`: đây là `if-then` không có `else`.\n\n(Theo tinh thần đề Polito, hỏi theo chiều ngược; đoạn mã do Claude soạn.)",
     ref: "Bài 11 tr.22–25"
   }, {
-    id: "ch11-q37", type: "table", level: 3, mode: "text", tags: ["hau-to-ba-lan"],
-    stem: "**Mở rộng ngoài slide** (tr.4 chỉ nêu tên ký pháp Ba Lan sau). Với mỗi biểu thức, viết dạng **hậu tố** và **số ô ngăn xếp nhiều nhất** cần dùng khi tính nó.\n\nCách tính: đọc hậu tố từ trái sang phải; gặp tên thì đẩy giá trị vào ngăn xếp; gặp phép toán thì lấy hai giá trị ra và đẩy kết quả vào. Các phép `+ -` và `* /` kết hợp trái.\n\nViết các ký hiệu cách nhau **một dấu cách**, ví dụ `a b +`.",
+    id: "ch11-q37", type: "table", level: 3, ext: true, mode: "text", tags: ["hau-to-ba-lan"],
+    stem: "Với mỗi biểu thức, viết dạng **hậu tố** và **số ô ngăn xếp nhiều nhất** cần dùng khi tính nó.\n\nCách tính: đọc hậu tố từ trái sang phải; gặp tên thì đẩy giá trị vào ngăn xếp; gặp phép toán thì lấy hai giá trị ra và đẩy kết quả vào. Các phép `+ -` và `* /` kết hợp trái.\n\nViết các ký hiệu cách nhau **một dấu cách**, ví dụ `a b +`.",
     corner: "Biểu thức",
     cols: ["Hậu tố", "Số ô nhiều nhất"],
     rows: ["a - b - c", "a - (b - c)", "a * (b + c) - d / e", "a - (b - (c - d))"],
     answer: { "0|0": "a b - c -", "0|1": "2", "1|0": "a b c - -", "1|1": "3", "2|0": "a b c + * d e / -", "2|1": "3", "3|0": "a b c d - - -", "3|1": "4" },
     explanation: "- `a - b - c` là `(a - b) - c`: tính `a - b` xong mới đẩy `c`, nên chỉ cần 2 ô. Viết `a b c - -` là nhầm sang `a - (b - c)`.\n- `a - (b - c)`: phải giữ `a` trong lúc tính `b - c`, cần 3 ô.\n- `a * (b + c) - d / e`: có 3 ô khi vừa đẩy `a b c`; sau đó còn 1 ô, đẩy thêm `d e` lại thành 3. Số ô **không** bằng số tên trong biểu thức.\n- `a - (b - (c - d))`: ngoặc lồng bên phải làm mọi toán hạng phải chờ, cần 4 ô.\n\nHậu tố không cần dấu ngoặc: thứ tự phép toán đã nằm trong vị trí của chúng. (Theo dạng Oslo INF5110 2022; biểu thức do Claude soạn.)",
-    ref: "Bài 11 tr.4 (mở rộng ngoài slide)"
+    ref: "Bài 11 tr.4 (mở rộng ngoài slide: tr.4 chỉ nêu tên ký pháp Ba Lan sau)"
   }, {
-    id: "ch11-q38", type: "scenario", level: 4, tags: ["thiet-ke-dntcp", "sinh-ma-if-while"],
-    stem: "**Mở rộng ngoài slide.** Thêm vòng lặp kiểu C vào ngôn ngữ:\n```\nS → for ( S₁ ; B ; S₂ ) S₃\n```\nNghĩa: chạy `S₁` một lần; chừng nào `B` còn đúng thì chạy `S₃` rồi chạy `S₂`.\n\nCác nhãn: `begin`, `B.true`, `S₃.next` là ba nhãn mới; `B.false = S.next`; `S₁.next = S₂.next = begin`.",
+    id: "ch11-q38", type: "scenario", level: 4, ext: true, tags: ["thiet-ke-dntcp", "sinh-ma-if-while"],
+    stem: "Thêm vòng lặp kiểu C vào ngôn ngữ:\n```\nS → for ( S₁ ; B ; S₂ ) S₃\n```\nNghĩa: chạy `S₁` một lần; chừng nào `B` còn đúng thì chạy `S₃` rồi chạy `S₂`.\n\nCác nhãn: `begin`, `B.true`, `S₃.next` là ba nhãn mới; `B.false = S.next`; `S₁.next = S₂.next = begin`.",
     parts: [{
       type: "single",
       stem: "(a) Công thức ghép `S.code` nào đúng?",
@@ -681,8 +681,8 @@ x := {{b4}}`,
     explanation: "Khi thiết kế luật cho cấu trúc mới, với **mỗi** lệnh con hãy hỏi: chạy xong nó thì lệnh nào chạy tiếp? Nhãn của lệnh đó chính là `next` của nó. Với `for`: sau `S₁` là kiểm `B`, sau `S₃` là `S₂`, sau `S₂` là kiểm `B`.\n\n(Theo dạng đề Western Ontario CS447 2003 và Toronto CSC488 2010; các phương án do Claude soạn và đã chạy thử.)",
     ref: "Bài 11 tr.21–23 (mở rộng ngoài slide)"
   }, {
-    id: "ch11-q39", type: "scenario", level: 4, tags: ["gia-tri-logic", "logic-bang-so", "nhay-tat"],
-    stem: "**Mở rộng ngoài slide** (kết hợp tr.19–20 với tr.22–25). Xét lệnh gán biến logic `S → id := B`: `id` nhận 1 nếu `B` đúng, nhận 0 nếu `B` sai.\n- **Cách số** (tr.19–20): tính `B` ra một biến tạm rồi gán.\n- **Cách nhảy** (tr.24–25): dịch `B` bằng nhảy tắt, rồi gán hằng ở hai nhãn. Mỗi phép so sánh sinh đúng hai lệnh `if … goto …` và `goto …`.",
+    id: "ch11-q39", type: "scenario", level: 4, ext: true, tags: ["gia-tri-logic", "logic-bang-so", "nhay-tat"],
+    stem: "Xét lệnh gán biến logic `S → id := B`: `id` nhận 1 nếu `B` đúng, nhận 0 nếu `B` sai.\n- **Cách số** (tr.19–20): tính `B` ra một biến tạm rồi gán.\n- **Cách nhảy** (tr.24–25): dịch `B` bằng nhảy tắt, rồi gán hằng ở hai nhãn. Mỗi phép so sánh sinh đúng hai lệnh `if … goto …` và `goto …`.",
     parts: [{
       type: "single",
       stem: "(a) Với **cách nhảy**, luật nào đúng cho `S → id := B`?",
@@ -842,8 +842,8 @@ x := {{b4}}`,
     explanation: "**Cũng chấp nhận:** gộp hai nhãn liền nhau `L2:` và `L3:` thành một, nếu nói rõ.\n\n**Dễ mất điểm:** cho `B.false` một nhãn mới; `if` không có `else` thì điều kiện sai là đi thẳng tới `S.next`. Quên rằng `S₁.next = S.next`, nên điều kiện sai của `while` ra `L0`.",
     ref: "Bài 11 tr.22–25"
   }, {
-    id: "ch11-tl5", type: "scenario", level: 4, essay: true, tags: ["thiet-ke-dntcp", "sinh-ma-if-while"],
-    stem: "**Tự luận 5 (Thêm `break` và `continue`; mở rộng ngoài slide).** Mở rộng ngôn ngữ thành:\n```\nS → while B do S₁ | repeat S₁ until B | if B then S₁\n  | S₁ ; S₂ | break | continue | id := E\n```\n`break` thoát khỏi vòng lặp trong cùng bao quanh nó. `continue` bỏ phần còn lại của thân và chuyển tới lần **kiểm điều kiện** kế tiếp của vòng lặp đó.\n(1) Thêm thuộc tính cho `S`, ghi loại (kế thừa / tổng hợp), và viết luật cho mọi sản xuất trên, trừ `id := E`.\n(2) Dịch đoạn dưới với `S.next = L0`.\n(3) Cho `i = 0`, `x = 1`. Tính `i`, `x` khi kết thúc. Nếu ở `repeat` đặt nhầm đích của `continue` là **đầu thân** thì được gì?\n(4) Làm sao phát hiện `break` nằm ngoài mọi vòng lặp?\n```\nrepeat\n  i := i + 1;\n  if i = 5 then continue;\n  if x > 9 then break;\n  x := x + i\nuntil i >= 5\n```\n\n**Thang điểm (10):** (1) 4; (2) 3; (3) 2; (4) 1.",
+    id: "ch11-tl5", type: "scenario", level: 4, ext: true, essay: true, tags: ["thiet-ke-dntcp", "sinh-ma-if-while"],
+    stem: "**Tự luận 5 (Thêm `break` và `continue`).** Mở rộng ngôn ngữ thành:\n```\nS → while B do S₁ | repeat S₁ until B | if B then S₁\n  | S₁ ; S₂ | break | continue | id := E\n```\n`break` thoát khỏi vòng lặp trong cùng bao quanh nó. `continue` bỏ phần còn lại của thân và chuyển tới lần **kiểm điều kiện** kế tiếp của vòng lặp đó.\n(1) Thêm thuộc tính cho `S`, ghi loại (kế thừa / tổng hợp), và viết luật cho mọi sản xuất trên, trừ `id := E`.\n(2) Dịch đoạn dưới với `S.next = L0`.\n(3) Cho `i = 0`, `x = 1`. Tính `i`, `x` khi kết thúc. Nếu ở `repeat` đặt nhầm đích của `continue` là **đầu thân** thì được gì?\n(4) Làm sao phát hiện `break` nằm ngoài mọi vòng lặp?\n```\nrepeat\n  i := i + 1;\n  if i = 5 then continue;\n  if x > 9 then break;\n  x := x + i\nuntil i >= 5\n```\n\n**Thang điểm (10):** (1) 4; (2) 3; (3) 2; (4) 1.",
     parts: [{
       type: "single",
       stem: "(1) Trong `S → repeat S₁ until B`, bộ luật nào đúng cho hai thuộc tính mới `brk` (đích của `break`) và `cont` (đích của `continue`)?",

@@ -618,7 +618,7 @@ ST`,
     explanation: "Cỡ khung: `Main` 5, `P` là `4 + 1 + 1 = 6`, `Q` là `4 + 1 = 5`. Lúc gọi không có ô tạm nào nên các khung nằm sát nhau: 5, 11, 16, 22.\n- `DL` là khung của **nơi gọi**: 0, 5, 11, 16.\n- `SL` là khung của **nơi khai báo**. `P` khai báo trong `Main` nên `SL = 0`, kể cả khi `Q` gọi nó (`CALL 2,q`). `Q` khai báo trong `P`, và phải trỏ tới đúng bản hoạt động của `P` đã gọi nó: `Q(2)` trỏ 5, `Q(1)` trỏ 16.\n\nVì `SL` của `Q(1)` là 16, lệnh `u := u + k` trong `Q(1)` sửa `u` của `P(1)`. Chương trình in `2` rồi `4`. Nếu `SL` trỏ về `P` đầu tiên (5) thì `u` của `P(2)` bị sửa nhầm.\n\nTheo dạng ví dụ đệ quy lồng nhau của UTA CSE 3302, notes 10.",
     ref: "Bài 13 tr.8–10, 24, 29"
   }, {
-    id: "ch13-q33", type: "cloze", level: 3,
+    id: "ch13-q33", type: "cloze", level: 3, ext: true,
     tags: ["dia-chi-mang", "sinh-ma-gan-bieu-thuc"],
     stem: "Slide tr.18 gọi `compileIndexes` nhưng không ghi mã sinh ra. Giả sử quy tắc là:\n- Địa chỉ phần tử = địa chỉ đầu + (chỉ số − 1) × cỡ phần tử, áp dụng lần lượt cho từng chiều.\n- Cỡ phần tử của một chiều là số ô của những gì **một** chỉ số ở chiều đó chọn ra.\n\nBiến cục bộ `m : Array (. 3 .) Of Array (. 4 .) Of Integer` ở offset `4`, `i` ở `16`, `j` ở `17`, `x` ở `18`. Hoàn thành mã của `x := m(. i .)(. j .)`.\n\nTrong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
     code: `LA 0,18
@@ -697,9 +697,9 @@ ST`,
     explanation: "Trạng thái `T` và đỉnh sau mỗi `EF`: `F(1, 2)` → `T = 4`, đỉnh 3; `F(4, 5)` → `T = 10`, đỉnh 24; `F(3, 24)` → `T = 5`, đỉnh 75. Sau đó `ML` cho 225 ở ô 4 và `WRI` lấy đi, `T` trở về 3.\n\nTheo dạng Cambridge Tripos 2006, Paper 6 Q6(e).",
     ref: "Bài 13 tr.19–20, 28–31"
   }, {
-    id: "ch13-q35", type: "scenario", level: 4,
+    id: "ch13-q35", type: "scenario", level: 4, ext: true,
     tags: ["nhay-tat", "thiet-ke-khuon-ma", "sinh-ma-if-while-for"],
-    stem: "**Mở rộng ngoài slide.** KPL không có `And`, `Or`. Giả sử thêm chúng vào với quy tắc **nhảy tắt**: tính `E1` trước, và chỉ tính `E2` khi `E1` chưa quyết định được kết quả.\n\n`<E1>`, `<E2>` là đoạn mã để lại `0` hoặc `1` trên đỉnh ngăn xếp, `<S>` là mã của câu lệnh `S`. Máy chỉ có hai lệnh nhảy `J` và `FJ` (tr.12).",
+    stem: "KPL không có `And`, `Or`. Giả sử thêm chúng vào với quy tắc **nhảy tắt**: tính `E1` trước, và chỉ tính `E2` khi `E1` chưa quyết định được kết quả.\n\n`<E1>`, `<E2>` là đoạn mã để lại `0` hoặc `1` trên đỉnh ngăn xếp, `<S>` là mã của câu lệnh `S`. Máy chỉ có hai lệnh nhảy `J` và `FJ` (tr.12).",
     parts: [{
       type: "single",
       stem: "(a) Khuôn nào đúng cho `If E1 And E2 Then S`?",
@@ -1022,9 +1022,9 @@ ST`,
     explanation: "**Điểm từng ý:** \n- (1) Lệnh `J` và cỡ của ba `INT` (1 điểm); khuôn `For` đủ `CV` và `DCT 1` (1 điểm); `p` của biến và của `CALL` (1 điểm); `EF`, `EP`, `HL` đúng chỗ (1 điểm).\n- (2) `B` và `T` (0,5 điểm); `DL` (0,75 điểm); `SL` (0,75 điểm); `RA` (0,5 điểm); các ô tạm (0,5 điểm).\n- (4) Đúng cách tính nhưng quên 2 ô tạm cuối: được 1 điểm.\n\n**Cũng chấp nhận:** đánh số khác nếu nhất quán (`RA` theo cách đánh số đó); bỏ `2: J 3` vì `Tam` không có chương trình con.\n\n**Sai hay gặp:** `CALL 0,2` cho lời gọi đệ quy; `LA 0,4` khi gán `t`; mọi `SL` bằng 0; khung `Tam(1)` bắt đầu ở 11 vì bỏ quên ô tạm.\n\nTheo dạng Cambridge Tripos 2014, Paper 3 Q4(d) và Oslo INF5110 năm 2012, bài 15.",
     ref: "Bài 13 tr.8–10, 23–33"
   }, {
-    id: "ch13-tl6", type: "scenario", level: 4, essay: true,
+    id: "ch13-tl6", type: "scenario", level: 4, ext: true, essay: true,
     tags: ["thiet-ke-khuon-ma", "sinh-ma-if-while-for"],
-    stem: "**Tự luận 6 (Thiết kế khuôn cho `For` theo danh sách; mở rộng ngoài slide).** Thêm vào KPL câu lệnh:\n```\nFor v := e1, e2, ..., en Do S\n```\nThân `S` chạy `n` lần, lần thứ `k` với `v = ek`; **`ek` được tính ngay trước lần thứ `k`**. `v` là một biến và `S` không gán `v`.\n(1) Viết khuôn sinh mã đơn giản nhất, cho phép chép mã của `S` nhiều lần; nêu `T` trước và sau. (2) Viết khuôn mà mã của `S` chỉ xuất hiện **một lần**. Máy không có lệnh nhảy tới địa chỉ lấy từ ngăn xếp. (3) Áp dụng cho `s := 0; For p := 2, n + 1, p * 3 Do s := s + p` với `n = 4`: ghi `p` và `s` sau mỗi lần. (4) Gọi `m` là số lệnh máy của `S`, ba biểu thức như ở ý (3) và mọi biến là biến cục bộ. Khi nào khuôn (2) ngắn hơn khuôn (1)?\n\n**Thang điểm (10):** (1) 2; (2) 4; (3) 2; (4) 2.",
+    stem: "**Tự luận 6 (Thiết kế khuôn cho `For` theo danh sách).** Thêm vào KPL câu lệnh:\n```\nFor v := e1, e2, ..., en Do S\n```\nThân `S` chạy `n` lần, lần thứ `k` với `v = ek`; **`ek` được tính ngay trước lần thứ `k`**. `v` là một biến và `S` không gán `v`.\n(1) Viết khuôn sinh mã đơn giản nhất, cho phép chép mã của `S` nhiều lần; nêu `T` trước và sau. (2) Viết khuôn mà mã của `S` chỉ xuất hiện **một lần**. Máy không có lệnh nhảy tới địa chỉ lấy từ ngăn xếp. (3) Áp dụng cho `s := 0; For p := 2, n + 1, p * 3 Do s := s + p` với `n = 4`: ghi `p` và `s` sau mỗi lần. (4) Gọi `m` là số lệnh máy của `S`, ba biểu thức như ở ý (3) và mọi biến là biến cục bộ. Khi nào khuôn (2) ngắn hơn khuôn (1)?\n\n**Thang điểm (10):** (1) 2; (2) 4; (3) 2; (4) 2.",
     parts: [{
       type: "single",
       stem: "(1) Khuôn nào đúng, với đoạn trong ngoặc được lặp lại cho `k = 1..n`?",

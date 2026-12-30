@@ -589,7 +589,7 @@ END.`,
     explanation: "Điểm mấu chốt: dấu `,` và `va X` **phụ thuộc nhau** (đã có `,` thì phải có `va`), nên hai phần này phải nằm trong cùng một cặp `[ ]` hoặc cùng một nhánh. Để rời thành hai phần tùy chọn độc lập thì nhận thừa `X , X`.\n\nTheo dạng bài trong chương EBNF của Pattis (UC Irvine).",
     ref: "Bài 4 tr.6"
   }, {
-    id: "ch4-q29", type: "scenario", level: 4, tags: ["nang-cao", "ebnf", "phi-ngu-canh"],
+    id: "ch4-q29", type: "scenario", level: 4, ext: "part", tags: ["nang-cao", "ebnf", "phi-ngu-canh"],
     stem: "Một khung dữ liệu có đúng một `H` ở đầu và đúng một `E` ở cuối. Ở giữa là 0 hay nhiều **đoạn**, theo thứ tự bất kỳ:\n- Đoạn dữ liệu là đúng hai ký hiệu `D`.\n- Đoạn thoại là 1 đến 3 ký hiệu `V`, rồi đúng một `C`.",
     parts: [{
       type: "multi", partial: true,
@@ -630,7 +630,7 @@ END.`,
     explanation: "Khi thiết kế từ mô tả, tách từng ràng buộc: \"đúng hai\" thành viết liền `D D`, \"1 đến 3\" thành cận lặp, \"thứ tự bất kỳ\" thành lựa chọn trong vòng lặp. Ràng buộc so nhiều số đếm thì phải để lại cho phần kiểm tra sau pha cú pháp.\n\n(a), (b) theo dạng bài trong chương EBNF của Pattis (UC Irvine), ngữ cảnh mới; (c) do Claude soạn, **mở rộng ngoài slide Bài 4**.",
     ref: "Bài 4 tr.6–7"
   }, {
-    id: "ch4-q30", type: "scenario", level: 4, tags: ["nang-cao", "ebnf", "bnf", "sieu-ky-hieu", "chuyen-doi-bnf-ebnf", "nhap-nhang"],
+    id: "ch4-q30", type: "scenario", level: 4, ext: "part", tags: ["nang-cao", "ebnf", "bnf", "sieu-ky-hieu", "chuyen-doi-bnf-ebnf", "nhap-nhang"],
     stem: "EBNF mô tả được chính nó. Các luật sau mô tả **vế phải** của một luật EBNF; `ten` và `chuoi` là từ tố (ví dụ `<A>` là một `ten`, `'x'` là một `chuoi`):\n```\n<Ve>   ::= <Day> { '|' <Day> }\n<Day>  ::= <Phan> { <Phan> }\n<Phan> ::= ten | chuoi | '[' <Ve> ']' | '{' <Ve> '}'\n```",
     parts: [{
       type: "single",
@@ -684,7 +684,7 @@ END.`,
     explanation: "Ba điểm dễ sai: `;` trong KPL **ngăn cách** lệnh, và lệnh rỗng đứng được ở mọi chỗ cần `<Statement>`; dấu một ngôi chỉ đứng đầu `<Expression>` (muốn nhân với số âm thì viết `a * (-1)`); điều kiện không phải là biểu thức.\n\nCâu do Claude soạn.",
     ref: "Bài 4 tr.11–14"
   }, {
-    id: "ch4-q32", type: "scenario", level: 4, tags: ["nang-cao", "kpl-bnf", "nhap-nhang"],
+    id: "ch4-q32", type: "scenario", level: 4, ext: "part", tags: ["nang-cao", "kpl-bnf", "nhap-nhang"],
     stem: "Trích BNF KPL (đã sửa lỗi gõ ở luật 88):\n```\n38) <UnsignedConstant>    ::= TK_IDENT\n56) <AssignSt>            ::= <Variable> SB_ASSIGN <Expression>\n57) <AssignSt>            ::= TK_IDENT SB_ASSIGN <Expression>\n58) <CallSt>              ::= KW_CALL TK_IDENT <Arguments>\n65) <Arguments>           ::= SB_LPAR <Expression> <Arguments2> SB_RPAR\n66) <Arguments>           ::= ε\n86) <Factor>              ::= <UnsignedConstant>\n87) <Factor>              ::= <Variable>\n88) <Factor>              ::= <FunctionApplication>\n89) <Factor>              ::= SB_LPAR <Expression> SB_RPAR\n90) <Variable>            ::= TK_IDENT <Indexes>\n91) <FunctionApplication> ::= TK_IDENT <Arguments>\n92) <Indexes>             ::= SB_LSEL <Expression> SB_RSEL <Indexes>\n93) <Indexes>             ::= ε\n```\nCác luật 75–85 của `<Expression>` và `<Term>` cho đúng một cách đi từ `<Expression>` tới một `<Factor>` đứng riêng.",
     parts: [{
       type: "single",

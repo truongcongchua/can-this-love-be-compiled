@@ -380,8 +380,8 @@ Mã máy tuyệt đối (main.exe)`,
      Bootstrapping (q20–q23, tl1) và nội dung tệp đối tượng (q29) là phần mở rộng ngoài slide do AI soạn.
      Đáp án kiểm bằng web/tools/check-ch01.js. */
   {
-    id: "ch1-q20", type: "table", level: 3, mode: "text", tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
-    stem: "(Mở rộng ngoài slide.) Ký hiệu `N → Đ [T]` là trình biên dịch dịch ngôn ngữ `N` sang `Đ`, bản thân đang ở dạng `T`. Bản ở dạng mã máy `M` thì chạy được trên máy `M`. Khi một chương trình được dịch, chức năng của nó giữ nguyên, chỉ **dạng** đổi.\n\nNgôn ngữ `MUN`, hai máy `P` và `R`. Đang có:\n```\nE  = MUN → P [P]      (bản chạy)\nS1 = MUN → P [MUN]    (mã nguồn của E)\nS2 = MUN → R [MUN]    (S1 sau khi sửa phần sinh mã)\n```\nĐiền **ngôn ngữ đích** và **dạng** của sản phẩm sau mỗi lần dịch. Gõ mã: `MUN`, `P`, `R`.",
+    id: "ch1-q20", type: "table", level: 3, ext: true, mode: "text", tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
+    stem: "Ký hiệu `N → Đ [T]` là trình biên dịch dịch ngôn ngữ `N` sang `Đ`, bản thân đang ở dạng `T`. Bản ở dạng mã máy `M` thì chạy được trên máy `M`. Khi một chương trình được dịch, chức năng của nó giữ nguyên, chỉ **dạng** đổi.\n\nNgôn ngữ `MUN`, hai máy `P` và `R`. Đang có:\n```\nE  = MUN → P [P]      (bản chạy)\nS1 = MUN → P [MUN]    (mã nguồn của E)\nS2 = MUN → R [MUN]    (S1 sau khi sửa phần sinh mã)\n```\nĐiền **ngôn ngữ đích** và **dạng** của sản phẩm sau mỗi lần dịch. Gõ mã: `MUN`, `P`, `R`.",
     corner: "Lần dịch", cols: ["Đích", "Dạng"],
     rows: [
       "(1) Dùng E dịch S2",
@@ -393,8 +393,8 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "Hai quy tắc: **đích** của sản phẩm lấy từ tệp **được dịch**; **dạng** của sản phẩm lấy từ đích của trình biên dịch **đang chạy**.\n- (1) `E` sinh mã `P`, nên `S2` thành `MUN → R [P]`: chạy trên `P`, sinh mã cho `R`.\n- (2) Sản phẩm (1) sinh mã `R`, nên `S2` thành `MUN → R [R]`: đây là trình biên dịch chạy hẳn trên `R`.\n- (3) và (4) đều cho `MUN → P [R]`, dù (3) chạy trên máy `R` còn (4) chạy trên máy `P`. Máy đang chạy không quyết định sản phẩm.",
     ref: "Bài 1 tr.19 (mở rộng)"
   }, {
-    id: "ch1-q21", type: "single", level: 4, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
-    stem: "(Mở rộng ngoài slide.) `N → Đ [T]` là trình biên dịch dịch `N` sang `Đ`, bản thân đang ở dạng `T`; dạng mã máy `M` chạy được trên máy `M`. Đang có:\n```\nC → X [X]    (bản chạy)\nL → X [C]    (mã nguồn)\nL → Y [L]    (mã nguồn)\n```\nKhông viết thêm mã, được chép tệp giữa hai máy `X` và `Y`. Mỗi lần chạy một trình biên dịch trên một mã nguồn tính là một lần dịch. Cần **ít nhất** mấy lần dịch để có `L → Y [Y]`?",
+    id: "ch1-q21", type: "single", level: 4, ext: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
+    stem: "`N → Đ [T]` là trình biên dịch dịch `N` sang `Đ`, bản thân đang ở dạng `T`; dạng mã máy `M` chạy được trên máy `M`. Đang có:\n```\nC → X [X]    (bản chạy)\nL → X [C]    (mã nguồn)\nL → Y [L]    (mã nguồn)\n```\nKhông viết thêm mã, được chép tệp giữa hai máy `X` và `Y`. Mỗi lần chạy một trình biên dịch trên một mã nguồn tính là một lần dịch. Cần **ít nhất** mấy lần dịch để có `L → Y [Y]`?",
     options: [
       { id: "a", text: "3", why: "Đúng: tạo `L → X [X]`, rồi `L → Y [X]`, rồi `L → Y [Y]`." },
       { id: "b", text: "2", why: "Sai: sau 2 lần mới có `L → Y [X]`, sinh mã cho `Y` nhưng vẫn phải chạy trên `X`." },
@@ -405,8 +405,8 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "```\nLần 1: C → X [X]  dịch  L → X [C]  được  L → X [X]\nLần 2: L → X [X]  dịch  L → Y [L]  được  L → Y [X]\nLần 3: L → Y [X]  dịch  L → Y [L]  được  L → Y [Y]\n```\nMã nguồn `L → Y [L]` được dịch **hai lần**: lần đầu để có bản sinh mã `Y`, lần sau để chính bản đó đổi sang dạng `Y`.",
     ref: "Bài 1 tr.19 (mở rộng)"
   }, {
-    id: "ch1-q22", type: "multi", level: 4, partial: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping", "compiler-interpreter-vm"],
-    stem: "(Mở rộng ngoài slide.) `N → Đ [T]` là trình biên dịch dịch `N` sang `Đ`, bản thân đang ở dạng `T`; dạng mã máy `M` chạy được trên máy `M`. Hai máy `A` và `B` khác loại CPU. Đang có:\n```\nC → A [A]     (bản chạy)\nK → B [C]     (mã nguồn)\nK → VM [K]    (mã nguồn)\nMáy ảo thực thi mã VM, chỉ có bản chạy trên A\n```\nKhông viết thêm mã, được chép tệp giữa hai máy. Chọn **tất cả** những việc làm được.",
+    id: "ch1-q22", type: "multi", level: 4, ext: true, partial: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping", "compiler-interpreter-vm"],
+    stem: "`N → Đ [T]` là trình biên dịch dịch `N` sang `Đ`, bản thân đang ở dạng `T`; dạng mã máy `M` chạy được trên máy `M`. Hai máy `A` và `B` khác loại CPU. Đang có:\n```\nC → A [A]     (bản chạy)\nK → B [C]     (mã nguồn)\nK → VM [K]    (mã nguồn)\nMáy ảo thực thi mã VM, chỉ có bản chạy trên A\n```\nKhông viết thêm mã, được chép tệp giữa hai máy. Chọn **tất cả** những việc làm được.",
     options: [
       { id: "a", text: "Dịch một chương trình viết bằng `K` để nó chạy trực tiếp trên `B`", why: "Đúng: dịch `K → B [C]` bằng `C → A` để có `K → B [A]`, rồi dùng bản này." },
       { id: "b", text: "Có bản `K → VM` chạy trực tiếp trên `B`", why: "Đúng: `K → B [A]` dịch mã nguồn `K → VM [K]` thành `K → VM [B]`." },
@@ -419,8 +419,8 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "Các sản phẩm tạo được:\n- `C → A` dịch `K → B [C]`, được `K → B [A]`.\n- `K → B [A]` dịch `K → VM [K]`, được `K → VM [B]`.\n\nVì vậy chương trình `K` chạy được trên `B` (mã máy `B`) và trên `A` (mã `VM` cộng máy ảo). Không có gì mang được chương trình `C` hay chính máy ảo sang `B`.",
     ref: "Bài 1 tr.18, 19 (mở rộng)"
   }, {
-    id: "ch1-q23", type: "scenario", level: 4, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
-    stem: "(Mở rộng ngoài slide.) `S` là mã nguồn của một trình biên dịch dịch `L` sang mã máy `M`, viết bằng chính `L`, có bộ sinh mã **mới** cho mã chạy nhanh. `C₀` là một trình biên dịch `L` sang `M` **cũ**, chạy được trên `M`: nó dịch **đúng**, nhưng mã nó sinh ra chạy chậm.\n```\nC₁ = kết quả khi C₀ dịch S\nC₂ = kết quả khi C₁ dịch S\nC₃ = kết quả khi C₂ dịch S\n```\nVới cùng một mã nguồn đầu vào, trình biên dịch tạo từ `S` luôn cho cùng một kết quả.",
+    id: "ch1-q23", type: "scenario", level: 4, ext: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
+    stem: "`S` là mã nguồn của một trình biên dịch dịch `L` sang mã máy `M`, viết bằng chính `L`, có bộ sinh mã **mới** cho mã chạy nhanh. `C₀` là một trình biên dịch `L` sang `M` **cũ**, chạy được trên `M`: nó dịch **đúng**, nhưng mã nó sinh ra chạy chậm.\n```\nC₁ = kết quả khi C₀ dịch S\nC₂ = kết quả khi C₁ dịch S\nC₃ = kết quả khi C₂ dịch S\n```\nVới cùng một mã nguồn đầu vào, trình biên dịch tạo từ `S` luôn cho cùng một kết quả.",
     parts: [{
       type: "single",
       stem: "(a) `C₁` có đặc điểm gì?",
@@ -553,8 +553,8 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "Địa chỉ đầu: `A` tại 1000, `B` tại 1000 + 120 = 1120, `T` tại 1120 + 80 = 1200. Địa chỉ tuyệt đối = địa chỉ đầu của tệp + địa chỉ logic.\n- 1000 + 40 = 1040; 1120 + 24 = 1144; 1120 + 60 = 1180; 1200 + 10 = 1210.\n- `A` dài 136 thì `B` bắt đầu tại 1136, nên `g` ở 1136 + 24 = 1160. `B` không sửa gì mà địa chỉ tuyệt đối vẫn đổi: phải ghép lại, và mọi lời gọi `g` phải theo địa chỉ mới.",
     ref: "Bài 1 tr.17"
   }, {
-    id: "ch1-q29", type: "multi", level: 3, partial: true, tags: ["chuoi-xu-ly-nhieu-tep", "tep-doi-tuong"],
-    stem: "(Mở rộng một phần ngoài slide.) `main.c` được dịch riêng thành `main.o` (mã máy với phân phối bộ nhớ logic), chưa ghép với tệp nào. Để ghép được, bộ liên kết **cần** `main.o` cho biết những gì? Chọn **tất cả** ý đúng.",
+    id: "ch1-q29", type: "multi", level: 3, ext: "part", partial: true, tags: ["chuoi-xu-ly-nhieu-tep", "tep-doi-tuong"],
+    stem: "`main.c` được dịch riêng thành `main.o` (mã máy với phân phối bộ nhớ logic), chưa ghép với tệp nào. Để ghép được, bộ liên kết **cần** `main.o` cho biết những gì? Chọn **tất cả** ý đúng.",
     options: [
       { id: "a", text: "Mã máy, với địa chỉ tính từ đầu phần của tệp", why: "Đúng: đây chính là phân phối bộ nhớ logic ở tr.17." },
       { id: "b", text: "Tên các hàm mà `main.o` gọi nhưng không tự định nghĩa", why: "Đúng: bộ liên kết phải tìm các tên này ở tệp khác hoặc thư viện." },
@@ -613,8 +613,8 @@ Mã máy tuyệt đối (main.exe)`,
 
   /* ======================= TỰ LUẬN (essay: true) ======================= */
   {
-    id: "ch1-tl1", type: "scenario", level: 4, essay: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
-    stem: "**Tự luận 1** (mở rộng ngoài slide). `N → Đ [T]` là trình biên dịch dịch `N` sang `Đ`, bản thân đang ở dạng `T`; dạng mã máy `M` chạy được trên máy `M`.\n\nNhóm bạn thiết kế ngôn ngữ mới `SEN` và muốn trình biên dịch của nó viết bằng chính `SEN`. Máy `M` chỉ có `C → M [M]`.\n- (a) Vì sao chỉ viết `SEN → M [SEN]` thì chưa dùng được?\n- (b) `SEN0` là một tập con nhỏ của `SEN`. Lập kế hoạch: viết những mã nguồn nào, dịch theo thứ tự nào để có `SEN → M [M]`?\n- (c) Từ nay nhóm muốn sửa trình biên dịch bằng `SEN` đầy đủ và bỏ hẳn phần viết bằng `C`. Có được không, vì sao?\n- (d) Máy `N` chưa có trình biên dịch nào. Cần viết gì và dịch mấy lần để có `SEN → N [N]`?\n\nLàm ra giấy trước, rồi trả lời các điểm kiểm tra.",
+    id: "ch1-tl1", type: "scenario", level: 4, ext: true, essay: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
+    stem: "**Tự luận 1.** `N → Đ [T]` là trình biên dịch dịch `N` sang `Đ`, bản thân đang ở dạng `T`; dạng mã máy `M` chạy được trên máy `M`.\n\nNhóm bạn thiết kế ngôn ngữ mới `SEN` và muốn trình biên dịch của nó viết bằng chính `SEN`. Máy `M` chỉ có `C → M [M]`.\n- (a) Vì sao chỉ viết `SEN → M [SEN]` thì chưa dùng được?\n- (b) `SEN0` là một tập con nhỏ của `SEN`. Lập kế hoạch: viết những mã nguồn nào, dịch theo thứ tự nào để có `SEN → M [M]`?\n- (c) Từ nay nhóm muốn sửa trình biên dịch bằng `SEN` đầy đủ và bỏ hẳn phần viết bằng `C`. Có được không, vì sao?\n- (d) Máy `N` chưa có trình biên dịch nào. Cần viết gì và dịch mấy lần để có `SEN → N [N]`?\n\nLàm ra giấy trước, rồi trả lời các điểm kiểm tra.",
     parts: [{
       type: "single",
       stem: "Trong ba mã nguồn dưới đây, cái nào dịch được **ngay** trên `M`?",

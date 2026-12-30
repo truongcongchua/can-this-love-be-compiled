@@ -53,5 +53,8 @@
   const TYPES = { single: 'Chọn 1', multi: 'Chọn nhiều', cloze: 'Đục lỗ code', table: 'Điền bảng', order: 'Sắp xếp', scenario: 'Tình huống' };
   const fmtTime = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
-  window.U = { esc, md, h, ico, icoHtml, withIco, shuffle, highlight, LEVELS, LEVEL_BADGE, TYPES, fmtTime };
+  /* Nhãn cho câu (hoặc ý) dạy nội dung không có trong slide: ext = true (cả câu) hoặc 'part' (một phần). */
+  const extLabel = q => !q.ext ? '' : q.ext === 'part' ? 'Một phần ngoài slide' : 'Ngoài slide';
+  const extBadge = (q, cls) => q.ext ? h('span', { class: 'badge bg-yellow-lt' + (cls ? ' ' + cls : ''), title: 'Nội dung mở rộng, slide môn học không dạy' }, extLabel(q)) : null;
+  window.U = { extLabel, extBadge, esc, md, h, ico, icoHtml, withIco, shuffle, highlight, LEVELS, LEVEL_BADGE, TYPES, fmtTime };
 })();

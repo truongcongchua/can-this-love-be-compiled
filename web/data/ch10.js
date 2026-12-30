@@ -722,8 +722,8 @@ void checkFreshIdent(char *name) {
     explanation: "`K.base` là thuộc tính tổng hợp, sang `L.base` (kế thừa, lấy từ anh em **bên phải**), xuống mọi nút `L`; sau đó `L.val` tổng hợp từ dưới lên.\n- `107o`: `1` → `1*8 + 0 = 8` → `8*8 + 7 = 71`.\n- `1101b`: `1` → `3` → `6` → `13`.\n- `192o`: chữ số `9 ≥ 8` nên `err`, và `err` lan lên gốc. Nếu quên kiểm chữ số sẽ ra `138`.\n- `2104o`: nút `L` phủ `21` có giá trị `2*8 + 1 = 17`; `21` là quên cơ số, `1092` là giá trị của cả số.\n\nTheo dạng đề GATE 2023 (tính giá trị số bằng SDD); cơ số đặt ở cuối nên phải dùng thuộc tính kế thừa.",
     ref: "Bài 10 tr.25–30"
   }, {
-    id: "ch10-q38", type: "order", level: 3, tags: ["thu-tu-tinh-thuoc-tinh", "thuoc-tinh-tong-hop-ke-thua", "dinh-nghia-tua-cu-phap"],
-    stem: "**(Mở rộng ngoài slide: thứ tự tính thuộc tính)** Cho SDD sau, `S.n` cho trước:\n```\nS → X Y Z   { Z.i = S.n ; X.i = Z.s + 1 ; Y.i = X.s * 2 ;\n              S.s = Y.s - Z.s }\nX → a       { X.s = X.i + 3 }\nY → b       { Y.s = Y.i - 1 }\nZ → c       { Z.s = 2 * Z.i }\n```\nMỗi thuộc tính chỉ tính được khi mọi thuộc tính ở vế phải luật của nó đã có giá trị. Xếp 7 thuộc tính theo đúng thứ tự tính.",
+    id: "ch10-q38", type: "order", level: 3, ext: true, tags: ["thu-tu-tinh-thuoc-tinh", "thuoc-tinh-tong-hop-ke-thua", "dinh-nghia-tua-cu-phap"],
+    stem: "**Thứ tự tính thuộc tính.** Cho SDD sau, `S.n` cho trước:\n```\nS → X Y Z   { Z.i = S.n ; X.i = Z.s + 1 ; Y.i = X.s * 2 ;\n              S.s = Y.s - Z.s }\nX → a       { X.s = X.i + 3 }\nY → b       { Y.s = Y.i - 1 }\nZ → c       { Z.s = 2 * Z.i }\n```\nMỗi thuộc tính chỉ tính được khi mọi thuộc tính ở vế phải luật của nó đã có giá trị. Xếp 7 thuộc tính theo đúng thứ tự tính.",
     items: [
       { id: "zi", text: "`Z.i`" }, { id: "zs", text: "`Z.s`" }, { id: "xi", text: "`X.i`" }, { id: "xs", text: "`X.s`" },
       { id: "yi", text: "`Y.i`" }, { id: "ys", text: "`Y.s`" }, { id: "ss", text: "`S.s`" }
@@ -732,8 +732,8 @@ void checkFreshIdent(char *name) {
     explanation: "Vẽ mũi tên từ thuộc tính được dùng sang thuộc tính cần nó: `S.n → Z.i → Z.s → X.i → X.s → Y.i → Y.s → S.s`. Mỗi bước chỉ có đúng một thuộc tính sẵn sàng nên thứ tự là duy nhất. Con `Z` ở **bên phải** phải được tính trước `X` và `Y`, nên không tính được trong một lượt duyệt trái sang phải.\n\nVí dụ `S.n = 5`: `Z.i = 5`, `Z.s = 10`, `X.i = 11`, `X.s = 14`, `Y.i = 28`, `Y.s = 27`, `S.s = 17`.\n\n**Mở rộng ngoài slide:** slide tr.25–26 chỉ định nghĩa hai loại thuộc tính, không dạy đồ thị phụ thuộc. Theo dạng Oslo INF5110 (2022, series 5, bài 3).",
     ref: "Bài 10 tr.25–26 (mở rộng ngoài slide)"
   }, {
-    id: "ch10-q39", type: "table", level: 3, mode: "text", tags: ["thu-tu-tinh-thuoc-tinh", "thuoc-tinh-tong-hop-ke-thua"],
-    stem: "**(Mở rộng ngoài slide: thứ tự tính thuộc tính)** Xét sản xuất `A → B C`; `i` là thuộc tính kế thừa, `s` là thuộc tính tổng hợp. Giả thiết: `A.i` có sẵn; nếu `B.i` (hoặc `C.i`) được gán thì `B.s` (hoặc `C.s`) phụ thuộc vào nó.\n\nXét các mã theo thứ tự dưới đây, điền mã **đầu tiên** đúng cho mỗi bộ luật:\n- `TH`: bộ luật chỉ có thuộc tính tổng hợp.\n- `MOT`: tính được trong **một** lượt duyệt theo chiều sâu, con trái trước con phải (vào nút thì đã có `i`, ra khỏi nút thì có `s`).\n- `NHIEU`: không tính được trong một lượt như vậy, nhưng vẫn có thứ tự tính.\n- `VONG`: có phụ thuộc vòng, không có thứ tự tính.",
+    id: "ch10-q39", type: "table", level: 3, ext: true, mode: "text", tags: ["thu-tu-tinh-thuoc-tinh", "thuoc-tinh-tong-hop-ke-thua"],
+    stem: "**Thứ tự tính thuộc tính.** Xét sản xuất `A → B C`; `i` là thuộc tính kế thừa, `s` là thuộc tính tổng hợp. Giả thiết: `A.i` có sẵn; nếu `B.i` (hoặc `C.i`) được gán thì `B.s` (hoặc `C.s`) phụ thuộc vào nó.\n\nXét các mã theo thứ tự dưới đây, điền mã **đầu tiên** đúng cho mỗi bộ luật:\n- `TH`: bộ luật chỉ có thuộc tính tổng hợp.\n- `MOT`: tính được trong **một** lượt duyệt theo chiều sâu, con trái trước con phải (vào nút thì đã có `i`, ra khỏi nút thì có `s`).\n- `NHIEU`: không tính được trong một lượt như vậy, nhưng vẫn có thứ tự tính.\n- `VONG`: có phụ thuộc vòng, không có thứ tự tính.",
     corner: "Bộ luật", cols: ["Mã"],
     rows: ["B.i = A.i ; C.i = B.s + A.i ; A.s = C.s", "A.s = B.s * C.s", "C.i = A.i ; B.i = C.s ; A.s = B.s", "B.i = C.s ; C.i = B.s ; A.s = B.s", "C.i = A.i ; A.s = C.s ; B.i = A.s"],
     answer: { "0|0": "MOT", "1|0": "TH", "2|0": "NHIEU", "3|0": "VONG", "4|0": "NHIEU" },
@@ -748,8 +748,8 @@ void checkFreshIdent(char *name) {
     explanation: "Đi từ dưới lên theo cây biểu thức:\n- `i * j + x`: `i * j` là phép nhân nguyên, kết quả `int`; chỉ đổi kết quả đó khi cộng với `x` ⇒ **1**.\n- `i + x * j - k`: đổi `j` (nhân với `x`), đổi `i` (cộng với số thực), đổi `k` (trừ vào số thực) ⇒ **3**.\n- `(i + k) * (j + y)`: `i + k` là `int`; đổi `j`; rồi đổi kết quả `i + k` ⇒ **2**.\n- `(x + i) * c`: `char` không nằm trong bảng tr.51 ⇒ `type_error`.\n\nLỗi hay gặp: đổi mọi biến nguyên ngay từ lá. Câu do Claude soạn.",
     ref: "Bài 10 tr.50–51"
   }, {
-    id: "ch10-q41", type: "table", level: 3, mode: "text", tags: ["tuong-duong-kieu", "bieu-thuc-kieu"],
-    stem: "**(Mở rộng ngoài slide: tương đương theo tên)** Cho các khai báo kiểu:\n```pascal\ntype T1 = array[10] of int;\n     T2 = array[10] of int;\n     T3 = T1;\n     N1 = array[5] of T1;\n     N2 = array[5] of T2;\n     R1 = record x : int; y : int end;\n     R2 = record u : int; v : int end;\n```\n- **Theo cấu trúc:** thay mọi tên kiểu bằng định nghĩa rồi so như `sequiv` (tr.49); tên trường là một phần của biểu thức kiểu bản ghi (tr.21).\n- **Theo tên:** hai biến cùng kiểu khi và chỉ khi được khai báo bằng **cùng một tên kiểu**; `T3 = T1` vẫn tạo ra một tên khác.\n\nHai biến có kiểu như ở mỗi hàng có tương đương không? Điền `CA` (theo cả hai cách), `CT` (chỉ theo cấu trúc) hoặc `KO` (không theo cách nào).",
+    id: "ch10-q41", type: "table", level: 3, ext: true, mode: "text", tags: ["tuong-duong-kieu", "bieu-thuc-kieu"],
+    stem: "**Tương đương theo tên.** Cho các khai báo kiểu:\n```pascal\ntype T1 = array[10] of int;\n     T2 = array[10] of int;\n     T3 = T1;\n     N1 = array[5] of T1;\n     N2 = array[5] of T2;\n     R1 = record x : int; y : int end;\n     R2 = record u : int; v : int end;\n```\n- **Theo cấu trúc:** thay mọi tên kiểu bằng định nghĩa rồi so như `sequiv` (tr.49); tên trường là một phần của biểu thức kiểu bản ghi (tr.21).\n- **Theo tên:** hai biến cùng kiểu khi và chỉ khi được khai báo bằng **cùng một tên kiểu**; `T3 = T1` vẫn tạo ra một tên khác.\n\nHai biến có kiểu như ở mỗi hàng có tương đương không? Điền `CA` (theo cả hai cách), `CT` (chỉ theo cấu trúc) hoặc `KO` (không theo cách nào).",
     corner: "Kiểu của hai biến", cols: ["Mã"],
     rows: ["T1 và T1", "T1 và T2", "T1 và T3", "R1 và R2", "N1 và N2"],
     answer: { "0|0": "CA", "1|0": "CT", "2|0": "CT", "3|0": "KO", "4|0": "CT" },
@@ -778,7 +778,7 @@ void checkFreshIdent(char *name) {
     explanation: "Điểm mấu chốt: **gán** hai mảng cùng cấu trúc được, **so sánh** hai mảng thì không; tham số gán được nhưng không làm biến đếm `FOR` được. Kết quả lấy từ việc chạy trình biên dịch trong `5_Semantics_Part4`; bản cài đặt khác có thể xử lý khác. Câu do Claude soạn.",
     ref: "Bài 10 tr.42–43, 45, 48; Semantics 4"
   }, {
-    id: "ch10-q44", type: "scenario", level: 4, tags: ["thu-tu-tinh-thuoc-tinh", "thuoc-tinh-tong-hop-ke-thua", "dinh-nghia-tua-cu-phap", "bang-ky-hieu"],
+    id: "ch10-q44", type: "scenario", level: 4, ext: "part", tags: ["thu-tu-tinh-thuoc-tinh", "thuoc-tinh-tong-hop-ke-thua", "dinh-nghia-tua-cu-phap", "bang-ky-hieu"],
     stem: "SDD sau kiểm tra khai báo và lời gọi thủ tục. `in`, `out`, `all` là các tập tên; `add(s, x)` trả về tập `s` có thêm `x`.\n```\nP → L              { L.in = ∅ ; L.all = L.out }\nL → L₁ D           { L₁.in = L.in ; D.in = L₁.out ; L.out = D.out ;\n                     L₁.all = L.all ; D.all = L.all }\nL → ε              { L.out = L.in }\nD → proc id { C }  { kiểm id.name ∉ D.in ;\n                     D.out = add(D.in, id.name) ; C.all = D.all }\nC → C₁ call id ;   { C₁.all = C.all ; kiểm id.name ∈ C.all }\nC → ε\n```",
     parts: [{
       type: "single",
@@ -804,7 +804,7 @@ void checkFreshIdent(char *name) {
       explanation: "`L.out` ở gốc là `{p, q}`, được đưa ngược xuống qua `all`."
     }, {
       type: "single",
-      stem: "(c) Có tính được mọi thuộc tính trong **một** lượt duyệt trái sang phải không? (mở rộng ngoài slide)",
+      ext: true, stem: "(c) Có tính được mọi thuộc tính trong **một** lượt duyệt trái sang phải không?",
       options: [
         { id: "a", text: "Không: `all` chỉ biết sau khi đi hết danh sách (`L.out` ở gốc) nhưng lại cần ở bên trong; hai lượt thì đủ", why: "Đúng: lượt một tính `in`, `out`; lượt hai đưa `all` xuống và kiểm các lời gọi." },
         { id: "b", text: "Được, vì `D.in` chỉ dùng anh em trái `L₁`", why: "Sai: đúng với `in`, nhưng `all` thì không." },
@@ -828,8 +828,8 @@ void checkFreshIdent(char *name) {
     explanation: "Bộ luật gốc cho phép gọi thủ tục khai báo ở phía sau, đổi lại phải duyệt hai lượt. KPL dịch một lượt nên chỉ thấy tên đã khai báo tới thời điểm đó, kể cả chính thủ tục đang dịch. Ý (c) là phần **mở rộng ngoài slide**. Theo dạng Berkeley CS164 (1997, midterm 2, bài 1).",
     ref: "Bài 10 tr.8, 25–26"
   }, {
-    id: "ch10-q45", type: "scenario", level: 4, tags: ["bang-bam", "bang-ky-hieu", "cau-truc-khoi"],
-    stem: "**(Mở rộng ngoài slide: cài đặt bảng băm)** Trình biên dịch dùng **một** bảng băm chung cho mọi phạm vi, có 3 ô, `h(tên) = (vị trí chữ cái, a = 0) mod 3`. Mỗi ô là một dây các nút; mỗi nút ghi tên và **mức** phạm vi. Nút mới luôn chèn vào **đầu** dây. Viết `a₂` là nút `a` ở mức 2.\n```\nvào G (mức 1): khai báo a, b, d\n  vào F (mức 2): khai báo a, e, g\n    vào H (mức 3): khai báo d, b\n      ← thời điểm (1)\n    ra khỏi H\n  ra khỏi F\n```",
+    id: "ch10-q45", type: "scenario", level: 4, ext: true, tags: ["bang-bam", "bang-ky-hieu", "cau-truc-khoi"],
+    stem: "**Cài đặt bảng băm.** Trình biên dịch dùng **một** bảng băm chung cho mọi phạm vi, có 3 ô, `h(tên) = (vị trí chữ cái, a = 0) mod 3`. Mỗi ô là một dây các nút; mỗi nút ghi tên và **mức** phạm vi. Nút mới luôn chèn vào **đầu** dây. Viết `a₂` là nút `a` ở mức 2.\n```\nvào G (mức 1): khai báo a, b, d\n  vào F (mức 2): khai báo a, e, g\n    vào H (mức 3): khai báo d, b\n      ← thời điểm (1)\n    ra khỏi H\n  ra khỏi F\n```",
     parts: [{
       type: "single",
       stem: "(a) Dây ở ô 0 tại thời điểm (1)?",

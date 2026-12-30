@@ -38,7 +38,7 @@
       ''
     ];
     questions.forEach((q, i) => {
-      lines.push('### Câu ' + (i + 1) + ' *(Mức ' + q.level + ' – ' + LEVELS[q.level] + ' · Ch.' + q.chapter + (q.bank === 'exam' ? ' · Đề cũ' : '') + ')*');
+      lines.push('### Câu ' + (i + 1) + ' *(Mức ' + q.level + ' – ' + LEVELS[q.level] + ' · Ch.' + q.chapter + (q.bank === 'exam' ? ' · Đề cũ' : '') + (q.ext ? ' · ' + U.extLabel(q) : '') + ')*');
       lines.push('');
       lines.push(q.stem);
       if (q.code && q.type !== 'cloze') { lines.push('```c', q.code, '```'); }
@@ -84,7 +84,7 @@
 
     const items = questions.map((q, i) => {
       const box = h('div', { class: 'print-q mb-3 pb-2 border-bottom' },
-        h('div', { class: 'fw-bold mb-1' }, 'Câu ' + (i + 1) + '. ',
+        h('div', { class: 'fw-bold mb-1' }, 'Câu ' + (i + 1) + '. ', U.extBadge(q, 'ms-1'),
           h('span', { class: 'badge ' + U.LEVEL_BADGE[q.level] + ' ms-1' }, 'Mức ' + q.level),
           h('span', { class: 'badge ms-1' }, 'Ch.' + q.chapter),
           q.bank === 'exam' ? h('span', { class: 'badge bg-purple-lt ms-1' }, 'Đề cũ') : null),

@@ -57,7 +57,7 @@ Các quy tắc ở mục 4 của [06](06-quy-trinh-thiet-ke-bai-tap.md) vẫn á
 5. **Giảm đoán bừa:** ô `table` dùng ít nhất 3 mã; câu multi có ít nhất một phương án nhiễu phá được mẹo làm nhanh. Trước khi coi một cách làm nhanh là "mẹo", kiểm xem nó có phải tiêu chí đúng không.
 6. **Câu cloze ghi đủ `choices` ngay trong blueprint.** Không đưa vào `choices` một đáp án khác cũng đúng (vd tách tiền tố chung là một cách viết lại đúng khác).
 7. **Tự luận có thang điểm**: điểm từng ý, lời giải mẫu, cột "Cũng chấp nhận" (xâu khác, cách trình bày khác, văn phạm tương đương), và các sai lầm hay gặp kèm kết quả sai cụ thể.
-8. **Nội dung vượt slide** ghi nhãn "mở rộng ngoài slide" trong `explanation` và đưa vào mục "Cần bạn quyết định".
+8. **Nội dung vượt slide** gắn trường `ext` (nhãn ở đầu câu, xem docs/06), nói rõ vượt ở đâu trong `explanation` và đưa vào mục "Cần bạn quyết định".
 9. **Ghi nguồn** trong `explanation`: "theo dạng đề X năm Y" hoặc "do Claude soạn". Lời giải của nguồn ngoài có thể sai (vd đề cũ Oslo ghi rõ không bảo đảm đúng hết), nên vẫn phải kiểm bằng script.
 
 ## 5. Kiểm đáp án
