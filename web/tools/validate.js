@@ -22,6 +22,13 @@ function check(q, id, nested) {
   }
   if (!q.stem) err(id, 'thiếu stem');
   if (!q.explanation && !nested) err(id, 'thiếu explanation');
+  if (q.essay && !q.solution) err(id, 'bài tự luận thiếu solution (bài làm mẫu)');
+  if (q.solution) {
+    if (q.solution.split('```').length % 2 === 0) err(id, 'solution có khối code chưa đóng');
+    /* Bài làm mẫu phải tự đứng được trong bài thi: không trỏ tới slide, câu kiểm tra hay cách chấm. */
+    const m = q.solution.match(/\btr\.\s?\d|trang \d|\bslide\b|câu kiểm tra|script|Thang điểm|Sai hay gặp|Lỗi hay gặp|Cũng chấp nhận|\d đ(iểm)?\)/i);
+    if (m) err(id, 'solution chứa "' + m[0] + '", phải chuyển sang explanation');
+  }
   if (q.type === 'single' || q.type === 'multi') {
     const oid = (q.options || []).map(o => o.id);
     if (oid.length < 2) err(id, 'ít hơn 2 đáp án');
