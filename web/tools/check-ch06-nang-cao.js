@@ -182,7 +182,7 @@ require('../data/_registry.js'); global.DATA = window.DATA; require('../data/ch0
 const Q_ = id => DATA.chapters[6].questions.find(q => q.id === 'ch6-' + id);
 const picked = q => q.options.filter(o => q.answer.includes(o.id)).map(o => o.text);
 const bare = t => t.replace(/[`\s]/g, '').replace(/[₁₂₃]/g, c => ({ '₁': '1', '₂': '2', '₃': '3' }[c])).replace(/E'/g, 'F').replace(/−/g, '-');
-check('dữ liệu: đủ 34 câu + 5 tự luận', [DATA.chapters[6].questions.filter(q => !q.essay).length, DATA.chapters[6].questions.filter(q => q.essay).length], [34, 5]);
+check('dữ liệu: đủ 51 câu + 5 tự luận', [DATA.chapters[6].questions.filter(q => !q.essay).length, DATA.chapters[6].questions.filter(q => q.essay).length], [51, 5]);
 for (const o of Q_('q28').options)
   check('dữ liệu q28 ' + o.id, h1.trace.includes(bare(o.text)), Q_('q28').answer.includes(o.id));
 check('dữ liệu q27', Q_('q27').blanks.map(b => b.answer), ['3', 'dc#', '234']);
