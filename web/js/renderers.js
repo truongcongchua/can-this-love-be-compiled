@@ -9,6 +9,11 @@
     const cls = res.correct ? 'alert-success' : (res.score > 0 ? 'alert-warning' : 'alert-danger');
     const title = res.correct ? withIco('check-circle', 'Chính xác') : (res.score > 0 ? withIco('circle-half', 'Đúng một phần (' + Math.round(res.score * 100) + '%)') : withIco('x-circle', 'Chưa đúng'));
     const box = h('div', { class: 'fb alert ' + cls, role: 'status' }, h('h4', { class: 'alert-heading' }, title));
+    /* Bài tự luận: bài làm mẫu (chép được vào bài thi) đứng riêng, trước ghi chú đối chiếu. */
+    if (q.solution) box.append(h('section', { class: 'solution' },
+      h('h5', null, withIco('note-pencil', 'Bài làm mẫu')),
+      h('div', { html: md(q.solution) })));
+    if (q.solution && q.explanation) box.append(h('h5', null, 'Đối chiếu và chấm điểm'));
     if (q.explanation) box.append(h('div', { html: md(q.explanation) }));
     if (q.answerMismatch) {
       box.append(h('div', { class: 'mt-2 small text-warning-emphasis fw-medium' },

@@ -55,6 +55,7 @@
       }
       if (withAnswers) {
         lines.push('', '> **Đáp án:** ' + answerLabel(q));
+        if (q.solution) lines.push('> **Bài làm mẫu:**', '> ' + q.solution.replace(/\n/g, '\n> '), '>');
         if (q.explanation) lines.push('> **Giải thích:** ' + q.explanation.replace(/\n/g, '\n> '));
         if (q.ref) lines.push('> *Nguồn: ' + q.ref + '*');
       }
@@ -107,6 +108,7 @@
       if (withAnswers) {
         box.append(h('div', { class: 'alert alert-success py-2 px-3 mt-2 mb-0 small' },
           h('div', null, h('b', null, 'Đáp án: '), answerLabel(q)),
+          q.solution ? h('div', { class: 'mt-1' }, h('b', null, 'Bài làm mẫu:'), h('div', { html: md(q.solution) })) : null,
           q.explanation ? h('div', { class: 'mt-1', html: md(q.explanation) }) : null,
           q.ref ? h('div', { class: 'text-secondary mt-1' }, 'Nguồn: ' + q.ref) : null));
       }
