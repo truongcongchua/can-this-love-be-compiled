@@ -58,6 +58,7 @@ Giới hạn: con số % phụ thuộc cách tách ý, nên danh sách ý phải
 - **Mức 3 Vận dụng:** làm trọn thuật toán trên ví dụ **mới** (không có trong slide) để không học thuộc được.
 - **Mức 4 Vận dụng cao:** ≥ 2 bước suy luận; có bước phát hiện lỗi, kết luận không hiển nhiên, hoặc tự thiết kế.
 - **Tự luận từng bước:** dùng loại `scenario` có sẵn với `essay: true`; các câu con là điểm kiểm tra, lời giải đầy đủ từng bước nằm trong `explanation`.
+- **Bài làm mẫu:** mỗi bài tự luận có thêm trường `solution`, là bài giải chép được vào bài thi: nêu định nghĩa hoặc công thức dùng, lập luận từng ý, kết luận; không nhắc số trang slide hay câu kiểm tra. Thang điểm, cách khác được chấp nhận, lỗi hay gặp và nguồn để ở `explanation`. `validate.js` kiểm việc này.
 - Mọi câu có `explanation`; mọi đáp án của câu single/multi cấp ngoài có `why`; `ref` ghi số trang (`Bài N tr.X`).
 - Đáp án nhiễu là hiểu sai phổ biến, không vô lý; khi có thể, nêu hậu quả cụ thể của cách sai (vd "thiếu ε nên không sinh được `id`").
 
