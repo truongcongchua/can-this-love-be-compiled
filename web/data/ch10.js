@@ -342,7 +342,7 @@ DATA.add({
     ref: "Bài 10 tr.10–14; Semantics 2–4"
   }, {
     id: "ch10-q21", type: "multi", level: 3, partial: true, tags: ["kpl-symtab", "cau-truc-khoi"],
-    stem: "Xét 5 đoạn khai báo KPL sau. Theo đúng cài đặt `checkFreshIdent` và `compileFuncDecl`/`compileBlock` trong `Semantics 3–4`, những đoạn nào **bị báo lỗi `ERR_DUPLICATE_IDENT`**?",
+    stem: "Xét 5 đoạn khai báo KPL sau. Những đoạn nào **bị báo lỗi `ERR_DUPLICATE_IDENT`**?\n\nQuy tắc của bộ kiểm tra KPL (`Semantics 3–4`):\n- Mỗi khi khai báo một tên, `checkFreshIdent` chỉ tìm tên trùng trong **phạm vi hiện hành**, không tìm ở phạm vi bao ngoài.\n- Tên hàm, thủ tục thuộc phạm vi chứa khai báo đó. Tham số và các khai báo trong thân thuộc phạm vi riêng của hàm, thủ tục.",
     options: [
       { id: "a", text: "`CONST m = 1; VAR m : INTEGER;` trong cùng một khối", why: "Đúng (bị lỗi): cùng một `currentScope->objList` không được có hai đối tượng trùng tên dù khác loại (`CONST` vs `VAR`)." },
       { id: "b", text: "`FUNCTION F(x : INTEGER) : INTEGER; VAR x : INTEGER; BEGIN ... END;`", why: "Đúng (bị lỗi): tham số `x` và biến cục bộ `x` được khai báo vào cùng một `Scope` của hàm `F`." },
@@ -1023,7 +1023,7 @@ void checkFreshIdent(char *name) {
     ref: "Bài 10 tr.33, 38–48; Semantics 4"
   }, {
     id: "ch10-tl5", type: "scenario", level: 4, essay: true, tags: ["kpl-typecheck"],
-    stem: "**Tự luận 5 (Thiết kế & Sửa lỗi bộ kiểm tra kiểu KPL).** Trong `5_Semantics_Part4/semantics4_39509b_100pts.c` (dòng 2130–2153), `compileTerm` bị bỏ sót việc kiểm tra kiểu cho factor đầu tiên khi có phép `*` hoặc `/` (vì `compileTerm2` trả về `void`). Hãy thiết kế cách sửa hoàn chỉnh để đáp ứng đủ 4 yêu cầu trên slide trang 40.",
+    stem: "**Tự luận 5 (Thiết kế & Sửa lỗi bộ kiểm tra kiểu KPL).** Trong một bài nộp thực hành `5_Semantics_Part4`, `compileTerm` bị bỏ sót việc kiểm tra kiểu cho factor đầu tiên khi có phép `*` hoặc `/` (vì `compileTerm2` trả về `void`):\n```c\nType* compileTerm(void) {\n  Type* type;\n  type = compileFactor();\n  compileTerm2();\n  return type;\n}\nvoid compileTerm2(void) {\n  Type* type;\n  switch (lookAhead->tokenType) {\n  case SB_TIMES:\n    eat(SB_TIMES);\n    type = compileFactor();\n    checkIntType(type);\n    compileTerm2();\n    break;\n  case SB_SLASH:\n    /* giống SB_TIMES, thay bằng eat(SB_SLASH) */\n  /* các case thuộc FOLLOW(Term2): break; */\n  default:\n    error(ERR_INVALID_TERM, lookAhead->lineNo, lookAhead->colNo);\n  }\n}\n```\nHãy thiết kế cách sửa hoàn chỉnh để đáp ứng đủ 4 yêu cầu trên slide trang 40:\n- Kiểu của biểu thức là kiểu của factor đầu tiên.\n- Nếu có phép toán, factor đầu bắt buộc là kiểu nguyên.\n- Các factor sau dấu phép toán cũng phải được kiểm tra là kiểu nguyên.\n- `compileExpression` trả về kiểu nguyên nếu biểu thức có ít nhất một toán tử.",
     parts: [{
       type: "single",
       stem: "Vì sao chữ ký `void compileTerm2(void)` lại gây ra lỗi ở `compileTerm`, và cách sửa đồng bộ nhất với `compileExpression2`/`compileExpression3` là gì?",
