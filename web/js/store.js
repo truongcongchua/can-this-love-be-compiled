@@ -2,17 +2,26 @@
 (function () {
   'use strict';
   const KEY = 'it3323.v1';
+  const MAX_DRAFTS = 10;
   let mem = null;
-  const blank = () => ({ q: {}, bookmarks: [], history: [] });
+  const blank = () => ({ q: {}, bookmarks: [], history: [], drafts: [] });
 
   function load() {
     if (mem) return mem;
     try { const raw = localStorage.getItem(KEY); mem = raw ? JSON.parse(raw) : blank(); }
     catch (e) { mem = blank(); }
     if (!mem.q) mem = blank();
+    if (!mem.drafts) mem.drafts = [];
+    if (mem.active) { // bản cũ chỉ lưu một bài: chuyển sang danh sách
+      mem.drafts.unshift(Object.assign({ id: 'd' + mem.active.savedAt }, mem.active));
+      delete mem.active; save();
+    }
     return mem;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* bỏ qua */ } }
+
+  /* Tab khác vừa ghi: bỏ bản trong bộ nhớ để lần sau đọc lại, tránh ghi đè bài của tab đó. */
+  if (window.addEventListener) window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) mem = null; });
 
   const Store = {
     /* Ghi kết quả 1 lần trả lời: score trong [0,1]. */
@@ -37,10 +46,10 @@
       d.history.forEach((e, i) => { if (i >= 30) { delete e.ids; delete e.responses; } });  // chỉ giữ chi tiết 30 lần gần nhất
       save(); },
     history() { return load().history; },
-    /* Bài đang làm dở (một bản duy nhất). */
-    saveActive(snap) { load().active = snap; save(); },
-    active() { return load().active || null; },
-    clearActive() { const d = load(); if (d.active) { delete d.active; save(); } },
+    /* Các bài đang làm dở, mới lưu nhất đứng đầu; quá MAX_DRAFTS thì bỏ bài cũ nhất. */
+    saveDraft(snap) { const d = load(); d.drafts = [snap].concat(d.drafts.filter(x => x.id !== snap.id)).slice(0, MAX_DRAFTS); save(); },
+    drafts() { return load().drafts.slice(); },
+    removeDraft(id) { const d = load(), n = d.drafts.length; d.drafts = d.drafts.filter(x => x.id !== id); if (d.drafts.length !== n) save(); },
     all() { return load(); },
     reset() { mem = blank(); save(); },
     theme: {
