@@ -820,7 +820,7 @@ console.log('Đối chiếu đáp án trong web/data/ch11.js');
   eq(grid(Q('q39').parts[1]), [['10', '7'], ['7', '3'], ['8', '5']], 'q39(b) trong file');
   eq(grid(Q('q40')), [['SAI', 'OK', 'OK'], ['OK', 'SAI', 'OK'], ['OK', 'OK', 'SAI'], ['OK', 'LAP', 'SAI']], 'q40 trong file');
   for (const [id, sk, ek] of [['tl5', 1, 1], ['tl6', 0, 0]]) {
-    const src = block(Q(id).stem, sk).replace(/\s+/g, ' '), code = toCode(block(Q(id).explanation, ek));
+    const src = block(Q(id).stem, sk).replace(/\s+/g, ' '), code = toCode(block(Q(id).solution, ek));
     const strip = c => { const used = c.filter(x => x.s).map(x => x.s).join(' '); return c.filter(x => x.s || new RegExp('\\b' + x.l + '\\b').test(used)); };
     eq(canon(strip(code)), canon(strip(dich(src))), id + ': mã trong lời giải trùng mã do bộ dịch sinh từ đề');
   }
