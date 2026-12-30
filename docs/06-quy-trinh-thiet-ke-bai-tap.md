@@ -39,7 +39,7 @@ Số bước trùng với số giai đoạn của "Quy trình ra đề" trong [A
 ### Số câu
 - Khung chung: 18–25 câu/slide. Slide nhóm 1 ([04](04-content-priorities.md)) được vượt khung nếu kết quả đo độ phủ đòi hỏi.
 - Số câu và phân bố là **riêng cho từng slide**, chốt trong blueprint của slide đó; không chép phân bố của bài khác. Ví dụ Bài 3: 34 câu + 5 tự luận.
-- Đừng thêm câu nhớ/hiểu chỉ để đủ số: nếu lý thuyết của slide mỏng thì dồn câu vào phần tính toán.
+- Đừng thêm câu nhớ/hiểu chỉ để đủ số: nếu lý thuyết của slide mỏng thì dồn câu vào phần tính toán. Ngoại lệ đã duyệt 30/12/2026 cho Bài 3, 7, 8, 9: phần cơ bản được bổ sung để câu mức 1–2 chiếm khoảng 66%, gần đề cuối kỳ (`design/chNN-co-ban.md`); câu khó của đề nâng cao gắn `adv: true`.
 
 ## 3. Đo độ phủ (mượn từ kiểm thử)
 | Trong kiểm thử | Khi ra đề | Ngưỡng đạt |
