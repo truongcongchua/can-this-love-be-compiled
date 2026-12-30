@@ -620,7 +620,7 @@ ST`,
   }, {
     id: "ch13-q33", type: "cloze", level: 3,
     tags: ["dia-chi-mang", "sinh-ma-gan-bieu-thuc"],
-    stem: "Slide tr.18 gọi `compileIndexes` nhưng không ghi mã sinh ra. Giả sử quy tắc là:\n- Địa chỉ phần tử = địa chỉ đầu + (chỉ số − 1) × cỡ phần tử, áp dụng lần lượt cho từng chiều.\n- Cỡ phần tử của một chiều là số ô của những gì **một** chỉ số ở chiều đó chọn ra.\n\nBiến cục bộ `m : Array (. 3 .) Of Array (. 4 .) Of Integer` ở offset `4`, `i` ở `16`, `j` ở `17`, `x` ở `18`. Hoàn thành mã của `x := m(. i .)(. j .)`.",
+    stem: "Slide tr.18 gọi `compileIndexes` nhưng không ghi mã sinh ra. Giả sử quy tắc là:\n- Địa chỉ phần tử = địa chỉ đầu + (chỉ số − 1) × cỡ phần tử, áp dụng lần lượt cho từng chiều.\n- Cỡ phần tử của một chiều là số ô của những gì **một** chỉ số ở chiều đó chọn ra.\n\nBiến cục bộ `m : Array (. 3 .) Of Array (. 4 .) Of Integer` ở offset `4`, `i` ở `16`, `j` ở `17`, `x` ở `18`. Hoàn thành mã của `x := m(. i .)(. j .)`.\n\nTrong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
     code: `LA 0,18
 {{b1}}
 LV 0,16

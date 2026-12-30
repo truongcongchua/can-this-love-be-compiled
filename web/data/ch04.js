@@ -269,7 +269,7 @@ DATA.add({
     ref: "Bài 4 tr.17–18"
   }, {
     id: "ch4-q17", type: "multi", level: 3, partial: true, tags: ["kpl-bnf", "kpl-vao-ra", "epsilon"],
-    stem: "Dựa vào toàn bộ văn phạm BNF của KPL (tr.9–15), chọn **tất cả** các chương trình KPL **hợp lệ về cú pháp**.",
+    stem: "Dựa vào toàn bộ văn phạm BNF của KPL (tr.9–15), chọn **tất cả** các chương trình KPL **hợp lệ về cú pháp**. Trong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
     options: [
       { id: "a", text: "`P1`:\n```\nPROGRAM P1;\nVAR n: INTEGER;\nBEGIN\n  n := READI;\n  CALL WRITEI(n)\nEND.\n```", why: "Hợp lệ: khai báo 1 biến ở `VAR`, gán biểu thức `READI` (không `()`), gọi thủ tục `WRITEI` bằng `CALL`." },
       { id: "b", text: "`P2`:\n```\nPROGRAM P2;\nBEGIN\nEND.\n```", why: "Hợp lệ: các phần `CONST`/`TYPE`/`VAR`/`SubDecls` đều tuỳ chọn (luật 03, 05, 07, 09/22) và `<Statement> ::= ε` (luật 55)." },
@@ -671,7 +671,7 @@ END.`,
     ref: "Bài 4 tr.3–4, 6"
   }, {
     id: "ch4-q31", type: "multi", level: 3, partial: true, tags: ["nang-cao", "kpl-bnf", "epsilon"],
-    stem: "Chỉ xét **cú pháp** theo BNF KPL (không xét kiểu hay khai báo). Những lệnh nào hợp lệ?",
+    stem: "Chỉ xét **cú pháp** theo BNF KPL (không xét kiểu hay khai báo). Những lệnh nào hợp lệ? Trong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
     options: [
       { id: "a", text: "`WHILE n > 0 DO BEGIN n := n - 1; ; END`", why: "Đúng: giữa hai dấu `;` và trước `END` là các lệnh rỗng (luật 47, 55)." },
       { id: "b", text: "`m(. i .)(. j + 1 .) := -k * 2`", why: "Đúng: luật 92 cho nhiều cặp `(. .)` nối tiếp; dấu `-` đứng ở đầu biểu thức (luật 76)." },

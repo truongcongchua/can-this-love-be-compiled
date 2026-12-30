@@ -186,7 +186,7 @@ DATA.add({
     ref: "Bài 10 tr.6–7"
   }, {
     id: "ch10-q09", type: "single", level: 2, tags: ["bang-ky-hieu", "cau-truc-khoi"],
-    stem: "Cho khung chương trình `sort` (tr.11, thân các chương trình con lược bớt):\n```pascal\nprogram sort;\n  var a : array (. 10 .) of integer; x : integer;\n  procedure readarray;\n    var i : integer; ...\n  procedure exchange(var i : integer; var j : integer); ...\n  procedure quicksort(m : integer; n : integer);\n    var k : integer; v : integer;\n    function partition(y : integer; z : integer) : integer;\n      var i : integer; j : integer; ...\n```\nTheo giải pháp nhiều bảng ký hiệu, mỗi bảng có con trỏ `header` trỏ tới bảng của phạm vi bao ngoài. Bảng ký hiệu của hàm `partition` (được khai báo bên trong `procedure quicksort`) lưu những định danh nào và con trỏ `header` của nó trỏ trực tiếp tới bảng nào?",
+    stem: "Cho khung chương trình `sort` (tr.11, thân các chương trình con lược bớt):\n```pascal\nprogram sort;\n  var a : array (. 10 .) of integer; x : integer;\n  procedure readarray;\n    var i : integer; ...\n  procedure exchange(var i : integer; var j : integer); ...\n  procedure quicksort(m : integer; n : integer);\n    var k : integer; v : integer;\n    function partition(y : integer; z : integer) : integer;\n      var i : integer; j : integer; ...\n```\nTheo giải pháp nhiều bảng ký hiệu, mỗi bảng có con trỏ `header` trỏ tới bảng của phạm vi bao ngoài. Bảng ký hiệu của hàm `partition` (được khai báo bên trong `procedure quicksort`) lưu những định danh nào và con trỏ `header` của nó trỏ trực tiếp tới bảng nào?\n\nTrong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
     options: [
       { id: "a", text: "Lưu tham trị `y, z` và biến địa phương `i, j`; con trỏ trỏ tới bảng của `quicksort`", why: "Đúng theo sơ đồ trang 11–12." },
       { id: "b", text: "Lưu tham trị `y, z` và biến địa phương `i, j`; con trỏ trỏ thẳng tới bảng của chương trình chính `sort`", why: "Sai: `partition` lồng bên trong `quicksort`, nên phải trỏ tới `quicksort` trước khi qua `quicksort` để ra `sort`." },
@@ -328,7 +328,7 @@ DATA.add({
     ref: "Bài 10 tr.6–7"
   }, {
     id: "ch10-q20", type: "table", level: 3, mode: "text", tags: ["bang-ky-hieu", "kpl-symtab", "cau-truc-khoi"],
-    stem: "Cho chương trình KPL mới với 3 cấp phạm vi lồng nhau:\n```pascal\nPROGRAM Matrix;\n  CONST N = 5;\n  TYPE Row = ARRAY (. 5 .) OF INTEGER;\n  VAR a : Row; k : INTEGER;\n  PROCEDURE Init(VAR a : INTEGER; v : INTEGER);\n    VAR i : INTEGER;\n    FUNCTION Clamp(v : INTEGER) : INTEGER;\n      VAR k : INTEGER;\n      BEGIN (* điểm (1) *) END;\n    BEGIN END;\nBEGIN END.\n```\nTại **điểm (1)** trong thân hàm `Clamp`, `lookupObject` sẽ tìm thấy các định danh dưới đây ở phạm vi nào? Điền mã: `CLAMP`, `INIT`, `MATRIX`, `GLOBAL`.",
+    stem: "Cho chương trình KPL mới với 3 cấp phạm vi lồng nhau:\n```pascal\nPROGRAM Matrix;\n  CONST N = 5;\n  TYPE Row = ARRAY (. 5 .) OF INTEGER;\n  VAR a : Row; k : INTEGER;\n  PROCEDURE Init(VAR a : INTEGER; v : INTEGER);\n    VAR i : INTEGER;\n    FUNCTION Clamp(v : INTEGER) : INTEGER;\n      VAR k : INTEGER;\n      BEGIN (* điểm (1) *) END;\n    BEGIN END;\nBEGIN END.\n```\nTại **điểm (1)** trong thân hàm `Clamp`, `lookupObject` sẽ tìm thấy các định danh dưới đây ở phạm vi nào? Điền mã: `CLAMP`, `INIT`, `MATRIX`, `GLOBAL`.\n\nTrong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
     corner: "Định danh", cols: ["Phạm vi tìm thấy"],
     rows: ["k", "v", "a", "N", "WRITEI"],
     answer: {
@@ -661,7 +661,7 @@ void checkFreshIdent(char *name) {
     ref: "Bài 10 tr.40; Semantics 4"
   }, {
     id: "ch10-q35", type: "scenario", level: 4, tags: ["tuong-duong-kieu", "kpl-typecheck", "tham-tri-tham-bien"],
-    stem: "Xét các khai báo KPL sau:\n```pascal\nTYPE Arr1 = ARRAY (. 10 .) OF INTEGER;\n     Arr2 = ARRAY (. 10 .) OF INTEGER;\n     Arr3 = ARRAY (. 20 .) OF INTEGER;\nVAR  a : Arr1; b : Arr2; c : Arr3;\nPROCEDURE P(VAR u : INTEGER); BEGIN u := u + 1 END;\n```",
+    stem: "Xét các khai báo KPL sau:\n```pascal\nTYPE Arr1 = ARRAY (. 10 .) OF INTEGER;\n     Arr2 = ARRAY (. 10 .) OF INTEGER;\n     Arr3 = ARRAY (. 20 .) OF INTEGER;\nVAR  a : Arr1; b : Arr2; c : Arr3;\nPROCEDURE P(VAR u : INTEGER); BEGIN u := u + 1 END;\n```\nTrong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
     parts: [{
       type: "single",
       stem: "(a) Theo `compileType` (`duplicateType`) và `compareType` của KPL (tr.33, 49), giữa `a := b` và `a := c` lệnh gán nào hợp lệ?",
@@ -765,7 +765,7 @@ void checkFreshIdent(char *name) {
     ref: "Bài 10 tr.45, 48"
   }, {
     id: "ch10-q43", type: "multi", level: 3, partial: true, tags: ["kpl-typecheck", "tham-tri-tham-bien"],
-    stem: "Cho phần khai báo của một chương trình KPL (thân các hàm, thủ tục lược bớt):\n```pascal\nCONST LIM = 4;\nVAR I : INTEGER;\n    C : CHAR;\n    ROW : ARRAY (. 5 .) OF INTEGER;\n    MAT : ARRAY (. 3 .) OF ARRAY (. 5 .) OF INTEGER;\nFUNCTION CODE(X : CHAR) : INTEGER;\nPROCEDURE INC(VAR U : INTEGER; D : INTEGER);\nPROCEDURE SCAN(N : INTEGER);\n```\nXét **riêng rẽ** từng lệnh, đặt trong chương trình chính nếu không nói gì thêm. Bộ kiểm tra ngữ nghĩa `Semantics 4` **chấp nhận** những lệnh nào?",
+    stem: "Cho phần khai báo của một chương trình KPL (thân các hàm, thủ tục lược bớt):\n```pascal\nCONST LIM = 4;\nVAR I : INTEGER;\n    C : CHAR;\n    ROW : ARRAY (. 5 .) OF INTEGER;\n    MAT : ARRAY (. 3 .) OF ARRAY (. 5 .) OF INTEGER;\nFUNCTION CODE(X : CHAR) : INTEGER;\nPROCEDURE INC(VAR U : INTEGER; D : INTEGER);\nPROCEDURE SCAN(N : INTEGER);\n```\nXét **riêng rẽ** từng lệnh, đặt trong chương trình chính nếu không nói gì thêm. Bộ kiểm tra ngữ nghĩa `Semantics 4` **chấp nhận** những lệnh nào?\n\nTrong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
     options: [
       { id: "a", text: "`FOR C := 'a' TO 'f' DO I := I + 1`", why: "Chấp nhận: `compileForSt` chỉ đòi biến đếm là biến và cùng kiểu với hai biểu thức; `CHAR` cũng được." },
       { id: "b", text: "`MAT(. 2 .) := ROW`", why: "Chấp nhận: sau một chỉ số, vế trái còn kiểu mảng 5 số nguyên, `compareType` thấy cùng cấu trúc với `ROW`." },
@@ -996,7 +996,7 @@ void checkFreshIdent(char *name) {
     ref: "Bài 10 tr.24, 32, 34, 41, 44"
   }, {
     id: "ch10-tl4", type: "scenario", level: 4, essay: true, tags: ["kpl-symtab", "kpl-typecheck"],
-    stem: "**Tự luận 4 (Kiểm tra ngữ nghĩa toàn diện chương trình KPL).** Chương trình KPL mới dưới đây đúng cú pháp nhưng chứa **5 lỗi ngữ nghĩa** thuộc **5 mã lỗi `ErrorCode` khác nhau** của bộ kiểm tra `Semantics 4`:\n```pascal\n01: PROGRAM GradeCheck;\n02: CONST MAX = 'Z';\n03:       LIMIT = -MAX;\n04: TYPE  ScoreArr = ARRAY (. 5 .) OF INTEGER;\n05: VAR   scores : ScoreArr;\n06:       i : INTEGER;\n07:       ch : CHAR;\n08: PROCEDURE Update(VAR x : INTEGER; k : INTEGER);\n09:   VAR x : INTEGER;\n10: BEGIN\n11:   x := k + 1\n12: END;\n13: FUNCTION Best(n : INTEGER) : INTEGER;\n14:   VAR m : INTEGER;\n15: BEGIN\n16:   Best := scores(. ch .)\n17: END;\n18: BEGIN\n19:   i := 1;\n20:   MAX := 10;\n21:   i := Best(1, 2);\n22:   CALL Update(i, 3)\n23: END.\n```\nHãy tìm đủ 5 dòng lỗi, ghi đúng tên mã lỗi `ERR_...` và nêu cách sửa từng dòng.",
+    stem: "**Tự luận 4 (Kiểm tra ngữ nghĩa toàn diện chương trình KPL).** Chương trình KPL mới dưới đây đúng cú pháp nhưng chứa **5 lỗi ngữ nghĩa** thuộc **5 mã lỗi `ErrorCode` khác nhau** của bộ kiểm tra `Semantics 4`:\n```pascal\n01: PROGRAM GradeCheck;\n02: CONST MAX = 'Z';\n03:       LIMIT = -MAX;\n04: TYPE  ScoreArr = ARRAY (. 5 .) OF INTEGER;\n05: VAR   scores : ScoreArr;\n06:       i : INTEGER;\n07:       ch : CHAR;\n08: PROCEDURE Update(VAR x : INTEGER; k : INTEGER);\n09:   VAR x : INTEGER;\n10: BEGIN\n11:   x := k + 1\n12: END;\n13: FUNCTION Best(n : INTEGER) : INTEGER;\n14:   VAR m : INTEGER;\n15: BEGIN\n16:   Best := scores(. ch .)\n17: END;\n18: BEGIN\n19:   i := 1;\n20:   MAX := 10;\n21:   i := Best(1, 2);\n22:   CALL Update(i, 3)\n23: END.\n```\nHãy tìm đủ 5 dòng lỗi, ghi đúng tên mã lỗi `ERR_...` và nêu cách sửa từng dòng.\n\nTrong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
     parts: [{
       type: "single",
       stem: "Tại dòng `03` (`LIMIT = -MAX;`) và dòng `09` (`VAR x : INTEGER;` trong `Update`), hai mã lỗi lần lượt là gì?",
