@@ -3,7 +3,9 @@
    bộ nâng cao q20–q32, tl1–tl2: design/ch01-nang-cao.md (đã duyệt 23/12/2026).
    Lưu ý phân biệt nguồn: nội dung bám sát Slides/unit1.pdf; các ví dụ minh họa mới,
    mô tả chi tiết cho Editor/Debugger/Profiler (tr.25 chỉ nêu tên) và ghi chú JIT cho
-   JavaScript (tr.22) là phần bổ trợ do AI soạn thêm và được ghi rõ tại chỗ. */
+   JavaScript (tr.22) là phần bổ trợ do AI soạn thêm và được ghi rõ tại chỗ.
+   Câu cơ bản bổ sung từ q33: design/ch01-co-ban.md (đã duyệt 30/12/2026), kiểm: web/tools/check-co-ban.js.
+   adv: true là câu thuộc phần nâng cao, không nằm trong phần luyện mặc định. */
 
 DATA.add({
   id: 1, title: "Bộ xử lý ngôn ngữ và trình biên dịch",
@@ -380,7 +382,7 @@ Mã máy tuyệt đối (main.exe)`,
      Bootstrapping (q20–q23, tl1) và nội dung tệp đối tượng (q29) là phần mở rộng ngoài slide do AI soạn.
      Đáp án kiểm bằng web/tools/check-ch01.js. */
   {
-    id: "ch1-q20", type: "table", level: 3, ext: true, mode: "text", tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
+    id: "ch1-q20", type: "table", level: 3, adv: true, ext: true, mode: "text", tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
     stem: "Ký hiệu `N → Đ [T]` là trình biên dịch dịch ngôn ngữ `N` sang `Đ`, bản thân đang ở dạng `T`. Bản ở dạng mã máy `M` thì chạy được trên máy `M`. Khi một chương trình được dịch, chức năng của nó giữ nguyên, chỉ **dạng** đổi.\n\nNgôn ngữ `MUN`, hai máy `P` và `R`. Đang có:\n```\nE  = MUN → P [P]      (bản chạy)\nS1 = MUN → P [MUN]    (mã nguồn của E)\nS2 = MUN → R [MUN]    (S1 sau khi sửa phần sinh mã)\n```\nĐiền **ngôn ngữ đích** và **dạng** của sản phẩm sau mỗi lần dịch. Gõ mã: `MUN`, `P`, `R`.",
     corner: "Lần dịch", cols: ["Đích", "Dạng"],
     rows: [
@@ -393,7 +395,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "Hai quy tắc: **đích** của sản phẩm lấy từ tệp **được dịch**; **dạng** của sản phẩm lấy từ đích của trình biên dịch **đang chạy**.\n- (1) `E` sinh mã `P`, nên `S2` thành `MUN → R [P]`: chạy trên `P`, sinh mã cho `R`.\n- (2) Sản phẩm (1) sinh mã `R`, nên `S2` thành `MUN → R [R]`: đây là trình biên dịch chạy hẳn trên `R`.\n- (3) và (4) đều cho `MUN → P [R]`, dù (3) chạy trên máy `R` còn (4) chạy trên máy `P`. Máy đang chạy không quyết định sản phẩm.",
     ref: "Bài 1 tr.19 (mở rộng)"
   }, {
-    id: "ch1-q21", type: "single", level: 4, ext: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
+    id: "ch1-q21", type: "single", level: 4, adv: true, ext: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
     stem: "`N → Đ [T]` là trình biên dịch dịch `N` sang `Đ`, bản thân đang ở dạng `T`; dạng mã máy `M` chạy được trên máy `M`. Đang có:\n```\nC → X [X]    (bản chạy)\nL → X [C]    (mã nguồn)\nL → Y [L]    (mã nguồn)\n```\nKhông viết thêm mã, được chép tệp giữa hai máy `X` và `Y`. Mỗi lần chạy một trình biên dịch trên một mã nguồn tính là một lần dịch. Cần **ít nhất** mấy lần dịch để có `L → Y [Y]`?",
     options: [
       { id: "a", text: "3", why: "Đúng: tạo `L → X [X]`, rồi `L → Y [X]`, rồi `L → Y [Y]`." },
@@ -405,7 +407,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "```\nLần 1: C → X [X]  dịch  L → X [C]  được  L → X [X]\nLần 2: L → X [X]  dịch  L → Y [L]  được  L → Y [X]\nLần 3: L → Y [X]  dịch  L → Y [L]  được  L → Y [Y]\n```\nMã nguồn `L → Y [L]` được dịch **hai lần**: lần đầu để có bản sinh mã `Y`, lần sau để chính bản đó đổi sang dạng `Y`.",
     ref: "Bài 1 tr.19 (mở rộng)"
   }, {
-    id: "ch1-q22", type: "multi", level: 4, ext: true, partial: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping", "compiler-interpreter-vm"],
+    id: "ch1-q22", type: "multi", level: 4, adv: true, ext: true, partial: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping", "compiler-interpreter-vm"],
     stem: "`N → Đ [T]` là trình biên dịch dịch `N` sang `Đ`, bản thân đang ở dạng `T`; dạng mã máy `M` chạy được trên máy `M`. Hai máy `A` và `B` khác loại CPU. Đang có:\n```\nC → A [A]     (bản chạy)\nK → B [C]     (mã nguồn)\nK → VM [K]    (mã nguồn)\nMáy ảo thực thi mã VM, chỉ có bản chạy trên A\n```\nKhông viết thêm mã, được chép tệp giữa hai máy. Chọn **tất cả** những việc làm được.",
     options: [
       { id: "a", text: "Dịch một chương trình viết bằng `K` để nó chạy trực tiếp trên `B`", why: "Đúng: dịch `K → B [C]` bằng `C → A` để có `K → B [A]`, rồi dùng bản này." },
@@ -419,7 +421,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "Các sản phẩm tạo được:\n- `C → A` dịch `K → B [C]`, được `K → B [A]`.\n- `K → B [A]` dịch `K → VM [K]`, được `K → VM [B]`.\n\nVì vậy chương trình `K` chạy được trên `B` (mã máy `B`) và trên `A` (mã `VM` cộng máy ảo). Không có gì mang được chương trình `C` hay chính máy ảo sang `B`.",
     ref: "Bài 1 tr.18, 19 (mở rộng)"
   }, {
-    id: "ch1-q23", type: "scenario", level: 4, ext: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
+    id: "ch1-q23", type: "scenario", level: 4, adv: true, ext: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
     stem: "`S` là mã nguồn của một trình biên dịch dịch `L` sang mã máy `M`, viết bằng chính `L`, có bộ sinh mã **mới** cho mã chạy nhanh. `C₀` là một trình biên dịch `L` sang `M` **cũ**, chạy được trên `M`: nó dịch **đúng**, nhưng mã nó sinh ra chạy chậm.\n```\nC₁ = kết quả khi C₀ dịch S\nC₂ = kết quả khi C₁ dịch S\nC₃ = kết quả khi C₂ dịch S\n```\nVới cùng một mã nguồn đầu vào, trình biên dịch tạo từ `S` luôn cho cùng một kết quả.",
     parts: [{
       type: "single",
@@ -459,7 +461,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "Tách hai thứ của mỗi bản:\n```\nBản   Mã của bản thân   Mã nó sinh ra\nC₀    (không xét)       chậm (cũ)\nC₁    chậm (C₀ sinh)    nhanh (theo S)\nC₂    nhanh (C₁ sinh)   nhanh (theo S)\nC₃    nhanh (C₂ sinh)   nhanh (theo S)\n```\nTừ `C₂` trở đi mọi bản giống nhau. Vì vậy người ta dịch ba lần rồi so hai bản cuối.",
     ref: "Bài 1 tr.19 (mở rộng)"
   }, {
-    id: "ch1-q24", type: "table", level: 3, mode: "text", tags: ["chuoi-xu-ly-nhieu-tep", "cong-cu-lien-quan"],
+    id: "ch1-q24", type: "table", level: 3, adv: true, mode: "text", tags: ["chuoi-xu-ly-nhieu-tep", "cong-cu-lien-quan"],
     stem: "Dự án C, mỗi tệp `.c` được dịch riêng rồi ghép lại. Với mỗi tình huống, lỗi **lộ ra đầu tiên** ở đâu? Gõ mã:\n- `TXL` = tiền xử lý\n- `BD` = biên dịch\n- `LK` = liên kết\n- `CHAY` = không khâu nào báo lỗi, chỉ sai khi chạy\n\nDùng trình biên dịch C thông thường; chỉ tính lỗi, không tính cảnh báo.",
     corner: "Tình huống", cols: ["Khâu"],
     rows: [
@@ -474,7 +476,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "- Hàng 1: chính bộ tiền xử lý phải mở tệp header.\n- Hàng 2: bộ tiền xử lý chỉ thay chữ, cho ra `int a[5;];`. Tới trình biên dịch mới sai cú pháp.\n- Hàng 3: từng tệp đều hợp lệ; khi ghép mới thấy tên `dem` có hai định nghĩa.\n- Hàng 4: `static` giữ `doi` ở riêng trong `n.c`, nên bộ liên kết không tìm ra `doi` cho `m.c`.\n- Hàng 5: bộ liên kết của C chỉ so **tên**, không so kiểu, nên vẫn ghép được và chạy ra kết quả sai.\n- Hàng 6: `BP(1+2)` thành `1+2*1+2`, in ra 5.",
     ref: "Bài 1 tr.17"
   }, {
-    id: "ch1-q25", type: "single", level: 3, tags: ["chuoi-xu-ly-nhieu-tep", "dich-lai"],
+    id: "ch1-q25", type: "single", level: 3, adv: true, tags: ["chuoi-xu-ly-nhieu-tep", "dich-lai"],
     stem: "Một dự án C có các dòng `#include` sau:\n```\nmain.c  gồm  ve.h\nve.c    gồm  ve.h, mau.h\ndiem.c  gồm  diem.h\nmau.c   gồm  mau.h\nve.h    gồm  diem.h\n```\nCả dự án đã được dịch xong. Bây giờ bạn thêm một trường vào `struct` trong `diem.h`. **Ít nhất** phải làm gì để chương trình chắc chắn đúng?",
     options: [
       { id: "a", text: "Dịch lại `main.c`, `ve.c`, `diem.c`, rồi liên kết", why: "Đúng: đó là mọi tệp `.c` nhận `diem.h`, trực tiếp hoặc qua `ve.h`." },
@@ -486,7 +488,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "Bộ tiền xử lý chép nội dung header vào từng tệp `.c`, kể cả header nằm trong header khác. `diem.h` tới `diem.c` trực tiếp, tới `main.c` và `ve.c` qua `ve.h`. `mau.c` không nhận `diem.h` nên giữ nguyên `mau.o`.",
     ref: "Bài 1 tr.17"
   }, {
-    id: "ch1-q26", type: "scenario", level: 4, tags: ["compiler-interpreter-vm", "chi-phi-dich"],
+    id: "ch1-q26", type: "scenario", level: 4, adv: true, tags: ["compiler-interpreter-vm", "chi-phi-dich"],
     stem: "Một chương trình có 200 lệnh nguồn. Gọi `E` là tổng số lượt lệnh được thực hiện trong một lần chạy (lệnh trong vòng lặp tính nhiều lượt). Số liệu **giả định**:\n```\nMô hình            Dịch trước          Chạy\n                   (mỗi lệnh nguồn)    (mỗi lượt lệnh)\nCompiler           40 µs               1 µs\nInterpreter thuần  0 µs                11 µs\nLai (có VM)        10 µs               4 µs\n```\nInterpreter thuần phải phân tích lại lệnh ở mỗi lượt, đã tính trong 11 µs.",
     parts: [{
       type: "single",
@@ -525,7 +527,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "Chi phí = (dịch trước) + (số lần chạy) × `E` × (chi phí mỗi lượt).\n- Chạy ít: phần dịch trước chiếm nhiều, compiler chưa chắc nhanh nhất.\n- Chạy nhiều: phần chạy chiếm nhiều, compiler thắng.\n\nVì vậy \"compiler nhanh hơn\" chỉ đúng khi nói về **tốc độ chạy**, chưa chắc đúng cho tổng thời gian dịch và chạy.",
     ref: "Bài 1 tr.13, 18"
   }, {
-    id: "ch1-q27", type: "multi", level: 4, partial: true, tags: ["compiler-interpreter-vm", "cu-phap-ngu-nghia"],
+    id: "ch1-q27", type: "multi", level: 4, adv: true, partial: true, tags: ["compiler-interpreter-vm", "cu-phap-ngu-nghia"],
     stem: "Cho chương trình viết bằng một ngôn ngữ giả định (dòng 4 sai cú pháp):\n```\n1  nhap n\n2  in \"bat dau\"\n3  neu n < 0 thi nhay toi 5\n4  in n +\n5  in \"xong\"\n```\n- **Interpreter thuần** đọc, phân tích và thực hiện **từng dòng**; dòng bị nhảy qua thì không phân tích.\n- **Compiler** và **mô hình lai** dịch **cả tệp** trước; gặp lỗi thì không tạo bản dịch.\n\nChọn **tất cả** phát biểu đúng.",
     options: [
       { id: "a", text: "Với `n = -1`, interpreter thuần in cả hai dòng chữ và không báo lỗi", why: "Đúng: dòng 3 nhảy tới dòng 5, dòng 4 không bao giờ được phân tích." },
@@ -539,7 +541,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "Thời điểm báo lỗi phụ thuộc vào lúc phân tích cú pháp:\n- Dịch cả tệp trước (compiler, lai): lỗi ở bất kỳ dòng nào cũng được báo trước khi chạy.\n- Phân tích từng dòng khi chạy tới (interpreter thuần): lỗi chỉ lộ nếu đường chạy đi qua dòng đó.",
     ref: "Bài 1 tr.18, 21"
   }, {
-    id: "ch1-q28", type: "table", level: 3, mode: "text", tags: ["chuoi-xu-ly-nhieu-tep", "tep-doi-tuong"],
+    id: "ch1-q28", type: "table", level: 3, adv: true, mode: "text", tags: ["chuoi-xu-ly-nhieu-tep", "tep-doi-tuong"],
     stem: "Ba tệp mã máy với **phân phối bộ nhớ logic**, mỗi tệp tính địa chỉ từ 0: `A` dài 120 ô nhớ, `B` dài 80, thư viện `T` dài 50. Khâu `loader / link-editor` đặt chúng liền nhau theo thứ tự `A`, `B`, `T`, bắt đầu tại địa chỉ 1000. Điền **địa chỉ tuyệt đối** (số thập phân).",
     corner: "Vị trí", cols: ["Địa chỉ"],
     rows: [
@@ -553,7 +555,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "Địa chỉ đầu: `A` tại 1000, `B` tại 1000 + 120 = 1120, `T` tại 1120 + 80 = 1200. Địa chỉ tuyệt đối = địa chỉ đầu của tệp + địa chỉ logic.\n- 1000 + 40 = 1040; 1120 + 24 = 1144; 1120 + 60 = 1180; 1200 + 10 = 1210.\n- `A` dài 136 thì `B` bắt đầu tại 1136, nên `g` ở 1136 + 24 = 1160. `B` không sửa gì mà địa chỉ tuyệt đối vẫn đổi: phải ghép lại, và mọi lời gọi `g` phải theo địa chỉ mới.",
     ref: "Bài 1 tr.17"
   }, {
-    id: "ch1-q29", type: "multi", level: 3, ext: "part", partial: true, tags: ["chuoi-xu-ly-nhieu-tep", "tep-doi-tuong"],
+    id: "ch1-q29", type: "multi", level: 3, adv: true, ext: "part", partial: true, tags: ["chuoi-xu-ly-nhieu-tep", "tep-doi-tuong"],
     stem: "`main.c` được dịch riêng thành `main.o` (mã máy với phân phối bộ nhớ logic), chưa ghép với tệp nào. Để ghép được, bộ liên kết **cần** `main.o` cho biết những gì? Chọn **tất cả** ý đúng.",
     options: [
       { id: "a", text: "Mã máy, với địa chỉ tính từ đầu phần của tệp", why: "Đúng: đây chính là phân phối bộ nhớ logic ở tr.17." },
@@ -567,7 +569,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "Khi dịch riêng, trình biên dịch và assembler chỉ thấy một tệp. Chúng để lại ba thứ cho bộ liên kết: mã theo địa chỉ logic, danh sách tên (đã định nghĩa và còn thiếu), và danh sách chỗ cần sửa địa chỉ. Địa chỉ thật chỉ có sau khi đặt mọi tệp cạnh nhau.",
     ref: "Bài 1 tr.17 (mở rộng)"
   }, {
-    id: "ch1-q30", type: "table", level: 3, mode: "text", tags: ["bo-xu-ly-ngon-ngu"],
+    id: "ch1-q30", type: "table", level: 3, adv: true, mode: "text", tags: ["bo-xu-ly-ngon-ngu"],
     stem: "Xét **đúng câu chữ** hai định nghĩa trong slide:\n- **Tr.15, bộ xử lý ngôn ngữ:** đọc chương trình ở một ngôn ngữ, dịch sang chương trình tương đương ở **ngôn ngữ khác**.\n- **Tr.19, compiler:** dịch từ ngôn ngữ **cấp cao** sang ngôn ngữ **cấp thấp**.\n\nGõ mã: `19` = thỏa cả hai, `15` = chỉ thỏa tr.15, `0` = không thỏa định nghĩa nào.",
     corner: "Công cụ", cols: ["Mã"],
     rows: [
@@ -582,7 +584,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "- TypeScript và JavaScript đều là ngôn ngữ cấp cao: chỉ thỏa tr.15.\n- Mã máy và hợp ngữ đều là cấp thấp: chỉ thỏa tr.15.\n- Căn lề không đổi ngôn ngữ; đếm câu lệnh không tạo ra chương trình tương đương: không thỏa định nghĩa nào.\n- Fortran sang hợp ngữ, Go sang mã máy: từ cấp cao sang cấp thấp, thỏa cả hai.\n\n**Lưu ý:** tr.16 mô tả compiler là dịch \"sang mã máy\", hẹp hơn tr.17 và tr.19 (đích có thể là Assembly). Ngoài thực tế, người ta vẫn gọi công cụ dịch TypeScript là compiler.",
     ref: "Bài 1 tr.15, 16, 19"
   }, {
-    id: "ch1-q31", type: "table", level: 4, mode: "text", tags: ["compiler-interpreter-vm"],
+    id: "ch1-q31", type: "table", level: 4, adv: true, mode: "text", tags: ["compiler-interpreter-vm"],
     stem: "Mỗi hàng là **toàn bộ** điều biết được về một công cụ. Chỉ xét ba mô hình ở tr.18. Gõ mã:\n- `BD` = chỉ có thể là compiler\n- `TD` = chỉ có thể là interpreter thuần\n- `LAI` = chỉ có thể là mô hình lai (mã trung gian + VM)\n- `KXD` = không xác định, hợp với từ hai mô hình trở lên",
     corner: "Quan sát", cols: ["Mô hình"],
     rows: [
@@ -596,7 +598,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "- Hàng 1: tệp là mã máy, không cần chương trình nào khác để chạy.\n- Hàng 2: phân tích lại mã nguồn ở mỗi lượt nghĩa là không có bản dịch nào được giữ.\n- Hàng 3: `.kb` là mã trung gian, `kbrun` là máy ảo.\n- Hàng 4: compiler và mô hình lai đều phân tích cả tệp trước khi chạy.\n- Hàng 5: tr.13 nói điều này cho ngôn ngữ cấp cao nói chung, nên không phân biệt được mô hình nào.",
     ref: "Bài 1 tr.13, 18"
   }, {
-    id: "ch1-q32", type: "multi", level: 3, partial: true, tags: ["cu-phap-ngu-nghia"],
+    id: "ch1-q32", type: "multi", level: 3, adv: true, partial: true, tags: ["cu-phap-ngu-nghia"],
     stem: "Dùng các quy tắc cho sẵn:\n- **C:** `/` giữa hai số nguyên bỏ phần lẻ; `%` mang dấu của số bị chia; `x > y` cho 1 hoặc 0, tính từ trái sang; `^` là XOR từng bit.\n- **Python 3:** `/` cho số thực; `%` mang dấu của số chia; `x > y > z` nghĩa là `x > y` **và** `y > z`; `**` là lũy thừa.\n- Các phép còn lại như toán học.\n\nChọn **tất cả** các cặp **viết giống hệt nhau nhưng khác nghĩa**.",
     options: [
       { id: "a", text: "`7 / 2` ở C và `7 / 2` ở Python", why: "Đúng: C cho 3, Python cho 3.5." },
@@ -613,7 +615,7 @@ Mã máy tuyệt đối (main.exe)`,
 
   /* ======================= TỰ LUẬN (essay: true) ======================= */
   {
-    id: "ch1-tl1", type: "scenario", level: 4, ext: true, essay: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
+    id: "ch1-tl1", type: "scenario", level: 4, adv: true, ext: true, essay: true, tags: ["ba-ngon-ngu-compiler", "bootstrapping"],
     stem: "**Tự luận 1.** `N → Đ [T]` là trình biên dịch dịch `N` sang `Đ`, bản thân đang ở dạng `T`; dạng mã máy `M` chạy được trên máy `M`.\n\nNhóm bạn thiết kế ngôn ngữ mới `SEN` và muốn trình biên dịch của nó viết bằng chính `SEN`. Máy `M` chỉ có `C → M [M]`.\n- (a) Vì sao chỉ viết `SEN → M [SEN]` thì chưa dùng được?\n- (b) `SEN0` là một tập con nhỏ của `SEN`. Lập kế hoạch: viết những mã nguồn nào, dịch theo thứ tự nào để có `SEN → M [M]`?\n- (c) Từ nay nhóm muốn sửa trình biên dịch bằng `SEN` đầy đủ và bỏ hẳn phần viết bằng `C`. Có được không, vì sao?\n- (d) Máy `N` chưa có trình biên dịch nào. Cần viết gì và dịch mấy lần để có `SEN → N [N]`?\n\nLàm ra giấy trước, rồi trả lời các điểm kiểm tra.",
     parts: [{
       type: "single",
@@ -653,7 +655,7 @@ Mã máy tuyệt đối (main.exe)`,
     explanation: "**Thang điểm (10đ):**\n- (a) 2đ: nêu vòng luẩn quẩn, và `C → M` không đọc được `SEN`.\n- (b) 3đ: hai mã nguồn đúng (1,5); hai lần dịch ghi đủ ba ngôn ngữ (1,5).\n- (c) 2đ: được, vì là tập con (1); phải giữ bản chạy cũ (1).\n- (d) 3đ: chỉ sửa phần sinh mã (1); hai lần dịch đúng (2).\n\n**Cũng chấp nhận:** viết thẳng `SEN → M [C]` rồi dùng nó dịch `SEN → M [SEN]` (cũng 2 lần, nhưng phải viết bộ dịch cho cả ngôn ngữ bằng `C`); viết trình thông dịch `SEN` bằng `C`; dùng thêm tập con trung gian; vẽ sơ đồ chữ T.\n\n**Lỗi hay gặp:** coi `SEN → N [M]` là đã xong; đòi máy `N` phải có sẵn trình biên dịch `C`.",
     ref: "Bài 1 tr.19 (mở rộng)"
   }, {
-    id: "ch1-tl2", type: "scenario", level: 3, essay: true, tags: ["chuoi-xu-ly-nhieu-tep", "tep-doi-tuong", "dich-lai"],
+    id: "ch1-tl2", type: "scenario", level: 3, adv: true, essay: true, tags: ["chuoi-xu-ly-nhieu-tep", "tep-doi-tuong", "dich-lai"],
     stem: "**Tự luận 2.** Cho dự án C gồm ba tệp:\n```\n/* kho.h */\n#define GIOI_HAN 3\nint them(int x);\nint tong(void);\n```\n```\n/* kho.c */\n#include \"kho.h\"\nstatic int o[GIOI_HAN];\nstatic int n = 0;\nint them(int x) {\n  if (n == GIOI_HAN) return 0;\n  o[n++] = x;\n  return 1;\n}\nint tong(void) {\n  int s = 0;\n  for (int i = 0; i < n; i++) s += o[i];\n  return s;\n}\n```\n```\n/* main.c */\n#include <stdio.h>\n#include \"kho.h\"\nint main(void) {\n  for (int i = 1; i <= 5; i++) them(i * i);\n  printf(\"%d\\n\", tong());\n  return 0;\n}\n```\n- (a) Sau tiền xử lý, hai dòng của `kho.c` có `GIOI_HAN` thành gì?\n- (b) Với `main.o` và `kho.o`: tên nào được định nghĩa cho tệp khác dùng, tên nào còn thiếu, tên nào chỉ dùng trong tệp?\n- (c) Chương trình in gì? Đổi `GIOI_HAN` thành 5, chỉ dịch lại `main.c` rồi liên kết thì in gì? Muốn đúng phải làm gì?\n- (d) Từ dự án ban đầu, bỏ `static` trước `n` trong `kho.c`, đồng thời thêm `int n = 0;` ngoài mọi hàm trong `main.c`, rồi dịch lại cả hai. Lỗi ở khâu nào, vì sao?\n\nLàm ra giấy trước, rồi trả lời các điểm kiểm tra.",
     parts: [{
       type: "single",
@@ -692,5 +694,64 @@ Mã máy tuyệt đối (main.exe)`,
     solution: "**(a)** `static int o[3];` và `if (n == 3) return 0;`.\n\n**(b)**\n```\nTệp      Định nghĩa cho tệp khác   Còn thiếu            Chỉ dùng trong tệp\nmain.o   main                      them, tong, printf   (không có)\nkho.o    them, tong                (không có)           o, n\n```\n**(c)** In **14** (1 + 4 + 9; số 16 và 25 bị từ chối vì kho đầy). Đổi thành 5 và chỉ dịch lại `main.c`: vẫn in **14**, vì số 3 đã nằm trong `kho.o` cũ. Phải dịch lại `kho.c` rồi liên kết, khi đó in **55** (1 + 4 + 9 + 16 + 25).\n\n**(d)** Lỗi ở khâu **liên kết**. Mỗi tệp tự nó hợp lệ, nhưng khi ghép thì tên `n` có hai định nghĩa. Lúc đầu không sao vì `static` giữ `n` ở riêng trong `kho.c`.",
     explanation: "**Thang điểm (10đ):**\n- (a) 1,5đ: hai dòng đúng.\n- (b) 3đ: mỗi tệp 1,5.\n- (c) 3,5đ: 14 (1); vẫn 14 kèm lý do (1,5); dịch lại `kho.c` và được 55 (1).\n- (d) 2đ: khâu liên kết (1); lý do (1).\n\n**Cũng chấp nhận:** ở (b) không ghi `printf` nhưng ghi \"và hàm thư viện\"; ở (c) trả lời \"dịch lại cả hai tệp\".\n\n**Lỗi hay gặp:** trả lời 55 ngay sau khi sửa `kho.h`; cho rằng lỗi ở (d) do trình biên dịch báo.",
     ref: "Bài 1 tr.17"
+  },
+
+  /* ---- Câu cơ bản bổ sung (mức 1–2), thiết kế: design/ch01-co-ban.md ---- */
+  {
+    id: "ch1-q33", type: "single", level: 1, tags: ["bo-xu-ly-ngon-ngu"],
+    stem: "Theo slide, khi nào người dùng có thể ra lệnh thực hiện **chương trình đích**?",
+    options: [
+      { id: "a", text: "Khi chương trình đích viết trên mã máy", why: "Đúng như trang 15." },
+      { id: "b", text: "Khi chương trình đích viết bằng Assembly", why: "Assembly còn phải qua Assembler mới thành mã máy." },
+      { id: "c", text: "Khi chương trình nguồn đã đúng cú pháp", why: "Đúng cú pháp mới chỉ là điều kiện để dịch tiếp." },
+      { id: "d", text: "Khi chương trình nguồn viết bằng ngôn ngữ cấp cao", why: "Chương trình cấp cao phải được dịch trước." }
+    ],
+    answer: ["a"],
+    explanation: "Bộ xử lý ngôn ngữ chỉ bảo đảm chương trình đích **tương đương** với chương trình nguồn. Muốn chạy ngay thì đích phải là mã máy.",
+    ref: "Bài 1 tr.15"
+  }, {
+    id: "ch1-q34", type: "single", level: 1, tags: ["compiler-interpreter-vm"],
+    stem: "Theo trang 21, trình thông dịch biến mỗi lệnh nguồn thành gì?",
+    options: [
+      { id: "a", text: "Một đoạn chương trình trong ngôn ngữ trung gian", why: "Đúng như trang 21." },
+      { id: "b", text: "Một tệp `.exe` riêng để chạy về sau", why: "Tạo tệp thực thi là cách của trình biên dịch." },
+      { id: "c", text: "Một nút trong cây phân tích cú pháp của cả chương trình", why: "Trình thông dịch xử lý từng lệnh, không chờ cả chương trình." },
+      { id: "d", text: "Một dòng trong bảng ký hiệu", why: "Bảng ký hiệu lưu thông tin định danh, không lưu lệnh." }
+    ],
+    answer: ["a"],
+    explanation: "Lệnh được dịch và chạy trực tiếp từng lệnh một.",
+    ref: "Bài 1 tr.21"
+  }, {
+    id: "ch1-q35", type: "single", level: 2, tags: ["ngon-ngu-cap-cao"],
+    stem: "Chương trình Assembly viết cho máy `M1` không dùng được trên máy `M2` có tập lệnh khác. Chương trình C chỉ dùng thư viện chuẩn thì chỉ cần dịch lại. Điều này minh họa đặc trưng nào của ngôn ngữ cấp cao?",
+    options: [
+      { id: "a", text: "Độc lập với máy tính", why: "Đúng: mã nguồn không gắn với tập lệnh của một máy." },
+      { id: "b", text: "Gần với ngôn ngữ tự nhiên", why: "Nói về cách diễn đạt, không nói về việc chuyển máy." },
+      { id: "c", text: "Chương trình thực hiện chậm hơn", why: "Nói về tốc độ, tình huống không so tốc độ." },
+      { id: "d", text: "Chương trình dễ đọc và dễ bảo trì", why: "Tình huống không nói tới việc đọc hay sửa chương trình." }
+    ],
+    answer: ["a"],
+    explanation: "Phần phụ thuộc máy do trình biên dịch của từng máy lo.",
+    ref: "Bài 1 tr.13"
+  }, {
+    id: "ch1-q36", type: "table", level: 2, mode: "text", tags: ["cu-phap-ngu-nghia"],
+    stem: "Mỗi quy định sau của ngôn ngữ C nói về **cú pháp** hay **ngữ nghĩa**? Gõ `CP` = cú pháp, `NN` = ngữ nghĩa.",
+    corner: "Quy định", cols: ["Loại"],
+    rows: ["Điều kiện của lệnh if phải đặt trong cặp ngoặc tròn", "Lệnh while lặp chừng nào điều kiện còn đúng", "Lệnh gán phải kết thúc bằng dấu chấm phẩy", "Phép % giữa hai số nguyên cho phần dư"],
+    answer: { "0|0": "CP", "1|0": "NN", "2|0": "CP", "3|0": "NN" },
+    explanation: "Cú pháp quy định **cách viết**; ngữ nghĩa quy định **ý nghĩa** của cái đã viết.",
+    ref: "Bài 1 tr.14"
+  }, {
+    id: "ch1-q37", type: "single", level: 2, tags: ["compiler-interpreter-vm"],
+    stem: "Một chương trình C đã được dịch thành tệp `.exe` chứa đủ mọi thư viện cần dùng. Chép tệp sang máy khác cùng loại CPU và hệ điều hành, nhưng máy này **không có** trình biên dịch C. Chương trình có chạy được không?",
+    options: [
+      { id: "a", text: "Có, vì tệp đã là mã máy", why: "Đúng: việc dịch đã xong từ trước." },
+      { id: "b", text: "Không, vì mỗi lần chạy phải dịch lại mã nguồn", why: "Đó là cách của trình thông dịch." },
+      { id: "c", text: "Không, vì máy mới thiếu tệp mã nguồn `.c`", why: "Chạy tệp `.exe` không cần mã nguồn." },
+      { id: "d", text: "Có, nhưng chỉ chạy được từng lệnh trên cửa sổ console", why: "Đó là cách chạy của ngôn ngữ thông dịch ở trang 22." }
+    ],
+    answer: ["a"],
+    explanation: "Compiler chỉ cần lúc dịch; interpreter thì phải có mặt mỗi lần chạy.",
+    ref: "Bài 1 tr.18"
   }]
 });

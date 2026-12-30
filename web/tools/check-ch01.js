@@ -174,7 +174,7 @@ require('../data/_registry.js'); global.DATA = window.DATA; require('../data/ch0
 const qs = DATA.chapters[1].questions, Q = id => qs.find(q => q.id === 'ch1-' + id);
 const picked = q => q.options.filter(o => q.answer.includes(o.id)).map(o => o.text);
 const cells = id => Object.values(Q(id).answer);
-check('dữ liệu: 32 câu + 2 tự luận', [qs.filter(q => !q.essay).length, qs.filter(q => q.essay).length], [32, 2]);
+check('dữ liệu: 37 câu + 2 tự luận', [qs.filter(q => !q.essay).length, qs.filter(q => q.essay).length], [37, 2]);
 check('dữ liệu q20', cells('q20'), [r1, r2, r3, r4].flatMap(x => [comp(x).to, form(x)]));
 check('dữ liệu q21', picked(Q('q21')), [String(minRuns(k21, ['X', 'Y'], 'L>Y[Y]'))]);
 check('dữ liệu q22', ['a', 'b', 'c', 'd', 'e', 'f'].map(o => Q('q22').answer.includes(o)),
