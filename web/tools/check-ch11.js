@@ -154,7 +154,7 @@ ok(ch11 && ch11.notes.length === 7, 'ch11 có đúng 7 thẻ kiến thức K1–
 const qs = ch11.questions;
 const nonEssay = qs.filter(q => !q.essay);
 const essays = qs.filter(q => q.essay);
-ok(nonEssay.length === 40 && essays.length === 6, 'ch11 có đúng 40 câu trắc nghiệm + 6 tự luận');
+ok(nonEssay.length === 62 && essays.length === 6, 'ch11 có đúng 62 câu trắc nghiệm + 6 tự luận');
 const byId = Object.fromEntries(qs.map(q => [q.id, q]));
 
 /* ---------- 4. Kiểm tra mini-markdown (không có * bên trong **...**) ---------- */
