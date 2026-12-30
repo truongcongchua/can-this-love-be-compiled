@@ -3,7 +3,9 @@
    Quy ước: "→" luật sinh văn phạm, cây cú pháp dạng thụt lề ASCII, quy ước Assembly tr.5 là "OP src, dst"
    (tức dst := dst op src; MOVF src, dst sao chép src → dst).
    Lưu ý phân biệt nguồn: nội dung bám sát Slides/unit2.pdf; các câu lệnh/văn phạm mới (q13–q17, tl1)
-   và bài toán kiến trúc M×N vs M+N (q20) là ví dụ/suy luận ứng dụng do AI soạn thêm từ tính chất trên slide. */
+   và bài toán kiến trúc M×N vs M+N (q20) là ví dụ/suy luận ứng dụng do AI soạn thêm từ tính chất trên slide.
+   Câu cơ bản bổ sung từ q33: design/ch02-co-ban.md (đã duyệt 30/12/2026), kiểm: web/tools/check-co-ban.js.
+   adv: true là câu thuộc phần nâng cao, không nằm trong phần luyện mặc định. */
 
 DATA.add({
   id: 2, title: "Các pha chính của chương trình dịch",
@@ -370,7 +372,7 @@ temp1 := id3 * {{b3}}
      Thiết kế: design/ch02-nang-cao.md (đã duyệt 23/12/2026).
      Kiểm chứng: web/tools/check-ch02-nang-cao.js. */
   {
-    id: "ch2-q21", type: "table", level: 3, mode: "text", tags: ["nang-cao", "tu-to-lexeme"],
+    id: "ch2-q21", type: "table", level: 3, adv: true, mode: "text", tags: ["nang-cao", "tu-to-lexeme"],
     stem: "Mỗi dòng mã có bao nhiêu **từ tố**? Quy ước:\n- Bộ từ vựng luôn lấy từ tố **dài nhất** có thể.\n- Toán tử gồm `:=`, `+`, `++`, `-`, `*`, `/`, `>`, `>=`, `>>`.\n- Số viết không kèm dấu, có thể có phần mũ.\n- Cả chuỗi trong nháy kép là một từ tố.\n- Khoảng trắng và chú thích `/* */` bị bỏ.",
     corner: "Dòng mã", cols: ["Số từ tố"],
     rows: ["a:=b+++c;", "if(x1>=10)y:=x1>>2;", "s := \"a + b := 1\"; /* x := 2; */", "whilex := while1+while 1;", "x:=3.14E2-y3;"],
@@ -378,7 +380,7 @@ temp1 := id3 * {{b3}}
     explanation: "1. **7:** `a` `:=` `b` `++` `+` `c` `;`. Gặp `+++`, bộ từ vựng lấy `++` trước rồi mới tới `+`.\n2. **12:** `if` `(` `x1` `>=` `10` `)` `y` `:=` `x1` `>>` `2` `;`.\n3. **4:** `s` `:=` chuỗi `;`. Không tách bên trong chuỗi và chú thích.\n4. **7:** `whilex` `:=` `while1` `+` `while` `1` `;`. `whilex` và `while1` là định danh vì lấy dài nhất; chỉ `while` đứng riêng mới là từ khóa.\n5. **6:** `x` `:=` `3.14E2` `-` `y3` `;`.\n\nTheo dạng đề GATE CSE 2000 và UW CSE 401 (giữa kỳ 23sp, câu 2), ví dụ do Claude soạn.",
     ref: "Bài 2 tr.6–7"
   }, {
-    id: "ch2-q22", type: "table", level: 3, mode: "text", tags: ["nang-cao", "cac-pha-bien-dich", "phan-tich-ngu-nghia"],
+    id: "ch2-q22", type: "table", level: 3, adv: true, mode: "text", tags: ["nang-cao", "cac-pha-bien-dich", "phan-tich-ngu-nghia"],
     stem: "Pha **đầu tiên** nào phát hiện lỗi của mỗi đoạn mã? Gõ `TV` = từ vựng, `CP` = cú pháp, `NN` = ngữ nghĩa, `CHAY` = qua được cả ba pha phân tích, lỗi chỉ lộ khi chạy.\n\nQuy ước:\n- `n`, `m` nguyên; `x` thực; hàm `f` có đúng một tham số nguyên.\n- `var`, `if`, `then` là từ khóa; `>`, `=`, `>=` đều là toán tử.\n- Số hệ 16 viết `0x` rồi các chữ số `0`–`9`, `A`–`F`. Số viết liền với chữ cái không hợp lệ là lỗi từ vựng.\n- Chuỗi phải đóng trên cùng dòng.\n- Trình biên dịch không tính trước giá trị biểu thức.",
     corner: "Đoạn mã", cols: ["Pha đầu tiên"],
     rows: ["n := 0x1G;", "if n > = 3 then n := 0;", "n := f(1, m);", "var := n + 1;", "x := 10 / (m - m);", "n := \"12;"],
@@ -386,7 +388,7 @@ temp1 := id3 * {{b3}}
     explanation: "1. **TV:** `G` không phải chữ số hệ 16.\n2. **CP:** có khoảng trắng nên thành hai từ tố `>` và `=`. Từng từ tố đều hợp lệ, nhưng không được đứng liền nhau.\n3. **NN:** đúng dạng lời gọi hàm, chỉ sai số tham số.\n4. **CP:** `var` là từ tố hợp lệ (từ khóa), nhưng lệnh gán phải bắt đầu bằng định danh.\n5. **CHAY:** đúng cú pháp, đúng kiểu; mẫu số bằng 0 chỉ lộ khi chạy.\n6. **TV:** chuỗi không đóng.\n\nTheo dạng đề Princeton COS 320 (giữa kỳ 2017, câu 5), ví dụ do Claude soạn.",
     ref: "Bài 2 tr.3, 6–15"
   }, {
-    id: "ch2-q23", type: "scenario", level: 4, ext: true, tags: ["nang-cao", "ranh-gioi-pha", "tu-to-lexeme", "cac-pha-bien-dich"],
+    id: "ch2-q23", type: "scenario", level: 4, adv: true, ext: true, tags: ["nang-cao", "ranh-gioi-pha", "tu-to-lexeme", "cac-pha-bien-dich"],
     stem: "(Đề đã nêu đủ quy tắc cần dùng.)\nBộ từ vựng của một ngôn ngữ bỏ mọi khoảng trắng và dấu xuống dòng, không gửi chúng sang pha sau. Người ta thêm hai quy tắc:\n- **QT1:** nếu từ tố cuối dòng là định danh, số hoặc `)` thì tự chèn `;` vào cuối dòng.\n- **QT2:** lệnh `if` không có `else` được coi như có nhánh `else` rỗng.",
     parts: [{
       type: "single",
@@ -421,7 +423,7 @@ temp1 := id3 * {{b3}}
     explanation: "Một quy tắc ở pha từ vựng có thể làm lộ lỗi ở pha cú pháp: bộ từ vựng chèn `;` mà không biết câu lệnh đã hết hay chưa.\n\nTheo dạng đề Toronto CSC488 (giữa kỳ 2015, câu 3), tình huống và ví dụ do Claude soạn.",
     ref: "Bài 2 tr.2–3, 6, 8"
   }, {
-    id: "ch2-q24", type: "scenario", level: 4, ext: true, tags: ["nang-cao", "ranh-gioi-pha", "tu-to-lexeme", "bnf"],
+    id: "ch2-q24", type: "scenario", level: 4, adv: true, ext: true, tags: ["nang-cao", "ranh-gioi-pha", "tu-to-lexeme", "bnf"],
     stem: "(Đề đã nêu đủ quy tắc cần dùng.)\nMột ngôn ngữ **không dành riêng** từ khóa: được đặt tên biến là `if`, `then`. Văn phạm:\n```\n<stmt>   → if <cond> then <assign> | <assign>\n<cond>   → id = id\n<assign> → id := id\n```\nXét câu:\n```\nif if = then then then := if\n```",
     parts: [{
       type: "single",
@@ -449,7 +451,7 @@ temp1 := id3 * {{b3}}
     explanation: "Khi từ khóa không dành riêng, ranh giới giữa từ vựng và cú pháp mờ đi: loại của từ tố phụ thuộc vị trí trong câu.\n\nTheo dạng đề UW CSE 401 (giữa kỳ 23sp, câu 4), văn phạm và câu ví dụ do Claude soạn.",
     ref: "Bài 2 tr.6–8, 11"
   }, {
-    id: "ch2-q25", type: "multi", level: 3, partial: true, tags: ["nang-cao", "bnf", "van-pham", "cay-cu-phap"],
+    id: "ch2-q25", type: "multi", level: 3, adv: true, partial: true, tags: ["nang-cao", "bnf", "van-pham", "cay-cu-phap"],
     stem: "Cho văn phạm:\n```\n<Khoi>   → begin <DsLenh> end\n<DsLenh> → <Lenh> | <Lenh> ; <DsLenh>\n<Lenh>   → id := <Bthuc> | print ( <Bthuc> ) | <Khoi>\n<Bthuc>  → <Bthuc> + <Hang> | <Hang>\n<Hang>   → id | num | ( <Bthuc> )\n```\nChọn **tất cả** các dãy từ tố dựng được cây cú pháp có gốc là ký hiệu đầu `<Khoi>`.",
     options: [
       { id: "a", text: "`begin begin print ( num ) end ; id := ( num + id ) + num end`", why: "Đúng: `<Lenh>` có thể là một `<Khoi>` lồng bên trong; `( num + id )` là một `<Hang>`." },
@@ -463,7 +465,7 @@ temp1 := id3 * {{b3}}
     explanation: "Hai chỗ dễ nhầm: ở văn phạm này `;` **ngăn cách** các lệnh chứ không kết thúc lệnh; và đúng cú pháp nghĩa là dựng được cây từ **ký hiệu đầu**, không phải từ một ký hiệu bất kỳ.\n\nCâu do Claude soạn.",
     ref: "Bài 2 tr.9, 11–13"
   }, {
-    id: "ch2-q26", type: "table", level: 3, mode: "text", tags: ["nang-cao", "cay-cu-phap", "bnf"],
+    id: "ch2-q26", type: "table", level: 3, adv: true, mode: "text", tags: ["nang-cao", "cay-cu-phap", "bnf"],
     stem: "Cho văn phạm:\n```\n<Khoi>   → begin <DsLenh> end\n<DsLenh> → <Lenh> | <Lenh> ; <DsLenh>\n<Lenh>   → id := <Bthuc> | print ( <Bthuc> ) | <Khoi>\n<Bthuc>  → <Bthuc> + <Hang> | <Hang>\n<Hang>   → id | num | ( <Bthuc> )\n```\nVẽ cây cú pháp của câu sau rồi đếm số nút:\n```\nbegin print ( id + num ) ; id := num end\n```",
     corner: "Loại nút", cols: ["Số nút"],
     rows: ["Nút lá", "Nút trong (kể cả gốc)", "Nút mang nhãn <Bthuc>"],
@@ -471,7 +473,7 @@ temp1 := id3 * {{b3}}
     explanation: "```\n<Khoi>\n├─ begin\n├─ <DsLenh>\n│  ├─ <Lenh>\n│  │  ├─ print\n│  │  ├─ (\n│  │  ├─ <Bthuc>\n│  │  │  ├─ <Bthuc>\n│  │  │  │  └─ <Hang>\n│  │  │  │     └─ id\n│  │  │  ├─ +\n│  │  │  └─ <Hang>\n│  │  │     └─ num\n│  │  └─ )\n│  ├─ ;\n│  └─ <DsLenh>\n│     └─ <Lenh>\n│        ├─ id\n│        ├─ :=\n│        └─ <Bthuc>\n│           └─ <Hang>\n│              └─ num\n└─ end\n```\n- **Lá (12):** đúng bằng số từ tố của câu.\n- **Nút trong (11):** 1 `<Khoi>`, 2 `<DsLenh>`, 2 `<Lenh>`, 3 `<Bthuc>`, 3 `<Hang>`.\n\nHay sót: các nút chỉ có một con như `<Bthuc>` → `<Hang>`, và `<DsLenh>` thứ hai.\n\nCâu do Claude soạn.",
     ref: "Bài 2 tr.10–12"
   }, {
-    id: "ch2-q27", type: "scenario", level: 4, tags: ["nang-cao", "nhap-nhang", "cay-cu-phap", "ma-trung-gian-tong-quan"],
+    id: "ch2-q27", type: "scenario", level: 4, adv: true, tags: ["nang-cao", "nhap-nhang", "cay-cu-phap", "ma-trung-gian-tong-quan"],
     stem: "Cho văn phạm nhập nhằng:\n```\n<assignment> → id := <expression>\n<expression> → <expression> - <expression>\n             | <expression> * <expression>\n             | id\n```\nvà câu lệnh `x := a - b - c * d`. Khi sinh mã, thứ tự tính hai nhánh con của một nút không quan trọng.",
     parts: [{
       type: "multi", partial: true,
@@ -501,7 +503,7 @@ temp1 := id3 * {{b3}}
     explanation: "Cả 5 cây đều đúng cú pháp và đúng kiểu, nên không pha nào sau cú pháp báo lỗi: chọn sai cây thì chương trình lặng lẽ tính sai. Vì vậy văn phạm phải không nhập nhằng (tr.14).\n\nCâu do Claude soạn.",
     ref: "Bài 2 tr.5, 12, 14"
   }, {
-    id: "ch2-q28", type: "table", level: 3, mode: "text", tags: ["nang-cao", "ep-kieu", "phan-tich-ngu-nghia"],
+    id: "ch2-q28", type: "table", level: 3, adv: true, mode: "text", tags: ["nang-cao", "ep-kieu", "phan-tich-ngu-nghia"],
     stem: "`i`, `j` nguyên; `r`, `x` thực. Pha ngữ nghĩa theo các quy tắc:\n- `*` tính trước `+`; cùng mức thì tính từ trái sang.\n- Hai toán hạng cùng nguyên thì tính nguyên.\n- Một nguyên, một thực thì chèn `inttoreal` vào toán hạng nguyên (kể cả hằng).\n- Gán nguyên cho biến thực thì chèn `inttoreal`; gán thực cho biến nguyên là lỗi.\n\nVới mỗi lệnh, gõ **số** phép `inttoreal` được chèn, hoặc `LOI` nếu lệnh sai kiểu.",
     corner: "Lệnh", cols: ["Số inttoreal"],
     rows: ["x := i * j + r", "x := r * i + j * 2", "x := i + j + r + 1", "i := j * 2 + r", "x := i + j * 2", "i := j + 1"],
@@ -509,7 +511,7 @@ temp1 := id3 * {{b3}}
     explanation: "1. **1:** `i * j` tính nguyên, rồi đổi **tích** sang thực để cộng `r`. Không đổi riêng `i` và `j`.\n2. **2:** đổi `i`; đổi tích `j * 2`.\n3. **2:** đổi tổng `i + j`; đổi hằng `1`.\n4. **LOI:** vế phải là thực, `i` là nguyên.\n5. **1:** cả vế phải tính nguyên, chỉ đổi lúc gán cho `x`.\n6. **0:** tất cả đều nguyên.\n\nCâu do Claude soạn, mở rộng từ nút `inttoreal(60)` ở tr.5.",
     ref: "Bài 2 tr.5, 15"
   }, {
-    id: "ch2-q29", type: "table", level: 4, mode: "text", tags: ["nang-cao", "ranh-gioi-pha", "ma-trung-gian-tong-quan", "toi-uu-ma-tong-quan", "sinh-ma-dich-tong-quan"],
+    id: "ch2-q29", type: "table", level: 4, adv: true, mode: "text", tags: ["nang-cao", "ranh-gioi-pha", "ma-trung-gian-tong-quan", "toi-uu-ma-tong-quan", "sinh-ma-dich-tong-quan"],
     stem: "Câu lệnh `P := (Q + 3) * S`, với `P`, `Q`, `S` thực, ứng với `id1`, `id2`, `id3`. Ba pha đầu đã kiểm là đúng. Mỗi hàng của bảng là đầu ra ba pha sau của một trình biên dịch thử nghiệm, lấy từ các đoạn mã dưới đây (`OP src, dst` như tr.5).\n\nMã trung gian:\n```\nIR-A: temp1 := inttoreal(3)      IR-B: temp1 := inttoreal(3)\n      temp2 := id2 + temp1             temp2 := temp1 * id3\n      temp3 := temp2 * id3             temp3 := id2 + temp2\n      id1 := temp3                     id1 := temp3\n```\nMã sau tối ưu:\n```\nTU-A: temp1 := id2 + 3.0         TU-B: temp1 := id3 * 3.0\n      id1 := temp1 * id3               id1 := id2 + temp1\n\nTU-C: id1 := id2 + 3.0\n      id1 := id1 * id3\n```\nMã đích:\n```\nMD-A: MOVF id3, R1     MD-B: MOVF id2, R1     MD-C: MOVF id3, R2\n      MOVF id2, R2           ADDF #3.0, R1          MULF #3.0, R2\n      ADDF #3.0, R2          MOVF id3, R2           MOVF id2, R1\n      MULF R2, R1            MULF R1, R2            ADDF R2, R1\n      MOVF R1, id1           MOVF R1, id1           MOVF R1, id1\n```\nTìm **pha đầu tiên mà đầu ra không còn đúng nghĩa của câu lệnh nguồn**. Gõ `MG` = sinh mã trung gian, `TU` = tối ưu mã, `MD` = sinh mã đích, `DUNG` = cả ba đầu ra đều đúng.",
     corner: "Đầu ra ba pha", cols: ["Pha gây lỗi đầu tiên"],
     rows: ["IR-A → TU-A → MD-B", "IR-A → TU-C → MD-A", "IR-A → TU-B → MD-C", "IR-B → TU-B → MD-C", "IR-B → TU-A → MD-A"],
@@ -517,7 +519,7 @@ temp1 := id3 * {{b3}}
     explanation: "1. **MD:** `MULF R1, R2` để tích ở `R2`, nhưng dòng cuối lại lưu `R1` (chỉ là `Q + 3`).\n2. **DUNG:** TU-C dùng `id1` làm biến tạm, MD-A đổi vai hai thanh ghi; cả hai vẫn tính `(Q + 3) * S`.\n3. **TU:** TU-B tính `Q + 3 * S`. MD-C dịch trung thành từ TU-B nên không phải nơi gây lỗi.\n4. **MG:** cùng mã đích với hàng 3, nhưng đã sai từ IR-B.\n5. **MG:** kết quả cuối đúng chỉ nhờ may; IR-B vẫn sai nghĩa.\n\nMuốn tìm pha gây lỗi phải so đầu ra **từng pha** với câu lệnh nguồn, không chỉ nhìn mã đích.\n\nCâu do Claude soạn.",
     ref: "Bài 2 tr.4–5, 16–17"
   }, {
-    id: "ch2-q30", type: "single", level: 3, tags: ["nang-cao", "toi-uu-ma-tong-quan", "ep-kieu"],
+    id: "ch2-q30", type: "single", level: 3, adv: true, tags: ["nang-cao", "toi-uu-ma-tong-quan", "ep-kieu"],
     stem: "Câu lệnh `Tb := Tong / SoSv + 1`, với `Tb`, `Tong` thực (`id1`, `id2`) và `SoSv` là **biến nguyên** (`id3`). Mỗi lệnh mã trung gian có tối đa một phép toán, và hai toán hạng phải cùng kiểu. Mã sau tối ưu nào **đúng và ngắn nhất**?",
     options: [
       { id: "a", text: "```\ntemp1 := inttoreal(id3)\ntemp2 := id2 / temp1\nid1 := temp2 + 1.0\n```", why: "Đúng: hằng `1` đổi sẵn thành `1.0`, còn `SoSv` chỉ biết khi chạy nên vẫn phải giữ `inttoreal(id3)`." },
@@ -530,7 +532,7 @@ temp1 := id3 * {{b3}}
     explanation: "Trình biên dịch chỉ tính trước được `inttoreal` của **hằng** (như `inttoreal(60)` ở tr.5). Với biến, giá trị chỉ có khi chạy nên phép đổi kiểu phải nằm lại trong mã.\n\nCâu do Claude soạn.",
     ref: "Bài 2 tr.4–5, 16"
   }, {
-    id: "ch2-q31", type: "multi", level: 3, partial: true, tags: ["nang-cao", "sinh-ma-dich-tong-quan"],
+    id: "ch2-q31", type: "multi", level: 3, adv: true, partial: true, tags: ["nang-cao", "sinh-ma-dich-tong-quan"],
     stem: "Theo quy ước `OP src, dst` ở tr.5 (vậy `SUBF src, dst` là `dst := dst - src`), chọn **tất cả** các đoạn mã tính đúng `id1 := id2 - id3 * id4`.",
     options: [
       { id: "a", text: "```\nMOVF id3, R1\nMULF id4, R1\nMOVF id2, R2\nSUBF R1, R2\nMOVF R2, id1\n```", why: "Đúng: `R2 := id2 - R1`, với `R1` là tích." },
@@ -543,7 +545,7 @@ temp1 := id3 * {{b3}}
     explanation: "Phép trừ không đổi chỗ được, nên phải xem **thanh ghi nào là đích**. Một biểu thức có nhiều đoạn mã đích đúng; không cần giống khuôn ở tr.5.\n\nCâu do Claude soạn.",
     ref: "Bài 2 tr.5, 17"
   }, {
-    id: "ch2-q32", type: "table", level: 3, mode: "text", tags: ["nang-cao", "ranh-gioi-pha", "cac-pha-bien-dich"],
+    id: "ch2-q32", type: "table", level: 3, adv: true, mode: "text", tags: ["nang-cao", "ranh-gioi-pha", "cac-pha-bien-dich"],
     stem: "Trình biên dịch có đủ 6 pha. Mỗi yêu cầu thay đổi dưới đây chỉ cần sửa **một** pha. Đó là pha nào? Gõ `TV` = từ vựng, `CP` = cú pháp, `NN` = ngữ nghĩa, `MG` = sinh mã trung gian, `TU` = tối ưu mã, `MD` = sinh mã đích. Một mã có thể dùng nhiều lần hoặc không dùng.",
     corner: "Yêu cầu thay đổi", cols: ["Pha cần sửa"],
     rows: [
@@ -601,7 +603,7 @@ temp1 := id3 * {{b3}}
     explanation: "**Dễ mất điểm:** quên nút `inttoreal(20)` nên các pha sau sai theo; đếm `:=` thành hai từ tố; viết ngược thứ tự toán hạng của lệnh `OP src, dst`.",
     ref: "Bài 2 tr.2–17"
   }, {
-    id: "ch2-tl2", type: "scenario", level: 4, essay: true, tags: ["nang-cao", "cac-pha-bien-dich", "tu-to-lexeme", "cay-cu-phap", "ep-kieu", "ma-trung-gian-tong-quan", "toi-uu-ma-tong-quan", "sinh-ma-dich-tong-quan"],
+    id: "ch2-tl2", type: "scenario", level: 4, adv: true, essay: true, tags: ["nang-cao", "cac-pha-bien-dich", "tu-to-lexeme", "cay-cu-phap", "ep-kieu", "ma-trung-gian-tong-quan", "toi-uu-ma-tong-quan", "sinh-ma-dich-tong-quan"],
     stem: "**Tự luận.** Dịch câu lệnh sau qua đủ **6 pha**:\n```\nLuong := (Cong - nghi) * Gia + 50\n```\n`Luong`, `Cong`, `Gia` thực (`id1`, `id2`, `id4`); `nghi` **nguyên** (`id3`); hằng `50` nguyên. Hai toán hạng của mỗi phép toán phải cùng kiểu. Văn phạm:\n```\n<assignment> → id := <expression>\n<expression> → <expression> + <term> | <expression> - <term> | <term>\n<term>       → <term> * <factor> | <factor>\n<factor>     → ( <expression> ) | id | num\n```\nMáy đích có hai thanh ghi `R1`, `R2`; lệnh viết `OP src, dst` như tr.5, và mỗi lệnh số học có đích là thanh ghi. Có thêm lệnh `ITOF src, dst`: đổi nguyên sang thực rồi chép vào `dst`.\n\nLàm ra giấy:\n1. Dãy từ tố.\n2. Cây cú pháp.\n3. Các chỗ chèn `inttoreal`.\n4. Mã 3 địa chỉ, mỗi lệnh tối đa một phép toán.\n5. Mã sau tối ưu, ngắn nhất có thể.\n6. Mã Assembly; kiểm với `Cong = 26`, `nghi = 2`, `Gia = 10.5`.\n\nSau đó trả lời 3 câu kiểm tra và đối chiếu lời giải.",
     parts: [{
       type: "single",
@@ -641,7 +643,7 @@ temp1 := id3 * {{b3}}
     explanation: "**Thang điểm (10đ, do Claude đề xuất):**\n- (1) Đủ 11 từ tố, `:=` là một: 1đ.\n- (2) Đúng thứ bậc `+`, `*`, ngoặc và đủ nút trung gian: 2đ.\n- (3) Mỗi phép ép kiểu 1đ: 2đ.\n- (4) 6 lệnh đúng thứ tự, mỗi lệnh tối đa một phép toán: 2đ.\n- (5) Gấp hằng và bỏ `temp5`: 0,5đ; giữ `inttoreal(id3)`: 0,5đ.\n- (6) Trừ đúng chiều, lưu đúng thanh ghi: 1,5đ; kiểm số: 0,5đ.\n\n**Cũng chấp nhận:** đổi vai `R1` và `R2`; nạp `id2` trước `ITOF`; đánh số biến tạm khác; tính `inttoreal(50)` sớm hơn ở bước 4.\n\n**Lỗi hay gặp:** `ITOF id3, R2` rồi `SUBF id2, R2` (ngược dấu); chỉ ép kiểu hằng `50`.\n\nCâu do Claude soạn.",
     ref: "Bài 2 tr.5–17"
   }, {
-    id: "ch2-tl3", type: "scenario", level: 4, essay: true, tags: ["nang-cao", "ranh-gioi-pha", "cac-pha-bien-dich", "phan-tich-ngu-nghia"],
+    id: "ch2-tl3", type: "scenario", level: 4, adv: true, essay: true, tags: ["nang-cao", "ranh-gioi-pha", "cac-pha-bien-dich", "phan-tich-ngu-nghia"],
     stem: "**Tự luận.** Trình biên dịch dừng ở pha đầu tiên có lỗi, sau khi báo **mọi** lỗi của pha đó. Quy ước:\n- Mỗi tên chưa khai báo chỉ báo một lần.\n- `/` luôn cho kết quả thực. Nguyên tự đổi sang thực khi cần, chiều ngược lại là lỗi.\n- Số viết liền chữ cái là lỗi từ vựng.\n- Vòng lặp có dạng `while ( điều kiện ) do lệnh`.\n\n```\n 1  var n, tong : integer; tb : real;\n 2  begin\n 3    n := 12ab;\n 4    tong := 0;\n 5    while (n > 0 do\n 6      tong = tong + n;\n 7    tb := tong / n;\n 8    n := tb;\n 9    dem := dem + 1\n10  end\n```\nLàm ra giấy:\n1. Liệt kê mọi lỗi, xếp theo pha.\n2. Người viết sửa hết lỗi được báo rồi dịch lại. Tới lần thứ mấy thì dịch xong, mỗi lần báo gì?\n3. Giả sử đã sửa dòng 3 thành `n := 12`. Khi chạy, chương trình còn sai ở đâu, và vì sao không pha nào báo?\n4. Bạn cùng lớp sửa bằng cách thêm `n := n - 1` vào thân vòng lặp. Đã đủ chưa?\n\nSau đó trả lời 3 câu kiểm tra và đối chiếu lời giải.",
     parts: [{
       type: "table", mode: "text",
@@ -676,5 +678,83 @@ temp1 := id3 * {{b3}}
     solution: "**1. Các lỗi:**\n- Từ vựng: dòng 3 (`12ab`).\n- Cú pháp: dòng 5 (thiếu `)`), dòng 6 (`=` thay vì `:=`).\n- Ngữ nghĩa: dòng 8 (gán thực cho nguyên), dòng 9 (`dem` chưa khai báo).\n- Dòng 7 **không** lỗi: `/` cho kết quả thực, `tb` là biến thực.\n\n**2.** Trình biên dịch dừng ở pha đầu tiên có lỗi, nên mỗi lần dịch chỉ thấy lỗi của một pha:\n- Lần 1: pha từ vựng báo dòng 3.\n- Lần 2: pha cú pháp báo dòng 5 và dòng 6.\n- Lần 3: pha ngữ nghĩa báo dòng 8 và dòng 9.\n- Lần 4: không còn lỗi, dịch xong.\n\n**3.** Lặp vô hạn: `n` không đổi trong thân vòng lặp nên `n > 0` luôn đúng. Câu lệnh đúng cú pháp và đúng kiểu; ba pha phân tích không xét chương trình có làm đúng ý định hay không.\n\n**4.** Chưa. Vòng lặp dừng khi `n = 0`, rồi dòng 7 chia cho 0. Cần khai báo thêm biến nguyên `n0`, gán `n0 := n` trước vòng lặp và sửa dòng 7 thành `tb := tong / n0`. Thân có hai lệnh nên còn phải bọc `begin … end`.",
     explanation: "**Thang điểm (10đ, do Claude đề xuất):**\n- (1) Mỗi lỗi đúng dòng và đúng pha 1đ: 5đ. Kết tội oan dòng 7 thì trừ 1đ.\n- (2) Lần 4: 0,5đ; nội dung từng lần: 1đ.\n- (3) Lặp vô hạn: 1đ; giải thích: 0,5đ.\n- (4) Chia cho 0: 1,5đ; cách sửa hợp lý: 0,5đ.\n\n**Cũng chấp nhận:** mọi cách sửa giữ được số lượng ban đầu. Nếu chỉ chuyển dòng 7 lên trước vòng lặp thì `tong` chưa được cộng, nên không có điểm cách sửa.\n\nCâu do Claude soạn; phần phân loại lỗi theo dạng đề Princeton COS 320 (giữa kỳ 2017, câu 5).",
     ref: "Bài 2 tr.3, 6–15"
+  },
+
+  /* ---- Câu cơ bản bổ sung (mức 1–2), thiết kế: design/ch02-co-ban.md ---- */
+  {
+    id: "ch2-q33", type: "single", level: 1, tags: ["cay-cu-phap"],
+    stem: "Khi dãy từ tố **không** đúng cú pháp, bộ phân tích cú pháp đưa ra gì?",
+    options: [
+      { id: "a", text: "Thông báo lỗi", why: "Đúng như trang 9." },
+      { id: "b", text: "Một cây phân tích cú pháp chỉ gồm nút gốc", why: "Slide chỉ nêu cây cho trường hợp đúng cú pháp." },
+      { id: "c", text: "Dãy từ tố đã được sửa cho đúng", why: "Slide không giao việc sửa chương trình cho pha này." },
+      { id: "d", text: "Mã ba địa chỉ của phần đúng", why: "Sinh mã là việc của pha sau." }
+    ],
+    answer: ["a"],
+    explanation: "Hai khả năng: có cây phân tích cú pháp, hoặc có thông báo lỗi.",
+    ref: "Bài 2 tr.9"
+  }, {
+    id: "ch2-q34", type: "multi", level: 1, partial: true, tags: ["van-pham"],
+    stem: "Theo slide, văn phạm dùng để xây dựng trình biên dịch cần thỏa những yêu cầu nào?",
+    options: [
+      { id: "a", text: "Bao gồm đầy đủ các cấu trúc của một chương trình", why: "Có trên trang 14." },
+      { id: "b", text: "Không nhập nhằng", why: "Có trên trang 14." },
+      { id: "c", text: "Mỗi ký hiệu không kết thúc chỉ có đúng một luật", why: "`<expression>` ở trang 5 có bốn luật." },
+      { id: "d", text: "Có luật riêng cho khoảng trống và chú thích", why: "Bộ phân tích từ vựng đã bỏ qua chúng." },
+      { id: "e", text: "Không dùng ký hiệu trung gian", why: "Ký hiệu không kết thúc chính là ký hiệu trung gian." }
+    ],
+    answer: ["a", "b"],
+    explanation: "Slide coi việc xây dựng văn phạm là vấn đề quan trọng nhất khi xây dựng trình biên dịch.",
+    ref: "Bài 2 tr.14"
+  }, {
+    id: "ch2-q35", type: "multi", level: 1, partial: true, tags: ["tu-to-lexeme"],
+    stem: "Trang 6 nêu những công việc nào của **bộ từ vựng**?",
+    options: [
+      { id: "a", text: "Nhóm các ký tự thành từ tố", why: "Có trên trang 6." },
+      { id: "b", text: "Nhóm các từ tố theo loại", why: "Có trên trang 6." },
+      { id: "c", text: "Kiểm tra các từ tố có ghép thành câu lệnh đúng không", why: "Việc của bộ phân tích cú pháp." },
+      { id: "d", text: "Kiểm tra kiểu của hai toán hạng", why: "Việc của pha phân tích ngữ nghĩa." },
+      { id: "e", text: "Chuyển chương trình sang mã ba địa chỉ", why: "Việc của pha sinh mã trung gian." }
+    ],
+    answer: ["a", "b"],
+    explanation: "Bộ từ vựng làm việc với ký tự và từ tố, chưa xét tới câu lệnh.",
+    ref: "Bài 2 tr.6"
+  }, {
+    id: "ch2-q36", type: "single", level: 2, tags: ["tu-to-lexeme"],
+    stem: "Dòng `dem := dem + so` có bao nhiêu từ tố thuộc loại **định danh**?",
+    options: [
+      { id: "a", text: "3", why: "Đúng: `dem`, `dem`, `so`." },
+      { id: "b", text: "2", why: "Đây là số tên khác nhau; mỗi lần xuất hiện là một từ tố." },
+      { id: "c", text: "5", why: "Đây là tổng số từ tố, gồm cả `:=` và `+`." },
+      { id: "d", text: "1", why: "Bỏ sót các định danh ở vế phải." }
+    ],
+    answer: ["a"],
+    explanation: "Bộ từ vựng đưa ra một từ tố cho **mỗi lần** gặp một thể hiện.",
+    ref: "Bài 2 tr.7"
+  }, {
+    id: "ch2-q37", type: "order", level: 2, tags: ["cay-cu-phap", "bnf"],
+    stem: "Dùng tập luật ở trang 5 để đưa câu `id := id + num` về ký hiệu đầu. Sắp xếp các dạng thu được theo đúng thứ tự.",
+    items: [
+      { id: "s1", text: "`id := id + num`" },
+      { id: "s2", text: "`id := <expression> + num`" },
+      { id: "s3", text: "`id := <expression> + <expression>`" },
+      { id: "s4", text: "`id := <expression>`" },
+      { id: "s5", text: "`<assignment>`" }
+    ],
+    answerOrder: ["s1", "s2", "s3", "s4", "s5"],
+    explanation: "Mỗi bước thay một vế phải bằng vế trái của luật. Về được `<assignment>` nên câu đúng cú pháp.",
+    ref: "Bài 2 tr.5, 13"
+  }, {
+    id: "ch2-q38", type: "single", level: 2, tags: ["cay-cu-phap"],
+    stem: "Theo tập luật ở trang 5, cây phân tích cú pháp của `id := id * num` có bao nhiêu nút nhãn `<expression>`?",
+    options: [
+      { id: "a", text: "3", why: "Đúng: một nút cho cả phép nhân, hai nút cho hai toán hạng." },
+      { id: "b", text: "1", why: "Mới đếm nút của cả phép nhân." },
+      { id: "c", text: "2", why: "Mới đếm hai toán hạng." },
+      { id: "d", text: "4", why: "Tính cả nút gốc `<assignment>`; `id` ở vế trái không nằm dưới `<expression>`." }
+    ],
+    answer: ["a"],
+    explanation: "`<expression>` → `<expression> * <expression>`, rồi mỗi toán hạng thành `id` hoặc `num`.",
+    ref: "Bài 2 tr.5, 10"
   }]
 });
