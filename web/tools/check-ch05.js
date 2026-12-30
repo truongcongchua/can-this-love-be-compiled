@@ -32,12 +32,12 @@ ok(!!ch5, 'tồn tại chương 5 trong DATA');
 ok(ch5.notes.length === 7, 'đủ 7 thẻ kiến thức K1–K7');
 const regularQs = ch5.questions.filter(q => !q.essay);
 const essayQs = ch5.questions.filter(q => q.essay);
-ok(regularQs.length === 39 && essayQs.length === 6, 'đúng 39 câu trắc nghiệm + 6 bài tự luận');
+ok(regularQs.length === 57 && essayQs.length === 6, 'đúng 57 câu trắc nghiệm + 6 bài tự luận');
 
 const byLevel = { 1: 0, 2: 0, 3: 0, 4: 0 };
 regularQs.forEach(q => { byLevel[q.level]++; });
-ok(byLevel[1] === 6 && byLevel[2] === 9 && byLevel[3] === 17 && byLevel[4] === 7,
-   `phân bố mức 1/2/3/4 = ${byLevel[1]}/${byLevel[2]}/${byLevel[3]}/${byLevel[4]} (chuẩn 6/9/17/7)`);
+ok(byLevel[1] === 15 && byLevel[2] === 18 && byLevel[3] === 17 && byLevel[4] === 7,
+   `phân bố mức 1/2/3/4 = ${byLevel[1]}/${byLevel[2]}/${byLevel[3]}/${byLevel[4]} (chuẩn 15/18/17/7)`);
 
 ch5.questions.forEach(q => {
   ok(/tr\.\d+/.test(q.ref || ''), `${q.id}: ref có số trang (${q.ref})`);

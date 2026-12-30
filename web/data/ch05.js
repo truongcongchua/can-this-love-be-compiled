@@ -1,7 +1,9 @@
 /* Bài 5 – Bộ phân tích từ vựng (Slides/unit5.pdf, 47 trang) và bài thực hành 1_Scanner.
    Thiết kế: design/ch05.md (đã duyệt 17/12/2026), độ phủ: design/ch05-coverage.md.
    Quy ước: "→" luật sinh, "⇒" suy dẫn, "ε" xâu rỗng, δ(q, a) theo hàng Q cột Σ.
-   Câu essay: true là bài tự luận từng bước (lời giải đầy đủ ở explanation). */
+   Câu essay: true là bài tự luận từng bước (lời giải đầy đủ ở explanation).
+   Câu cơ bản bổ sung từ q40: design/ch05-co-ban.md (đã duyệt 30/12/2026), kiểm: web/tools/check-co-ban.js.
+   adv: true là câu thuộc phần nâng cao, không nằm trong phần luyện mặc định. */
 
 DATA.add({
   id: 5,
@@ -582,7 +584,7 @@ DATA.add({
      Thiết kế: design/ch05-nang-cao.md (đã duyệt 22/12/2026). Câu do Claude soạn, một phần theo dạng đề các trường;
      chỗ vượt slide ghi "mở rộng ngoài slide". Kiểm đáp án: web/tools/check-ch05.js mục 6. */
   {
-    id: "ch5-q29", type: "table", level: 3, mode: "text", tags: ["nang-cao", "otomat-huu-han", "ohd"],
+    id: "ch5-q29", type: "table", level: 3, adv: true, mode: "text", tags: ["nang-cao", "otomat-huu-han", "ohd"],
     stem: "Một ÔHĐ đọc số nhị phân **từ trái sang phải** và chấp nhận khi số đó chia 5 dư 2. Trạng thái `ri` (`r0` đến `r4`) nghĩa là: phần đã đọc có giá trị chia 5 dư `i`; chưa đọc gì thì coi giá trị là 0. Trạng thái đầu là `r0`, `F = {r2}`.\n\nĐiền hàm chuyển `δ(q, a)` bằng các mã `r0` … `r4`.",
     corner: "δ(q, a)", cols: ["0", "1"],
     rows: ["r0", "r1", "r2", "r3", "r4"],
@@ -590,7 +592,7 @@ DATA.add({
     explanation: "Đọc thêm bit `b` thì giá trị `v` thành `2v + b`, nên từ `ri` sang trạng thái ứng với `(2i + b) mod 5`. Ví dụ `δ(r3, 1)`: `2*3 + 1 = 7`, dư 2, nên là `r2`.\n\nThử `111` (= 7): `r0 → r1 → r3 → r2`, chấp nhận.\n\n**Sai hay gặp:** cộng chữ số (`δ(r1, 0) = r1`). Cách đó sai ngay với `10`, tức số 2.\n\nMẹo thiết kế: viết **ý nghĩa của từng trạng thái** trước, rồi mới suy ra các cung. Câu do Claude soạn.",
     ref: "Bài 5 tr.12–13"
   }, {
-    id: "ch5-q30", type: "multi", level: 3, ext: true, partial: true, tags: ["nang-cao", "otomat-huu-han", "ohd", "tap-con"],
+    id: "ch5-q30", type: "multi", level: 3, adv: true, ext: true, partial: true, tags: ["nang-cao", "otomat-huu-han", "ohd", "tap-con"],
     stem: "**So sánh ÔHK và ÔHĐ.** Chọn **tất cả** phát biểu đúng.",
     options: [
       { id: "a", text: "Dựng tập con từ một ÔHK có `n` trạng thái cho ÔHĐ có nhiều nhất `2ⁿ` trạng thái (kể cả tập rỗng)", why: "Đúng: mỗi trạng thái của ÔHĐ là một tập con của `n` trạng thái." },
@@ -603,7 +605,7 @@ DATA.add({
     explanation: "ÔHĐ và ÔHK nhận cùng một lớp ngôn ngữ, nhưng ÔHĐ có thể cần nhiều trạng thái hơn (tối đa `2ⁿ`) và có những phép biến đổi chỉ đúng cho một loại.\n\n**Mở rộng ngoài slide:** tr.11 và tr.30 chỉ nêu tên các loại ôtômat và các bước biến đổi. Theo dạng Stanford CS143 (giữa kỳ 2008 câu 4, giữa kỳ 2025 câu 1) và USF 2024 câu 5.",
     ref: "Bài 5 tr.11, 30 (mở rộng ngoài slide)"
   }, {
-    id: "ch5-q31", type: "table", level: 3, ext: true, mode: "text", tags: ["nang-cao", "otomat-huu-han", "bo-sinh-pttv", "tap-con"],
+    id: "ch5-q31", type: "table", level: 3, adv: true, ext: true, mode: "text", tags: ["nang-cao", "otomat-huu-han", "bo-sinh-pttv", "tap-con"],
     stem: "**Bước ε-ÔHK → ÔHĐ.** Cho ε-ÔHK có trạng thái đầu `0`, `F = {4}` và các cung:\n```\n0 --ε--> 1      0 --ε--> 2\n1 --a--> 1      1 --b--> 3\n2 --b--> 2      2 --a--> 4\n3 --ε--> 0\n```\nVới tập trạng thái `T`: **ε-bao đóng** của `T` gồm `T` và mọi trạng thái đến được từ `T` chỉ bằng cung `ε`; `δ(T, x)` là tập đến được khi đi **một** cung `x` từ `T`, rồi lấy ε-bao đóng.\n\nGhi mỗi tập bằng các chữ số tăng dần, viết liền (ví dụ `{0, 3}` ghi `03`).",
     corner: "Tập", cols: ["Các trạng thái"],
     rows: ["A = ε-bao đóng của {0}", "B = δ(A, a)", "C = δ(A, b)", "D = δ(B, a)", "δ(C, a)"],
@@ -611,7 +613,7 @@ DATA.add({
     explanation: "- `A`: từ `0` theo `ε` tới `1` và `2`, kể cả chính `0`: `012`.\n- `B`: từ `1` theo `a` về `1`, từ `2` theo `a` tới `4`: `14`.\n- `C`: từ `1` theo `b` tới `3`, từ `2` theo `b` về `2`; rồi `3 → 0 → 1, 2` bằng `ε`: `0123`. Quên bao đóng sẽ ra `23`; chỉ lấy một bước `ε` sẽ ra `023`.\n- `D`: chỉ `1` có cung `a` (trạng thái `4` không có cung ra): `1`.\n- `δ(C, a)`: giống `B`, là `14`.\n\nÔHĐ thu được có 4 trạng thái, chỉ `14` là kết thúc. Ngôn ngữ là `(ε + (a + b)*b)a`: xâu `a`, hoặc xâu kết thúc bằng `ba`.\n\n**Mở rộng ngoài slide:** tr.30 chỉ nêu tên bước này. Theo dạng Stanford CS143 (2012, PS1 bài 1).",
     ref: "Bài 5 tr.30 (mở rộng ngoài slide)"
   }, {
-    id: "ch5-q32", type: "table", level: 4, ext: true, mode: "text", tags: ["nang-cao", "otomat-huu-han", "ohd", "toi-thieu-hoa"],
+    id: "ch5-q32", type: "table", level: 4, adv: true, ext: true, mode: "text", tags: ["nang-cao", "otomat-huu-han", "ohd", "toi-thieu-hoa"],
     stem: "**Tối thiểu hóa ÔHĐ.** Cho ÔHĐ có trạng thái đầu `A`, `F = {E}` và hàm chuyển:\n```\n     a   b\nA    B   F\nB    D   B\nC    D   C\nD    E   C\nE    C   B\nF    C   A\n```\nXâu `w` **phân biệt** hai trạng thái nếu đọc `w` từ hai trạng thái đó thì đúng **một** bên dừng ở trạng thái kết thúc. Hai trạng thái **tương đương** nếu không có xâu nào phân biệt chúng; ÔHĐ tối thiểu gộp các trạng thái tương đương.\n\nVới mỗi cặp, ghi **độ dài** xâu phân biệt ngắn nhất (`ε` có độ dài 0), hoặc `TD` nếu tương đương. Hàng cuối ghi một số.",
     corner: "Cặp", cols: ["Kết quả"],
     rows: ["D, E", "B, D", "A, B", "B, C", "A, F", "Số trạng thái của ÔHĐ tối thiểu"],
@@ -619,7 +621,7 @@ DATA.add({
     explanation: "- `D, E`: `E` kết thúc, `D` không, nên `ε` đã phân biệt: `0`.\n- `B, D`: đọc `a` được `D` và `E`: `1`.\n- `A, B`: đọc `a` được `B` và `D`, chưa bên nào kết thúc; đọc `aa` được `D` và `E`: `2`.\n- `B, C`: đọc `a` cùng tới `D`; đọc `b` thì mỗi trạng thái về chính nó, tức lại là cặp `B, C`. Không bao giờ phân biệt được: `TD`.\n- `A, F`: đọc `a` tới cặp `B, C` (đã tương đương); đọc `b` tới cặp `F, A`, vẫn là cặp này: `TD`.\n\nCác lớp: `{A, F}`, `{B, C}`, `{D}`, `{E}`, nên tối thiểu có `4` trạng thái.\n\n**Sai hay gặp:** chỉ gộp hai trạng thái khi chúng có cùng đích đến với mọi ký hiệu. Ở đây không cặp nào thỏa điều đó, nên cách này dừng ở 6 trạng thái.\n\n**Mở rộng ngoài slide:** tr.30 chỉ nêu tên bước tối thiểu hóa. Lấy ý từ Saarland (Compiler Construction 2017, bài 1.3).",
     ref: "Bài 5 tr.30 (mở rộng ngoài slide)"
   }, {
-    id: "ch5-q33", type: "table", level: 3, mode: "text", tags: ["nang-cao", "flex", "khop-dai-nhat"],
+    id: "ch5-q33", type: "table", level: 3, adv: true, mode: "text", tags: ["nang-cao", "flex", "khop-dai-nhat"],
     stem: "Tệp FLEX có 4 luật theo đúng thứ tự sau:\n```\na*b     { printf(\"1\"); }\n(ba)+   { printf(\"2\"); }\n[ab]    { printf(\"3\"); }\nab*a    { printf(\"4\"); }\n```\nTrong FLEX, `*` là lặp từ 0 lần, `+` là lặp từ 1 lần. Ký tự không khớp luật nào thì FLEX in lại chính ký tự đó.\n\nVới mỗi đầu vào, ghi toàn bộ chuỗi được in ra (viết liền).",
     corner: "Đầu vào", cols: ["In ra"],
     rows: ["babab", "abbaab", "aabaa", "bbaac"],
@@ -627,7 +629,7 @@ DATA.add({
     explanation: "Mỗi lần chọn luật khớp **dài nhất**; bằng nhau thì chọn luật đứng **trước**.\n- `babab`: `baba` (luật 2, dài 4), rồi `b`: luật 1 và luật 3 cùng dài 1, luật 1 đứng trước. In `21`.\n- `abbaab`: luật 1 khớp `ab` nhưng luật 4 khớp `abba` dài hơn; còn `ab` (luật 1). In `41`.\n- `aabaa`: `aab` (luật 1), rồi `aa` (luật 4, vì `b*` có thể rỗng). In `14`.\n- `bbaac`: `b` (luật 1), `ba` (luật 2), `a` (luật 3), `c` không khớp nên in lại. In `123c`.\n\nTheo dạng Stanford CS143 (giữa kỳ 2008 câu 1, PS1 2012 bài 2, giữa kỳ 2025 câu 2); bộ luật mới. Đáp án đã chạy bằng FLEX 2.6.4.",
     ref: "Bài 5 tr.39, 43"
   }, {
-    id: "ch5-q34", type: "multi", level: 3, partial: true, tags: ["nang-cao", "flex", "khop-dai-nhat"],
+    id: "ch5-q34", type: "multi", level: 3, adv: true, partial: true, tags: ["nang-cao", "flex", "khop-dai-nhat"],
     stem: "Tệp FLEX có 8 luật theo đúng thứ tự từ L1 đến L8 (cột trái chỉ là tên để gọi, không nằm trong tệp):\n```\nL1:  [0-9]+\nL2:  \"<\"\nL3:  [a-z]+\nL4:  \"while\"\nL5:  \"<=\"\nL6:  [a-z][a-z0-9]*\nL7:  [a-z0-9]\nL8:  .\n```\nChọn **tất cả** các luật **không bao giờ** được thực hiện, với bất kỳ đầu vào nào.",
     options: [
       { id: "a", text: "L2", why: "Vẫn dùng: khi `<` không có `=` theo ngay sau." },
@@ -641,7 +643,7 @@ DATA.add({
     explanation: "Một luật bị che khi **mọi** xâu nó khớp đều được các luật đứng trước khớp với độ dài ít nhất bằng nó. Chỉ đứng sau thì chưa đủ để bị che (L5, L6).\n\nSửa L4: đưa `\"while\"` lên trước L3. FLEX 2.6.4 cảnh báo `rule cannot be matched` đúng ở L4 và L7. Câu do Claude soạn.",
     ref: "Bài 5 tr.39, 43, 46"
   }, {
-    id: "ch5-q35", type: "multi", level: 3, partial: true, tags: ["nang-cao", "bieu-thuc-chinh-quy"],
+    id: "ch5-q35", type: "multi", level: 3, adv: true, partial: true, tags: ["nang-cao", "bieu-thuc-chinh-quy"],
     stem: "Trong một ngôn ngữ (không phải KPL), định danh bắt đầu bằng chữ cái, chỉ gồm chữ cái, chữ số và gạch dưới; **không** kết thúc bằng gạch dưới và **không** có hai gạch dưới liền nhau.\n\nDùng `l` cho một chữ cái, `d` cho một chữ số, `_` cho gạch dưới; `+` là phép **hợp** như tr.33. Chọn **tất cả** biểu thức chính quy biểu diễn **đúng bằng** tập định danh này.",
     options: [
       { id: "a", text: "`l(l + d + _(l + d))*`", why: "Đúng: mỗi gạch dưới luôn đi kèm một chữ cái hoặc chữ số ngay sau nó." },
@@ -654,7 +656,7 @@ DATA.add({
     explanation: "Cách kiểm một biểu thức: thử xâu **ngắn nhất** (`l`), xâu không có gạch dưới (`ll`), xâu có nhiều chữ sau gạch dưới (`l_ld`) và xâu cấm (`l_`, `l__d`). Một ngôn ngữ có nhiều biểu thức chính quy khác nhau cùng biểu diễn đúng.\n\n**Lưu ý:** KPL không cho gạch dưới trong định danh (tr.15). Theo dạng Stanford CS143 (WA1 2010, bài 1); ngôn ngữ mới.",
     ref: "Bài 5 tr.32–34"
   }, {
-    id: "ch5-q36", type: "table", level: 3, mode: "text", tags: ["nang-cao", "token-kpl", "scanner", "trang-thai-vang"],
+    id: "ch5-q36", type: "table", level: 3, adv: true, mode: "text", tags: ["nang-cao", "token-kpl", "scanner", "trang-thai-vang"],
     stem: "Scanner KPL (`1_Scanner`) đọc từng đầu vào dưới đây. Mỗi đầu vào chỉ có đúng các ký tự đã cho, sau đó hết tệp. Ghi dãy từ tố bằng các mã sau, viết liền; gặp lỗi từ vựng thì ghi `X` và dừng.\n- `D` định danh, `N` số nguyên\n- `A` là `:=`, `E` là `=`, `L` là `<`, `G` là `>`\n- `S` là `(.`, `T` là `.)`, `P` là `(`, `Q` là `)`\n- `C` là `.`, `M` là `*`, `X` là lỗi",
     corner: "Đầu vào", cols: ["Dãy mã"],
     rows: ["12ab", "x:==1", "a<>b", "(.)", "(..)", "(*)"],
@@ -662,7 +664,7 @@ DATA.add({
     explanation: "- `12ab`: hết chữ số thì kết thúc số `12`, rồi `ab` là định danh. Scanner không báo lỗi; hai từ tố đứng cạnh nhau là chuyện của bộ phân tích cú pháp.\n- `x:==1`: `:=` rồi `=`.\n- `a<>b`: KPL viết khác là `!=`, nên `<>` là hai từ tố `<` và `>`.\n- `(.)`: ghép từ **trái**: `(.` rồi `)`. Không phải `(` rồi `.)`.\n- `(..)`: `(.` rồi `.)`.\n- `(*)`: `(*` mở chú thích; dấu `*` đó đã dùng rồi, không ghép với `)` để đóng. Hết tệp nên báo `ERR_ENDOFCOMMENT`.\n\nCâu do Claude soạn; đáp án chạy bằng chính `1_Scanner`.",
     ref: "Bài 5 tr.15–16, 21–23; 1_Scanner"
   }, {
-    id: "ch5-q37", type: "table", level: 3, ext: true, mode: "text", tags: ["nang-cao", "flex", "khop-dai-nhat"],
+    id: "ch5-q37", type: "table", level: 3, adv: true, ext: true, mode: "text", tags: ["nang-cao", "flex", "khop-dai-nhat"],
     stem: "**Chi phí của khớp dài nhất.** Bộ quét có 3 luật: `a*b`, `a`, `c`. Với mỗi từ tố, nó đọc từng ký tự kể từ đầu từ tố và dừng khi:\n- không luật nào còn có thể khớp dài hơn; hoặc\n- ký tự vừa đọc làm mọi luật thất bại (ký tự này **có tính** một lần đọc); hoặc\n- hết đầu vào (**không tính** là một lần đọc).\n\nSau đó nó quay lại ngay sau từ tố dài nhất đã khớp. Ký tự phải đọc lại thì tính thêm lần nữa. Điền **tổng số lần đọc ký tự**.",
     corner: "Đầu vào", cols: ["Số lần đọc"],
     rows: ["aaaaab", "aaaaaa", "aaac", "aabaa"],
@@ -670,7 +672,7 @@ DATA.add({
     explanation: "- `aaaaab`: một từ tố, đọc 6 ký tự.\n- `aaaaaa`: lần nào cũng đọc tới hết để tìm `b`, không thấy, đành trả một chữ `a`: `6+5+4+3+2+1 = 21`.\n- `aaac`: ba lần đầu đều đọc tới `c` rồi thất bại: `4+3+2`, cộng `1` cho chính `c`: `10`.\n- `aabaa`: `aab` mất 3, sau đó `2 + 1`: `6`.\n\nVới `n` chữ `a` liền nhau, số lần đọc là `n(n+1)/2`: khớp dài nhất có thể chạy trong thời gian bậc hai.\n\n**Mở rộng ngoài slide:** tr.43 chỉ nêu cách FLEX chọn luật. Theo dạng Stanford CS143 (2012, PS1 bài 6). Đây là cách đếm theo quy ước của đề; FLEX thật nạp tệp theo từng khối.",
     ref: "Bài 5 tr.43 (mở rộng ngoài slide)"
   }, {
-    id: "ch5-q38", type: "scenario", level: 4, tags: ["nang-cao", "flex", "trang-thai-vang", "khop-dai-nhat", "mo-rong-scanner"],
+    id: "ch5-q38", type: "scenario", level: 4, adv: true, tags: ["nang-cao", "flex", "trang-thai-vang", "khop-dai-nhat", "mo-rong-scanner"],
     stem: "Ta muốn thêm **số thực** vào KPL. Tệp FLEX đã có luật cho định danh, `\"(.\"`, `\".)\"`, `\"(\"`, `\")\"`, `\".\"` và số nguyên. Hai luật số (cú pháp FLEX: `+` là lặp từ 1 lần, `*` là lặp từ 0 lần):\n```\nREAL     [0-9]+\".\"[0-9]*\nNUMBER   [0-9]+\n```",
     parts: [{
       type: "single",
@@ -709,7 +711,7 @@ DATA.add({
     explanation: "Khớp dài nhất chỉ xét từng từ tố, không xét cả câu, nên phải kiểm luật mới với mọi từ tố cũ có chung ký tự. FLEX nhớ vị trí khớp cuối cùng nên lùi được; scanner viết tay chỉ có một ký tự nhìn trước.\n\nLấy ý từ Stanford CS143 (2012, PS1 bài 3: giới hạn của khớp dài nhất), áp vào KPL. Phần (a), (b) chạy bằng FLEX 2.6.4, phần (c) chạy bằng `1_Scanner` đã sửa.",
     ref: "Bài 5 tr.16, 22, 43, 46; 1_Scanner"
   }, {
-    id: "ch5-q39", type: "scenario", level: 4, tags: ["nang-cao", "code-scanner", "luat-tu-vung-kpl", "mo-rong-scanner"],
+    id: "ch5-q39", type: "scenario", level: 4, adv: true, tags: ["nang-cao", "code-scanner", "luat-tu-vung-kpl", "mo-rong-scanner"],
     stem: "Xét chú thích **lồng nhau** kiểu `(* a (* b *) c *)`. KPL gốc không hỗ trợ; ta viết lại `skipComment()` để hỗ trợ (hàm được gọi khi `currentChar` là dấu `*` của `(*`):\n```c\nint depth = 1;\nreadChar();\nwhile (currentChar != EOF) {\n  if (currentChar == '*') {\n    readChar();\n    if (currentChar == ')') {\n      readChar();\n      depth--;\n      if (depth == 0) return;\n    }\n  } else if (currentChar == '(') {\n    readChar();\n    if (currentChar == '*') {\n      depth++;\n      readChar();          /* dòng X */\n    }\n  } else readChar();\n}\nscannerError(ERR_ENDOFCOMMENT, lineNo, colNo);\n```",
     parts: [{
       type: "single",
@@ -912,7 +914,7 @@ DATA.add({
     explanation: "**Dễ mất điểm:** đặt `{IDENT}` trước các từ khóa (khi đó `IF` thành định danh); viết chú thích là `\"(*\".*\"*)\"` (nuốt từ chú thích đầu tới chú thích cuối trên dòng và không qua được xuống dòng); thiếu một trong hai dấu `%%`.",
     ref: "Bài 5 tr.15, 38–47"
   }, {
-    id: "ch5-tl5", type: "scenario", level: 3, ext: "part", essay: true, tags: ["nang-cao", "otomat-huu-han", "ohd", "bieu-thuc-chinh-quy", "toi-thieu-hoa"],
+    id: "ch5-tl5", type: "scenario", level: 3, adv: true, ext: "part", essay: true, tags: ["nang-cao", "otomat-huu-han", "ohd", "bieu-thuc-chinh-quy", "toi-thieu-hoa"],
     stem: "**Tự luận 5 (ÔHĐ theo ý nghĩa trạng thái).** Cho `L` gồm các xâu trên `Σ = {a, b}` có **số chữ `a` chẵn** (kể cả 0) và **kết thúc bằng `b`**.\n(1) Dựng ÔHĐ đầy đủ nhận `L`; ghi ý nghĩa của từng trạng thái.\n(2) Viết biểu thức chính quy cho `L`.\n(3) Giải thích vì sao không có ÔHĐ đầy đủ nào ít trạng thái hơn.\n(4) Từ ÔHĐ ở (1), suy ra ÔHĐ nhận phần bù của `L`.\nHãy tự làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.\n\n**Thang điểm (10):** (1) 4; (2) 3; (3) 2; (4) 1.",
     parts: [{
       type: "single",
@@ -952,7 +954,7 @@ DATA.add({
     explanation: "**Cũng chấp nhận:** (1) ÔHĐ 4 trạng thái (tách trạng thái lẻ theo ký tự cuối), miễn ở (3) nói rằng hai trạng thái lẻ gộp được; (2) `b*(ab*ab*)*b` hoặc biểu thức tương đương khác; (3) xâu phân biệt khác.\n\n**Sai hay gặp:** chỉ dùng 2 trạng thái chẵn/lẻ (nhận nhầm `ε`, `aa`); viết `(b + aa)*b` (thiếu `abab`).\n\n**Mở rộng ngoài slide:** lập luận tối thiểu ở (3) và phần bù ở (4). Theo dạng Stanford CS143 (WA1 2010, bài 1–2); ngôn ngữ mới.",
     ref: "Bài 5 tr.12–13, 33–34"
   }, {
-    id: "ch5-tl6", type: "scenario", level: 4, essay: true, tags: ["nang-cao", "flex", "code-scanner", "trang-thai-vang", "mo-rong-scanner"],
+    id: "ch5-tl6", type: "scenario", level: 4, adv: true, essay: true, tags: ["nang-cao", "flex", "code-scanner", "trang-thai-vang", "mo-rong-scanner"],
     stem: "**Tự luận 6 (Thêm hằng xâu vào KPL).** Hằng xâu nằm giữa hai dấu `\"`, có thể rỗng, không được xuống dòng. Muốn có dấu `\"` trong nội dung thì viết hai dấu liền nhau `\"\"`. Ví dụ `\"a\"\"b\"` là **một** hằng có nội dung `a\"b` (dài 3).\n(1) Viết hai luật FLEX: một cho hằng xâu đúng, một để báo lỗi hằng xâu chưa đóng.\n(2) Vẽ ÔHĐ nhận hằng xâu và chỉ ra trạng thái màu vàng.\n(3) Viết phần thân hàm `readString()` theo kiểu `1_Scanner`; không cần lưu nội dung, chỉ đếm độ dài vào `n`.\n(4) Cho biết kết quả với `\"\"`, `\"a\"\"b\"`, `\"a\" \"b\"`, và `\"a\"\"` (sau đó hết tệp).\nHãy tự làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.\n\n**Thang điểm (10):** (1) 3; (2) 2; (3) 3; (4) 2.",
     parts: [{
       type: "single",
@@ -991,5 +993,215 @@ DATA.add({
     solution: "**(1)**\n```\n\\\"([^\"\\n]|\\\"\\\")*\\\"    { /* hằng xâu */ }\n\\\"([^\"\\n]|\\\"\\\")*      { /* lỗi: chưa đóng */ }\n```\nThứ tự hai luật không quan trọng: luật đầu khớp xâu có số dấu `\"` chẵn, luật sau khớp xâu có số dấu `\"` lẻ, nên không bao giờ dài bằng nhau.\n\n**(2)**\n```\n0 --\"--> 1\n1 --ký tự khác--> 1\n1 --\"--> 2\n1 --xuống dòng, EOF--> 4   (lỗi)\n2 --\"--> 1                 (cặp \"\" trong nội dung)\n2 --ký tự khác, EOF--> 3   (màu vàng: trả hằng xâu)\n```\n**(3)**\n```c\nint n = 0;\nreadChar();                          /* bỏ dấu \" mở */\nfor (;;) {\n  if (currentChar == EOF || currentChar == '\\n') {\n    /* báo lỗi chưa đóng */\n    return token;\n  }\n  if (currentChar == '\"') {\n    readChar();\n    if (currentChar != '\"') break;   /* hết hằng, không readChar() nữa */\n  }\n  n++;\n  readChar();\n}\n```\n**(4)**\n- `\"\"`: một hằng xâu rỗng, độ dài 0.\n- `\"a\"\"b\"`: **một** hằng xâu, nội dung `a\"b`, độ dài 3.\n- `\"a\" \"b\"`: **hai** hằng xâu, mỗi hằng dài 1, vì khoảng trắng tách chúng ra.\n- `\"a\"\"` rồi hết tệp: hai dấu `\"\"` được hiểu là một dấu `\"` trong nội dung, sau đó gặp `EOF` nên báo lỗi hằng xâu chưa đóng.",
     explanation: "**Cũng chấp nhận:** dùng start condition trong FLEX; gộp trạng thái 2 và 3 nếu nói rõ không gọi `readChar()` khi trả từ tố; vòng lặp viết khác nhưng đúng cả bốn ca.\n\n**Sai hay gặp:** `\\\".*\\\"` nuốt hai hằng thành một; gọi thừa `readChar()` trước khi trả; thấy dấu `\"` thứ hai là trả ngay.\n\nCâu do Claude soạn; mẫu FLEX chạy bằng FLEX 2.6.4, hàm chạy trong `1_Scanner` đã sửa.",
     ref: "Bài 5 tr.15–16, 22, 39–46; 1_Scanner"
+  },
+
+  /* ---- Câu cơ bản bổ sung (mức 1–2), thiết kế: design/ch05-co-ban.md ---- */
+  {
+    id: "ch5-q40", type: "single", level: 1, tags: ["otomat-huu-han"],
+    stem: "Ôtômat hữu hạn thay đổi trạng thái căn cứ vào những gì?",
+    options: [
+      { id: "a", text: "Trạng thái hiện hành và tín hiệu điều khiển", why: "Đúng như trang 6." },
+      { id: "b", text: "Trạng thái hiện hành và nội dung của một stack", why: "Ôtômat hữu hạn không có stack." },
+      { id: "c", text: "Toàn bộ xâu vào đã đọc từ đầu", why: "Ôtômat chỉ nhớ trạng thái, không nhớ lại cả xâu." },
+      { id: "d", text: "Số lượng trạng thái kết thúc", why: "Trạng thái kết thúc chỉ dùng để quyết định đoán nhận." }
+    ],
+    answer: ["a"],
+    explanation: "Với bộ phân tích từ vựng, tín hiệu điều khiển là ký tự vừa đọc.",
+    ref: "Bài 5 tr.6"
+  }, {
+    id: "ch5-q41", type: "single", level: 1, tags: ["otomat-huu-han"],
+    stem: "Trong sơ đồ trạng thái, **trạng thái kết thúc** được vẽ thế nào?",
+    options: [
+      { id: "a", text: "Vòng tròn kép", why: "Đúng như trang 10." },
+      { id: "b", text: "Mũi tên có nhãn “đầu”", why: "Đó là dấu hiệu của trạng thái đầu." },
+      { id: "c", text: "Cung quay về chính nó", why: "Cung này chỉ nói ôtômat giữ nguyên trạng thái." },
+      { id: "d", text: "Nút không có cung nào đi ra", why: "Trạng thái kết thúc vẫn có thể có cung đi ra, như `q3` ở trang 13." }
+    ],
+    answer: ["a"],
+    explanation: "Đọc hết xâu vào và dừng ở vòng tròn kép thì xâu được đoán nhận.",
+    ref: "Bài 5 tr.10"
+  }, {
+    id: "ch5-q42", type: "single", level: 1, tags: ["ohd"],
+    stem: "Hàm chuyển trạng thái `δ` của ÔHĐ cho biết điều gì?",
+    options: [
+      { id: "a", text: "Trạng thái mới, khi biết trạng thái hiện tại và ký hiệu vào", why: "Đúng: `δ : Σ × Q → Q`." },
+      { id: "b", text: "Ký hiệu vào tiếp theo, khi biết trạng thái hiện tại", why: "Ký hiệu vào do xâu quyết định, không do ôtômat." },
+      { id: "c", text: "Tập trạng thái kết thúc, khi biết trạng thái đầu", why: "Tập này là thành phần `F`, được cho sẵn." },
+      { id: "d", text: "Số ký hiệu còn lại trên xâu vào", why: "Ôtômat không đếm số ký hiệu còn lại." }
+    ],
+    answer: ["a"],
+    explanation: "Mỗi ô trong bảng chuyển là một giá trị của `δ`.",
+    ref: "Bài 5 tr.12"
+  }, {
+    id: "ch5-q43", type: "single", level: 2, tags: ["ohd"],
+    stem: "Trong một sơ đồ trạng thái, từ trạng thái `p` có **hai** cung cùng nhãn `a` tới hai trạng thái khác nhau. Kết luận nào đúng?",
+    options: [
+      { id: "a", text: "Đây không phải ÔHĐ", why: "Đúng: mỗi ký hiệu chỉ được có tối đa một cung đi ra từ mỗi trạng thái." },
+      { id: "b", text: "Đây là ÔHĐ có hai trạng thái kết thúc", why: "Số cung không cho biết trạng thái nào là kết thúc." },
+      { id: "c", text: "Đây là ÔHĐ chưa tối thiểu", why: "Đã vi phạm điều kiện đơn định thì chưa phải ÔHĐ." },
+      { id: "d", text: "Đây không phải ôtômat hữu hạn", why: "Vẫn là ôtômat hữu hạn, loại không đơn định." }
+    ],
+    answer: ["a"],
+    explanation: "Đơn định nghĩa là biết trạng thái và ký hiệu thì biết ngay bước đi tiếp.",
+    ref: "Bài 5 tr.10–12"
+  }, {
+    id: "ch5-q44", type: "single", level: 2, tags: ["ohd"],
+    stem: "ÔHĐ ở trang 13 có `F = {q3}` và hàm chuyển:\n```\n     a    b\nq0   q1   q0\nq1   q2   q0\nq2   q3   q0\nq3   q3   q3\n```\nĐọc hết xâu `abaa`, ôtômat ở đâu và xâu có được đoán nhận không?",
+    options: [
+      { id: "a", text: "Ở `q2`, không được đoán nhận", why: "Đúng: q0 → q1 → q0 → q1 → q2." },
+      { id: "b", text: "Ở `q3`, được đoán nhận", why: "Xâu có ba chữ `a` nhưng không liên tiếp." },
+      { id: "c", text: "Ở `q1`, không được đoán nhận", why: "Đọc thiếu chữ `a` cuối." },
+      { id: "d", text: "Ở `q2`, được đoán nhận", why: "`q2` không thuộc `F`." }
+    ],
+    answer: ["a"],
+    explanation: "Gặp `b` khi chưa tới `q3` thì ôtômat phải đếm lại từ đầu.",
+    ref: "Bài 5 tr.13"
+  }, {
+    id: "ch5-q45", type: "single", level: 1, tags: ["token-kpl"],
+    stem: "Bộ phân tích từ vựng in ra `3-4:SB_PERIOD`. Dòng này nghĩa là gì?",
+    options: [
+      { id: "a", text: "Dấu chấm ở dòng 3, cột 4", why: "Đúng: `End.` ở dòng 3 có dấu chấm tại cột 4." },
+      { id: "b", text: "Dấu chấm ở dòng 4, cột 3", why: "Đảo thứ tự: số dòng đứng trước." },
+      { id: "c", text: "Dấu chấm phẩy ở dòng 3, cột 4", why: "Dấu chấm phẩy là `SB_SEMICOLON`." },
+      { id: "d", text: "Từ tố thứ 3, dài 4 ký tự", why: "Hai số là vị trí, không phải số thứ tự và độ dài." }
+    ],
+    answer: ["a"],
+    explanation: "Dạng chung ở trang 14 là `dòng-cột:LOẠI`, định danh thì ghi thêm tên trong ngoặc.",
+    ref: "Bài 5 tr.14"
+  }, {
+    id: "ch5-q46", type: "table", level: 2, mode: "text", tags: ["luat-tu-vung-kpl"],
+    stem: "Theo luật từ vựng KPL ở trang 15, hai cách viết sau có được coi là **như nhau** không? Gõ `CUNG` = như nhau, `KHAC` = khác nhau.",
+    corner: "Hai cách viết", cols: ["Kết quả"],
+    rows: ["Begin và BEGIN", "Tong và TONG", "while và WhiLe", "a1 và A1"],
+    answer: { "0|0": "CUNG", "1|0": "KHAC", "2|0": "CUNG", "3|0": "KHAC" },
+    explanation: "Từ khóa không phân biệt chữ hoa, chữ thường; định danh thì có phân biệt.",
+    ref: "Bài 5 tr.15"
+  }, {
+    id: "ch5-q47", type: "multi", level: 2, partial: true, tags: ["luat-tu-vung-kpl"],
+    stem: "Những tên nào là **định danh hợp lệ** của KPL?",
+    options: [
+      { id: "a", text: "`x9`", why: "Bắt đầu bằng chữ cái, sau đó là chữ số." },
+      { id: "b", text: "`Tong2So`", why: "Chỉ gồm chữ cái và chữ số, dài 7." },
+      { id: "c", text: "`9x`", why: "Bắt đầu bằng chữ số." },
+      { id: "d", text: "`tong_2`", why: "Dấu gạch dưới không thuộc chữ cái hay chữ số." },
+      { id: "e", text: "`SoLuongSinhVienK66`", why: "Dài 18 ký tự, vượt quá 15." }
+    ],
+    answer: ["a", "b"],
+    explanation: "Ba điều kiện: bắt đầu bằng chữ cái, chỉ có chữ cái và chữ số, dài không quá 15.",
+    ref: "Bài 5 tr.15"
+  }, {
+    id: "ch5-q48", type: "single", level: 1, tags: ["code-scanner", "otomat-huu-han"],
+    stem: "Mỗi khi đoán nhận xong **một** từ tố, ôtômat của bộ phân tích từ vựng KPL làm gì?",
+    options: [
+      { id: "a", text: "Quay về trạng thái 0", why: "Đúng như trang 16." },
+      { id: "b", text: "Dừng hẳn và trả về cả dãy từ tố", why: "Chương trình còn từ tố khác nên phải làm tiếp." },
+      { id: "c", text: "Đọc lại xâu vào từ đầu", why: "Đầu đọc chỉ đi tiếp." },
+      { id: "d", text: "Giữ nguyên trạng thái vừa kết thúc", why: "Từ tố mới phải bắt đầu từ trạng thái đầu." }
+    ],
+    answer: ["a"],
+    explanation: "Trong mã ở trang 20, đó là lệnh `state = 0` ở đầu mỗi vòng lặp.",
+    ref: "Bài 5 tr.16"
+  }, {
+    id: "ch5-q49", type: "multi", level: 1, partial: true, tags: ["code-scanner"],
+    stem: "Trang 17 nêu những việc nào khi **cài đặt** bộ phân tích từ vựng?",
+    options: [
+      { id: "a", text: "Phân loại ký tự", why: "Có trên trang 17." },
+      { id: "b", text: "Chọn cấu trúc dữ liệu phù hợp cho token", why: "Có trên trang 17." },
+      { id: "c", text: "Nhận biết các từ tố bằng mô hình ÔHĐ", why: "Có trên trang 17." },
+      { id: "d", text: "Dựng cây phân tích cú pháp", why: "Việc của bộ phân tích cú pháp." },
+      { id: "e", text: "Kiểm tra định danh đã khai báo chưa", why: "Việc của pha phân tích ngữ nghĩa." }
+    ],
+    answer: ["a", "b", "c"],
+    explanation: "Ba việc này ứng với `CharCode` (tr.18), kiểu từ tố (tr.19) và `getToken` (tr.20–24).",
+    ref: "Bài 5 tr.17"
+  }, {
+    id: "ch5-q50", type: "table", level: 1, mode: "text", tags: ["code-scanner"],
+    stem: "Mỗi ký tự sau được xếp vào mã nào của `CharCode`? Gõ `LETTER`, `DIGIT`, `SPACE` hoặc `UNKNOWN` (bỏ phần `CHAR_`).",
+    corner: "Ký tự", cols: ["Mã"],
+    rows: ["Ký tự k", "Ký tự 7", "Dấu cách", "Ký tự @"],
+    answer: { "0|0": "LETTER", "1|0": "DIGIT", "2|0": "SPACE", "3|0": "UNKNOWN" },
+    explanation: "`CHAR_UNKNOWN` dành cho ký tự không được phép có mặt trong chương trình.",
+    ref: "Bài 5 tr.18"
+  }, {
+    id: "ch5-q51", type: "single", level: 2, tags: ["code-scanner"],
+    stem: "Slide dùng **tìm kiếm nhị phân** để tra từ khóa. Muốn vậy, bảng từ khóa phải thế nào?",
+    options: [
+      { id: "a", text: "Được sắp xếp theo thứ tự", why: "Đúng: tìm kiếm nhị phân dựa vào thứ tự để bỏ một nửa bảng." },
+      { id: "b", text: "Có số từ khóa là lũy thừa của 2", why: "Tìm kiếm nhị phân dùng được với số phần tử bất kỳ." },
+      { id: "c", text: "Chỉ chứa từ khóa dài bằng nhau", why: "Vẫn so sánh được các từ dài ngắn khác nhau." },
+      { id: "d", text: "Chứa cả các định danh đã gặp", why: "Định danh được nhận ra khi **không** tìm thấy trong bảng." }
+    ],
+    answer: ["a"],
+    explanation: "Tìm thấy thì từ tố là từ khóa đó; không thấy thì là định danh.",
+    ref: "Bài 5 tr.25"
+  }, {
+    id: "ch5-q52", type: "table", level: 1, mode: "text", tags: ["flex"],
+    stem: "Ghép mỗi mô tả với tên trong quy trình dùng FLEX. Gõ `LUAT` = tệp `*.l`, `MAC` = tệp `lex.yy.c`, `HAM` = `yylex()`, `EXE` = `scanner.exe`.",
+    corner: "Mô tả", cols: ["Tên"],
+    rows: ["Tệp người dùng viết để mô tả từ vựng", "Tệp mã C do FLEX sinh ra", "Hàm phân tích nằm trong tệp mã C đó", "Chương trình đọc tệp nguồn và đưa ra dãy từ tố"],
+    answer: { "0|0": "LUAT", "1|0": "MAC", "2|0": "HAM", "3|0": "EXE" },
+    explanation: "FLEX chỉ sinh mã C; phải dịch tiếp bằng trình biên dịch C mới có chương trình chạy được.",
+    ref: "Bài 5 tr.35–38"
+  }, {
+    id: "ch5-q53", type: "single", level: 1, tags: ["flex"],
+    stem: "Mỗi **luật dịch** trong tệp FLEX gồm hai phần nào?",
+    options: [
+      { id: "a", text: "Một biểu thức chính quy và một đoạn mã C", why: "Đúng: khớp biểu thức thì chạy đoạn mã." },
+      { id: "b", text: "Một trạng thái và một ký hiệu vào", why: "Đó là đầu vào của hàm chuyển trong ôtômat." },
+      { id: "c", text: "Một ký hiệu không kết thúc và một vế phải", why: "Đó là luật của văn phạm." },
+      { id: "d", text: "Một từ khóa và số thứ tự của nó", why: "Đó là một dòng của bảng từ khóa." }
+    ],
+    answer: ["a"],
+    explanation: "Viết dưới dạng `p {hành động}`.",
+    ref: "Bài 5 tr.35, 39"
+  }, {
+    id: "ch5-q54", type: "single", level: 2, tags: ["bieu-thuc-chinh-quy", "flex"],
+    stem: "Biểu thức `[0-9]+` khớp **trọn vẹn** xâu nào?",
+    options: [
+      { id: "a", text: "`007`", why: "Đúng: ba chữ số, biểu thức không cấm số 0 ở đầu." },
+      { id: "b", text: "`-7`", why: "Dấu trừ không thuộc `[0-9]`." },
+      { id: "c", text: "`3.5`", why: "Dấu chấm không thuộc `[0-9]`." },
+      { id: "d", text: "Xâu rỗng", why: "Dấu `+` yêu cầu ít nhất một chữ số." }
+    ],
+    answer: ["a"],
+    explanation: "`[0-9]` là một chữ số, `+` trong FLEX là lặp từ một lần trở lên.",
+    ref: "Bài 5 tr.42"
+  }, {
+    id: "ch5-q55", type: "single", level: 2, tags: ["luat-tu-vung-kpl", "flex"],
+    stem: "Định nghĩa `IDENT` ở trang 42 là `[a-zA-Z][a-zA-Z0-9]*`. Luật nào về định danh KPL **chưa** được biểu thức này thể hiện?",
+    options: [
+      { id: "a", text: "Độ dài không vượt quá 15", why: "Đúng: dấu `*` cho phép dài tùy ý." },
+      { id: "b", text: "Bắt đầu bằng chữ cái", why: "Phần `[a-zA-Z]` đầu tiên đã thể hiện." },
+      { id: "c", text: "Có thể chứa chữ số", why: "Phần `0-9` trong cặp ngoặc thứ hai đã thể hiện." },
+      { id: "d", text: "Dùng được cả chữ hoa và chữ thường", why: "Hai khoảng `a-z` và `A-Z` đã thể hiện." }
+    ],
+    answer: ["a"],
+    explanation: "Độ dài phải được kiểm tra thêm, chẳng hạn trong đoạn mã C của luật.",
+    ref: "Bài 5 tr.15, 42"
+  }, {
+    id: "ch5-q56", type: "single", level: 2, tags: ["bieu-thuc-chinh-quy"],
+    stem: "Biểu thức chính quy `(a + b)c` biểu diễn tập nào?",
+    options: [
+      { id: "a", text: "`{ac, bc}`", why: "Đúng: chọn `a` hoặc `b`, rồi ghép với `c`." },
+      { id: "b", text: "`{a, bc}`", why: "Đó là tập của `a + (bc)`." },
+      { id: "c", text: "`{abc}`", why: "Coi `+` là phép ghép." },
+      { id: "d", text: "`{ac, bc, abc}`", why: "Dấu `+` chỉ chọn **một** trong hai, không lấy cả hai." }
+    ],
+    answer: ["a"],
+    explanation: "Trong định nghĩa ở trang 33, `+` là phép hợp, viết liền là phép ghép.",
+    ref: "Bài 5 tr.33"
+  }, {
+    id: "ch5-q57", type: "multi", level: 2, partial: true, tags: ["bieu-thuc-chinh-quy"],
+    stem: "Những xâu nào thuộc tập biểu diễn bởi `(ab)*`?",
+    options: [
+      { id: "a", text: "`ε`", why: "Lặp 0 lần." },
+      { id: "b", text: "`ab`", why: "Lặp một lần." },
+      { id: "c", text: "`abab`", why: "Lặp hai lần." },
+      { id: "d", text: "`aabb`", why: "Đây là lặp riêng `a` rồi lặp riêng `b`." },
+      { id: "e", text: "`aba`", why: "Phần cuối `a` chưa đủ một lần `ab`." }
+    ],
+    answer: ["a", "b", "c"],
+    explanation: "Dấu `*` áp dụng cho cả nhóm `ab`, không phải cho từng ký hiệu.",
+    ref: "Bài 5 tr.33"
   }]
 });
