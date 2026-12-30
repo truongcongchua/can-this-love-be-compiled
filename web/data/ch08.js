@@ -226,7 +226,7 @@ DATA.add({
     ref: "Bài 8 tr.13"
   }, {
     id: "ch8-q13", type: "single", level: 2, tags: ["kpl-ll1", "dinh-ly-ll1"],
-    stem: "Xét hai nhóm sản xuất KPL ở trang 14:\n```\n56) <AssignSt> ::= <Variable> SB_ASSIGN <Expression>\n57) <AssignSt> ::= <FunctionIdent> SB_ASSIGN <Expression>\n86) <Factor>   ::= <UnsignedConstant>\n87) <Factor>   ::= <Variable>\n88) <Factor>   ::= <FunctionApplication>\n89) <Factor>   ::= SB_LPAR <Expression> SB_RPAR\n```\nBiết `<UnsignedConstant>` là số, hằng ký tự hoặc tên hằng; `<Variable>`, `<FunctionIdent>` và `<FunctionApplication>` đều mở đầu bằng tên. Hai nhóm này vi phạm **điều kiện nào** của Định lý `LL(1)`?",
+    stem: "Xét hai nhóm sản xuất KPL ở trang 14:\n```\n56) <AssignSt> ::= <Variable> SB_ASSIGN <Expression>\n57) <AssignSt> ::= <FunctionIdent> SB_ASSIGN <Expression>\n86) <Factor>   ::= <UnsignedConstant>\n87) <Factor>   ::= <Variable>\n88) <Factor>   ::= <FunctionApplication>\n89) <Factor>   ::= SB_LPAR <Expression> SB_RPAR\n```\nBiết `<UnsignedConstant>` là số, hằng ký tự hoặc tên hằng; `<Variable>`, `<FunctionIdent>` và `<FunctionApplication>` đều mở đầu bằng tên. Mọi loại tên (biến, hàm, hằng) đều là từ tố `TK_IDENT`. Hai nhóm này vi phạm **điều kiện nào** của Định lý `LL(1)`?",
     options: [
       { id: "a", text: "Vi phạm **điều kiện 1**: các tập `FIRST` không rời nhau vì cùng chứa `TK_IDENT`", why: "Đúng: `FIRST(VP56) = FIRST(VP57) = {TK_IDENT}` và `TK_IDENT ∈ FIRST(VP86) ∩ FIRST(VP87) ∩ FIRST(VP88)`." },
       { id: "b", text: "Vi phạm **điều kiện 2**: trùng giữa `FIRST` và `FOLLOW` ở nhánh `ε`", why: "Sai: cả `<AssignSt>` lẫn `Factor` đều không có sản xuất `ε`." },
