@@ -20,6 +20,9 @@
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* bỏ qua */ } }
 
+  /* Tab khác vừa ghi: bỏ bản trong bộ nhớ để lần sau đọc lại, tránh ghi đè bài của tab đó. */
+  if (window.addEventListener) window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) mem = null; });
+
   const Store = {
     /* Ghi kết quả 1 lần trả lời: score trong [0,1]. */
     record(qid, score) {
