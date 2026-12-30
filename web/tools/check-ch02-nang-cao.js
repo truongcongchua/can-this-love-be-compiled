@@ -193,7 +193,7 @@ console.log('tl2');
     return c.every(l => { const m = /^(\w+) := inttoreal\((\w+)\)$/.exec(l); if (m) { t[m[1]] = 'real'; return y(m[2]) === 'int'; } const [, d, a, b] = /^(\w+) := (\S+) [-+*] (\S+)$/.exec(l); t[d] = y(a); return y(a) === y(b); }); };
   eq(C2.map(typed), [true, false, false, true], 'tl2.2 đúng kiểu'); ok(!same(runIR, C2[3], f), 'tl2.2d sai giá trị');
   eq(C3.map(c => same(runAsm, c, f)), [true, false, false, false], 'tl2.3 chỉ a đúng'); eq(C3.slice(1, 3).map(c => runAsm(c, z).id1), [-202, 1452], 'tl2.3 giá trị của b, c');
-  const sol = Q('tl2').explanation; ok([IR6, IR4, AS].every(c => sol.includes('\n' + c.join('\n') + '\n')), 'tl2 lời giải chứa đúng ba đoạn đã kiểm'); }
+  const sol = Q('tl2').solution; ok([IR6, IR4, AS].every(c => sol.includes('\n' + c.join('\n') + '\n')), 'tl2 lời giải chứa đúng ba đoạn đã kiểm'); }
 
 console.log('tl3');
 { const P = [['n := 12ab', 'n := 12', 'TV'], ['tong := 0', 'tong := 0', 'OK'], ['while (n > 0 do', 'while (n > 0) do', 'CP'], ['tong = tong + n', 'tong := tong + n', 'CP'], ['tb := tong / n', 'tb := tong / n', 'OK'], ['n := tb', 'tb := tb', 'NN'], ['dem := dem + 1', 'tong := tong + 1', 'NN']];

@@ -292,6 +292,7 @@ ch2.notes.forEach((n, i) => {
 ch2.questions.forEach(q => {
   scanStr(q.id + ' stem', q.stem);
   scanStr(q.id + ' explanation', q.explanation);
+  if (q.solution) scanStr(q.id + ' solution', q.solution);
   (q.options || []).forEach(o => { scanStr(q.id + '.' + o.id + ' text', o.text); scanStr(q.id + '.' + o.id + ' why', o.why); });
   (q.parts || []).forEach((p, i) => {
     scanStr(q.id + '#' + i + ' stem', p.stem);
