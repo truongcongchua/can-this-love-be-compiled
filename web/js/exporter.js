@@ -96,9 +96,9 @@
         box.append(list);
       } else if (q.type === 'table') {
         box.append(h('table', { class: 'table table-bordered table-sm w-auto mt-1' },
-          h('thead', null, h('tr', null, h('th', null, q.corner || ''), (q.cols || []).map(c => h('th', null, c)))),
-          h('tbody', null, (q.rows || []).map((r, ri) => h('tr', null, h('th', null, r),
-            (q.cols || []).map((_, ci) => h('td', null, (q.given || {})[ri + '|' + ci] || '..........')))))));
+          h('thead', null, h('tr', null, h('th', { html: md(q.corner) }), (q.cols || []).map(c => h('th', { html: md(c) })))),
+          h('tbody', null, (q.rows || []).map((r, ri) => h('tr', null, h('th', { html: md(r) }),
+            (q.cols || []).map((_, ci) => h('td', { html: md((q.given || {})[ri + '|' + ci] || '..........') })))))));
       } else if (q.type === 'order') {
         box.append(h('ol', { class: 'ps-4' }, (q.items || []).map(it => h('li', { html: md(it.text) }))));
       } else if (q.type === 'cloze') {
