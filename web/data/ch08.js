@@ -488,7 +488,7 @@ Ref' → [ num ] | . id | {{b2}}
     ref: "Bài 8 tr.3, 8, 10"
   }, {
     id: "ch8-q28", type: "scenario", level: 4, tags: ["so-do-cu-phap", "kpl-ll1", "ll2", "nhan-tu-trai"],
-    stem: "Xét sơ đồ `factor` KPL sau biến đổi ở trang 21 (6 nhánh: `CHARCONST`, `IDENT (. expr .)`, `NUMBER`, `IDENT`, `IDENT ( expr , ... )`, `( expr )`), và đối chiếu với hàm `compileFactor` trong bài thực hành Parser (`2_Parser`).",
+    stem: "Xét sơ đồ `factor` KPL sau biến đổi ở trang 21 (6 nhánh: `CHARCONST`, `IDENT (. expr .)`, `NUMBER`, `IDENT`, `IDENT ( expr , ... )`, `( expr )`). Trả lời 4 câu nhỏ sau. **Không cần mở code:** câu 3/4 hỏi về ý tưởng cài đặt hàm `compileFactor` trong bài thực hành Parser, có thể suy ra từ lý thuyết.",
     parts: [{
       type: "single",
       stem: "Vì sao sơ đồ `factor` 6 nhánh ở trang 21 **không phải `LL(1)`**, nhưng **là `LL(2)`**?",
@@ -553,7 +553,7 @@ Ref' → [ num ] | . id | {{b2}}
     ref: "Bài 8 tr.6–7, 11"
   }, {
     id: "ch8-q30", type: "scenario", level: 4, tags: ["so-do-cu-phap", "kpl-ll1", "xung-dot-ll1"],
-    stem: "Phân tích kỹ sơ đồ `statement` sau biến đổi ở trang 18 (nhánh 1 gom thành `assignst`, cộng `proccall`, `groupst`, `ifst`, `whilest`, `forst`, `emptyst`) và đối chiếu với `2_Parser`.",
+    stem: "Phân tích kỹ sơ đồ `statement` sau biến đổi ở trang 18 (nhánh 1 gom thành `assignst`, cộng `proccall`, `groupst`, `ifst`, `whilest`, `forst`, `emptyst`) và đối chiếu với `2_Parser`. **Không cần mở code:** câu 4/4 hỏi về cách xử lý `ELSE` trong hàm phân tích lệnh `IF`, có thể suy ra từ lý thuyết.",
     parts: [{
       type: "single",
       stem: "Tại **lối rẽ ngoài gồm 7 nhánh** của sơ đồ `statement`, vì sao trang 18 kết luận là `LL(1)`?",
@@ -727,7 +727,7 @@ Ref' → [ num ] | . id | {{b2}}
     ref: "Bài 8 tr.4–8"
   }, {
     id: "ch8-tl4", type: "scenario", level: 4, essay: true, tags: ["kpl-ll1", "ll2", "nhan-tu-trai", "nhap-nhang"],
-    stem: "**Tự luận 4 (Chuỗi biến đổi `AssignSt` từ gốc → `LL(2)` → `LL(1)` trong `2_Parser`).** Xét văn phạm gốc của lệnh gán trong KPL (rút gọn biểu thức thành `Expr → num`, dựa theo trang 14 và 19):\n```\nAssignSt  → Variable := Expr | FuncIdent := Expr\nVariable  → id | id (. Expr .)\nFuncIdent → id\n```\n(1) Chứng minh văn phạm gốc không `LL(1)` và thậm chí **nhập nhằng** (không `LL(k)` với mọi `k`). (2) Biến đổi thành dạng tường minh `AssignSt → id (. Expr .) := Expr | id := Expr` (tr.19) và chứng minh là `LL(2)`. (3) (Mở rộng đối chiếu `2_Parser`) Nhân tử trái đưa về `LL(1)` và liên hệ với hàm `compileAssignSt`.",
+    stem: "**Tự luận 4 (Chuỗi biến đổi `AssignSt` từ gốc → `LL(2)` → `LL(1)` trong `2_Parser`).** Xét văn phạm gốc của lệnh gán trong KPL (rút gọn biểu thức thành `Expr → num`, dựa theo trang 14 và 19):\n```\nAssignSt  → Variable := Expr | FuncIdent := Expr\nVariable  → id | id (. Expr .)\nFuncIdent → id\n```\n(1) Chứng minh văn phạm gốc không `LL(1)` và thậm chí **nhập nhằng** (không `LL(k)` với mọi `k`). (2) Biến đổi thành dạng tường minh `AssignSt → id (. Expr .) := Expr | id := Expr` (tr.19) và chứng minh là `LL(2)`. (3) (Mở rộng đối chiếu `2_Parser`) Nhân tử trái đưa về `LL(1)` và liên hệ với hàm `compileAssignSt`.\n\n**Không cần mở code:** `compileAssignSt` là hàm phân tích lệnh gán; ý (3) suy ra được từ văn phạm sau khi nhân tử trái.",
     parts: [{
       type: "single",
       stem: "(1) Vì sao văn phạm gốc `Variable := Expr | FuncIdent := Expr` thậm chí **không `LL(k)` với mọi `k`**?",

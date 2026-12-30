@@ -462,7 +462,7 @@ void compileProp(void) {
   }, {
     id: "ch9-q22", type: "table", level: 3, mode: "text",
     tags: ["bao-loi-cu-phap", "vet-goi-ham", "kpl-parser"],
-    stem: "Cho 4 đoạn lệnh KPL lỗi (đặt trong thân `BEGIN ... END.` của một chương trình hợp lệ). Dự đoán **mã lỗi đầu tiên** mà bộ phân tích đệ quy xuống chuẩn (`2_Parser`) phát ra. Gõ đúng mã ngắn:\n`MISS_RPAR` = `missingToken(SB_RPAR)` (thiếu `)`);\n`INV_FACTOR` = `error(ERR_INVALIDFACTOR)`;\n`INV_COMP` = `error(ERR_INVALIDCOMPARATOR)`;\n`INV_STMT` = `error(ERR_INVALIDSTATEMENT)`.",
+    stem: "Cho 4 đoạn lệnh KPL lỗi (đặt trong thân `BEGIN ... END.` của một chương trình hợp lệ). Dự đoán **mã lỗi đầu tiên** mà bộ phân tích đệ quy xuống chuẩn (`2_Parser`) phát ra. Gõ đúng mã ngắn:\n`MISS_RPAR` = `missingToken(SB_RPAR)` (thiếu `)`);\n`INV_FACTOR` = `error(ERR_INVALIDFACTOR)`;\n`INV_COMP` = `error(ERR_INVALIDCOMPARATOR)`;\n`INV_STMT` = `error(ERR_INVALIDSTATEMENT)`.\n\n**Không cần mở code:** hãy lần theo văn phạm KPL và xem hàm nào gặp token không hợp lệ đầu tiên.",
     corner: "Đoạn lệnh KPL lỗi", cols: ["Mã lỗi đầu tiên"],
     rows: [
       "`x := (a + 1 ;`",

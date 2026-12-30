@@ -296,7 +296,7 @@ DATA.add({
     ref: "Bài 5 tr.5, 14–16; 1_Scanner"
   }, {
     id: "ch5-q18", type: "multi", level: 3, partial: true, tags: ["luat-tu-vung-kpl", "scanner"],
-    stem: "Theo 7 luật từ vựng KPL (tr.15) và bảng phân loại ký tự `charCodes` (`1_Scanner`), chọn **tất cả** các đoạn đầu vào dưới đây bị scanner KPL báo **lỗi từ vựng**.",
+    stem: "Theo 7 luật từ vựng KPL (tr.15), chọn **tất cả** các đoạn đầu vào dưới đây bị scanner KPL báo **lỗi từ vựng**. **Không cần mở code:** 7 luật này là đủ để trả lời.",
     options: [
       { id: "a", text: "`count_1`", why: "Báo `ERR_INVALIDSYMBOL` tại ký tự `_`: KPL chỉ cho phép chữ cái và chữ số trong định danh (`_` là `CHAR_UNKNOWN`)." },
       { id: "b", text: "`abcdefghijklmno` (15 ký tự)", why: "Hợp lệ (`TK_IDENT`): độ dài đúng bằng `MAX_IDENT_LEN = 15`, luật cho phép *không vượt quá 15*." },
@@ -487,7 +487,7 @@ DATA.add({
     ref: "Bài 5 tr.16, 24; 1_Scanner"
   }, {
     id: "ch5-q26", type: "scenario", level: 4, tags: ["trang-thai-vang", "code-scanner", "luat-tu-vung-kpl"],
-    stem: "Phân tích tương tác giữa cơ chế nhìn trước 1 ký tự (`currentChar` / trạng thái màu vàng) và các hàm đọc token trong `1_Scanner`.",
+    stem: "Phân tích tương tác giữa cơ chế nhìn trước 1 ký tự (`currentChar` / trạng thái màu vàng) và các hàm đọc token trong `1_Scanner`.\n\n**Không cần mở code.** Quy ước: `currentChar` là ký tự đang xét, chưa thuộc token nào; `readChar()` chuyển `currentChar` sang ký tự kế tiếp. Đọc xong một token thì `currentChar` phải là ký tự ngay sau token đó.",
     parts: [{
       type: "single",
       stem: "Nếu trong `getToken()` (hoặc `case 15` tr.22), ta gọi **thừa** `readChar()` tại trạng thái màu vàng `SB_LT` (`<`), thì khi quét biểu thức **`x<y`** (không có khoảng trắng), dãy token trả về sẽ bị sai như thế nào?",
