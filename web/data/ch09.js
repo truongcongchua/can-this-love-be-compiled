@@ -1,5 +1,7 @@
 /* Bài 9 – Phương pháp đệ quy trên xuống (Slides/unit9.pdf, 20 trang).
    Thiết kế: design/ch09.md (đã duyệt 16/12/2026), độ phủ: design/ch09-coverage.md.
+   Câu cơ bản bổ sung từ q40: design/ch09-co-ban.md (đã duyệt 30/12/2026), kiểm: web/tools/check-co-ban.js.
+   adv: true là câu thuộc phần nâng cao, không nằm trong phần luyện mặc định.
    Đề nâng cao q31–q39, tl5, tl6: design/ch09-nang-cao.md (đã duyệt 22/12/2026).
    Kiểm chứng tính toán & mô phỏng parser: web/tools/check-ch09.js.
    Ghi chú: Nội dung và câu hỏi do AI biên soạn dựa trên slide và code bài thực hành
@@ -769,7 +771,7 @@ void compileItems(void) {
 
   /* ============ ĐỀ NÂNG CAO (design/ch09-nang-cao.md, duyệt 22/12/2026) ============ */
   {
-    id: "ch9-q31", type: "multi", level: 3, partial: true,
+    id: "ch9-q31", type: "multi", level: 3, adv: true, partial: true,
     tags: ["vong-lap-so-do", "bao-loi-cu-phap", "lookahead"],
     stem: "Khối lệnh gồm 0 hay nhiều `Cmd` đặt trong ngoặc nhọn (`'{'`, `'}'` là token):\n```\nBlk → '{' Cmds '}'\nCmds → Cmd Cmds | ε\nCmd → go num ; | stop ;\n```\n`compileCmd()` dùng `switch` với `case KW_GO`, `case KW_STOP` và `default: error(ERR_CMD);`. Hai bạn viết hai vòng lặp khác nhau đặt giữa `eat(SB_LBRACE);` và `eat(SB_RBRACE);`:\n```c\n/* Bản A */ while (lookAhead->tokenType == KW_GO || lookAhead->tokenType == KW_STOP) compileCmd();\n/* Bản B */ while (lookAhead->tokenType != SB_RBRACE) compileCmd();\n```\n`error(MÃ)` viết gọn cho `error(MÃ, lineNo, colNo)`; `eat` và `error` báo lỗi xong thì dừng chương trình như `2_Parser`. Hết tệp thì `lookAhead` là `TK_EOF`. Chọn **tất cả** phát biểu đúng.",
     options: [
@@ -783,7 +785,7 @@ void compileItems(void) {
     explanation: "Điều kiện \"thuộc `FIRST(Cmd)`\" và \"khác ký hiệu theo sau\" cho cùng ngôn ngữ khi lỗi làm dừng chương trình, nhưng khác **chỗ báo lỗi**. Khi parser chạy tiếp sau lỗi thì điều kiện theo `FIRST` an toàn hơn: chỉ lặp khi chắc chắn đọc được ít nhất một token.\n\nDạng đề: theo Rhodes (practical 10, 2002) và UPC bài 9; ví dụ do Claude soạn.",
     ref: "Bài 9 tr.6, 9, 17"
   }, {
-    id: "ch9-q32", type: "table", level: 3, mode: "text",
+    id: "ch9-q32", type: "table", level: 3, adv: true, mode: "text",
     tags: ["do-sau-ngan-xep", "de-quy-xuong", "vong-lap-so-do"],
     stem: "Cho văn phạm:\n```\nDir  → Name Sub\nSub  → / Name Sub | ε\nName → id | < Dir >\n```\n**Bản BNF** có `compileDir` (gọi `compileName(); compileSub();`), `compileSub` (nhánh `/` gọi `eat(SB_SLASH); compileName(); compileSub();`, nhánh `ε` chỉ `break;`) và `compileName` (nhánh `<` gọi `compileDir`). **Bản while** bỏ `compileSub`, viết `compileDir` là:\n```c\ncompileName();\nwhile (lookAhead->tokenType == SB_SLASH) { eat(SB_SLASH); compileName(); }\n```\nGọi `compileDir()` trên từng đầu vào. Điền **số khung lời gọi `compileXxx` lớn nhất cùng nằm trên ngăn xếp**. Cách đếm: tính cả `compileDir` đầu tiên; không tính `main`, `eat`, `scan`, `error`; mỗi lời gọi một khung (không tối ưu lời gọi đuôi).",
     corner: "Đầu vào",
@@ -797,7 +799,7 @@ void compileItems(void) {
     explanation: "- `a / b / c / d`: bản BNF có `compileDir` và 4 `compileSub` lồng nhau (lần cuối đi nhánh `ε` vẫn là một lời gọi) ⇒ **5**. Bản while chỉ có `compileDir` → `compileName` ⇒ **2**.\n- `< < a > >`: `Dir → Name → Dir → Name → Dir → Name` ⇒ **6** ở cả hai bản.\n- `a / < b / c > / d`: BNF: `Dir → Sub → Name → Dir → Sub`, rồi `compileName` cho `c` (hoặc `compileSub` nhánh `ε`) ⇒ **6**. Bản while: `Dir → Name → Dir → Name` ⇒ **4**.\n\n**Ý rút ra:** vòng lặp bỏ được phần sâu do **chuỗi dài**, không bỏ được phần sâu do **lồng nhau**; phần lồng nhau vẫn cần ngăn xếp lời gọi.\n\nDạng đề: do Claude soạn.",
     ref: "Bài 9 tr.3, 9, 15–17"
   }, {
-    id: "ch9-q33", type: "cloze", level: 3,
+    id: "ch9-q33", type: "cloze", level: 3, adv: true,
     tags: ["vong-lap-so-do", "first", "de-quy-xuong"],
     stem: "Công thức hóa học như `Ca(OH)2` được mô tả bằng EBNF (`{ x }`: lặp 0 hay nhiều lần, `[ x ]`: có hoặc không; `(` và `)` là token):\n```\nFormula = Group { Group }\nGroup   = Unit [ num ]\nUnit    = sym | ( Formula )\n```\nGiữa hai `Group` liền nhau **không có dấu phân cách**. Điền 4 chỗ trống. `error(MÃ)` viết gọn cho `error(MÃ, lineNo, colNo)`; `eat` và `error` báo lỗi xong thì dừng chương trình như `2_Parser`.",
     code: `#define LA lookAhead->tokenType
@@ -826,7 +828,7 @@ void compileUnit(void) {
     explanation: "- **b1:** không có dấu phân cách nên lặp khi token kế tiếp thuộc `FIRST(Group) = {sym, (}`, phải đủ **cả hai**. Chỉ `TK_SYM` thì từ chối `Ca(OH)`; `!= TK_EOF` thì từ chối `(OH)` vì gặp `)` vẫn lặp; `TK_NUM` thì từ chối `NaCl`.\n- **b2:** phần tùy chọn `[ num ]` kiểm đúng `TK_NUM`.\n- **b3:** trong ngoặc là cả một `Formula`; gọi `compileGroup()` hay `compileUnit()` thì từ chối `(OH)`.\n- **b4:** `Unit` không rỗng được nên phải báo lỗi. `break` làm parser nhận cả công thức rỗng và `()`; `compileGroup()` đệ quy vô hạn khi đầu vào là `2`.\n\nDạng đề: theo Rhodes (practical 10, 2002); ví dụ do Claude soạn.",
     ref: "Bài 9 tr.6, 11, 17"
   }, {
-    id: "ch9-q34", type: "single", level: 3,
+    id: "ch9-q34", type: "single", level: 3, adv: true,
     tags: ["doc-code-parser", "vong-lap-so-do", "so-do-cu-phap"],
     stem: "Đọc thủ tục dưới đây và chọn EBNF mô tả **đúng** tập xâu mà nó chấp nhận. Token: `SB_LT` là `<`, `SB_GT` là `>`, `SB_SLASH` là `/`, `SB_LTSLASH` là `</`, `SB_EQ` là `=`. Trong EBNF, `{ x }` là lặp 0 hay nhiều lần, `[ x ]` là có hoặc không, `( x | y )` là chọn một.",
     code: `void compileTag(void) {
@@ -853,7 +855,7 @@ void compileUnit(void) {
     explanation: "Dùng ngược 6 quy tắc trang 6: `eat` là ký hiệu kết thúc, `while` là `{ }`, `if` không có `else` là `[ ]`, `if … else` là `( | )`, lời gọi `compileTag()` là ký hiệu không kết thúc. Lưu ý: parser này không kiểm tên thẻ đóng có trùng tên thẻ mở không; đó không phải việc của văn phạm phi ngữ cảnh ở đây.\n\nDạng đề: theo UPC bài 9, làm theo chiều ngược; ví dụ do Claude soạn.",
     ref: "Bài 9 tr.6, 17"
   }, {
-    id: "ch9-q35", type: "single", level: 3,
+    id: "ch9-q35", type: "single", level: 3, adv: true,
     tags: ["vong-lap-so-do", "go-loi-parser", "lookahead"],
     stem: "Khai báo liệt kê cho phép **một** dấu `,` thừa ở cuối danh sách (như `enum` của C). `'{'`, `'}'` là token; `{ x }`, `[ x ]` là ký hiệu lặp và tùy chọn của EBNF:\n```\nEnum = enum id '{' Ent { , Ent } [ , ] '}'\nEnt  = id [ = num ]\n```\nVí dụ hợp lệ: `enum c { r , g = 2 }` và `enum c { r , g , }`. Đoạn code nào đặt giữa `eat(SB_LBRACE);` và `eat(SB_RBRACE);` nhận **đúng** ngôn ngữ này? (`compileEnt()` đã viết đúng.)",
     options: [
@@ -866,7 +868,7 @@ void compileUnit(void) {
     explanation: "Tại dấu `,`, một token xem trước chưa đủ biết đó là dấu ngăn hay dấu thừa. Cách làm giống nhân tử trái ở trang 14: `eat` phần chung (`,`) trước, rồi mới quyết định bằng token tiếp theo.\n\nDạng đề: do Claude soạn.",
     ref: "Bài 9 tr.6, 14, 17"
   }, {
-    id: "ch9-q36", type: "single", level: 3,
+    id: "ch9-q36", type: "single", level: 3, adv: true,
     tags: ["nhan-tu-trai-code", "lookahead"],
     stem: "Đối số của lời gọi hàm có thể có tên:\n```\nArg → id : Ex | Ex\nEx  → Op { + Op }        ({ x }: lặp 0 hay nhiều lần)\nOp  → id | num\n```\nĐã có `compileOp()`, `compileExRest()` (vòng lặp `+ Op`) và `compileEx()` (gọi `compileOp(); compileExRest();`). Chỉ được nhìn trước **một** token. Thân nào của `compileArg()` nhận đúng ngôn ngữ?",
     options: [
@@ -879,7 +881,7 @@ void compileUnit(void) {
     explanation: "Tiền tố chung `id` không lộ ngay ở vế phải mà nằm **bên trong** `Ex` (qua `Op`). Nhân tử trái sau khi thay `Ex` vào: `Arg → id ArgRest | num ExRest`, `ArgRest → : Ex | ExRest`. Phần đuôi phải gọi `compileExRest()`, không phải `compileEx()`.\n\nDạng đề: do Claude soạn.",
     ref: "Bài 9 tr.6, 14"
   }, {
-    id: "ch9-q37", type: "table", level: 4, mode: "text",
+    id: "ch9-q37", type: "table", level: 4, adv: true, mode: "text",
     tags: ["go-loi-parser", "nhanh-follow", "bao-loi-cu-phap"],
     stem: "Bộ hàm chuẩn bên dưới cài đặt đúng văn phạm:\n```\nFn   → fn ( Ps ) Body\nPs   → P Ps2 | ε\nPs2  → , P Ps2 | ε\nP    → id Def\nDef  → = num | ε\nBody → num | id\n```\nMỗi dòng của bảng là **một sửa đổi độc lập** trên bản chuẩn. Sau sửa đổi, bộ phân tích nhận tập xâu thế nào? Điền mã:\n`BANG` = vẫn đúng ngôn ngữ; `THUA` = nhận thêm xâu sai; `THIEU` = từ chối xâu đúng; `CA` = vừa nhận thêm xâu sai vừa từ chối xâu đúng.\nChỉ xét **nhận hay từ chối**, không xét nội dung thông báo lỗi. `error(MÃ)` viết gọn cho `error(MÃ, lineNo, colNo)`; `eat` và `error` báo lỗi xong thì dừng chương trình như `2_Parser`.",
     code: `void compileFn(void) {
@@ -929,7 +931,7 @@ void compileBody(void) {
     explanation: "- **(1) `BANG`:** token lạ được bỏ qua ở `compilePs2`, nhưng `eat(SB_RPAR)` trong `compileFn` vẫn chặn. Chỉ khác chỗ báo lỗi.\n- **(2) `THIEU`:** `,` rơi vào `default: error`, nên `fn ( a , b ) c` bị từ chối. Bỏ **cả** phép kiểm thì được như (1); bỏ **một nhãn** mà giữ `default: error` thì sai.\n- **(3) `THUA`:** `compilePs` rỗng được, nên nhận dấu phẩy cuối: `fn ( a , ) b`. Xâu đúng vẫn được nhận.\n- **(4) `CA`:** từ chối `fn ( a , b ) c`; lại nhận `fn ( a = 1 b ) c`. Với `fn ( a b ) c` thì `compileDef` chặn trước vì `id` không thuộc `FOLLOW(Def)`.\n- **(5) `BANG`:** token khác `num`, `id` bị `eat(TK_ID)` chặn; chỉ đổi thông báo lỗi.\n\nDạng đề: theo UPC bài 9 (bỏ phép kiểm thừa); ví dụ do Claude soạn.",
     ref: "Bài 9 tr.7–16"
   }, {
-    id: "ch9-q38", type: "scenario", level: 4, ext: true,
+    id: "ch9-q38", type: "scenario", level: 4, adv: true, ext: true,
     tags: ["tinh-gia-tri", "vong-lap-so-do", "de-quy"],
     stem: "Máy tính bỏ túi có hai phép toán: `div` (chia nguyên) kết hợp **trái** và `^` (lũy thừa) kết hợp **phải**, `^` ưu tiên cao hơn. Mỗi thủ tục trả về giá trị của đoạn nó vừa phân tích. `compileF()` đọc một số và trả về giá trị của số đó; `ipow(a, b)` tính `a` lũy thừa `b`. Hàm sau viết đúng:\n```c\nint compileT(void) {\n  int b = compileF();\n  if (lookAhead->tokenType == SB_POW) { eat(SB_POW); return ipow(b, compileT()); }\n  return b;\n}\n```",
     parts: [{
@@ -969,7 +971,7 @@ void compileBody(void) {
     explanation: "Mọi phiên bản nhận **cùng một tập xâu**; chỉ giá trị tính ra khác nhau. Vì vậy chuyển đổi giữa đệ quy phải và vòng lặp (tr.15–17) an toàn khi parser chỉ đoán nhận, nhưng phải để ý tính kết hợp khi có tính giá trị hoặc dựng cây.\n\nDạng đề: theo Cambridge 1997 (Paper 3, câu 4) và Berkeley CS164 1997 (bài 4); ví dụ do Claude soạn.",
     ref: "Bài 9 tr.15–17 (mở rộng)"
   }, {
-    id: "ch9-q39", type: "table", level: 4, ext: true, mode: "text",
+    id: "ch9-q39", type: "table", level: 4, adv: true, ext: true, mode: "text",
     tags: ["phuc-hoi-loi", "bao-loi-cu-phap", "eat-scan"],
     stem: "Trong slide và `2_Parser`, gặp lỗi là dừng. Ở đây bộ phân tích **chạy tiếp** sau lỗi để báo được nhiều lỗi trong một lần:\n```\nProg → begin Cmd { ; Cmd } end        ({ x }: lặp 0 hay nhiều lần)\nCmd  → id := Val | print Val\nVal  → num | id\n```\nQuy ước:\n- `error(MÃ)` in một lỗi rồi trả về. `skipTo(SB_SEMI, KW_END)` bỏ qua token cho tới khi `lookAhead` là `;` hoặc `end`; nếu đang là sẵn thì không bỏ gì.\n- **Kiểu A:** `eat` không khớp thì in một lỗi và **không** đọc tiếp (coi như đã chèn token còn thiếu).\n- **Kiểu B:** `eat` không khớp thì in một lỗi rồi gọi `scan()` (coi token hiện tại là token gõ nhầm).\n\nĐiền **tổng số lỗi được in** với từng kiểu.",
     code: `void compileProg(void) {
@@ -1169,7 +1171,7 @@ void compileVal(void) {
     explanation: "**Dễ mất điểm:** chỉ nêu lỗi cú pháp C mà bỏ các lỗi logic; nêu lỗi mà không có xâu ví dụ; dùng `do … while` nhưng quên kiểm định danh sau dấu `,`.",
     ref: "Bài 9 tr.6, 17, 19–20"
   }, {
-    id: "ch9-tl5", type: "scenario", level: 4, essay: true,
+    id: "ch9-tl5", type: "scenario", level: 4, adv: true, essay: true,
     tags: ["de-quy-xuong", "vong-lap-so-do", "bao-loi-cu-phap", "ll-k"],
     stem: "**[Tự luận 5]** Biểu thức chọn theo giá trị (`'{'`, `'}'` là token; `{ x }`, `[ x ]` là lặp và tùy chọn của EBNF):\n```\nSel = select Val '{' Arm { , Arm } '}'\nArm = [ num { , num } ] => Val\nVal = num | id | Sel\n```\nNhánh không có nhãn là nhánh mặc định. Ví dụ: `select x { 1 , 2 => a , 3 => 5 , => b }`.\n\n**Yêu cầu:**\n1. Dấu `,` vừa ngăn các nhãn vừa ngăn các nhánh. Viết BNF, tính `FIRST`/`FOLLOW` của các ký hiệu rỗng được và cho biết văn phạm có `LL(1)` không.\n2. Viết `compileSel`, `compileArm`, `compileVal`, dùng vòng lặp cho danh sách.\n3. Nêu lỗi đầu tiên (lời gọi nào, trong hàm nào, tại token nào) của: (i) `select x { 1 , => a }`; (ii) `select x { 1 => a 2 => b }`; (iii) `select x { }`.\n4. Có người đề nghị cho nhánh mặc định bỏ luôn `=>`: `Arm = num { , num } => Val | Val`. Đệ quy xuống nhìn trước một token còn dùng được không? Nhìn trước nhiều token hơn có cứu được không?\n\n**Thang điểm (10):** (1) 2,5; (2) 3; (3) 1,5; (4) 3.",
     parts: [{
@@ -1210,7 +1212,7 @@ void compileVal(void) {
     explanation: "**Chấm từng ý:**\n- Ý 1: Cũng chấp nhận: lập luận theo vị trí trên sơ đồ. Sai hay gặp: kết luận xung đột chỉ vì hai danh sách dùng cùng dấu `,`.\n- Ý 2: Cũng chấp nhận: đệ quy BNF có `case` theo `FOLLOW`. Sai hay gặp: đặt `eat(SB_ARROW)` bên trong `if (TK_NUM)`, làm mất nhánh mặc định.\n- Ý 3: Nếu ý 2 viết theo BNF có kiểm `FOLLOW` thì chấp nhận lỗi `error(...)` tương ứng với code đó.\n\nDạng đề: theo Toronto CSC488 (final 2010, bài 8b); đề và lời giải do Claude soạn.",
     ref: "Bài 9 tr.6–17"
   }, {
-    id: "ch9-tl6", type: "scenario", level: 4, essay: true,
+    id: "ch9-tl6", type: "scenario", level: 4, adv: true, essay: true,
     tags: ["de-quy-xuong", "vong-lap-so-do", "de-quy", "vet-goi-ham"],
     stem: "**[Tự luận 6]** Ngôn ngữ lệnh có cấu trúc lặp viết **sau** lệnh (`'{'`, `'}'` là token):\n```\nC → act | when id do C | C until id | '{' C '}'\n```\n**Yêu cầu:**\n1. Chỉ ra một xâu có hai cây và nêu hai cách hiểu.\n2. Viết `compileC` sao cho `until` gắn với lệnh **ngắn nhất** đứng ngay trước nó (bản gần).\n3. Sửa lại để `until` gắn với lệnh **dài nhất**, tức cả lệnh `when … do …` (bản xa).\n4. Với `when a do when b do act until c`, ở mỗi bản, `until` được đọc trong lời gọi `compileC` thứ mấy, tính từ ngoài vào?\n5. Chỉ chạy thử xem xâu được nhận hay bị từ chối thì có phân biệt được hai bản không?\n\n**Thang điểm (10):** (1) 1,5; (2) 3; (3) 3; (4) 1,5; (5) 1.",
     parts: [{
@@ -1250,5 +1252,301 @@ void compileVal(void) {
     solution: "**1.** Xâu `when a do act until b` có hai cây:\n- `when a do (act until b)`: dùng `C → when id do C` trước, `until` thuộc thân của `when`.\n- `(when a do act) until b`: dùng `C → C until id` trước, `until` áp cho cả lệnh `when`.\nVậy văn phạm nhập nhằng.\n\n**2.** Luật `C → C until id` đệ quy trái nên chuyển thành vòng lặp `while` ở cuối hàm. Thân của `when` được đọc bằng lời gọi `compileC` bên trong; lời gọi này đọc hết các `until` đứng sau trước khi trả về, nên `until` gắn với lệnh ngắn nhất.\n```c\nvoid compileC(void) {\n  switch (lookAhead->tokenType) {\n  case KW_ACT: eat(KW_ACT); break;\n  case KW_WHEN: eat(KW_WHEN); eat(TK_ID); eat(KW_DO); compileC(); break;\n  case SB_LBRACE: eat(SB_LBRACE); compileC(); eat(SB_RBRACE); break;\n  default: error(ERR_C);\n  }\n  while (lookAhead->tokenType == KW_UNTIL) { eat(KW_UNTIL); eat(TK_ID); }\n}\n```\nBNF tương ứng: `C → act U | when id do C | '{' C '}' U`, `U → until id U | ε`.\n\n**3.** Tách hàm `compileCore` đọc một lệnh mà **không** đọc `until`. Thân của `when` gọi `compileCore`, nên `until` chỉ được đọc ở `compileC` bên ngoài, sau khi đã đọc xong cả lệnh `when`. Trong ngoặc nhọn vẫn gọi `compileC` vì ở đó có thể có `until` riêng.\n```c\nvoid compileC(void) {\n  compileCore();\n  while (lookAhead->tokenType == KW_UNTIL) { eat(KW_UNTIL); eat(TK_ID); }\n}\nvoid compileCore(void) {\n  switch (lookAhead->tokenType) {\n  case KW_ACT: eat(KW_ACT); break;\n  case KW_WHEN: eat(KW_WHEN); eat(TK_ID); eat(KW_DO); compileCore(); break;\n  case SB_LBRACE: eat(SB_LBRACE); compileC(); eat(SB_RBRACE); break;\n  default: error(ERR_C);\n  }\n}\n```\nBNF tương ứng: `C → K U`, `K → act | when id do K | '{' C '}'`.\n\n**4.** Bản gần: lời gọi thứ **3** (lời gọi xử lý `act`), tức `when a do when b do (act until c)`. Bản xa: lời gọi thứ **1**, tức `(when a do when b do act) until c`.\n\n**5.** Không. Hai bản nhận cùng một tập xâu, chỉ khác cây phân tích. Muốn phân biệt phải in cây (hoặc in vết lời gọi hàm) và xem `until` được đọc trong lời gọi nào.",
     explanation: "**Chấm từng ý:**\n- Ý 1: Sai hay gặp: chọn `act until a until b`, xâu này chỉ có một cây.\n- Ý 2: Sai hay gặp: gọi `compileC` ngay đầu hàm (đệ quy vô hạn); dùng `if` thay `while`.\n- Ý 3: Cũng chấp nhận: truyền cờ `int allowUntil` có cùng tác dụng. Sai hay gặp: trong ngoặc nhọn cũng gọi `compileCore`, làm mất `{ act until a }`.\n\nDạng đề: theo Cambridge 1997 (Paper 3, câu 4); đề và lời giải do Claude soạn.",
     ref: "Bài 9 tr.6, 13, 17"
+  },
+
+  /* ---- Câu cơ bản bổ sung (mức 1–2), thiết kế: design/ch09-co-ban.md ---- */
+  {
+    id: "ch9-q40", type: "single", level: 1, tags: ["de-quy-xuong"],
+    stem: "Theo slide, tại mỗi thời điểm bộ phân tích đệ quy trên xuống làm gì?",
+    options: [
+      { id: "a", text: "Triển khai một đích, kiểm tra cú pháp hết một đoạn văn bản nguồn", why: "Đúng như trang 4." },
+      { id: "b", text: "Triển khai song song mọi đích rồi chọn đích đúng", why: "Mỗi lúc chỉ có **một** đích được triển khai." },
+      { id: "c", text: "Đọc toàn bộ văn bản nguồn rồi mới chọn đích", why: "Bộ phân tích đọc từng từ tố, chỉ xem trước một từ tố." },
+      { id: "d", text: "Thu gọn một đoạn văn bản nguồn về ký hiệu không kết thúc từ dưới lên", why: "Đó là phân tích **dưới lên**." }
+    ],
+    answer: ["a"],
+    explanation: "Mỗi đích ứng với một ký hiệu không kết thúc hoặc một sơ đồ.",
+    ref: "Bài 9 tr.4"
+  }, {
+    id: "ch9-q41", type: "single", level: 1, tags: ["de-quy-xuong", "so-do-cu-phap"],
+    stem: "Thủ tục triển khai một đích đối chiếu văn bản nguồn với cái gì?",
+    options: [
+      { id: "a", text: "Một vế phải, hoặc một đường trên sơ đồ cú pháp", why: "Đúng như trang 5." },
+      { id: "b", text: "Bảng ký hiệu", why: "Bảng ký hiệu dùng cho phân tích ngữ nghĩa." },
+      { id: "c", text: "Toàn bộ các vế phải cùng lúc", why: "Chỉ đi theo một vế phải đã chọn." },
+      { id: "d", text: "Danh sách từ khóa của ngôn ngữ", why: "Nhận ra từ khóa là việc của bộ phân tích từ vựng." }
+    ],
+    answer: ["a"],
+    explanation: "Đường đi được chọn nhờ từ tố xem trước.",
+    ref: "Bài 9 tr.5"
+  }, {
+    id: "ch9-q42", type: "single", level: 1, tags: ["bao-loi-cu-phap"],
+    stem: "Khi từ tố đang xét không phù hợp với vế phải hay nút tiếp theo, thủ tục làm gì?",
+    options: [
+      { id: "a", text: "Thông báo một lỗi cú pháp tại điểm đang xét", why: "Đúng như trang 5." },
+      { id: "b", text: "Quay lui và thử vế phải khác", why: "Phương pháp này chọn nhánh bằng từ tố xem trước và không quay lui." },
+      { id: "c", text: "Bỏ qua từ tố đó mà không báo gì", why: "Bỏ qua mà không báo thì chương trình sai vẫn được chấp nhận." },
+      { id: "d", text: "Chuyển việc kiểm tra cho bộ phân tích ngữ nghĩa", why: "Lỗi cú pháp do chính bộ phân tích cú pháp báo." }
+    ],
+    answer: ["a"],
+    explanation: "Phương pháp này không quay lui.",
+    ref: "Bài 9 tr.5"
+  }, {
+    id: "ch9-q43", type: "single", level: 1, tags: ["look-ahead"],
+    stem: "Bộ phân tích luôn **đọc trước một từ tố** để làm gì?",
+    options: [
+      { id: "a", text: "Chọn đúng đường đi khi có nhiều lựa chọn", why: "Đúng như trang 7." },
+      { id: "b", text: "Giảm số lần đọc tệp nguồn", why: "Số lần đọc tệp không phải lý do." },
+      { id: "c", text: "Kiểm tra định danh đã khai báo chưa", why: "Đó là việc của phân tích ngữ nghĩa." },
+      { id: "d", text: "Biết trước độ dài của chương trình", why: "Một từ tố không cho biết độ dài chương trình." }
+    ],
+    answer: ["a"],
+    explanation: "Ở điểm rẽ nhánh, từ tố xem trước quyết định vế phải.",
+    ref: "Bài 9 tr.7"
+  }, {
+    id: "ch9-q44", type: "table", level: 1, mode: "text", tags: ["de-quy-xuong", "kpl"],
+    stem: "Mỗi hàm phân tích thành phần nào? Gõ `NT` = nhân tử, `SH` = số hạng, `BT` = biểu thức, `DK` = điều kiện.",
+    corner: "Hàm", cols: ["Thành phần"],
+    rows: ["`compileTerm`", "`compileCondition`", "`compileFactor`", "`compileExpression`"],
+    answer: { "0|0": "SH", "1|0": "DK", "2|0": "NT", "3|0": "BT" },
+    explanation: "Biểu thức gồm các số hạng, số hạng gồm các nhân tử.",
+    ref: "Bài 9 tr.8"
+  }, {
+    id: "ch9-q45", type: "single", level: 1, tags: ["de-quy-xuong", "kpl"],
+    stem: "Hàm nào được gọi khi bộ phân tích cú pháp KPL khởi động?",
+    options: [
+      { id: "a", text: "`compileProgram`", why: "Đúng như trang 10." },
+      { id: "b", text: "`compileBlock`", why: "Được gọi từ `compileProgram`, sau dấu `;`." },
+      { id: "c", text: "`compileStatement`", why: "Được gọi khi phân tích thân khối." },
+      { id: "d", text: "`eat`", why: "`eat` chỉ đối chiếu một từ tố, do các thủ tục khác gọi." }
+    ],
+    answer: ["a"],
+    explanation: "Hàm này ứng với ký hiệu đầu của văn phạm.",
+    ref: "Bài 9 tr.10"
+  }, {
+    id: "ch9-q46", type: "single", level: 1, tags: ["first", "re-nhanh"],
+    stem: "Một vế trái có nhiều vế phải. Để viết được thủ tục rẽ nhánh bằng một từ tố xem trước, các vế phải trước hết phải thế nào?",
+    options: [
+      { id: "a", text: "Thỏa điều kiện LL(1), có các tập FIRST không giao nhau", why: "Đúng như trang 11." },
+      { id: "b", text: "Có cùng số ký hiệu", why: "Độ dài vế phải không quan trọng." },
+      { id: "c", text: "Đều chứa ít nhất một ký hiệu không kết thúc", why: "Vế phải chỉ gồm ký hiệu kết thúc vẫn được, vd `KW_INTEGER`." },
+      { id: "d", text: "Đều kết thúc bằng cùng một ký hiệu", why: "Phần cuối không giúp chọn nhánh." }
+    ],
+    answer: ["a"],
+    explanation: "Nếu FIRST giao nhau thì một từ tố ứng với hai nhánh.",
+    ref: "Bài 9 tr.11"
+  }, {
+    id: "ch9-q47", type: "single", level: 1, tags: ["bao-loi-cu-phap", "kpl"],
+    stem: "Mã lỗi `ERR_INVALIDCOMPARATOR` được báo trong hàm nào?",
+    options: [
+      { id: "a", text: "`compileCondition`", why: "Đúng: hàm này đòi một phép so sánh giữa hai biểu thức." },
+      { id: "b", text: "`compileFactor`", why: "Hàm này báo `ERR_INVALIDFACTOR`." },
+      { id: "c", text: "`compileTerm`", why: "Lỗi liên quan số hạng là `ERR_INVALIDTERM`." },
+      { id: "d", text: "`compileBasicType`", why: "Hàm này báo `ERR_INVALIDBASICTYPE`." }
+    ],
+    answer: ["a"],
+    explanation: "Ở nhánh `default`, khi sau biểu thức thứ nhất không có phép so sánh.",
+    ref: "Bài 9 tr.18"
+  }, {
+    id: "ch9-q48", type: "single", level: 2, tags: ["eat-scan", "look-ahead"],
+    stem: "Đang phân tích đoạn `x ; y`, `lookAhead` là `;`. Sau khi gọi `eat(SB_SEMICOLON)`, `lookAhead` là gì?",
+    options: [
+      { id: "a", text: "`y`", why: "Đúng: đã đọc qua `;`." },
+      { id: "b", text: "`;`", why: "`;` đã khớp nên bị đọc qua." },
+      { id: "c", text: "`x`", why: "`x` đứng trước `;`, đã đọc từ trước." },
+      { id: "d", text: "`NULL`", why: "`scan()` luôn nạp từ tố kế tiếp vào `lookAhead`." }
+    ],
+    answer: ["a"],
+    explanation: "Khớp nên `eat` gọi `scan()`, chuyển sang từ tố kế tiếp.",
+    ref: "Bài 9 tr.9"
+  }, {
+    id: "ch9-q49", type: "single", level: 2, tags: ["de-quy-xuong", "eat-scan"],
+    stem: "Luật `<Prog> ::= KW_PROGRAM Ident SB_SEMICOLON Block SB_PERIOD` được chuyển thành 5 lệnh trong `compileProgram`. Lệnh nào **không** phải lời gọi `eat`?",
+    options: [
+      { id: "a", text: "Lệnh thứ tư, ứng với `Block`", why: "Đúng: thành `compileBlock()`." },
+      { id: "b", text: "Lệnh thứ nhất, ứng với `KW_PROGRAM`", why: "Ký hiệu kết thúc: `eat(KW_PROGRAM)`." },
+      { id: "c", text: "Lệnh thứ hai, ứng với `Ident`", why: "Trong code là `eat(TK_IDENT)`." },
+      { id: "d", text: "Lệnh thứ năm, ứng với `SB_PERIOD`", why: "Ký hiệu kết thúc: `eat(SB_PERIOD)`." }
+    ],
+    answer: ["a"],
+    explanation: "`Block` là ký hiệu không kết thúc nên thành lời gọi `compileBlock()`; trong code, `Ident` được đối chiếu bằng `eat(TK_IDENT)`.",
+    ref: "Bài 9 tr.6, 10"
+  }, {
+    id: "ch9-q50", type: "single", level: 2, tags: ["bao-loi-cu-phap", "re-nhanh"],
+    stem: "Gọi `compileBasicType()` khi `lookAhead` là `KW_ARRAY`. Điều gì xảy ra?",
+    options: [
+      { id: "a", text: "Báo lỗi `ERR_INVALIDBASICTYPE`", why: "Đúng: rơi vào nhánh `default`." },
+      { id: "b", text: "Gọi `compileType()` để phân tích kiểu mảng", why: "Kiểu mảng do `compileType` xử lý; `compileBasicType` không gọi ngược lại." },
+      { id: "c", text: "Thoát hàm bình thường, không báo lỗi", why: "Hàm này không có nhánh `ε` nên không được thoát im lặng." },
+      { id: "d", text: "Báo thiếu từ tố `KW_INTEGER`", why: "Báo thiếu từ tố là của `eat`; ở đây lỗi do `switch` phát hiện." }
+    ],
+    answer: ["a"],
+    explanation: "Chỉ `KW_INTEGER` và `KW_CHAR` được chấp nhận; từ tố khác rơi vào `default`.",
+    ref: "Bài 9 tr.11"
+  }, {
+    id: "ch9-q51", type: "single", level: 2, tags: ["nhanh-rong", "kpl"],
+    stem: "Gọi `compileGroupSt()` để phân tích đoạn `BEGIN ; END`. Trong lúc đó, `compileStatement` được gọi bao nhiêu lần?",
+    options: [
+      { id: "a", text: "2", why: "Đúng: trước và sau `;`." },
+      { id: "b", text: "0", why: "Lệnh rỗng vẫn cần một lần gọi `compileStatement`." },
+      { id: "c", text: "1", why: "Sau `;` luôn phải phân tích thêm một lệnh, dù rỗng." },
+      { id: "d", text: "3", why: "Chỉ có một dấu `;` nên chỉ có hai vị trí lệnh." }
+    ],
+    answer: ["a"],
+    explanation: "Một lần trước `;` và một lần sau `;`. Cả hai lần đều là lệnh rỗng.",
+    ref: "Bài 9 tr.12–13, 20"
+  }, {
+    id: "ch9-q52", type: "single", level: 2, tags: ["de-quy-xuong", "eat-scan"],
+    stem: "Trong thân `compileStatement` không có lời gọi `eat` nào. Vì sao?",
+    options: [
+      { id: "a", text: "Vì hàm chỉ chọn nhánh, còn đọc từ tố là việc của thủ tục được gọi", why: "Đúng: vd `compileWhileSt` tự gọi `eat(KW_WHILE)`." },
+      { id: "b", text: "Vì lệnh không chứa ký hiệu kết thúc nào", why: "Lệnh có ký hiệu kết thúc, nhưng nằm trong luật của từng loại lệnh." },
+      { id: "c", text: "Vì các từ tố đã được `compileBlock` đọc hết từ trước", why: "`compileBlock` không đọc trước nội dung lệnh." },
+      { id: "d", text: "Vì `switch` tự động đọc từ tố kế tiếp", why: "`switch` chỉ so giá trị, không đọc từ tố." }
+    ],
+    answer: ["a"],
+    explanation: "Mọi vế phải khác rỗng của `<Statement>` là một ký hiệu không kết thúc. Từ tố đầu của lệnh được `eat` trong thủ tục con, vd `eat(KW_WHILE)` trong `compileWhileSt`.",
+    ref: "Bài 9 tr.13"
+  }, {
+    id: "ch9-q53", type: "single", level: 2, tags: ["de-quy-xuong"],
+    stem: "Khi phân tích `( a )`, `compileFactor` gọi `compileExpression`; việc phân tích biểu thức dẫn tới gọi `compileTerm`, rồi `compileTerm` lại gọi `compileFactor`. Đây là ví dụ của điều gì?",
+    options: [
+      { id: "a", text: "Thủ tục gọi **gián tiếp** đến chính nó", why: "Đúng: quay lại chính nó qua các thủ tục khác." },
+      { id: "b", text: "Thủ tục gọi **trực tiếp** đến chính nó", why: "Trực tiếp là `compileFactor` tự gọi `compileFactor` ngay trong thân." },
+      { id: "c", text: "Lặp vô hạn do đệ quy trái", why: "Mỗi vòng đã đọc một `(` nên sẽ kết thúc." },
+      { id: "d", text: "Quay lui", why: "Không có việc thử lại nhánh khác." }
+    ],
+    answer: ["a"],
+    explanation: "Không lặp vô hạn, vì `(` đã được đọc trước khi gọi `compileExpression`.",
+    ref: "Bài 9 tr.3, 14"
+  }, {
+    id: "ch9-q54", type: "table", level: 2, mode: "text", tags: ["nhan-tu-trai-code", "kpl"],
+    stem: "Trong `compileFactor`, sau khi `eat(TK_IDENT)`, hàm làm gì tiếp với mỗi từ tố xem trước? Gõ `CS` = gọi `compileIndexes`, `TS` = gọi `compileArguments`, `K` = không gọi gì.",
+    corner: "Từ tố xem trước", cols: ["Việc làm tiếp"],
+    rows: ["`(.`", "`(`", "`*`"],
+    answer: { "0|0": "CS", "1|0": "TS", "2|0": "K" },
+    explanation: "`*` rơi vào `default: break`; định danh đứng một mình là hợp lệ.",
+    ref: "Bài 9 tr.14"
+  }, {
+    id: "ch9-q55", type: "single", level: 1, tags: ["bieu-thuc", "kpl"],
+    stem: "Các luật `<Term> ::= <Factor> <Term2>`, `<Term2> ::= * <Factor> <Term2> | / <Factor> <Term2> | ε` sinh ra gì?",
+    options: [
+      { id: "a", text: "Dãy không rỗng các `<Factor>` nối nhau bằng `*` và `/`", why: "Đúng như trang 15." },
+      { id: "b", text: "Dãy có thể rỗng các `<Factor>` nối nhau bằng `*` và `/`", why: "`<Term>` luôn mở đầu bằng một `<Factor>` nên không rỗng." },
+      { id: "c", text: "Đúng hai `<Factor>` nối nhau bằng `*` hoặc `/`", why: "`<Term2>` lặp được, nên có thể có một, hai hay nhiều hơn." },
+      { id: "d", text: "Dãy các `<Factor>` nối nhau bằng `+` và `-`", why: "`+` và `-` thuộc luật của biểu thức, không thuộc số hạng." }
+    ],
+    answer: ["a"],
+    explanation: "`<Term>` luôn có `<Factor>` đầu tiên; `<Term2>` lặp phần còn lại.",
+    ref: "Bài 9 tr.15"
+  }, {
+    id: "ch9-q56", type: "single", level: 2, tags: ["bieu-thuc", "nhanh-rong"],
+    stem: "Phân tích số hạng `a * b / c` (sau đó là `;`) bằng bản BNF của `compileTerm`. `compileTerm2` được gọi bao nhiêu lần?",
+    options: [
+      { id: "a", text: "3", why: "Đúng: sau `a`, sau `b`, sau `c`." },
+      { id: "b", text: "1", why: "`compileTerm2` tự gọi lại mỗi khi gặp `*` hoặc `/`." },
+      { id: "c", text: "2", why: "Đó là số phép toán; còn thiếu lần gọi cuối chọn nhánh `ε`." },
+      { id: "d", text: "4", why: "Chỉ có ba nhân tử, mỗi nhân tử ứng với một lần gọi." }
+    ],
+    answer: ["a"],
+    explanation: "Một lần sau mỗi nhân tử `a`, `b`, `c`; lần cuối gặp `;` nên chọn nhánh `ε`.",
+    ref: "Bài 9 tr.16"
+  }, {
+    id: "ch9-q57", type: "single", level: 2, tags: ["bieu-thuc", "chu-trinh"],
+    stem: "Bản `compileTerm` dùng `while (gặp * hoặc /)` phân tích số hạng `a` trong biểu thức `a + b`. Thân vòng lặp chạy bao nhiêu lần?",
+    options: [
+      { id: "a", text: "0", why: "Đúng: điều kiện sai ngay lần kiểm đầu tiên." },
+      { id: "b", text: "1", why: "`+` không phải `*` hay `/`." },
+      { id: "c", text: "2", why: "`b` không thuộc số hạng này." },
+      { id: "d", text: "Lặp vô hạn", why: "Điều kiện sai nên vòng lặp kết thúc ngay." }
+    ],
+    answer: ["a"],
+    explanation: "Sau `a`, từ tố xem trước là `+`, điều kiện sai ngay. Dấu `+` do hàm phân tích biểu thức xử lý.",
+    ref: "Bài 9 tr.17"
+  }, {
+    id: "ch9-q58", type: "order", level: 2, tags: ["dieu-kien", "kpl"],
+    stem: "Sắp xếp các bước của `compileCondition` khi phân tích `a < b`.",
+    items: [
+      { id: "s1", text: "Gọi `compileExpression()` cho `a`" },
+      { id: "s2", text: "Chọn nhánh `case SB_LT`" },
+      { id: "s3", text: "Gọi `eat(SB_LT)`" },
+      { id: "s4", text: "Gọi `compileExpression()` cho `b`" }
+    ],
+    answerOrder: ["s1", "s2", "s3", "s4"],
+    explanation: "Biểu thức, phép so sánh, biểu thức.",
+    ref: "Bài 9 tr.18"
+  }, {
+    id: "ch9-q59", type: "multi", level: 2, partial: true, tags: ["dieu-kien", "kpl"],
+    stem: "Đoạn nào đặt được giữa `IF` và `THEN` theo `compileCondition`?",
+    options: [
+      { id: "a", text: "`a = b`", why: "Đúng: hai biểu thức và một phép so sánh." },
+      { id: "b", text: "`a + 1 >= 2`", why: "Đúng: vế trái là biểu thức `a + 1`." },
+      { id: "c", text: "`a`", why: "Thiếu phép so sánh: báo `ERR_INVALIDCOMPARATOR`." },
+      { id: "d", text: "`a < b < c`", why: "Thừa một phép so sánh: sau `a < b` phải là `THEN`." }
+    ],
+    answer: ["a", "b"],
+    explanation: "Cần đúng **một** phép so sánh. Với `a < b < c`, hàm trả về khi gặp `<` thứ hai và `eat(KW_THEN)` báo lỗi.",
+    ref: "Bài 9 tr.18"
+  }, {
+    id: "ch9-q60", type: "single", level: 1, tags: ["khoi", "kpl"],
+    stem: "Theo sơ đồ `block`, phần nào **bắt buộc** phải có trong mọi khối?",
+    options: [
+      { id: "a", text: "`BEGIN … END`", why: "Đúng: mọi đường đi trên sơ đồ đều qua phần này." },
+      { id: "b", text: "Khai báo hằng `CONST`", why: "Có đường đi vòng qua." },
+      { id: "c", text: "Khai báo biến `VAR`", why: "Có đường đi vòng qua." },
+      { id: "d", text: "Khai báo thủ tục hoặc hàm", why: "Có đường đi vòng qua." }
+    ],
+    answer: ["a"],
+    explanation: "Mọi phần khai báo đều có đường đi vòng qua.",
+    ref: "Bài 9 tr.19"
+  }, {
+    id: "ch9-q61", type: "order", level: 1, tags: ["khoi", "kpl"],
+    stem: "Sắp xếp các phần của một khối KPL theo đúng thứ tự trên sơ đồ `block`.",
+    items: [
+      { id: "s1", text: "`CONST`" },
+      { id: "s2", text: "`TYPE`" },
+      { id: "s3", text: "`VAR`" },
+      { id: "s4", text: "`PROCEDURE` / `FUNCTION`" },
+      { id: "s5", text: "`BEGIN … END`" }
+    ],
+    answerOrder: ["s1", "s2", "s3", "s4", "s5"],
+    explanation: "Các phần khai báo có thể vắng, nhưng không được đổi thứ tự.",
+    ref: "Bài 9 tr.19"
+  }, {
+    id: "ch9-q62", type: "single", level: 2, tags: ["khoi", "kpl"],
+    stem: "Dãy lệnh nào phân tích một khai báo biến dạng `x : INTEGER ;` (sau từ khóa `VAR`)?",
+    options: [
+      { id: "a", text: "`eat(TK_IDENT); eat(SB_COLON); compileType(); eat(SB_SEMICOLON);`", why: "Đúng: tên, `:`, kiểu, `;`." },
+      { id: "b", text: "`eat(TK_IDENT); eat(SB_EQ); compileType(); eat(SB_SEMICOLON);`", why: "`=` dùng cho khai báo **kiểu**, không dùng cho khai báo biến." },
+      { id: "c", text: "`eat(TK_IDENT); eat(SB_COLON); compileConstant(); eat(SB_SEMICOLON);`", why: "Sau `:` phải là kiểu, không phải hằng." },
+      { id: "d", text: "`compileType(); eat(SB_COLON); eat(TK_IDENT); eat(SB_SEMICOLON);`", why: "Tên biến đứng trước kiểu." }
+    ],
+    answer: ["a"],
+    explanation: "Dịch lần lượt từng ký hiệu: định danh, `:`, kiểu, `;`. Khai báo hằng và khai báo kiểu dùng `=` ở vị trí của `:`.",
+    ref: "Bài 9 tr.19–20"
+  }, {
+    id: "ch9-q63", type: "single", level: 2, tags: ["de-quy-xuong", "stack"],
+    stem: "Bộ phân tích đệ quy trên xuống không có stack tường minh như bộ phân tích dùng bảng LL(1). Cái gì đóng vai trò của stack đó?",
+    options: [
+      { id: "a", text: "Ngăn xếp lời gọi của các thủ tục", why: "Đúng: mỗi lời gọi chưa xong giữ phần còn lại của một vế phải." },
+      { id: "b", text: "Biến `lookAhead`", why: "`lookAhead` chỉ giữ một từ tố xem trước." },
+      { id: "c", text: "Hàm `scan()`", why: "`scan()` chỉ đọc từ tố kế tiếp." },
+      { id: "d", text: "Bảng ký hiệu", why: "Bảng ký hiệu lưu thông tin về định danh." }
+    ],
+    answer: ["a"],
+    explanation: "Khi thủ tục con trả về, chương trình chạy tiếp phần còn lại của vế phải, giống phần còn nằm dưới đỉnh stack. Ý này là suy luận khi so hai bài, slide không viết thành câu.",
+    ref: "Bài 9 tr.3; Bài 7 tr.16"
+  }, {
+    id: "ch9-q64", type: "single", level: 2, tags: ["de-quy-xuong", "kpl"],
+    stem: "Cho luật `<WhileSt> ::= KW_WHILE <Condition> KW_DO <Statement>`. Thân của `compileWhileSt` là gì?",
+    options: [
+      { id: "a", text: "`eat(KW_WHILE); compileCondition(); eat(KW_DO); compileStatement();`", why: "Đúng: bốn ký hiệu của vế phải thành bốn lệnh liên tiếp." },
+      { id: "b", text: "`while (lookAhead->tokenType == KW_WHILE) { compileCondition(); compileStatement(); }`", why: "Nhầm lệnh `WHILE` của chương trình nguồn với chu trình trên sơ đồ." },
+      { id: "c", text: "`eat(KW_WHILE); eat(TK_IDENT); eat(KW_DO); compileStatement();`", why: "Điều kiện là `<Condition>`, không chỉ là một định danh." },
+      { id: "d", text: "`eat(KW_WHILE); compileCondition(); compileStatement();`", why: "Thiếu `eat(KW_DO)`." }
+    ],
+    answer: ["a"],
+    explanation: "Phân tích lệnh `WHILE` là chuỗi tuần tự: hàm kiểm cú pháp chứ không thực hiện vòng lặp.",
+    ref: "Bài 9 tr.6; bài thực hành Parser"
   }]
 });

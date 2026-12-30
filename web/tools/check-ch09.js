@@ -753,7 +753,7 @@ ok(Boolean(ch9), 'Nạp được chương 9 từ ch09.js');
 ok(ch9.notes.length === 6, `Đủ 6 thẻ kiến thức (hiện có ${ch9.notes.length})`);
 const regular = ch9.questions.filter(q => !q.essay);
 const essays = ch9.questions.filter(q => q.essay);
-ok(regular.length === 39 && essays.length === 6, `Đủ 39 câu trắc nghiệm + 6 tự luận (${regular.length} + ${essays.length})`);
+ok(regular.length === 64 && essays.length === 6, `Đủ 64 câu trắc nghiệm + 6 tự luận (${regular.length} + ${essays.length})`);
 
 // Kiểm tra không có ** bị sót (vd chứa dấu * bên trong **...**) theo đúng thứ tự xử lý của util.js
 const badBold = [];
@@ -769,8 +769,8 @@ const badBold = [];
   } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}[${i}]`));
   else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => walk(x, `${p}.${k}`));
 })(ch9, 'ch09');
-// Nhãn hàng, cột của bảng hiện chữ thường, không qua markdown
-ok(ch9.questions.slice(30).filter(q => q.rows).every(q => ![...q.rows, ...q.cols].join('').includes('`')), 'q31+ Nhãn bảng không chứa dấu `');
+// Nhãn hàng, cột của bảng đã qua markdown (từ 8db7d42): dấu ` phải đóng đủ cặp
+ok(ch9.questions.slice(30).filter(q => q.rows).every(q => [...q.rows, ...q.cols].every(s => s.split('`').length % 2)), 'q31+ Nhãn bảng đóng đủ cặp dấu `');
 ok(badBold.length === 0, 'Không có **đậm** lỗi hoặc chứa dấu * ở ngoài code' + (badBold.length ? ': ' + badBold.join('; ') : ''));
 
 // Kiểm tra độ dài code cloze <= 25 dòng
