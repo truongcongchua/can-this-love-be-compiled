@@ -228,6 +228,7 @@ allQs.forEach(q => {
   ok(!!q.ref && /Bài 12 tr\./.test(q.ref), q.id + ' có ref trang slide');
   checkBrokenBold(q.stem, q.id + '.stem');
   checkBrokenBold(q.explanation, q.id + '.explanation');
+  if (q.solution) checkBrokenBold(q.solution, q.id + '.solution');
   if (q.rows) q.rows.forEach((r, ri) => ok(!/`/.test(r), q.id + '.rows[' + ri + '] không chứa backtick'));
   if (q.options) q.options.forEach(o => checkBrokenBold(o.text + ' ' + o.why, q.id + '.' + o.id));
   if (q.parts) q.parts.forEach((p, pi) => {
@@ -790,9 +791,9 @@ console.log('Đáp án trong ch12.js');
   const blk = (t, i = 0) => [...t.matchAll(/```\n([\s\S]*?)\n```/g)][i][1];
   const num = t => t.split('\n').map(l => l.replace(/^\((\d+)\)\s*/, 'L$1: ').replace(/goto \((\d+)\)/, 'goto L$1')).join('\n');
   const g4 = () => { const n = rnd(0, 6); return [{ n, x: rnd(-3, 3), y: rnd(-3, 3) }, { a: mem(n, 8) }]; };
-  ok(!differs(num(blk(Q.tl4.stem)), blk(Q.tl4.explanation), g4, ['res'], ['a']), 'tl4: mã trong đề và lời giải tương đương');
+  ok(!differs(num(blk(Q.tl4.stem)), blk(Q.tl4.solution), g4, ['res'], ['a']), 'tl4: mã trong đề và lời giải tương đương');
   const z = s => s.replace('m := a[0]', 'z := 0\nm := a[z]'), g5 = () => { const n = rnd(1, 6); return [{ n }, { a: mem(n, 4), b: mem(n, 4) }]; };
-  ok(!differs(z(blk(Q.tl5.stem)), z(blk(Q.tl5.explanation)), g5, ['res', 'c'], ['a', 'b']), 'tl5: mã trong đề và lời giải tương đương');
+  ok(!differs(z(blk(Q.tl5.stem)), z(blk(Q.tl5.solution)), g5, ['res', 'c'], ['a', 'b']), 'tl5: mã trong đề và lời giải tương đương');
   const g30 = () => { const a = {}; for (let i = -400; i <= 400; i += 4) a[i] = rnd(-9, 9); return [{}, { a }]; };
   ok(!differs(blk(Q.q30.stem), Q.q30.blanks.reduce((s, b) => s.replace(`{{${b.id}}}`, b.answer), Q.q30.code), g30, ['s'], [], 40), 'q30: mã trong đề và mã đã điền tương đương');
   const s32 = blk(Q.q32.stem); eq(optimize(s32, ['p'], 3).map(x => x[2]), [0, 1, 2].map(i => blk(Q.q32.explanation, i).replace(/\n/g, '; ')), 'q32: ba khối trong lời giải');
