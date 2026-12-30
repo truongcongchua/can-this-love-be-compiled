@@ -143,5 +143,91 @@ eq('ch9-q57', kpl('a + b', 'termW').n.body || 0, 0);
 eq('ch9-q59', ['a = b', 'a + 1 >= 2', 'a', 'a < b < c'].map(c => !kpl('IF ' + c + ' THEN', 'ifHead').e).join(), 'true,true,false,false');
 eq('ch9-q59 lỗi', kpl('IF a < b < c THEN', 'ifHead').e, 'missing THEN');
 
+/* ===== Bài 10: mô hình kiểu (tr.32, 34, 41, 49, 51) ===== */
+const kieu = s => { // chuỗi khai báo kiểu của mô hình → biểu thức kiểu
+  let m; if ((m = /^array\[(\d+)\] of (.+)$/.exec(s))) return `array(1..${m[1]}, ${kieu(m[2])})`;
+  return s[0] === '↑' ? `pointer(${kieu(s.slice(1))})` : s;
+};
+eq('ch10-q57', kieu('array[4] of ↑char'), 'array(1..4, pointer(char))');
+const mod = (a, b) => a === 'int' && b === 'int' ? 'int' : 'type_error';
+eq('ch10-q59', mod('int', 'char'), 'type_error');
+const deref = t => (/^pointer\((.+)\)$/.exec(t) || [0, 'type_error'])[1];
+eq('ch10-q61', [deref('pointer(t)'), deref('int')].join(), 't,type_error');
+const lenhIf = (e, s1) => e === 'boolean' ? s1 : 'type_error';
+eq('ch10-q62', lenhIf('boolean', 'type_error'), 'type_error');
+{ // tr.27: val của T là con trực tiếp của nút E → E1 + T
+  const t = '2 + 3 * 4'.split(' '); let i = 0, tVal;
+  const T = () => { let v = +t[i++]; while (t[i] === '*') { i++; v *= +t[i++]; } return v; };
+  let e = T(); while (t[i] === '+') { i++; tVal = T(); e += tVal; }
+  eq('ch10-q64', tVal + ' ' + e, '12 14');
+}
+{ // phạm vi lồng nhau: mỗi khai báo vào phạm vi hiện hành, chương trình con mở phạm vi mới
+  const st = [{ ten: 'T', o: {} }], all = {}, add = (n, k) => { st[st.length - 1].o[n] = k; };
+  const look = n => { for (let i = st.length - 1; i >= 0; i--) if (n in st[i].o) return st[i].o[n]; return null; };
+  const vao = n => { add(n, 'proc'); st.push({ ten: n, o: {} }); }, ra = () => { const s = st.pop(); all[s.ten] = Object.keys(s.o); };
+  add('TONG', 'INTEGER'); vao('XULY'); add('SO', 'INTEGER'); add('KT', 'CHAR'); vao('TINH'); add('N', 'INTEGER'); ra(); ra();
+  eq('ch10-q54', all.XULY, ['SO', 'KT', 'TINH']);
+  add('X', 'INTEGER'); vao('Q'); add('X', 'CHAR'); const trong = look('X'); ra();
+  eq('ch10-q52', trong + '>' + look('X'), 'CHAR>INTEGER');
+}
+
+/* ===== Bài 11: sinh mã ba địa chỉ theo thứ tự ưu tiên ===== */
+function ba(expr, dich) {
+  const t = expr.split(' '), code = []; let i = 0, n = 0;
+  const LV = [['or'], ['and'], ['+', '-'], ['*', '/']];
+  const tmp = r => { const v = 't' + (++n); code.push(v + ' := ' + r); return v; };
+  const go = k => {
+    if (k === LV.length) { const x = t[i++]; if (x === 'not') return tmp('not ' + go(k)); if (x === '(') { const v = go(0); i++; return v; } return x; }
+    let a = go(k + 1); while (LV[k].includes(t[i])) { const op = t[i++]; a = tmp(a + ' ' + op + ' ' + go(k + 1)); } return a;
+  };
+  const v = go(0); if (dich) code.push(dich + ' := ' + v); return { code, n, v };
+}
+eq('ch11-q47', ba('p - q / r', 'm').code.join('; '), 't1 := q / r; t2 := p - t1; m := t2');
+eq('ch11-q48', ba('a * b + c', 'x').n, 2);
+eq('ch11-q49', ba('( a )').n + ba('( a )').v, '0a');
+eq('ch11-q55', ba('not a and b or c').code.join('; '), 't1 := not a; t2 := t1 and b; t3 := t2 or c');
+{ const b3 = [['+', 'a', 'b'], ['*', 0, 'c']], xem = k => typeof k === 'number' ? '(' + b3[k].slice(1).map(xem).join(' ' + b3[k][0] + ' ') + ')' : k;
+  eq('ch11-q51', xem(1), '((a + b) * c)'); }
+eq('ch11-q44', [...'abc'].map(x => 'param ' + x).concat('call p, 3').length, 4);
+
+/* ===== Bài 12 ===== */
+const mau = [-7, -1, 0, 1, 3, 10], giu = f => mau.every(y => f(y) === y);
+eq('ch12-q38', [y => y + 0, y => y * 1, y => y / 1, y => y * 0, y => 0 - y, y => y + 1].map(giu).join(), 'true,true,true,false,false,false');
+eq('ch12-q39', [3, 8, 4, -3].map(k => mau.every(y => (k > 0 ? y << k : y >> -k) === y * 8)).join(), 'true,false,false,false');
+/* lệnh: chuỗi; "goto (n)" là nhảy. Trả về các lệnh đầu */
+const dau = L => { const s = new Set([1]); L.forEach((x, i) => { const m = /goto \((\d+)\)/.exec(x); if (m) { s.add(+m[1]); if (i + 2 <= L.length) s.add(i + 2); } }); return [...s].sort((a, b) => a - b); };
+{ const L = Array(12).fill('x := 1'); L[6] = 'goto (3)'; eq('ch12-q43', dau(L).filter(x => x !== 1).join(), '3,8'); }
+eq('ch12-q44', dau(['i := 1', 'x := x * i', 'i := i + 1', 'if i <= 5 goto (2)', 'y := x']).join(), '1,2,5');
+{ const L = Array(30).fill('x := 1'); [[8, 5], [12, 9], [13, 23], [22, 5]].forEach(([a, b]) => { L[a - 1] = `if goto (${b})`; }); eq('ch12-q49', dau(L).join(), '1,5,9,13,14,23'); }
+{ let i = 3, t = 4 * i, dung = true; for (let k = 0; k < 5; k++) { i += 2; t += 8; dung = dung && t === 4 * i; } eq('ch12-q50', dung, true); }
+{ const chay = L => { const e = { j: 3, p: { 12: 'v' }, q: {} }; L(e); return JSON.stringify(e.q); };
+  const goc = chay(e => { const t1 = e.j * 4, t2 = e.p[t1], t3 = e.j * 4; e.q[t3] = t2; });
+  eq('ch12-q45', chay(e => { const t1 = e.j * 4, t2 = e.p[t1]; e.q[t1] = t2; }) === goc && chay(e => { const t1 = e.j * 4, t2 = e.p[t1]; e.q[e.j] = t2; }) !== goc, true); }
+
+/* ===== Bài 13: máy ngăn xếp (tr.11–15, 29) ===== */
+function vm(code, m) {
+  const s = m.s || {}; let t = m.t, b = m.b || 0; const base = p => { let x = b; while (p-- > 0) x = s[x + 3]; return x; };
+  const hai = f => { t--; s[t] = f(s[t], s[t + 1]); };
+  code.split(';').map(x => x.trim()).forEach(x => {
+    const [op, a] = x.split(' '), [p, q] = (a || '').includes(',') ? a.split(',').map(Number) : [0, +a];
+    ({ LA() { s[++t] = base(p) + q; }, LV() { const v = s[base(p) + q]; s[++t] = v; }, LC() { s[++t] = q; }, INT() { t += q; }, DCT() { t -= q; },
+      ST() { s[s[t - 1]] = s[t]; t -= 2; }, CV() { s[t + 1] = s[t]; t++; }, NEG() { s[t] = -s[t]; }, AD() { hai((u, v) => u + v); }, SB() { hai((u, v) => u - v); },
+      ML() { hai((u, v) => u * v); }, GT() { hai((u, v) => +(u > v)); }, CALL() { s[t + 2] = b; s[t + 4] = base(p); b = t + 1; } })[op]();
+  });
+  return { s, t, b };
+}
+eq('ch13-q41', vm('INT 4; DCT 1', { t: 6 }).t, 9);
+{ const r = vm('CV', { t: 5, s: { 5: 9 } }); eq('ch13-q44', [r.t, r.s[6], r.s[5]].join(), '6,9,9'); }
+eq('ch13-q45', ['NEG', 'AD', 'CV', 'LC 1'].map(x => vm(x, { t: 5, s: { 4: 1, 5: 2 } }).t - 5).join(), '0,-1,1,1');
+{ const r = vm('GT', { t: 5, s: { 4: 3, 5: 8 } }); eq('ch13-q46', r.t + ',' + r.s[4], '4,0'); }
+{ const thu = c => { const r = vm(c, { t: 5, s: { 4: 4711, 5: 6 } }); return r.s[5] === 4711 && r.s[4] === 4711 && r.t === 5; };
+  eq('ch13-q47', ['LA 0,5; LV 0,4; ST', 'LV 0,5; LV 0,4; ST', 'LA 0,5; LA 0,4; ST', 'LV 0,4; LA 0,5; ST'].map(thu).join(), 'true,false,false,false'); }
+eq('ch13-q48', (r => r.t + ',' + r.s[6])(vm('LV 0,4; LV 0,5; LC 2; ML; SB', { t: 5, s: { 4: 20, 5: 3 } })), '6,14');
+{ // P (bản hoạt động ở 10) nằm trực tiếp trong chương trình chính (bản hoạt động ở 0), g ở offset 5
+  const s = { 5: 77, 13: 0, 15: 1 }, dinh = c => { const r = vm(c, { t: 16, b: 10, s: { ...s } }); return r.s[17]; };
+  eq('ch13-q52', [dinh('LV 1,5'), dinh('LV 0,5'), dinh('LA 1,5')].join(), '77,1,5'); }
+{ const r = vm('INT 4; LC 1; LC 2; DCT 6', { t: 5 }); eq('ch13-q54', r.t, 5); const c = vm('CALL 0,1', { t: r.t, s: r.s }); eq('ch13-q55', c.b, 6); eq('ch13-q54 tham số ở offset 4, 5', [r.s[c.b + 4], r.s[c.b + 5]].join(), '1,2'); }
+eq('ch13-q56', 4 + 2 + 1, 7);
+
 console.log(ok + ' kiểm tra đúng, ' + bad + ' sai');
 process.exit(bad ? 1 : 0);
