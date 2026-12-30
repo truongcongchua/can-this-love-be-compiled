@@ -514,7 +514,7 @@ Ref' → [ num ] | . id | {{b2}}
       explanation: "Vì nhánh `IDENT` chỉ dài 1 token (`< 2`), phần `k = 2` của nó là `IDENT` ghép với `FOLLOW₁(factor)`. Do `SB_LSEL` và `SB_LPAR` không nằm trong `FOLLOW₁(factor)`, không có xung đột `LL(2)`."
     }, {
       type: "single",
-      stem: "(Nối bài thực hành `2_Parser`) Hàm `compileFactor()` trong bài thực hành dùng đệ quy xuống **`LL(1)`** thay vì `LL(2)` bằng cách nào?",
+      stem: "(Nối bài thực hành `2_Parser`) Hàm `compileFactor()` trong bài thực hành dùng đệ quy xuống **`LL(1)`** thay vì `LL(2)` bằng cách nào?\n\nNghĩa các tên trong code:\n- `lookAhead`: token đang nhìn trước, chưa đọc qua (`lookAhead->tokenType` là loại của nó).\n- `eat(X)`: kiểm tra token đang nhìn trước đúng là `X` rồi đi tiếp, sai thì báo lỗi.\n- `TK_IDENT` là định danh, `SB_LSEL` là `(.`, `SB_LPAR` là `(`.\n- `compileIndexes()` phân tích phần chỉ số `(. expr .)`, `compileArguments()` phân tích phần đối số `( expr , ... )`.",
       options: [
         { id: "a", text: "Nhân tử trái `TK_IDENT`: gọi `eat(TK_IDENT)` trước, rồi mới `switch` theo `lookAhead` tiếp theo (`SB_LSEL` → `compileIndexes()`, `SB_LPAR` → `compileArguments()`, `default` → xong)", why: "Đúng: tách tiền tố `TK_IDENT` ra trước biến `LL(2)` thành `LL(1)` (`Factor → ... | id FactorTail`, `FactorTail → Indexes | Arguments | ε`)." },
         { id: "b", text: "Quay lui 2 lần nếu `compileIndexes()` thất bại", why: "Sai: Parser KPL là tiền định, không quay lui." },
@@ -590,7 +590,7 @@ Ref' → [ num ] | . id | {{b2}}
       explanation: "Trang 18 chỉ mới xét lối rẽ ngoài 7 nhánh của `statement`; đi sâu vào đường rỗng của `ifst` thì vẫn có xung đột `ELSE ∈ FOLLOW₁(ifst)`."
     }, {
       type: "single",
-      stem: "Trong `compileIfSt` của bài thực hành Parser (`2_Parser`), xung đột `ELSE` vừa nêu được xử lý như thế nào?",
+      stem: "Trong `compileIfSt` của bài thực hành Parser (`2_Parser`), xung đột `ELSE` vừa nêu được xử lý như thế nào?\n\nNghĩa các tên trong code:\n- `lookAhead`: token đang nhìn trước, chưa đọc qua (`lookAhead->tokenType` là loại của nó).\n- `KW_ELSE`: từ khóa `ELSE`.\n- `compileIfSt()` phân tích lệnh `IF`, `compileElseSt()` phân tích phần `ELSE statement`.",
       options: [
         { id: "a", text: "Chọn nhánh `ELSE` ngay nếu `lookAhead == KW_ELSE` (`if (lookAhead->tokenType == KW_ELSE) compileElseSt();`) — tức quy ước tham lam **else thuộc if gần nhất**", why: "Đúng: thay vì báo xung đột, bộ phân tích đệ quy xuống ưu tiên tiêu thụ `KW_ELSE` cho `ifst` đang mở (cùng ý Bài 7 tr.15)." },
         { id: "b", text: "Luôn chọn đường rỗng để gắn `else` cho `if` ngoài cùng", why: "Ngược lại: gắn cho `if` gần nhất (trong cùng)." },
@@ -752,7 +752,7 @@ Ref' → [ num ] | . id | {{b2}}
       explanation: "`FIRST₂` của hai nhánh là `{id (.}` và `{id :=}` rời nhau ⇒ `LL(2)`."
     }, {
       type: "single",
-      stem: "(3) Sau khi nhân tử trái `id` (`AssignSt → id AssignTail`, `AssignTail → (. Expr .) := Expr | := Expr`), hai nhánh của `AssignTail` thỏa `LL(1)` như thế nào và ứng với dòng code nào trong `compileAssignSt`?",
+      stem: "(3) Sau khi nhân tử trái `id` (`AssignSt → id AssignTail`, `AssignTail → (. Expr .) := Expr | := Expr`), hai nhánh của `AssignTail` thỏa `LL(1)` như thế nào và ứng với dòng code nào trong `compileAssignSt`?\n\nNghĩa các tên trong code:\n- `lookAhead`: token đang nhìn trước, chưa đọc qua (`lookAhead->tokenType` là loại của nó).\n- `eat(X)`: kiểm tra token đang nhìn trước đúng là `X` rồi đi tiếp, sai thì báo lỗi.\n- `TK_IDENT` là định danh, `SB_LSEL` là `(.`, `SB_ASSIGN` là `:=`.\n- `compileAssignSt()` phân tích lệnh gán, `compileFactor()` phân tích một `factor`.\n- `compileIndexes()` phân tích phần chỉ số `(. Expr .)`, `compileExpression()` phân tích biểu thức.",
       options: [
         { id: "a", text: "`FIRST₁` của `AssignTail` là `{(.}` và `{:=}` rời nhau (`LL(1)`); ứng với `eat(TK_IDENT); if (lookAhead->tokenType == SB_LSEL) compileIndexes(); eat(SB_ASSIGN);`", why: "Đúng: `compileAssignSt` khớp `TK_IDENT` trước, nếu gặp `(.` (`SB_LSEL`) thì gọi `compileIndexes()`, sau đó mới khớp `:=`." },
         { id: "b", text: "`AssignTail` phải có thêm nhánh `ε`", why: "Sai: lệnh gán bắt buộc phải có `:= Expr`." },
@@ -783,15 +783,15 @@ Ref' → [ num ] | . id | {{b2}}
     explanation: "Theo dạng đề Stanford CS143 (2011, Problem Set 2, bài 2). `LL(0) ⊂ LL(1) ⊂ LL(k)` ở hình trang 2 có lý do từ chính định nghĩa trang 8: nhìn trước nhiều hơn không bao giờ làm mất khả năng chọn sản xuất. Ngược lại, khi kiểm `LL(k)` với `k ≥ 2` không chỉ so các vế phải mà phải tính cả phần đứng sau ký hiệu trong dạng câu.",
     ref: "Bài 8 tr.2, 8"
   }, {
-    id: "ch8-q32", type: "table", level: 3, mode: "set", tags: ["follow-k", "first-k", "ll2", "strong-llk"],
-    stem: "Cho văn phạm (ký hiệu đầu `S`):\n```\nS → a B b c | c C a\nB → b | ε\nC → a C | ε\n```\n**Tập dự đoán** của một sản xuất: `LA₂(A → α) = FIRST₂(α · FOLLOW₂(A))`, trong đó `·` ghép từng cặp xâu rồi giữ tối đa 2 ký hiệu đầu (mở rộng ngoài slide). Theo quy ước trang 7: không dùng `$`; nếu phần đứng sau chỉ còn 1 ký hiệu tới cuối xâu thì ghi xâu 1 ký hiệu đó.\nĐiền các tập (viết dạng `{ab, c}`, mỗi xâu viết liền; dùng `ε` hoặc `eps` cho xâu rỗng).",
+    id: "ch8-q32", type: "table", level: 3, ext: true, mode: "set", tags: ["follow-k", "first-k", "ll2", "strong-llk"],
+    stem: "Cho văn phạm (ký hiệu đầu `S`):\n```\nS → a B b c | c C a\nB → b | ε\nC → a C | ε\n```\n**Tập dự đoán** của một sản xuất: `LA₂(A → α) = FIRST₂(α · FOLLOW₂(A))`, trong đó `·` ghép từng cặp xâu rồi giữ tối đa 2 ký hiệu đầu. Theo quy ước trang 7: không dùng `$`; nếu phần đứng sau chỉ còn 1 ký hiệu tới cuối xâu thì ghi xâu 1 ký hiệu đó.\nĐiền các tập (viết dạng `{ab, c}`, mỗi xâu viết liền; dùng `ε` hoặc `eps` cho xâu rỗng).",
     corner: "Tập", cols: ["Giá trị"],
     rows: ["FOLLOW₂(B)", "LA₂(B → b)", "LA₂(B → ε)", "FOLLOW₂(C)", "LA₂(C → a C)", "LA₂(C → ε)"],
     answer: { "0|0": "{bc}", "1|0": "{bb}", "2|0": "{bc}", "3|0": "{a}", "4|0": "{aa}", "5|0": "{a}" },
     explanation: "Theo dạng đề Toronto CSC488 (final 2015, bài 1). Phần dùng `LA₂` là **mở rộng ngoài slide** (slide chỉ dùng `FIRST₁`, `FOLLOW₁` trong Định lý trang 11).\n- `B` chỉ đứng trong `a B b c` nên `FOLLOW₂(B) = {bc}`. Ghép: `LA₂(B → b) = FIRST₂(b·bc) = {bb}`, `LA₂(B → ε) = {bc}`. Lỗi hay gặp: ghi `{b}` (quên ghép `FOLLOW₂`).\n- `C` đứng trong `c C a`, sau nó chỉ còn `a` tới cuối xâu nên `FOLLOW₂(C) = {a}` (xâu ngắn hơn 2, **không** viết `a$` hay `aε`). Ghép: `LA₂(C → a C) = {aa}` (`a·a` hoặc `a·a…`), `LA₂(C → ε) = {a}`.\n- Kết luận: cả `B` và `C` vi phạm điều kiện 2 của Định lý `LL(1)` (`b ∈ FOLLOW₁(B)`, `a ∈ FOLLOW₁(C)`), nhưng từng cặp `LA₂` rời nhau nên văn phạm là `LL(2)`.",
     ref: "Bài 8 tr.4–7, 11"
   }, {
-    id: "ch8-q33", type: "table", level: 3, mode: "set", tags: ["first", "follow", "ebnf", "so-do-cu-phap"],
+    id: "ch8-q33", type: "table", level: 3, ext: "part", mode: "set", tags: ["first", "follow", "ebnf", "so-do-cu-phap"],
     stem: "Văn phạm viết bằng **EBNF**: `[x]` nghĩa là có hoặc không có `x` (nhánh có đường rỗng trên sơ đồ trang 15); `{x}` nghĩa là lặp `x` 0 hay nhiều lần (vòng lặp trên sơ đồ). Ký hiệu kết thúc: `begin`, `end`, `.`, `id`, `(`, `)`, `if`, `then`, `+` (dấu chấm `.` là dấu phân cách lệnh).\n```\nS = begin L end\nL = [ T { . T } ]\nT = id [ ( E ) ] | if E then T\nE = id { + id }\n```\nĐiền các tập (viết dạng `{id, end}`; dùng `ε` hoặc `eps` cho xâu rỗng).",
     corner: "Tập", cols: ["Giá trị"],
     rows: ["FIRST(L)", "FOLLOW(L)", "FOLLOW(T)", "FOLLOW(E)"],
@@ -820,8 +820,8 @@ Ref' → [ num ] | . id | {{b2}}
     explanation: "Theo dạng đề Toronto CSC488 (midterm 2013, bài 2: \"văn phạm nhập nhằng nên không LL với mọi k\") và USF Test 1 bài 6 (đề yêu cầu vẽ bảng LL(2) cho `A → B A B A | ε`, `B → o`, nhưng văn phạm đó cũng nhập nhằng nên bảng nào cũng có ô xung đột). Hai ký hiệu rỗng được, cùng sinh `a`, đứng cạnh nhau là nguồn nhập nhằng ẩn. Tăng `k` không cứu được; phải viết lại văn phạm.",
     ref: "Bài 8 tr.3, 8"
   }, {
-    id: "ch8-q36", type: "scenario", level: 4, tags: ["strong-llk", "follow-k", "dinh-nghia-llk", "ll2"],
-    stem: "Xét văn phạm `G` (ký hiệu đầu `S`):\n```\nS → p A q r | q A r q\nA → q | ε\n```\nKý hiệu `LA₂(A → α) = FIRST₂(α · FOLLOW₂(A))` (ghép từng cặp xâu, giữ tối đa 2 ký hiệu đầu; mở rộng ngoài slide).",
+    id: "ch8-q36", type: "scenario", level: 4, ext: true, tags: ["strong-llk", "follow-k", "dinh-nghia-llk", "ll2"],
+    stem: "Xét văn phạm `G` (ký hiệu đầu `S`):\n```\nS → p A q r | q A r q\nA → q | ε\n```\nKý hiệu `LA₂(A → α) = FIRST₂(α · FOLLOW₂(A))` (ghép từng cặp xâu, giữ tối đa 2 ký hiệu đầu).",
     parts: [{
       type: "single",
       stem: "(a) `FOLLOW₂(A)` bằng bao nhiêu?",
