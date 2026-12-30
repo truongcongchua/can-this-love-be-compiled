@@ -18,15 +18,16 @@ node web/tools/check-chNN.js   # NN là bài vừa viết, vd check-ch03.js
 ```
 Sau đó mở web (cấu hình `web-on-thi` trong `.claude/launch.json`, cổng 5173) và dựng thử mọi câu của bài vừa viết.
 
-## Git: commit, push, PR
-- **Chỉ commit / push / tạo PR khi bạn đồng ý.** Không commit thẳng lên `develop` hay `master`.
-- **Nhánh:** tách từ `develop` mới nhất, mỗi nhánh một việc, tên `<type>/<mô-tả-ngắn>` (vd `feat/lesson-03`, `docs/design-process`, `fix/pitfall-css`).
+## Git: commit, push
+- **Chỉ commit / push khi bạn đồng ý.** Commit và push **thẳng lên `master`**, không tách nhánh, không tạo PR (trừ khi bạn yêu cầu).
+- **Trước khi làm:** ở nhánh `master`, chạy `git pull --ff-only`. Push bị từ chối vì remote có commit mới thì `git pull --rebase` rồi push lại; **không force-push**.
+- **Push lên `master` là web tự deploy** (GitHub Pages, `.github/workflows/pages.yml`), nên phải làm xong mục "Kiểm tra trước khi báo xong" rồi mới push.
 - **Conventional Commits, tiếng Anh:** `<type>(<scope>): <mô tả>`.
   - type: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`.
   - scope thường gặp: `web`, `data`, `design`, `docs`, `tools`; vd `feat(data): add lesson 3 questions`.
 - **Chia commit nhỏ, mỗi commit một thay đổi có nghĩa** và tự đứng được (vd blueprint, đo độ phủ, nội dung, script kiểm, sửa CSS là các commit riêng). Chỉ stage đúng file của việc đó; không gộp thay đổi không liên quan đang nằm trong working tree.
 - Chạy `node web/tools/validate.js` (và script kiểm của bài, nếu có) trước khi commit file dữ liệu.
-- **PR vào `develop`** (không vào `master`), mô tả gồm: làm gì, vì sao, đã kiểm tra thế nào, việc còn lại.
+- Nội dung commit ghi rõ làm gì và vì sao (thay cho mô tả PR).
 
 ## Quy ước
 - Ký hiệu: `→` luật sinh, `⇒` một bước suy dẫn, `⇒*` nhiều bước, `ε` xâu rỗng, `A'` ký hiệu mới khi khử đệ quy trái, `id` cho định danh.

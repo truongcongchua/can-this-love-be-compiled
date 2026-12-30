@@ -24,7 +24,7 @@ Web tĩnh (HTML/CSS/JS thuần, không build) ôn thi cuối kỳ. Slide ở `Sl
 | 7 | **Duyệt** | các điểm ở mục "Cần bạn quyết định" | như cột bên | trạng thái **ĐÃ DUYỆT** | **Bạn** |
 | 8 | Viết nội dung | `web/data/chNN.js`, thêm `<script>` vào `web/index.html` | ghi tiếp vào cùng `web/data/chNN.js` | file dữ liệu | Claude |
 | 9 | Kiểm trước khi báo xong | script nháp gộp vào `web/tools/check-chNN.js`; chạy mục "Kiểm tra trước khi báo xong" | như cột bên | script và validator pass; đã dựng thử mọi câu trên web | Claude |
-| 10 | Commit, PR | mục "Git" bên dưới | như cột bên | | **Bạn** quyết |
+| 10 | Commit, push | mục "Git" bên dưới | như cột bên | | **Bạn** quyết |
 
 **Không làm giai đoạn 8 khi blueprint chưa ĐÃ DUYỆT. Không trình duyệt (giai đoạn 7) khi chưa có mục "Kết quả rà soát".**
 
@@ -75,15 +75,16 @@ Giai đoạn 5–6 của quy trình trên: làm sau khi blueprint đã có đủ
 - `pdftotext` không đọc được chữ trên `Slides/unitN.pdf` (font cũ). Muốn biết slide có dạy gì thì tra `design/chNN-coverage.md`, hoặc xem trang slide bằng ảnh.
 - Lời giải của nguồn ngoài (Oslo, lời giải cộng đồng của Dragon Book) có thể sai. Đáp án lấy từ đó vẫn phải chạy script kiểm và ghi nguồn trong `explanation`.
 
-## Git: commit, push, PR
-- **Chỉ commit / push / tạo PR khi bạn đồng ý.** Không commit thẳng lên `develop` hay `master`.
-- **Nhánh:** tách từ `develop` mới nhất, mỗi nhánh một việc, tên `<type>/<mô-tả-ngắn>` (vd `feat/lesson-03`, `docs/design-process`, `fix/pitfall-css`).
+## Git: commit, push
+- **Chỉ commit / push khi bạn đồng ý.** Commit và push **thẳng lên `master`**, không tách nhánh, không tạo PR (trừ khi bạn yêu cầu).
+- **Trước khi làm:** ở nhánh `master`, chạy `git pull --ff-only`. Push bị từ chối vì remote có commit mới thì `git pull --rebase` rồi push lại; **không force-push**.
+- **Push lên `master` là web tự deploy** (GitHub Pages, `.github/workflows/pages.yml`), nên phải làm xong mục "Kiểm tra trước khi báo xong" rồi mới push.
 - **Conventional Commits, tiếng Anh:** `<type>(<scope>): <mô tả>`.
   - type: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`.
   - scope thường gặp: `web`, `data`, `design`, `docs`, `tools`; vd `feat(data): add lesson 3 questions`.
 - **Chia commit nhỏ, mỗi commit một thay đổi có nghĩa** và tự đứng được (vd blueprint, đo độ phủ, nội dung, script kiểm, sửa CSS là các commit riêng). Chỉ stage đúng file của việc đó; không gộp thay đổi không liên quan đang nằm trong working tree.
 - Chạy `node web/tools/validate.js` (và script kiểm của bài, nếu có) trước khi commit file dữ liệu.
-- **PR vào `develop`** (không vào `master`), mô tả gồm: làm gì, vì sao, đã kiểm tra thế nào, việc còn lại.
+- Nội dung commit ghi rõ làm gì và vì sao (thay cho mô tả PR).
 
 ## Quy ước
 - Ký hiệu: `→` luật sinh, `⇒` một bước suy dẫn, `⇒*` nhiều bước, `ε` xâu rỗng, `A'` ký hiệu mới khi khử đệ quy trái, `id` cho định danh.
