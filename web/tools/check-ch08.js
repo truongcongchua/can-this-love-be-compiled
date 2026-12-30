@@ -375,7 +375,7 @@ console.log('4. Cấu trúc & mini-markdown web/data/ch08.js');
     ok(ch8.notes.length === 6, 'đúng 6 thẻ kiến thức K1–K6');
     const normalQs = ch8.questions.filter(q => !q.essay);
     const essayQs = ch8.questions.filter(q => q.essay);
-    ok(ch8.questions.length === 43 && normalQs.length === 37 && essayQs.length === 6, 'đúng 43 câu (37 trắc nghiệm + 6 tự luận)');
+    ok(ch8.questions.length === 64 && normalQs.length === 58 && essayQs.length === 6, 'đúng 64 câu (58 trắc nghiệm + 6 tự luận)');
 
     // Regex của util.js là /\*\*([^*]+)\*\*/g nên không được có * lẻ bên trong **...**
     const hasBrokenBold = s => {
