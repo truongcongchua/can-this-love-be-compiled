@@ -229,5 +229,66 @@ eq('ch13-q48', (r => r.t + ',' + r.s[6])(vm('LV 0,4; LV 0,5; LC 2; ML; SB', { t:
 { const r = vm('INT 4; LC 1; LC 2; DCT 6', { t: 5 }); eq('ch13-q54', r.t, 5); const c = vm('CALL 0,1', { t: r.t, s: r.s }); eq('ch13-q55', c.b, 6); eq('ch13-q54 tham số ở offset 4, 5', [r.s[c.b + 4], r.s[c.b + 5]].join(), '1,2'); }
 eq('ch13-q56', 4 + 2 + 1, 7);
 
+/* ===== Bài 2: tập luật tr.5 ===== */
+eq('ch2-q36', 'dem := dem + so'.split(' ').filter(t => /^[a-z]\w*$/i.test(t)).length, 3);
+{ // mỗi bước phải thay đúng một vế phải bằng vế trái
+  const L = [['A', 'id := E'], ['E', 'E + E'], ['E', 'E * E'], ['E', 'id'], ['E', 'num']];
+  const rut = x => { const r = new Set(), t = x.split(' '); L.forEach(([v, p]) => { const k = p.split(' ').length; for (let i = 0; i + k <= t.length; i++) if (t.slice(i, i + k).join(' ') === p) r.add([...t.slice(0, i), v, ...t.slice(i + k)].join(' ')); }); return r; };
+  const B = ['id := id + num', 'id := E + num', 'id := E + E', 'id := E', 'A'], hv = [];
+  const di = (d, con) => { if (!con.length) return hv.push(d.join('>')); con.forEach(x => { if (rut(d[d.length - 1]).has(x)) di([...d, x], con.filter(y => y !== x)); }); };
+  B.forEach(x => di([x], B.filter(y => y !== x)));
+  eq('ch2-q37 chỉ có một thứ tự đúng', hv.join('|'), B.join('>'));
+  const demE = t => t.length === 1 ? 1 : 1 + demE(t.slice(0, 1)) + demE(t.slice(2)); // E của vế phải, một toán tử
+  eq('ch2-q38', demE(['id', '*', 'num']), 3);
+}
+
+/* ===== Bài 4: luật KPL chép từ slide tr.10–13 ===== */
+{ const ve = { Params: ['( Param Params2 )', ''], ElseSt: ['ELSE Statement', ''], Statement: ['AssignSt', 'CallSt', 'GroupSt', 'IfSt', 'WhileSt', 'ForSt', ''], Condition: ['Expression Condition2'], VarDecl: ['ID : Type ;'] };
+  eq('ch4-q38', Object.values(ve).map(r => r.includes('') ? 'CO' : 'KHONG').join(), 'CO,CO,CO,KHONG,KHONG'); }
+eq('ch4-q40', ['x', 'xzz', 'xyz', 'xyyz', 'yz'].map(w => /^xy?z*$/.test(w)).join(), 'true,true,true,false,false');
+{ const th = /^PROCEDURE \w+\((VAR )?\w+ : (INTEGER|CHAR)(; (VAR )?\w+ : (INTEGER|CHAR))*\);$/;
+  eq('ch4-q43', ['PROCEDURE P(VAR X : INTEGER; Y : CHAR);', 'PROCEDURE P(X : INTEGER, Y : CHAR);', 'PROCEDURE P(X, Y : INTEGER);', 'PROCEDURE P(X : INTEGER; Y : CHAR) : INTEGER;'].map(x => th.test(x)).join(), 'true,false,false,false'); }
+
+/* ===== Bài 5 ===== */
+eq('ch5-q44', [...'abaa'].reduce((q, c) => q === 3 ? 3 : c === 'a' ? q + 1 : 0, 0), 2);
+eq('ch5-q45', 'End.'.indexOf('.') + 1, 4);
+{ const tk = 'begin end if then while do call const var procedure program type function of integer char else for to array'.split(' ');
+  const nhu = (a, b) => tk.includes(a.toLowerCase()) ? a.toLowerCase() === b.toLowerCase() : a === b;
+  eq('ch5-q46', [['Begin', 'BEGIN'], ['Tong', 'TONG'], ['while', 'WhiLe'], ['a1', 'A1']].map(x => nhu(...x)).join(), 'true,false,true,false');
+  eq('ch5-q47', ['x9', 'Tong2So', '9x', 'tong_2', 'SoLuongSinhVienK66'].map(x => /^[a-z][a-z0-9]*$/i.test(x) && x.length <= 15).join(), 'true,true,false,false,false');
+  eq('ch5-q47 độ dài', 'SoLuongSinhVienK66'.length, 18); }
+eq('ch5-q54', ['007', '-7', '3.5', ''].map(x => /^[0-9]+$/.test(x)).join(), 'true,false,false,false');
+eq('ch5-q55', /^[a-zA-Z][a-zA-Z0-9]*$/.test('a'.repeat(16)), true);
+eq('ch5-q56', ['ac', 'bc', 'a', 'abc'].map(x => /^(a|b)c$/.test(x)).join(), 'true,true,false,false');
+eq('ch5-q57', ['', 'ab', 'abab', 'aabb', 'aba'].map(x => /^(ab)*$/.test(x)).join(), 'true,true,true,false,false');
+
+/* ===== Bài 6: giải thuật quay lui (tr.15–22) ===== */
+function lui(g, s, w) { // g: { S: ['aSb', 'c'] }; chữ hoa là ký hiệu không kết thúc
+  const so = {}; let p = 0; for (const A in g) g[A].forEach((r, i) => { so[A + (i + 1)] = ++p; });
+  let st = 'q', i = 1, d1 = [], d2 = [s]; const vet = [], ghi = () => vet.push(`(${st}, ${i}, ${d1.join('') || 'ε'}, ${st === 't' ? 'ε' : d2.join('') + '#'})`);
+  ghi();
+  for (let k = 0; k < 5000 && st !== 't'; k++) {
+    if (st === 'q') {
+      if (!d2.length) st = i === w.length + 1 ? 't' : 'b';
+      else if (g[d2[0]]) { const A = d2.shift(); d1.push(A + 1); d2.unshift(...g[A][0]); }
+      else if (d2[0] === w[i - 1]) { d1.push(d2.shift()); i++; } else st = 'b';
+    } else {
+      const x = d1.pop(); if (x === undefined) return { ok: false, vet };
+      if (x.length === 1) { d2.unshift(x); i--; }
+      else { const A = x[0], j = +x.slice(1); d2.splice(0, g[A][j - 1].length); if (g[A][j] !== undefined) { d1.push(A + (j + 1)); d2.unshift(...g[A][j]); st = 'q'; } else d2.unshift(A); }
+    }
+    ghi();
+  }
+  return { ok: st === 't', i, vet, h: d1.map(x => so[x] || '').join('') };
+}
+eq('ch6 đối chứng tr.21–22', (r => r.vet.length + ' ' + r.h)(lui({ S: ['aSb', 'c'] }, 'S', 'aacbb')), '12 112');
+eq('ch6-q43', (r => r.vet[r.vet.length - 1] + ' ' + r.h)(lui({ S: ['AB'], A: ['a', 'c'], B: ['b'] }, 'S', 'cb')), '(t, 3, S1A2cB1b, ε) 134');
+eq('ch6-q45', lui({ S: ['aSb', 'c'] }, 'S', 'aaacbbb').i, 8);
+{ const v = lui({ S: ['aBc'], B: ['b'] }, 'S', 'abc').vet; eq('ch6-q46', v.includes('(q, 2, S1a, Bc#)'), true); }
+{ const v = lui({ S: ['abc'] }, 'S', 'abc').vet; eq('ch6-q47', v[v.indexOf('(q, 2, S1a, bc#)') + 1], '(q, 3, S1ab, c#)'); }
+eq('ch6-q48', lui({ S: ['bA', 'a'], A: ['a'] }, 'S', 'a').vet[1], '(q, 1, S1, bA#)');
+eq('ch6-q50', lui({ S: ['aSb', 'c'] }, 'S', 'aaaaacbbbbb').h.length, 6);
+eq('ch6-q51', [['Sb', 'a'], ['bS', 'a'], ['aSb', 'c'], ['ab', 'ac']].map(r => lui({ S: r }, 'S', 'zz').vet.length > 5000).join(), 'true,false,false,false');
+
 console.log(ok + ' kiểm tra đúng, ' + bad + ' sai');
 process.exit(bad ? 1 : 0);
