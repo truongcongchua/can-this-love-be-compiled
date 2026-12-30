@@ -482,6 +482,7 @@ console.log('6. Kiểm tra tĩnh & đối chiếu cấu trúc web/data/ch10.js')
   ch10.questions.forEach(q => {
     checkMd(q.id + ' stem', q.stem);
     checkMd(q.id + ' explanation', q.explanation);
+    if (q.solution) checkMd(q.id + ' solution', q.solution);
     if (q.type === 'table') {
       [q.corner, ...(q.cols || []), ...(q.rows || [])].forEach((cell, idx) => {
         if (String(cell || '').includes('`')) mdLeaks.push(q.id + ' table cell ' + idx);
