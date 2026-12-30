@@ -190,7 +190,7 @@ check('dữ liệu q32', Q('q32').answer, ['a', 'b', 'c']);
 /* các bước dịch viết trong lời giải: "X  dịch  Y  được  Z" */
 const ma = s => s.replace(/\s*→\s*/, '>').replace(/\s+\[/, '[');
 for (const id of ['q21', 'tl1']) {
-  const b = [...Q(id).explanation.matchAll(/Lần \d: (.+?\])\s+dịch\s+(.+?\])\s+được\s+(.+?\])/g)].map(m => m.slice(1).map(ma));
+  const b = [...(Q(id).solution || Q(id).explanation).matchAll(/Lần \d: (.+?\])\s+dịch\s+(.+?\])\s+được\s+(.+?\])/g)].map(m => m.slice(1).map(ma));
   check('dữ liệu lời giải ' + id + ' số bước', b.length, id === 'q21' ? 3 : 4);
   for (const [c, s, r] of b) check('dữ liệu lời giải ' + id + ' ' + r, dich(c, s), r);
 }
