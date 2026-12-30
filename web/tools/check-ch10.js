@@ -467,7 +467,7 @@ console.log('6. Kiểm tra tĩnh & đối chiếu cấu trúc web/data/ch10.js')
   ok(ch10.notes.length === 8, 'đủ 8 thẻ kiến thức K1–K8');
   const regular = ch10.questions.filter(q => !q.essay);
   const essays = ch10.questions.filter(q => q.essay);
-  ok(regular.length === 46 && essays.length === 7, 'đủ 46 câu trắc nghiệm + 7 bài tự luận');
+  ok(regular.length === 73 && essays.length === 7, 'đủ 73 câu trắc nghiệm + 7 bài tự luận');
 
   const mdLeaks = [];
   const checkMd = (label, s) => {
@@ -485,7 +485,7 @@ console.log('6. Kiểm tra tĩnh & đối chiếu cấu trúc web/data/ch10.js')
     if (q.solution) checkMd(q.id + ' solution', q.solution);
     if (q.type === 'table') {
       [q.corner, ...(q.cols || []), ...(q.rows || [])].forEach((cell, idx) => {
-        if (String(cell || '').includes('`')) mdLeaks.push(q.id + ' table cell ' + idx);
+        checkMd(q.id + ' table cell ' + idx, String(cell || ''));   // nhãn bảng đã qua md() từ 8db7d42
       });
     }
     (q.options || []).forEach(o => { checkMd(q.id + '.' + o.id, o.text); checkMd(q.id + '.' + o.id + '.why', o.why); });
