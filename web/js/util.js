@@ -58,5 +58,32 @@
   const extBadge = (q, cls) => q.ext ? h('span', { class: 'badge bg-yellow-lt' + (cls ? ' ' + cls : ''), title: 'Nội dung mở rộng, slide môn học không dạy' }, extLabel(q)) : null;
   /* Câu thuộc phần nâng cao của bài (adv: true); câu không gắn là phần cơ bản. */
   const advBadge = (q, cls) => q.adv ? h('span', { class: 'badge bg-purple-lt' + (cls ? ' ' + cls : ''), title: 'Câu khó bổ sung, không nằm trong phần luyện mặc định của bài' }, 'Nâng cao') : null;
-  window.U = { advBadge, extLabel, extBadge, esc, md, h, ico, icoHtml, withIco, shuffle, highlight, LEVELS, LEVEL_BADGE, TYPES, fmtTime };
+  /* Ảnh trong đề: images = [{ src, alt, caption }], src tính từ thư mục web/. Bấm vào ảnh để phóng to. */
+  function zoom(im) {
+    const dlg = h('dialog', { class: 'fig-zoom', 'aria-label': im.caption || im.alt, onclick: () => dlg.close(), onclose: () => dlg.remove(), onkeydown: e => e.stopPropagation() },
+      h('button', { type: 'button', class: 'btn' }, withIco('x', 'Đóng')),
+      h('img', { src: im.src, alt: im.alt }));
+    document.body.append(dlg);
+    dlg.showModal();
+  }
+  /* Mục trong images / lookup / answerImages: khóa của data/_figures.js hoặc object cùng dạng.
+     Mục có group được trải ra thành các mục con. */
+  const refs = list => (list || []).flatMap(r => {
+    const f = typeof r === 'string' ? (window.FIGS || {})[r] : r;
+    return !f ? [] : f.group ? refs(f.group) : [f];
+  });
+  const figure = f => h('figure', { class: f.src ? null : 'fig-text' },
+    f.src ? h('button', { type: 'button', class: 'fig-btn', title: 'Bấm để phóng to', onclick: () => zoom(f), onkeydown: e => e.stopPropagation() },
+      h('img', { src: f.src, alt: f.alt })) : h('div', { html: md('```\n' + f.code + '\n```') }),
+    f.caption || f.note ? h('figcaption', null, h('span', { html: inline(f.caption || '') }), f.note ? h('div', { html: inline(f.note) }) : null) : null);
+  const figures = list => h('div', { class: 'figs' }, refs(list).map(figure));
+  /* Khối tra cứu gập lại; chỉ dựng nội dung khi mở để trang không tải ảnh thừa */
+  const lookup = list => {
+    const names = list.map(r => (typeof r === 'string' ? (window.FIGS || {})[r] || {} : r).caption).filter(Boolean);
+    const body = h('div');
+    const d = h('details', { class: 'lookup', ontoggle: () => { if (d.open && !body.firstChild) body.append(figures(list)); } },
+      h('summary', null, h('b', null, 'Tra cứu: '), h('span', { html: names.map(inline).join('; ') })), body);
+    return d;
+  };
+  window.U = { refs, figures, lookup, advBadge, extLabel, extBadge, esc, md, h, ico, icoHtml, withIco, shuffle, highlight, LEVELS, LEVEL_BADGE, TYPES, fmtTime };
 })();

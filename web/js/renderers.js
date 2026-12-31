@@ -22,6 +22,7 @@
     } else if (q.note) {
       box.append(h('div', { class: 'mt-2 small text-secondary' }, 'Ghi chú: ' + q.note));
     }
+    if (q.answerImages) box.append(U.figures(q.answerImages));
     if (q.ref) box.append(h('div', { class: 'meta text-secondary' }, 'Nguồn: ' + q.ref));
     return box;
   }
@@ -217,6 +218,8 @@
       el.append(h('div', { class: 'badges-list' }, U.extBadge(q)));
     }
     el.append(h('div', { class: 'stem', html: md(q.stem) }));
+    if (q.images) el.append(U.figures(q.images));
+    if (q.lookup) el.append(U.lookup(q.lookup));
     if (q.code && q.type !== 'cloze') el.append(h('div', { html: md('```\n' + q.code + '\n```') }));
     if (q.type === 'multi') el.append(h('div', { class: 'meta text-secondary' }, 'Chọn tất cả đáp án đúng.'));
     el.append(body.el);

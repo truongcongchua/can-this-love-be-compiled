@@ -27,6 +27,12 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  /* Bản in và Markdown không có khối gập nên mục tra cứu được in ngay dưới đề; gom cả mục của các ý con */
+  const collect = (q, ...keys) => [...new Set([q, ...(q.parts || [])].flatMap(x => keys.flatMap(k => x[k] || [])))];
+  const figLines = (list, pre) => U.refs(list).flatMap(f => f.src
+    ? ['', '![' + f.alt + '](' + new URL(f.src, document.baseURI).href + ')', '', '*' + (f.caption || '') + '*']
+    : ['', '**' + (f.caption || '') + '**', '```', ...f.code.split('\n'), '```'].concat(f.note ? ['*' + f.note + '*'] : [])).map(l => pre + l);
+
   function toMarkdown(questions, meta, withAnswers) {
     const lines = [
       '# ' + (meta.title || 'Đề ôn tập IT3323 – Xây dựng chương trình dịch'),
@@ -41,6 +47,7 @@
       lines.push('### Câu ' + (i + 1) + ' *(Mức ' + q.level + ' – ' + LEVELS[q.level] + ' · Ch.' + q.chapter + (q.bank === 'exam' ? ' · Đề cũ' : '') + (q.adv ? ' · Nâng cao' : '') + (q.ext ? ' · ' + U.extLabel(q) : '') + ')*');
       lines.push('');
       lines.push(q.stem);
+      lines.push(...figLines(collect(q, 'images', 'lookup'), ''));
       if (q.code && q.type !== 'cloze') { lines.push('```c', q.code, '```'); }
       if (q.type === 'cloze') {
         lines.push('```c', q.code, '```');
@@ -57,6 +64,7 @@
         lines.push('', '> **Đáp án:** ' + answerLabel(q));
         if (q.solution) lines.push('> **Bài làm mẫu:**', '> ' + q.solution.replace(/\n/g, '\n> '), '>');
         if (q.explanation) lines.push('> **Giải thích:** ' + q.explanation.replace(/\n/g, '\n> '));
+        lines.push(...figLines(collect(q, 'answerImages'), '> '));
         if (q.ref) lines.push('> *Nguồn: ' + q.ref + '*');
       }
       lines.push('');
@@ -89,6 +97,8 @@
           h('span', { class: 'badge ms-1' }, 'Ch.' + q.chapter),
           q.bank === 'exam' ? h('span', { class: 'badge bg-purple-lt ms-1' }, 'Đề cũ') : null),
         h('div', { class: 'mb-2', html: md(q.stem) }));
+      const figs = collect(q, 'images', 'lookup'), ansFigs = collect(q, 'answerImages');
+      if (figs.length) box.append(U.figures(figs));
       if (q.code) box.append(h('div', { html: md('```\n' + q.code + '\n```') }));
       if (q.type === 'single' || q.type === 'multi') {
         const list = h('div', { class: 'ps-3' }, (q.options || []).map((o, oi) =>
@@ -110,6 +120,7 @@
           h('div', null, h('b', null, 'Đáp án: '), answerLabel(q)),
           q.solution ? h('div', { class: 'mt-1' }, h('b', null, 'Bài làm mẫu:'), h('div', { html: md(q.solution) })) : null,
           q.explanation ? h('div', { class: 'mt-1', html: md(q.explanation) }) : null,
+          ansFigs.length ? U.figures(ansFigs) : null,
           q.ref ? h('div', { class: 'text-secondary mt-1' }, 'Nguồn: ' + q.ref) : null));
       }
       return box;
