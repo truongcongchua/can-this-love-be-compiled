@@ -217,6 +217,7 @@ DATA.add({
   }, {
     id: "ch7-q11", type: "table", level: 2, mode: "set", tags: ["nhan-tu-trai"],
     stem: "Theo mẫu giải thuật nhân tử trái trang 14: `A → αβ₁ | … | αβₙ | γ₁ | … | γₘ`, áp dụng cho `A → abC | abd | e` (1 bước).\nĐiền các thành phần tương ứng: α là **một xâu**, viết liền các ký hiệu, ví dụ `xyz`. Với β và γ, liệt kê các xâu cách nhau bởi dấu phẩy, ví dụ `{xy, z}`. Dùng `ε` nếu là xâu rỗng.",
+    lookup: ["ch07-nhan-tu"],
     corner: "Thành phần", cols: ["Giá trị"],
     rows: ["Tiền tố chung dài nhất α", "Các phần đuôi βᵢ", "Các nhánh không chung tiền tố γⱼ"],
     answer: { "0|0": "ab", "1|0": "{C, d}", "2|0": "{e}" },
@@ -246,6 +247,7 @@ DATA.add({
   }, {
     id: "ch7-q14", type: "single", level: 2, tags: ["bang-phan-tich"],
     stem: "Tra bảng phân tích của văn phạm `S → aSb | c` (trang 20–21): khi đỉnh stack là `S` và ký hiệu đang xét trên xâu vào là `b`, bộ phân tích làm gì?",
+    images: ["ch07-bang-asb"],
     options: [
       { id: "a", text: "Gặp ô `Error`, gọi thủ tục thông báo lỗi: \"Không thể suy dẫn ra xâu bắt đầu bởi `b` từ `S`\"", why: "Đúng theo trang 20–21: ô `M[S, b]` trống (`Error`)." },
       { id: "b", text: "Áp dụng `S → aSb` vì đó là sản xuất đầu tiên", why: "Sai: `b ∉ FIRST(aSb)` và không có bảng nào cho chọn bừa sản xuất." },
@@ -258,6 +260,8 @@ DATA.add({
   }, {
     id: "ch7-q15", type: "multi", level: 2, partial: true, tags: ["bang-phan-tich", "epsilon", "follow"],
     stem: "Theo bước 3 của giải thuật dựng bảng trang 22, với văn phạm biểu thức trang 28–29 (`FOLLOW(E') = {), $}`), sản xuất `E' → ε` được điền vào những cột nào của hàng `E'`?",
+    lookup: ["ch07-dung-bang"],
+    answerImages: ["ch07-bang-bt"],
     options: [
       { id: "a", text: "Cột `)`", why: "Đúng: `) ∈ FOLLOW(E')`." },
       { id: "b", text: "Cột `$`", why: "Đúng: `$ ∈ FOLLOW(E')` (slide tr.22 nêu riêng cả `$`)." },
@@ -271,6 +275,7 @@ DATA.add({
   }, {
     id: "ch7-q16", type: "single", level: 2, tags: ["vet-phan-tich"],
     stem: "Trong vết phân tích `id * id` ở trang 30, bước 5 có trạng thái: Stack `T' E' #`, Xâu vào `* id $`, tra bảng được `M[T', *] = T' → * F T'`. Trạng thái **Stack** ở bước 6 ngay sau đó là gì?",
+    answerImages: ["ch07-vet-id-id"],
     options: [
       { id: "a", text: "`* F T' E' #`", why: "Đúng: thay `T'` ở đỉnh bằng `* F T'` giữ nguyên thứ tự (`*` lên đỉnh bên trái), và giữ nguyên `E' #` bên dưới." },
       { id: "b", text: "`T' F * E' #`", why: "Sai: đã đẩy vế phải ngược thứ tự (`T'` lên đỉnh thay vì `*`)." },
@@ -326,6 +331,7 @@ D  → not D | ( B ) | true`,
   }, {
     id: "ch7-q20", type: "single", level: 3, tags: ["nhan-tu-trai", "epsilon"],
     stem: "Áp dụng giải thuật **nhân tử trái** (trang 14) cho văn phạm trang 11:\n```\nE → T + E | T\nT → int | int * T | ( E )\n```\nKết quả đúng là văn phạm nào?",
+    lookup: ["ch07-nhan-tu"],
     options: [
       { id: "a", text: "`E → T E'`, `E' → + E | ε`, `T → int T' | ( E )`, `T' → * T | ε`", why: "Đúng: ở `E`, `α = T`, `β₁ = + E`, `β₂ = ε`; ở `T`, `α = int`, `β₁ = ε`, `β₂ = * T`, `γ = ( E )`." },
       { id: "b", text: "`E → T E'`, `E' → + E`, `T → int T' | ( E )`, `T' → * T`", why: "Sai: quên `ε` khi một vế phải đúng bằng tiền tố `α` (`T` và `int`), nên không sinh được `int` hay `int + int`." },
@@ -410,6 +416,7 @@ A'' → {{b3}}`,
   }, {
     id: "ch7-q27", type: "single", level: 3, tags: ["vet-phan-tich"],
     stem: "Dùng bảng phân tích của văn phạm `S → a S b | c` (trang 20) để chạy xâu lỗi `a a c b`. Bộ phân tích dừng và báo lỗi ở **bước nào** và **ô nào**? (Tính bước 1 là cấu hình ban đầu; mỗi lần thay sản xuất hoặc `push` là một bước.)",
+    images: ["ch07-bang-asb"],
     options: [
       { id: "a", text: "Bước 8, tại ô `M[b, $]` (đã đọc hết xâu vào nhưng stack vẫn còn `b #`)", why: "Đúng: 7 bước đầu khớp được `a`, `a`, `c`, `b`; sang bước 8 đỉnh stack là `b`, đầu đọc ở `$` ⇒ `M[b, $] = Error`." },
       { id: "b", text: "Bước 9, tại ô `M[#, $]`", why: "Sai: `M[#, $]` là `Accept`, không thể đạt tới vì vẫn còn một chữ `b` trên stack." },
@@ -422,6 +429,7 @@ A'' → {{b3}}`,
   }, {
     id: "ch7-q28", type: "multi", level: 3, partial: true, tags: ["vet-phan-tich", "bang-phan-tich"],
     stem: "Dùng bảng phân tích LL(1) (trang 29) của văn phạm (ký hiệu bắt đầu `E`):\n```\nE  → T E'\nE' → + T E' | ε\nT  → F T'\nT' → * F T' | ε\nF  → ( E ) | id\n```\nChọn **tất cả** các xâu được bộ phân tích **đoán nhận**.",
+    images: ["ch07-bang-bt"],
     options: [
       { id: "a", text: "`id + id * id`", why: "Đoán nhận: biểu thức hợp lệ." },
       { id: "b", text: "`( id )`", why: "Đoán nhận: `E → TE' → FT'E' → (E)T'E' → ...`, sau `)` thì `T' → ε`, `E' → ε`." },
@@ -642,6 +650,7 @@ A'' → {{b3}}`,
   }, {
     id: "ch7-q36", type: "scenario", level: 4, tags: ["vet-phan-tich", "bang-phan-tich"],
     stem: "Dùng bảng phân tích LL(1) của văn phạm `L → E L'`, `L' → , E L' | ε`, `E → id | num` (ký hiệu bắt đầu `L`) để phân tích xâu lỗi `id , , num`.",
+    lookup: ["ch07-bao-loi"],
     parts: [{
       type: "single",
       stem: "(a) Bộ phân tích gặp lỗi ở **bước thứ mấy** (tính bước 1 là cấu hình ban đầu `L #` | `id , , num $`)?",
@@ -749,6 +758,7 @@ A'' → {{b3}}`,
   }, {
     id: "ch7-tl3", type: "scenario", level: 3, essay: true, tags: ["vet-phan-tich", "epsilon"],
     stem: "**Tự luận 3.** Dùng bảng phân tích biểu thức trang 29 (`E → TE'`, `E' → +TE' | ε`, `T → FT'`, `T' → *FT' | ε`, `F → (E) | id`), ghi đầy đủ bảng vết (Bước | Stack | Xâu vào | Hành động kế tiếp) cho xâu `( id + id ) * id`.",
+    images: ["ch07-bang-bt"],
     parts: [{
       type: "single",
       stem: "Toàn bộ vết cho `( id + id ) * id` có bao nhiêu bước (tính từ bước 1 `E #` đến bước `nhận`)?",
@@ -861,6 +871,8 @@ A'' → {{b3}}`,
   }, {
     id: "ch7-tl6", type: "scenario", level: 3, essay: true, tags: ["vet-phan-tich", "bang-phan-tich"],
     stem: "**Tự luận 6 (Ghi vết phát hiện lỗi).** Dùng bảng phân tích LL(1) (trang 29) của văn phạm (ký hiệu bắt đầu `E`):\n```\nE  → T E'\nE' → + T E' | ε\nT  → F T'\nT' → * F T' | ε\nF  → ( E ) | id\n```\nGhi vết để phát hiện lỗi cho hai xâu:\n(1) `id * + id`\n(2) `( )`\nChỉ rõ bước lỗi, ô gây lỗi và viết thông báo lỗi theo mẫu trang 21. Tính bước 1 là cấu hình ban đầu; mỗi lần thay sản xuất hoặc `push` là một bước.",
+    images: ["ch07-bang-bt"],
+    lookup: ["ch07-bao-loi"],
     parts: [{
       type: "single",
       stem: "(1) Xâu `id * + id` gặp lỗi ở bước nào, ô nào?",
@@ -959,6 +971,7 @@ A'' → {{b3}}`,
   }, {
     id: "ch7-q43", type: "single", level: 4, adv: true, tags: ["nhan-tu-trai", "tien-to-an", "xung-dot-ll1"],
     stem: "Cho `A → x A A y | x A A z | x y | y`. Nhân tử trái đúng giải thuật trang 14 (tiền tố chung dài nhất `x`, rồi lặp lại cho `A'`) được:\n```\nA   → x A' | y\nA'  → A A A'' | y\nA'' → y | z\n```\nKết luận nào **đúng**?",
+    lookup: ["ch07-nhan-tu"],
     options: [
       { id: "a", text: "Chưa LL(1): ô `M[A', y]` chứa `A' → A A A''` và `A' → y`, vì `y ∈ FIRST(A)`", why: "Đúng: `FIRST(A A A'') = FIRST(A) = {x, y}` chứa `y`, trùng với vế phải `y`. Tiền tố chung giờ ẩn sau ký hiệu `A`." },
       { id: "b", text: "Đã LL(1), vì không còn hai vế phải nào có tiền tố chung", why: "Sai: chỉ hết tiền tố chung **nhìn thấy được**; phải tính `FIRST` của từng vế phải mới biết." },
@@ -1017,6 +1030,7 @@ A'' → {{b3}}`,
   }, {
     id: "ch7-q45", type: "scenario", level: 4, adv: true, ext: "part", tags: ["khu-de-quy-trai", "nhan-tu-trai", "xung-dot-ll1", "nhap-nhang-ll1"],
     stem: "Cho văn phạm (ký hiệu bắt đầu `A`):\n```\nA → A b A | A b | c\n```\nThực hiện các biến đổi để thử đưa về LL(1).",
+    lookup: ["ch03-khu-de-quy-trai", "ch07-nhan-tu"],
     parts: [{
       type: "single",
       stem: "(a) Khử đệ quy trái theo công thức trang 7 được gì?",
@@ -1077,6 +1091,7 @@ A'' → {{b3}}`,
   }, {
     id: "ch7-tl7", type: "scenario", level: 3, adv: true, essay: true, tags: ["first", "follow", "bang-phan-tich", "vet-phan-tich", "epsilon"],
     stem: "**Tự luận 7.** Cho văn phạm (đánh số sản xuất, ký hiệu bắt đầu `S`):\n```\n(1) S → A x     (2) S → y B S\n(3) A → a B     (4) A → ε\n(5) B → b S c   (6) B → A d\n```\n(1) Tính `FIRST`, `FOLLOW` của `S, A, B`. (2) Dựng bảng `M`, kết luận có LL(1) không. (3) Ghi vết xâu `y b x c a d x`. (4) Ghi vết xâu `y b a x c x`, chỉ ô lỗi và viết thông báo lỗi theo mẫu trang 21. Khi ghi vết, bước 1 là cấu hình ban đầu; mỗi lần thay sản xuất hoặc `push` là một bước.\nHãy giải ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
+    lookup: ["ch07-bao-loi"],
     parts: [{
       type: "table",
       stem: "Điền `FIRST` và `FOLLOW` (dùng `ε` hoặc `eps`, `$` cho EOF):",
@@ -1305,6 +1320,7 @@ A'' → {{b3}}`,
   }, {
     id: "ch7-q60", type: "single", level: 2, tags: ["bang-phan-tich", "bao-loi"],
     stem: "Bảng phân tích của `S → aSb | c` có 5 hàng (`S, a, b, c, #`) và 4 cột (`a, b, c, $`). Có bao nhiêu ô **Error**?",
+    answerImages: ["ch07-bang-asb"],
     options: [
       { id: "a", text: "14", why: "Đúng: 20 − 2 − 3 − 1 = 14." },
       { id: "b", text: "15", why: "Quên trừ ô Accept `M[#, $]`." },
