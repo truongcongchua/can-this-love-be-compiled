@@ -131,6 +131,7 @@ DATA.add({
   }, {
     id: "ch11-q05", type: "single", level: 1, tags: ["dntcp-lenh-gan"],
     stem: "Trong định nghĩa tựa cú pháp dịch biểu thức số học sang mã ba địa chỉ (tr.9–10), cặp thuộc tính tổng hợp `E.place`, `E.code` và hàm `newtemp()` có vai trò gì?",
+    answerImages: ["ch11-tr10"],
     options: [
       { id: "a", text: "`E.place` chứa địa chỉ (tên) giữ giá trị của `E`; `E.code` là dãy lệnh ba địa chỉ để đánh giá `E`; `newtemp()` sinh tên biến tạm mới (`t1, t2, ...`)", why: "Đúng hoàn toàn theo tr.9–10." },
       { id: "b", text: "`E.place` chứa dãy lệnh ba địa chỉ của `E`; `E.code` chứa địa chỉ nhãn nhảy của `E`; `newtemp()` tạo nhãn mới", why: "Đảo ngược `place` và `code`, đồng thời nhầm `newtemp()` với `newlabel()`." },
@@ -182,6 +183,7 @@ DATA.add({
   }, {
     id: "ch11-q09", type: "single", level: 2, tags: ["dntcp-lenh-gan"],
     stem: "Xét ví dụ trong slide `a := b * (c + d)` dịch theo bảng ĐNTCP tr.10–11. Tại nút lá ứng với sản xuất `F → id` (với `id` là `b`), giá trị của `F.place` và `F.code` là gì, và có gọi `newtemp()` không?",
+    lookup: ["ch11-tr10"],
     options: [
       { id: "a", text: "`F.place = b`, `F.code = \"\"` (rỗng), và **không** gọi `newtemp()`", why: "Đúng: theo hàng cuối bảng tr.10, `F → id` chỉ lấy sẵn `id.place` và không sinh lệnh nào." },
       { id: "b", text: "`F.place = t1`, `F.code = \"t1 := b\"`, gọi `newtemp()` một lần", why: "Sai: sinh biến tạm thừa cho nút lá; bảng tr.10 chỉ gọi `newtemp()` ở phép toán `+`, `*`." },
@@ -218,6 +220,7 @@ DATA.add({
   }, {
     id: "ch11-q12", type: "single", level: 2, tags: ["logic-bang-so", "nextstat"],
     stem: "Xét ví dụ `a < b` theo phương pháp biểu diễn logic bằng số (tr.19–20) bắt đầu tại `nextstat = 100`, biết mỗi lần gọi `emit(...)` sẽ ghi lệnh ở địa chỉ `nextstat` hiện tại rồi **tăng `nextstat` thêm 1**:\n```\n100: if a < b goto 103\n101: t := 0\n102: goto 104\n103: t := 1\n104:\n```\nỞ câu lệnh thứ 3 (tại thời điểm `nextstat = 102`), lời gọi `emit('goto' ...)` phải truyền biểu thức đích nhảy nào để sinh đúng `102: goto 104`?",
+    answerImages: ["ch11-tr20"],
     options: [
       { id: "a", text: "`nextstat + 2` (lúc đó `nextstat = 102` nên `102 + 2 = 104`)", why: "Đúng: lệnh 1 dùng `100 + 3 = 103`, sau hai lệnh `emit` đầu thì `nextstat` đã tăng thành `102`, nên cần `nextstat + 2` để nhảy tới `104`." },
       { id: "b", text: "`nextstat + 4` (như ghi trong bảng tr.20)", why: "Đây là lỗi trong slide tr.20: vì `nextstat` đã tăng lên `102` sau hai lệnh trước, `102 + 4` sẽ cho `goto 106` (nhảy sai quá 2 lệnh!)." },
@@ -242,6 +245,7 @@ DATA.add({
   }, {
     id: "ch11-q14", type: "single", level: 2, tags: ["sinh-ma-if-while"],
     stem: "Trong sơ đồ dòng điều khiển và ĐNTCP của `S → if B then S₁ else S₂` (tr.22–23):\n```\nS.code = B.code || label(B.true) || S₁.code || gen('goto' S.next) || label(B.false) || S₂.code\n```\nNếu **bỏ quên** lệnh `gen('goto' S.next)` ở giữa `S₁.code` và `label(B.false)`, điều gì sẽ xảy ra khi chạy chương trình với điều kiện `B` đúng?",
+    images: ["ch11-ifelse"],
     options: [
       { id: "a", text: "Sau khi thực hiện xong nhánh `then` (`S₁`), chương trình tiếp tục chạy rơi xuyên xuống thực hiện luôn cả nhánh `else` (`S₂`)", why: "Đúng: vì `label(B.false)` chỉ là nhãn đánh dấu vị trí, không chặn luồng chạy tuần tự từ `S₁` sang `S₂`." },
       { id: "b", text: "Chương trình nhảy ngược lại đầu `B.code` tạo thành vòng lặp vô hạn", why: "Không có lệnh nhảy ngược nào ở đây." },
@@ -254,6 +258,7 @@ DATA.add({
   }, {
     id: "ch11-q15", type: "single", level: 2, tags: ["sinh-ma-if-while"],
     stem: "Trong ví dụ lồng nhau ở slide (tr.27, 34–35):\n```\nwhile a < b do\n  if c < d then x := y + z else x := y - z\n```\nBiết nhãn đầu vòng `while` là `L3` (`S₁.begin = L3`). Vì sao lệnh `goto` ở cuối nhánh `then` (`L1`) của `if-else` nhảy thẳng về **`L3`** mà không nhảy tới một nhãn mới ngay sau lệnh `if`?",
+    lookup: ["ch11-tr23"],
     options: [
       { id: "a", text: "Vì quy tắc `S₁ → while B do S₂` đặt `S₂.next = S₁.begin = L3`, rồi `S₂ → if B then S₃ else S₄` truyền tiếp `S₃.next = S₄.next = S₂.next = L3`", why: "Đúng: thuộc tính kế thừa `.next` của thân vòng lặp chính là nhãn đầu vòng `while` `L3`." },
       { id: "b", text: "Vì lệnh `if-else` luôn luôn nhảy về nhãn nhỏ nhất trong chương trình", why: "Sai: nhãn đích của `if-else` phụ thuộc vào `S.next` được nút cha truyền xuống." },
@@ -279,6 +284,7 @@ DATA.add({
   }, {
     id: "ch11-q17", type: "single", level: 3, tags: ["tap-lenh-3ac"],
     stem: "Dãy lệnh ba địa chỉ nào dưới đây dịch **đúng** câu lệnh `a[i] := f(x, y + 1)` theo tập mã lệnh chuẩn ở Bài 11 (tr.7–8)?",
+    lookup: ["ch11-lenh-1", "ch11-lenh-2"],
     options: [
       { id: "a", text: "`t1 := y + 1` · `param x` · `param t1` · `t2 := call f, 2` · `a[i] := t2`", why: "Đúng: biểu thức đối số `y + 1` được tính ra biến tạm `t1`, truyền đủ 2 tham số theo thứ tự `x` rồi `t1`, gọi `call f, 2` nhận kết quả vào `t2`, rồi ghi vào `a[i]`." },
       { id: "b", text: "`param x` · `param y + 1` · `t1 := call f, 2` · `a[i] := t1`", why: "Sai: `param y + 1` chứa phép toán cộng, vi phạm quy tắc đối số của `param` phải là một địa chỉ đơn." },
@@ -314,6 +320,7 @@ DATA.add({
   }, {
     id: "ch11-q19", type: "cloze", level: 3, tags: ["dntcp-lenh-gan"],
     stem: "Hoàn thành các quy tắc ngữ nghĩa trong ĐNTCP dùng `lookup` và `emit` (tr.16–17) để sinh mã ba địa chỉ cho lệnh gán `S → id := E` và phép cộng `E → E₁ + E₂`.",
+    answerImages: ["ch11-tr16"],
     code: `S → id := E   { p := {{b1}}(id.name);
                 if p <> {{b2}} then emit(p ':=' E.place)
                 else error }
@@ -331,6 +338,7 @@ E → E₁ + E₂   { E.place := {{b3}}();
   }, {
     id: "ch11-q20", type: "single", level: 3, tags: ["logic-bang-so", "nextstat"],
     stem: "Dịch biểu thức logic `not (x >= y) and z < w` theo phương pháp **biểu diễn bằng số (`1`/`0`)** (tr.19–20, áp dụng công thức chuẩn `nextstat + 2`), đánh số lệnh từ `nextstat = 100` và duyệt vế trái trước vế phải. Kết quả nào sau đây **đúng**?",
+    lookup: ["ch11-tr20"],
     options: [
       { id: "a", text: "Sinh 10 lệnh (từ `100` đến `109`); lệnh `104` là `t2 := not t1` và lệnh `107` là `goto 109`", why: "Đúng: `x >= y` chiếm `100..103` (vào `t1`), `104: t2 := not t1`, `z < w` chiếm `105..108` (vào `t3`, trong đó `107: goto 109`), `109: t4 := t2 and t3`." },
       { id: "b", text: "Sinh 10 lệnh (từ `100` đến `109`); lệnh `104` là `t2 := not t1` và lệnh `107` là `goto 111`", why: "Dùng nhầm công thức lỗi `nextstat + 4` ở tr.20 (`107 + 4 = 111`, nhảy quá cả lệnh `109`)." },
@@ -343,6 +351,7 @@ E → E₁ + E₂   { E.place := {{b3}}();
   }, {
     id: "ch11-q21", type: "single", level: 3, tags: ["nhay-tat"],
     stem: "Dịch biểu thức logic `B = (p = q or r < s) and not (u > v)` bằng kỹ thuật **nhảy tắt** (tr.24–25) với nhãn kế thừa `B.true = L_T`, `B.false = L_F` (dùng thêm hai nhãn mới `L1` cho vế phải của `and` và `L2` cho vế phải của `or`). Đoạn mã ba địa chỉ nào **đúng**?",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     options: [
       { id: "a", text: "`if p = q goto L1` · `goto L2` · `L2: if r < s goto L1` · `goto L_F` · `L1: if u > v goto L_F` · `goto L_T`", why: "Đúng: `(p = q or r < s)` có `.true = L1` (sang kiểm tra vế hai của `and`), `.false = L_F`; `not (u > v)` đảo nhãn nên `u > v` có `.true = L_F`, `.false = L_T`." },
       { id: "b", text: "`if p = q goto L_T` · `goto L2` · `L2: if r < s goto L1` · `goto L_F` · `L1: if u > v goto L_F` · `goto L_T`", why: "Bẫy kinh điển: nếu `p = q` đúng mà nhảy thẳng tới `L_T` thì bỏ qua điều kiện `and not (u > v)`! Ví dụ `p = q` đúng nhưng `u > v` cũng đúng thì cả biểu thức phải sai." },
@@ -355,6 +364,7 @@ E → E₁ + E₂   { E.place := {{b3}}();
   }, {
     id: "ch11-q22", type: "table", level: 3, mode: "text", tags: ["sinh-ma-if-while", "nhay-tat"],
     stem: "Xét câu lệnh `S` dạng `while (a < b or c < d) do x := x + 1`, đặt `B₁` là `a < b`, `B₂` là `c < d`, `S₁` là `x := x + 1`. Biết:\n- `S.next = L_next`\n- Nhãn đầu vòng lặp `S.begin = L1`\n- Nhãn đầu thân vòng lặp `B.true = L2`\n- Nhãn mới tạo cho nhánh sai của `B₁` trong `B₁ or B₂` là `L3`\n\nĐiền các thuộc tính nhãn kế thừa vào ô trống (viết chính xác `L1`, `L2`, `L3` hoặc `L_next`).",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     corner: "Nút trên cây",
     cols: ["Nhãn .true", "Nhãn .false", "Nhãn .next"],
     rows: [
@@ -378,6 +388,7 @@ E → E₁ + E₂   { E.place := {{b3}}();
   }, {
     id: "ch11-q23", type: "cloze", level: 3, tags: ["sinh-ma-if-while", "nhay-tat"],
     stem: "Hoàn thành đoạn mã ba địa chỉ sinh theo ĐNTCP (tr.23, 25) cho vòng lặp `while (x < n and a > 0) do x := x + 1` (biết `L1` là đầu vòng lặp, `L2` là nhãn kiểm tra `a > 0`, `L3` là thân vòng lặp, `L4` là nhãn sau vòng lặp).",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     code: `L1: if x < n goto {{b1}}
     goto {{b2}}
 L2: if {{b3}} goto L3
@@ -397,6 +408,7 @@ L4:`,
   }, {
     id: "ch11-q24", type: "order", level: 3, tags: ["nhay-tat", "sinh-ma-if-while"],
     stem: "Sắp xếp 7 bước mã ba địa chỉ cho lệnh điều kiện có **biểu thức hỗn hợp số học – quan hệ** (tr.26):\n```\nif a + b * 2 <= c - 1 then m := a else m := c\n```\n(biết `L1` là nhãn nhánh `then`, `L2` là nhãn nhánh `else`, `L3` là nhãn sau câu lệnh `if-else`; thứ tự tính vế trái trước vế phải).",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     items: [
       { id: "i1", text: "`t1 := b * 2`" },
       { id: "i2", text: "`t2 := a + t1`" },
@@ -412,6 +424,7 @@ L4:`,
   }, {
     id: "ch11-q25", type: "single", level: 3, tags: ["sinh-ma-if-while"],
     stem: "Áp dụng quy tắc ghép chuỗi lệnh `S → S₁ S₂` (tr.23) cho đoạn lệnh sau (biết `S.next = L0`, nhãn `S₁.next` mới tạo là `L1`, hai nhánh của `if` là `L2` và `L3`):\n```\nif a < b then x := 1 else x := 2 ;\ny := x + 3\n```\nNhãn `L1` được đặt ở đâu và lệnh `goto` cuối nhánh `then` (`x := 1`) nhảy tới nhãn nào?",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     options: [
       { id: "a", text: "Đặt `L1:` ngay trước mã của `y := x + 3` (`t1 := x + 3`), và lệnh `goto` cuối nhánh `then` nhảy tới `L1`", why: "Đúng: `S₁.next = L1` được truyền xuống cho lệnh `if-else`, nên `gen('goto' S₁.next)` tạo `goto L1` để cả hai nhánh đều tiếp tục chạy `S₂`." },
       { id: "b", text: "Đặt `L1:` ngay trước mã của `y := x + 3`, còn lệnh `goto` cuối nhánh `then` nhảy thẳng tới `L0`", why: "Sai: nhảy tới `L0` sẽ bỏ qua hoàn toàn lệnh `y := x + 3` khi `a < b` đúng!" },
@@ -463,6 +476,7 @@ L4:`,
   }, {
     id: "ch11-q27", type: "scenario", level: 4, tags: ["logic-bang-so", "nhay-tat"],
     stem: "Xét lệnh điều kiện có biểu thức bảo vệ phép chia cho 0:\n```\nif (d <> 0 and a / d > 1) then ok := 1 else ok := 0\n```\nChạy chương trình với đầu vào `d = 0, a = 10` trên hai cách dịch biểu thức logic của Bài 11: **Cách 1 (biểu diễn bằng số `1`/`0`, tr.19–20)** và **Cách 2 (dòng điều khiển / nhảy tắt, tr.24–26)**.",
+    lookup: ["ch11-tr20", "ch11-tr23", "ch11-tr25"],
     parts: [{
       type: "single",
       stem: "(a) Với **Cách 2 (nhảy tắt)**, luồng thực thi diễn ra như thế nào khi `d = 0, a = 10`?",
@@ -491,6 +505,7 @@ L4:`,
   }, {
     id: "ch11-q28", type: "multi", level: 4, partial: true, tags: ["sinh-ma-if-while", "nhay-tat", "dntcp-lenh-gan"],
     stem: "Liên hệ khái niệm **thuộc tính tổng hợp** và **thuộc tính kế thừa** (Bài 10 tr.25–26) với toàn bộ hệ thống ĐNTCP sinh mã ba địa chỉ trong Bài 11 (tr.9, 21, 23, 25). Chọn **tất cả** các khẳng định **ĐÚNG**.",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     options: [
       { id: "a", text: "`E.place`, `E.code`, `B.code` và `S.code` đều là thuộc tính **tổng hợp** (giá trị tại nút cha được ghép từ thuộc tính của các nút con)", why: "Đúng: các thuộc tính sinh mã và `place` luôn truyền từ dưới lên trên cây cú pháp." },
       { id: "b", text: "`B.true`, `B.false` và `S.next` là thuộc tính **kế thừa** (được xác định từ nút cha / anh em truyền xuống nút con trước khi sinh mã của con)", why: "Đúng: ví dụ `if-else` gán `B.true`, `B.false`, `S₁.next`, `S₂.next` từ trên xuống; `S₁ S₂` gán `S₁.next`, `S₂.next` từ trên xuống." },
@@ -517,6 +532,7 @@ L4:`,
   }, {
     id: "ch11-q30", type: "scenario", level: 4, tags: ["sinh-ma-if-while", "nhay-tat"],
     stem: "**Bài tập mở rộng (vận dụng sáng tạo ngoài 3 cấu trúc trong slide).** Hãy thiết kế quy tắc ĐNTCP sinh mã ba địa chỉ cho cấu trúc lặp kiểm tra điều kiện sau `S → repeat S₁ until B` (thực hiện thân `S₁` ít nhất 1 lần, sau đó đánh giá `B`: nếu `B` **đúng** thì thoát ra `S.next`, nếu `B` **sai** thì lặp lại từ đầu thân `S₁`).",
+    lookup: ["ch11-while", "ch11-tr23"],
     parts: [{
       type: "single",
       stem: "(a) Bộ gắn nhãn kế thừa nào sau đây là **đúng** cho `S → repeat S₁ until B`?",
@@ -557,6 +573,7 @@ L4:`,
     /* ---- Câu khó bổ sung q31–q40: design/ch11-nang-cao.md ---- */
     id: "ch11-q31", type: "table", level: 3, adv: true, mode: "text", tags: ["nhay-tat"],
     stem: "Dịch biểu thức sau bằng **nhảy tắt** (tr.24–25), với `B.true = LT` và `B.false = LF`:\n```\nB = not (x < y or not (p = q and r > s))\n```\n`L1` là nhãn mới đặt trước vế phải của `or`; `L2` là nhãn mới đặt trước vế phải của `and`.\n\nĐiền nhãn `.true` và `.false` mà mỗi phép so sánh nhận được (viết `LT`, `LF`, `L1` hoặc `L2`).",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     corner: "Phép so sánh",
     cols: ["Nhãn .true", "Nhãn .false"],
     rows: ["x < y", "p = q", "r > s"],
@@ -566,6 +583,7 @@ L4:`,
   }, {
     id: "ch11-q32", type: "table", level: 3, adv: true, mode: "text", tags: ["nhay-tat"],
     stem: "Dịch biểu thức sau bằng **nhảy tắt** (tr.24–25), với `B.true = LT`, `B.false = LF`:\n```\nB = a < b and c < d or not (e < f) and g < h\n```\nMỗi phép so sánh sinh đúng hai lệnh `if … goto …` và `goto …`. Cho `b = d = f = h = 5`. Với mỗi bộ giá trị `a, c, e, g`, điền **số lệnh `if` được thực hiện** và nhãn mà mã nhảy tới sau cùng (`LT` hoặc `LF`).",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     corner: "a, c, e, g",
     cols: ["Số lệnh if đã chạy", "Nhảy tới"],
     rows: ["1, 2, 1, 1", "7, 1, 7, 1", "1, 7, 1, 1", "1, 7, 7, 9"],
@@ -575,6 +593,7 @@ L4:`,
   }, {
     id: "ch11-q33", type: "multi", level: 3, adv: true, partial: true, tags: ["tap-lenh-3ac", "goi-ham-long-nhau"],
     stem: "Dịch lệnh gán có **lời gọi hàm lồng nhau** sang mã ba địa chỉ (tr.8):\n```\nx := f(a[i], g(y)) - 1\n```\nQuy tắc: `call p, n` lấy đúng `n` lệnh `param` **gần nhất chưa dùng**, theo thứ tự đã đưa vào. Hàm `g` không làm thay đổi `a` và `i`.\n\nChọn **tất cả** các dãy lệnh đúng.",
+    lookup: ["ch11-lenh-1", "ch11-lenh-2"],
     options: [
       { id: "a", text: "`t1 := a[i]` · `param y` · `t2 := call g, 1` · `param t1` · `param t2` · `t3 := call f, 2` · `t4 := t3 - 1` · `x := t4`", why: "Đúng: tính xong mọi đối số của `f` rồi mới phát `param` cho `f`." },
       { id: "b", text: "`t1 := a[i]` · `param t1` · `param y` · `t2 := call g, 1` · `param t2` · `t3 := call f, 2` · `t4 := t3 - 1` · `x := t4`", why: "Đúng: `call g, 1` chỉ lấy `param y` gần nhất; `param t1` vẫn chờ. Sau `param t2`, lệnh `call f, 2` lấy đúng `t1`, `t2`." },
@@ -598,6 +617,7 @@ L4:`,
   }, {
     id: "ch11-q35", type: "cloze", level: 3, adv: true, ext: true, tags: ["mang-hai-chieu", "tap-lenh-3ac"],
     stem: "Slide tr.8 chỉ có lệnh lấy phần tử mảng một chỉ số. Cho mảng hai chiều `M : array[1..10, 1..20]` (10 hàng, 20 cột), lưu **theo hàng**, mỗi phần tử 4 byte. Trong mã ba địa chỉ, `M[t]` lấy phần tử nằm cách đầu mảng `t` **byte**; phần tử `M[1, 1]` cách đầu mảng 0 byte.\n\nHoàn thành mã cho `x := M[i, j]`.",
+    lookup: ["ch11-lenh-1", "ch11-lenh-2"],
     code: `t1 := i * {{b1}}
 t2 := t1 + j
 t3 := t2 * {{b2}}
@@ -614,6 +634,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-q36", type: "single", level: 3, adv: true, tags: ["doc-nguoc-ma", "sinh-ma-if-while"],
     stem: "Đoạn mã sau được sinh theo ĐNTCP tr.22–25 (nhãn thoát là `L0`):\n```\nL1: if x > 0 goto L2\n    goto L0\nL2: if x >= y goto L3\n    goto L4\nL3: t1 := x - y\n    x := t1\n    goto L1\nL4: if y > z goto L5\n    goto L1\nL5: t2 := y - 1\n    y := t2\n    goto L1\nL0:\n```\nCâu lệnh nguồn nào sinh ra đoạn mã này?",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     options: [
       { id: "a", text: "`while x > 0 do if x >= y then x := x - y else if y > z then y := y - 1`", why: "Đúng: `L4` là nhánh `else`, bên trong là một `if` không có `else`, nên khi `y > z` sai thì về thẳng `L1`." },
       { id: "b", text: "`while x > 0 do begin if x >= y then x := x - y; if y > z then y := y - 1 end`", why: "Sai: với hai lệnh nối tiếp, sau `x := t1` mã phải chạy tiếp tới phép kiểm `y > z`, không nhảy về `L1`." },
@@ -635,6 +656,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-q38", type: "scenario", level: 4, adv: true, ext: true, tags: ["thiet-ke-dntcp", "sinh-ma-if-while"],
     stem: "Thêm vòng lặp kiểu C vào ngôn ngữ:\n```\nS → for ( S₁ ; B ; S₂ ) S₃\n```\nNghĩa: chạy `S₁` một lần; chừng nào `B` còn đúng thì chạy `S₃` rồi chạy `S₂`.\n\nCác nhãn: `begin`, `B.true`, `S₃.next` là ba nhãn mới; `B.false = S.next`; `S₁.next = S₂.next = begin`.",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     parts: [{
       type: "single",
       stem: "(a) Công thức ghép `S.code` nào đúng?",
@@ -685,6 +707,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-q39", type: "scenario", level: 4, adv: true, ext: true, tags: ["gia-tri-logic", "logic-bang-so", "nhay-tat"],
     stem: "Xét lệnh gán biến logic `S → id := B`: `id` nhận 1 nếu `B` đúng, nhận 0 nếu `B` sai.\n- **Cách số** (tr.19–20): tính `B` ra một biến tạm rồi gán.\n- **Cách nhảy** (tr.24–25): dịch `B` bằng nhảy tắt, rồi gán hằng ở hai nhãn. Mỗi phép so sánh sinh đúng hai lệnh `if … goto …` và `goto …`.",
+    lookup: ["ch11-tr20", "ch11-tr23", "ch11-tr25"],
     parts: [{
       type: "single",
       stem: "(a) Với **cách nhảy**, luật nào đúng cho `S → id := B`?",
@@ -721,6 +744,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-q40", type: "table", level: 4, adv: true, mode: "text", tags: ["sinh-ma-if-while", "nhay-tat"],
     stem: "Ba bản ĐNTCP dưới đây mỗi bản sai **đúng một** chỗ so với luật chuẩn (tr.23, 25):\n- `M1`: ở `S → while B do S₁`, đặt `S₁.next = S.next`.\n- `M2`: ở `S → S₁ S₂`, đặt `S₁.next = S.next` và không tạo nhãn giữa hai lệnh.\n- `M3`: ở `B → B₁ or B₂`, đặt `B₁.false = B.false`.\n\nDịch rồi chạy bốn chương trình (giá trị đầu ghi trong ngoặc):\n```\nT1 (i = 0, s = 0):\n    while i < 4 do begin i := i + 1; if i > 2 then s := s + i end\nT2 (a = 5, b = 3, x = 0, y = 0):\n    if a < b then x := 1; y := 2\nT3 (a = 5, b = 3, c = 1, d = 4):\n    if a < b or c < d then x := 1 else x := 2\nT4 (i = 1, j = 0):\n    while i < 3 or j < 3 do begin if i < 3 then i := i + 1; j := j + 1 end\n```\nMỗi bản làm hỏng **ít nhất một** chương trình. Điền `OK` (kết quả đúng), `SAI` (dừng nhưng kết quả sai) hoặc `LAP` (lặp mãi).",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     corner: "Chương trình",
     cols: ["M1", "M2", "M3"],
     rows: ["T1", "T2", "T3", "T4"],
@@ -759,6 +783,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-tl2", type: "scenario", level: 3, essay: true, tags: ["logic-bang-so", "nextstat", "nhay-tat"],
     stem: "**Tự luận 2 (So sánh hai phương pháp dịch biểu thức logic).**\nCho biểu thức logic:\n```\nB = not (a < b) or (c >= d and e = f)\n```\n(1) Dịch `B` theo phương pháp **biểu diễn bằng số (`1`/`0`)**, bắt đầu từ địa chỉ `100` (dùng công thức chuẩn `nextstat + 2`).\n(2) Dịch `B` theo phương pháp **nhảy tắt (dòng điều khiển)** với `B.true = L_T`, `B.false = L_F` (nhãn phụ `L1`, `L2`).",
+    lookup: ["ch11-tr20", "ch11-tr23", "ch11-tr25"],
     parts: [{
       type: "single",
       stem: "(1) Theo phương pháp biểu diễn bằng số từ địa chỉ `100`, đoạn mã gồm bao nhiêu lệnh và kết thúc ở lệnh nào?",
@@ -788,6 +813,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-tl3", type: "scenario", level: 4, essay: true, tags: ["sinh-ma-if-while", "nhay-tat"],
     stem: "**Tự luận 3 (Cấu trúc lồng nhau tổng hợp có biểu thức hỗn hợp và chuỗi lệnh).**\nSinh mã ba địa chỉ hoàn chỉnh theo ĐNTCP (tr.23, 25–26) cho đoạn chương trình sau (biết nhãn thoát vòng lặp `S.next = L0`):\n```\nwhile i + 1 <= n do\nbegin\n  if a < b or c = 0 then\n    s := s + i\n  else\n    s := s - 1;\n  i := i + 1\nend\n```",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     parts: [{
       type: "single",
       stem: "Nhãn `begin` (`L1`) của vòng lặp `while` đặt ở lệnh nào, và lệnh cuối nhánh `then` (`s := s + i`) phải nhảy tới đâu?",
@@ -817,6 +843,8 @@ x := {{b4}}`,
   }, {
     id: "ch11-tl4", type: "scenario", level: 4, essay: true, tags: ["sinh-ma-if-while", "nhay-tat"],
     stem: "**Tự luận 4 (Viết ĐNTCP cho `if-then` không có `else` và dịch lồng `if` – `while`).**\nSlide Bài 11 (tr.22) có hình vẽ dòng điều khiển của `S → if B then S₁` nhưng bảng tr.23 chưa liệt kê quy tắc ngữ nghĩa.\n(1) Viết đầy đủ quy tắc ngữ nghĩa ĐNTCP cho `S → if B then S₁`.\n(2) Áp dụng dịch đoạn lệnh lồng nhau sau (với `S.next = L0`):\n```\nif x > 0 and y > 0 then\n  while x < y do\n    x := x + 2\n```",
+    images: ["ch11-if"],
+    lookup: ["ch11-tr23", "ch11-tr25"],
     parts: [{
       type: "single",
       stem: "(1) Quy tắc ngữ nghĩa chuẩn cho `S → if B then S₁` là gì?",
@@ -846,6 +874,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-tl5", type: "scenario", level: 4, adv: true, ext: true, essay: true, tags: ["thiet-ke-dntcp", "sinh-ma-if-while"],
     stem: "**Tự luận 5 (Thêm `break` và `continue`).** Mở rộng ngôn ngữ thành:\n```\nS → while B do S₁ | repeat S₁ until B | if B then S₁\n  | S₁ ; S₂ | break | continue | id := E\n```\n`break` thoát khỏi vòng lặp trong cùng bao quanh nó. `continue` bỏ phần còn lại của thân và chuyển tới lần **kiểm điều kiện** kế tiếp của vòng lặp đó.\n(1) Thêm thuộc tính cho `S`, ghi loại (kế thừa / tổng hợp), và viết luật cho mọi sản xuất trên, trừ `id := E`.\n(2) Dịch đoạn dưới với `S.next = L0`.\n(3) Cho `i = 0`, `x = 1`. Tính `i`, `x` khi kết thúc. Nếu ở `repeat` đặt nhầm đích của `continue` là **đầu thân** thì được gì?\n(4) Làm sao phát hiện `break` nằm ngoài mọi vòng lặp?\n```\nrepeat\n  i := i + 1;\n  if i = 5 then continue;\n  if x > 9 then break;\n  x := x + i\nuntil i >= 5\n```\n\n**Thang điểm (10):** (1) 4; (2) 3; (3) 2; (4) 1.",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     parts: [{
       type: "single",
       stem: "(1) Trong `S → repeat S₁ until B`, bộ luật nào đúng cho hai thuộc tính mới `brk` (đích của `break`) và `cont` (đích của `continue`)?",
@@ -885,6 +914,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-tl6", type: "scenario", level: 4, adv: true, essay: true, tags: ["sinh-ma-if-while", "nhay-tat", "tap-lenh-3ac"],
     stem: "**Tự luận 6 (Vòng lặp duyệt mảng với điều kiện `and`, `or`).** Cho đoạn chương trình:\n```\nwhile i <= n and a[i] <> k do\n  if a[i] < 0 or a[i] > m then i := i + 2\n  else begin s := s + a[i]; i := i + 1 end\n```\n(1) Sinh mã ba địa chỉ theo ĐNTCP (tr.22–26) với `S.next = L0`. Mỗi lần gặp `a[i]` sinh một biến tạm mới; mỗi phép so sánh sinh đúng hai lệnh `if … goto …` và `goto …`.\n(2) Mã có bao nhiêu lệnh và bao nhiêu biến tạm?\n(3) Cho `a[1..6] = 3, -1, 9, 5, 4, 7` và `n = 6`, `k = 7`, `m = 8`, `i = 1`, `s = 0`. Tính `s`, `i` khi dừng và **số lệnh `if`** đã thực hiện.\n(4) Vì sao lệnh `t1 := a[i]` của điều kiện `while` phải đứng sau nhãn của vế phải `and`, không đưa lên đầu vòng lặp?\n\n**Thang điểm (10):** (1) 5; (2) 1; (3) 3; (4) 1.",
+    lookup: ["ch11-tr23", "ch11-tr25"],
     parts: [{
       type: "single",
       stem: "(1) Trong điều kiện của `if`, khi `a[i] < 0` **sai** thì mã nhảy tới đâu?",
@@ -1007,6 +1037,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-q48", type: "single", level: 2, tags: ["sdd-sinh-ma"],
     stem: "Theo định nghĩa tựa cú pháp ở trang 10, dịch `x := a * b + c` gọi `newtemp` bao nhiêu lần?",
+    lookup: ["ch11-tr10"],
     options: [
       { id: "a", text: "2 lần", why: "Đúng: một cho phép nhân, một cho phép cộng." },
       { id: "b", text: "1 lần", why: "Mỗi phép toán cần một tên trung gian riêng." },
@@ -1019,6 +1050,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-q49", type: "single", level: 2, tags: ["sdd-sinh-ma"],
     stem: "Với sản xuất `F → ( E )`, định nghĩa tựa cú pháp ở trang 10 làm gì?",
+    answerImages: ["ch11-tr10"],
     options: [
       { id: "a", text: "Chép `E.place` và `E.code` sang `F`", why: "Đúng: `F.place = E.place`, `F.code = E.code`." },
       { id: "b", text: "Gọi `newtemp` rồi sinh lệnh chép giá trị của `E`", why: "Dấu ngoặc không làm thay đổi giá trị nên không cần lệnh mới." },
@@ -1055,6 +1087,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-q52", type: "single", level: 2, tags: ["sdd-sinh-ma", "bang-ky-hieu"],
     stem: "Trong định nghĩa tựa cú pháp ở trang 16, với `E → id`, nếu `lookup(id.name)` trả về `nil` thì điều gì xảy ra?",
+    answerImages: ["ch11-tr16"],
     options: [
       { id: "a", text: "Báo lỗi, vì tên không có trong bảng ký hiệu", why: "Đúng: nhánh `else error`." },
       { id: "b", text: "Thêm tên đó vào bảng ký hiệu rồi dịch tiếp", why: "Quy tắc không tự khai báo hộ." },
@@ -1147,6 +1180,7 @@ x := {{b4}}`,
   }, {
     id: "ch11-q60", type: "single", level: 1, tags: ["bieu-thuc-logic", "nhay-tat"],
     stem: "Theo trang 25, với sản xuất `B → true`, `B.code` là gì?",
+    answerImages: ["ch11-tr25"],
     options: [
       { id: "a", text: "`goto B.true`", why: "Đúng: hằng đúng thì luôn nhảy tới nhãn đúng." },
       { id: "b", text: "`goto B.false`", why: "Đó là mã của `B → false`." },
