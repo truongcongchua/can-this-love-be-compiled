@@ -1570,10 +1570,16 @@ DATA.addExam({
       "level": 3,
       "dedupKey": "trong các văn phạm dưới đây văn phạm nào nhập nhằng|s 0s s s s 1|s aaa a aa a a|s asb s bsa s c|s f s s f f a",
       "stem": "Trong các văn phạm dưới đây, văn phạm nào nhập nhằng?",
-      "explanation": "Với văn phạm B, xâu `aaaa` có 2 cây phân tích cú pháp khác nhau: tách thành `(aa)a(a)` và `(a)a(aa)`. (Lưu ý: phương án A có `S → S` nhiều khả năng là lỗi in của đề gốc từ `S → S0` hoặc `S → 0`.)",
+      "explanation": "Văn phạm A có luật `S → S` dùng lặp lại được tùy ý (`S ⇒ S ⇒ 1`, `S ⇒ S ⇒ S ⇒ 1`, …), nên xâu `1` có vô số cây phân tích cú pháp: A nhập nhằng. Với văn phạm B, xâu `aaaa` có 2 cây khác nhau: tách thành `(aa)a(a)` và `(a)a(aa)`, nên B cũng nhập nhằng. C và D không nhập nhằng.",
       "ref": "TracNghiemIT3323_coHuong_thayHai.pdf · Bộ 2 · Câu 5",
       "section": "Bộ câu hỏi xây dựng chương trình dịch 2",
-      "type": "single",
+      "note": "File gốc chỉ gạch chân B. Đề in S → S ở phương án A; đây có thể là lỗi in, nhưng xét đúng như đề đang in thì A cũng nhập nhằng.",
+      "answerMismatch": true,
+      "sourceAnswer": [
+        "b"
+      ],
+      "type": "multi",
+      "partial": true,
       "options": [
         {
           "id": "a",
@@ -1594,6 +1600,7 @@ DATA.addExam({
       ],
       "fixedOrder": true,
       "answer": [
+        "a",
         "b"
       ]
     },
