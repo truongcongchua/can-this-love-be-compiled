@@ -143,6 +143,7 @@ DATA.add({
   }, {
     id: "ch1-q07", type: "order", level: 2, tags: ["chuoi-xu-ly-nhieu-tep", "cong-cu-lien-quan"],
     stem: "Theo sơ đồ hệ thống xử lý ngôn ngữ cho chương trình viết trên nhiều tệp (tr.17), sắp xếp đúng **thứ tự 4 khâu xử lý** từ chương trình nguồn khung đến mã máy tuyệt đối.",
+    answerImages: ["ch01-nhieu-tep"],
     items: [
       { id: "s1", text: "Bộ tiền xử lý (Preprocessor)" },
       { id: "s2", text: "Trình biên dịch (Compiler)" },
@@ -155,6 +156,7 @@ DATA.add({
   }, {
     id: "ch1-q08", type: "single", level: 2, tags: ["chuoi-xu-ly-nhieu-tep"],
     stem: "Trên sơ đồ xử lý chương trình nhiều tệp ở trang 17, **đầu vào** và **đầu ra trực tiếp** của khâu `loader / link-editor` là gì?",
+    images: ["ch01-nhieu-tep"],
     options: [
       { id: "a", text: "Đầu vào: mã máy với phân phối bộ nhớ logic cùng thư viện/các tệp phân phối bộ nhớ logic; Đầu ra: mã máy tuyệt đối", why: "Đúng theo hai mũi tên vào và mũi tên ra ở cuối sơ đồ trang 17." },
       { id: "b", text: "Đầu vào: chương trình đích bằng Assembly và thư viện; Đầu ra: mã máy với phân phối bộ nhớ logic", why: "Sai: Assembly là đầu vào của Assembler, không phải của loader/link-editor." },
@@ -180,6 +182,7 @@ DATA.add({
   }, {
     id: "ch1-q10", type: "single", level: 2, tags: ["compiler-interpreter-vm"],
     stem: "So sánh 3 sơ đồ kiến trúc ở trang 18 (**Compiler**, **Interpreter thuần**, và **Biến thể thông dịch mã trung gian**), nhận định nào dưới đây đúng?",
+    images: ["ch01-ba-mo-hinh"],
     options: [
       { id: "a", text: "Compiler dịch ra mã máy rồi loader nạp chạy; Interpreter thuần chạy thẳng từng lệnh sau scanner/parser; biến thể lai dùng compiler dịch ra mã trung gian rồi VM thực thi", why: "Đúng theo 3 sơ đồ minh họa ở trang 18." },
       { id: "b", text: "Interpreter thuần bỏ qua hoàn toàn scanner và parser để thực hiện thẳng từng ký tự mã nguồn", why: "Sai: sơ đồ trang 18 cho thấy Interpreter thuần vẫn có `scanner → parser` trước khi thông dịch." },
@@ -244,6 +247,7 @@ DATA.add({
   }, {
     id: "ch1-q15", type: "cloze", level: 3, tags: ["chuoi-xu-ly-nhieu-tep", "cong-cu-lien-quan"],
     stem: "Một dự án C mới có `main.c` (chứa `#include \"calc.h\"`), `calc.c` và thư viện toán `libm`. Hoàn thiện sơ đồ đường đi của `main.c` theo chuỗi xử lý nhiều tệp (tr.17).",
+    answerImages: ["ch01-nhieu-tep"],
     code: `main.c (chứa #include "calc.h")
    │
    ▼
@@ -296,7 +300,8 @@ Mã máy tuyệt đối (main.exe)`,
     stem: "Khi ôn tập slide Bài 1 và chạy thử một dự án C gồm hai tệp `a.c` (có khai báo nguyên mẫu `int foo(int);` và gọi `foo(3)`) và `b.c` (chứa định nghĩa `int foo(int x) { return x + 1; }`), một sinh viên gặp hai thắc mắc.",
     parts: [{
       type: "single",
-      stem: "(a) (Mở slide Bài 1 trang 17, 18 và 21.) Dựa vào sơ đồ chuẩn trang 18 và Dragon Book, cặp nhận định sai nào dưới đây bắt nguồn từ việc đọc máy móc nhãn/câu chữ chưa chuẩn trên slide trang 17 và trang 21?",
+      stem: "(a) Dựa vào sơ đồ chuẩn trang 18 và Dragon Book, cặp nhận định sai nào dưới đây bắt nguồn từ việc đọc máy móc nhãn/câu chữ chưa chuẩn trên slide trang 17 và trang 21?",
+      images: ["ch01-nhieu-tep", "ch01-ba-mo-hinh", "ch01-interpreter"],
       options: [
         { id: "a", text: "(1) Tưởng Interpreter cũng dịch Assembly sang mã máy logic vì hộp tr.17 ghi `Assembler | Interpreter`; (2) Tưởng mã trung gian cần gọi lại compiler để dịch ngược vì câu tr.21 viết \"Ngôn ngữ trung gian dùng trình dịch compiler\"", why: "Đúng: cả hai đều là chỗ dễ hiểu nhầm trực tiếp trên slide tr.17 và tr.21." },
         { id: "b", text: "(1) Tưởng Bộ tiền xử lý nằm sau Assembler; (2) Tưởng trình biên dịch C không tạo được tệp `.exe`", why: "Sai: sơ đồ tr.17 đặt Bộ tiền xử lý ở đầu và tr.20 minh họa rõ C tạo `.exe`." },
@@ -586,6 +591,7 @@ Mã máy tuyệt đối (main.exe)`,
   }, {
     id: "ch1-q31", type: "table", level: 4, adv: true, mode: "text", tags: ["compiler-interpreter-vm"],
     stem: "Mỗi hàng là **toàn bộ** điều biết được về một công cụ. Chỉ xét ba mô hình ở tr.18. Gõ mã:\n- `BD` = chỉ có thể là compiler\n- `TD` = chỉ có thể là interpreter thuần\n- `LAI` = chỉ có thể là mô hình lai (mã trung gian + VM)\n- `KXD` = không xác định, hợp với từ hai mô hình trở lên",
+    images: ["ch01-ba-mo-hinh"],
     corner: "Quan sát", cols: ["Mô hình"],
     rows: [
       "Tạo tệp chỉ gồm lệnh của CPU; chép sang máy cùng loại chưa cài gì thêm vẫn chạy",
