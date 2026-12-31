@@ -200,6 +200,7 @@ DATA.add({
   }, {
     id: "ch6-q11", type: "order", level: 2, tags: ["hinh-trang", "quay-lui"],
     stem: "Sắp xếp **12 hình trạng** của quá trình phân tích quay lui xâu `aacbb` với văn phạm `1. S₁ → aSb`, `2. S₂ → c` (tr.21) theo đúng thứ tự từ đầu đến cuối.",
+    lookup: ["ch06-8-quy-tac"],
     items: [
       { id: "c01", text: "`(q, 1, ε, S#)`" },
       { id: "c02", text: "`(q, 1, S₁, aSb#)`" },
@@ -220,6 +221,7 @@ DATA.add({
   }, {
     id: "ch6-q12", type: "single", level: 2, tags: ["ma-hoa-van-pham"],
     stem: "Trong phần mã hóa văn phạm KPL (tr.25–28), dòng lệnh:\n```\nsetlaw[1, 1] = \"54 25 38 2 39 \";\n```\nmã hóa cho luật `<program> ::= program ident ; <block> .`. Cách giải thích nào sau đây **đúng**?",
+    lookup: ["ch06-ma-1", "ch06-ma-2"],
     options: [
       { id: "a", text: "Chỉ số `1` thứ nhất là mã của vế trái `<program>`, chỉ số `1` thứ hai là lựa chọn thứ nhất của `<program>`; chuỗi `\"54 25 38 2 39 \"` là dãy mã các ký hiệu vế phải (`program`, `ident`, `;`, `<block>`, `.`)", why: "Đúng theo trang 25–28: `<program>=1`, `ident=25`, `semicolon=38`, `<block>=2`, `period=39`, `program=54`." },
       { id: "b", text: "Số `2` trong chuỗi là số hiệu toàn cục của sản xuất thứ 2, còn `1, 1` là tọa độ dòng và cột của luật trong file nguồn", why: "Sai: `2` là mã ký hiệu không kết thúc `<block>` (tr.25); hai chỉ số của `setlaw` là `[mã_vế_trái, thứ_tự_lựa_chọn]`." },
@@ -267,7 +269,8 @@ DATA.add({
     ref: "Bài 6 tr.9, 17–21"
   }, {
     id: "ch6-q16", type: "table", level: 3, mode: "text", tags: ["hinh-trang", "quay-lui"],
-    stem: "Tiếp tục văn phạm `GA` (`1. S₁ → AB`, `2. A₁ → ab`, `3. A₂ → a`, `4. B₁ → bc`) và xâu `abc`. Ghép **mã quy tắc** (bảng 8 quy tắc trong phần bài học) cho 7 bước chuyển liên tiếp từ bước 5 đến bước 11. Gõ mã:\n- `MR` = mở rộng ký hiệu không kết thúc ở đỉnh `D₂` bằng lựa chọn đầu tiên\n- `KHOP` = khớp một ký hiệu kết thúc, tiến đầu đọc\n- `SAI` = không khớp, chuyển sang trạng thái quay lui `b`\n- `LUI` = trả một ký hiệu kết thúc từ `D₁` về `D₂`, lùi đầu đọc\n- `THU` = thử lựa chọn kế tiếp, trở lại trạng thái `q`\n- `LEN` = hết lựa chọn, trả ký hiệu không kết thúc về `D₂` và quay lui tiếp\n- `NHAN` = đoán nhận xâu",
+    stem: "Tiếp tục văn phạm `GA` (`1. S₁ → AB`, `2. A₁ → ab`, `3. A₂ → a`, `4. B₁ → bc`) và xâu `abc`. Ghép **mã quy tắc** (bảng 8 quy tắc ở khối Tra cứu) cho 7 bước chuyển liên tiếp từ bước 5 đến bước 11. Gõ mã:\n- `MR` = mở rộng ký hiệu không kết thúc ở đỉnh `D₂` bằng lựa chọn đầu tiên\n- `KHOP` = khớp một ký hiệu kết thúc, tiến đầu đọc\n- `SAI` = không khớp, chuyển sang trạng thái quay lui `b`\n- `LUI` = trả một ký hiệu kết thúc từ `D₁` về `D₂`, lùi đầu đọc\n- `THU` = thử lựa chọn kế tiếp, trở lại trạng thái `q`\n- `LEN` = hết lựa chọn, trả ký hiệu không kết thúc về `D₂` và quay lui tiếp\n- `NHAN` = đoán nhận xâu",
+    lookup: ["ch06-8-quy-tac"],
     corner: "Bước chuyển", cols: ["Mã quy tắc"],
     rows: [
       "(q, 3, S1A1ab, B#) ⊢ (q, 3, S1A1abB1, bc#)",
@@ -526,6 +529,7 @@ setlaw[16, 1] = "{{b4}} {{b5}} {{b6}}";`,
   }, {
     id: "ch6-tl2", type: "scenario", level: 3, essay: true, tags: ["hinh-trang", "quay-lui", "phan-tich-trai-phai"],
     stem: "**Tự luận 2 (Vết có lùi đầu đọc).** Cho văn phạm `GA`:\n```\n1. S₁ → A B     2. A₁ → a b     3. A₂ → a     4. B₁ → b c\n```\nGhi đầy đủ vết hình trạng `(s, i, α, β)` của giải thuật quay lui cho xâu `w = abc` (`n = 3`), ghi mã quy tắc ở từng bước chuyển và tính phân tích trái `h(γ)`.",
+    lookup: ["ch06-8-quy-tac"],
     parts: [{
       type: "single",
       stem: "Toàn bộ vết cho `abc` gồm bao nhiêu hình trạng (tính cả hình trạng đầu và hình trạng cuối `t`), và có mấy bước lùi đầu đọc (`LUI`)?",
@@ -566,6 +570,7 @@ setlaw[16, 1] = "{{b4}} {{b5}} {{b6}}";`,
   }, {
     id: "ch6-tl3", type: "scenario", level: 3, essay: true, tags: ["hinh-trang", "quay-lui", "phan-tich-trai-phai"],
     stem: "**Tự luận 3 (Vết kết hợp `LUI`, `THU`, `LEN`).** Cho văn phạm danh sách `GL`:\n```\n1. L₁ → E , L     2. L₂ → E     3. E₁ → i     4. E₂ → ( L )\n```\nGhi đầy đủ vết hình trạng quay lui cho xâu `w = i,i` (`n = 3`), tính phân tích trái `h(γ)` và kiểm chứng lại bằng suy dẫn trái.",
+    lookup: ["ch06-8-quy-tac"],
     parts: [{
       type: "single",
       stem: "Sau khi khớp xong `i` đầu và `,`, đến `i = 3` giải thuật thử `L₁ → E,L` rồi `E₁ → i`, khớp được `i` thứ hai và đạt `(q, 4, L₁E₁i,L₁E₁i, ,L#)`. Vì sao bước kế tiếp phải chuyển sang `b` (`SAI`)?",
@@ -791,6 +796,7 @@ DATA.add({
   }, {
     id: "ch6-tl4", type: "scenario", level: 3, adv: true, essay: true, tags: ["hinh-trang", "quay-lui", "epsilon"],
     stem: "**Tự luận 4.** Cho văn phạm:\n```\n1. S → A c\n2. A → a A b\n3. A → a\n4. A → ε\n```\nGhi đầy đủ vết hình trạng của giải thuật quay lui cho xâu `aabc`, ghi mã quy tắc từng bước, tính `h` và kiểm lại bằng suy dẫn trái. Làm ra giấy trước, rồi trả lời các điểm kiểm tra.",
+    lookup: ["ch06-8-quy-tac"],
     parts: [{
       type: "single",
       stem: "Lần đầu khớp được `b`, hình trạng ngay sau đó là gì?",
