@@ -59,6 +59,10 @@ pre code,pre code[class*=language-]{background:none;padding:0;color:inherit;font
 .ordlist .txt{flex:1;min-width:0}
 .sub{border-top:1px solid var(--tblr-border-color);padding-top:1rem;margin-top:1rem}
 
+/* Chú thích nghĩa các hàm compile... */
+.fn-notes{margin:.75rem 0;font-size:.9rem;color:var(--tblr-secondary)}
+.fn-notes ul{margin:.25rem 0 0;padding-left:1.25rem}
+
 /* Ảnh trong đề (nền trắng cả ở giao diện tối vì ảnh cắt từ slide) */
 .figs{display:grid;gap:1rem;margin:.75rem 0}
 .figs figure{margin:0}

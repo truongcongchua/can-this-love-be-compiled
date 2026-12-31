@@ -5,6 +5,29 @@
   const { h, ico, icoHtml, withIco, md, esc, shuffle, highlight, LEVELS, TYPES } = U;
   const L = i => String.fromCharCode(65 + i);
 
+  /* Nghĩa các hàm phân tích lệnh của 2_Parser. Câu nào nhắc tên hàm thì tự hiện chú thích, không phải ghi tay vào từng đề. */
+  const FN_NOTES = {
+    compileStatement: 'một lệnh bất kỳ, kể cả lệnh rỗng',
+    compileStatements: 'dãy lệnh ngăn cách bởi `;`',
+    compileGroupSt: 'nhóm lệnh `BEGIN ... END`',
+    compileIfSt: 'lệnh `IF ... THEN ...`',
+    compileElseSt: 'phần `ELSE ...`',
+    compileWhileSt: 'lệnh `WHILE ... DO ...`',
+    compileForSt: 'lệnh `FOR ... TO ... DO ...`',
+    compileAssignSt: 'lệnh gán, vd `x := 1`',
+    compileCallSt: 'lệnh `CALL ...`'
+  };
+  const fnNames = v => new Set((JSON.stringify(v) || '').match(/compile\w+/g) || []);
+  /* Phần thấy được trước khi chấm; tên chỉ có trong lời giải thì chú thích sau khi chấm. */
+  const askedFns = q => fnNames([q.stem, q.code, (q.options || []).map(o => o.text), (q.blanks || []).map(b => b.choices),
+    (q.items || []).map(i => i.text), q.corner, q.rows, q.cols, q.given]);
+  const solvedFns = q => fnNames([q.solution, q.explanation, q.note, (q.options || []).map(o => o.why)]);
+  function fnNotes(names, skip) {
+    const list = Object.keys(FN_NOTES).filter(n => names.has(n) && !(skip && skip.has(n)));
+    return list.length ? h('div', { class: 'fn-notes' }, h('b', null, 'Hàm phân tích cái gì:'),
+      h('ul', null, list.map(n => h('li', { html: md('`' + n + '`: ' + FN_NOTES[n]) })))) : null;
+  }
+
   function feedback(q, res) {
     const cls = res.correct ? 'alert-success' : (res.score > 0 ? 'alert-warning' : 'alert-danger');
     const title = res.correct ? withIco('check-circle', 'Chính xác') : (res.score > 0 ? withIco('circle-half', 'Đúng một phần (' + Math.round(res.score * 100) + '%)') : withIco('x-circle', 'Chưa đúng'));
@@ -22,6 +45,8 @@
     } else if (q.note) {
       box.append(h('div', { class: 'mt-2 small text-secondary' }, 'Ghi chú: ' + q.note));
     }
+    const notes = fnNotes(solvedFns(q), askedFns(q));
+    if (notes) box.append(notes);
     if (q.answerImages) box.append(U.figures(q.answerImages));
     if (q.ref) box.append(h('div', { class: 'meta text-secondary' }, 'Nguồn: ' + q.ref));
     return box;
@@ -221,6 +246,8 @@
     if (q.images) el.append(U.figures(q.images));
     if (q.lookup) el.append(U.lookup(q.lookup));
     if (q.code && q.type !== 'cloze') el.append(h('div', { html: md('```\n' + q.code + '\n```') }));
+    const notes = fnNotes(askedFns(q));
+    if (notes) el.append(notes);
     if (q.type === 'multi') el.append(h('div', { class: 'meta text-secondary' }, 'Chọn tất cả đáp án đúng.'));
     el.append(body.el);
     const fb = h('div');
