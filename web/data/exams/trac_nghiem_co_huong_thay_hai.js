@@ -1396,10 +1396,10 @@ DATA.addExam({
       "level": 4,
       "dedupKey": "có bao nhiêu từ tố token và bao nhiêu từ vị lexeme trong đoạn chương trình dưới đây program ct1 var |10 từ tố và 13 từ vị|10 từ tố và 23 từ vị|12 từ tố và 13 từ vị|không lựa chọn nào ở trên là đúng",
       "stem": "Có bao nhiêu từ tố (token) và bao nhiêu từ vị (lexeme) trong đoạn chương trình dưới đây:\nprogram ct1;\nvar y:integer; z:integer;\nbegin\ny:= readI;\nz:=y;\nend.",
-      "explanation": "Có 10 loại từ tố (token): `program`, `ident`, `;`, `var`, `:`, `integer`, `begin`, `:=`, `end`, `.`. Đếm tất cả các lần xuất hiện từ vị (lexeme) trong đoạn mã: dòng 1 (3), dòng 2 (9), dòng 3 (1), dòng 4 (4), dòng 5 (4), dòng 6 (2) → tổng cộng 23 từ vị (nếu chỉ đếm các từ vị phân biệt thì là 13).",
+      "explanation": "Đếm theo loại phân biệt: 10 từ tố (`program`, `ident`, `;`, `var`, `:`, `integer`, `begin`, `:=`, `end`, `.`) và 13 từ vị (`program`, `ct1`, `;`, `var`, `y`, `:`, `integer`, `z`, `begin`, `:=`, `readI`, `end`, `.`). Con số 23 là tổng số lượt xuất hiện; nếu đếm theo lượt thì số từ tố cũng phải là 23, nên không ghép được với 10.",
       "ref": "TracNghiemIT3323_coHuong_thayHai.pdf · Bộ 1 · Câu 40",
       "section": "Bộ câu hỏi xây dựng chương trình dịch 1",
-      "note": "File gốc không gạch chân đáp án nào; cuối câu có ghi chú: 'Các từ tố (Token): program ident ; var : integer begin := end .' (10) và 'Các từ vị (Lexeme): program ct1 ; var y : integer z begin := readI end .' (13 từ vị phân biệt, tổng lượt xuất hiện là 23).",
+      "note": "File gốc không gạch chân đáp án nào, nhưng ghi chú cuối câu liệt kê đúng 10 từ tố và 13 từ vị phân biệt. Đáp án này cũng khớp đáp án gốc của Tổng hợp Đề 2 câu 40.",
       "type": "single",
       "options": [
         {
@@ -1419,10 +1419,10 @@ DATA.addExam({
           "text": "Không lựa chọn nào ở trên là đúng"
         }
       ],
+      "fixedOrder": true,
       "answer": [
-        "c"
-      ],
-      "fixedOrder": true
+        "b"
+      ]
     },
     {
       "id": "tn-b2-q01",

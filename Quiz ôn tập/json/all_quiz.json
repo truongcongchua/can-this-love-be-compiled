@@ -73,7 +73,7 @@
       "number": 2,
       "source": "Giua_ki_20261.txt · Câu 2",
       "page": null,
-      "type": "single",
+      "type": "multi",
       "stem": "Dòng nào dưới đây đúng cú pháp KPL ?",
       "options": [
         {
@@ -95,11 +95,12 @@
       ],
       "source_answer": [],
       "answer": [
+        "a",
         "b"
       ],
       "answer_mismatch": false,
-      "explanation": "Khai báo biến `var a: integer;` đúng cú pháp KPL (`VarDecl ::= IDENT ':' Type ';'`). `c` sai vì khai báo hằng không chứa phép nhân `a*2`; `d` sai vì dùng `:=` thay vì `=`.",
-      "note": "Lưu ý: trong file txt gốc, phương án a ghi `type a=integer;` cũng đúng cú pháp KPL (`TypeDecl ::= IDENT '=' Type ';'`); ở đề gốc ngân hàng IT3323 phương án a thường là `const a=integer;` (sai), chỉ có b đúng.",
+      "explanation": "A đúng: khai báo kiểu có dạng `TYPE IDENT = Type ;`. B đúng: khai báo biến có dạng `VAR IDENT : Type ;`. C sai vì hằng không nhận biểu thức `a*2`. D sai vì khai báo hằng dùng `=` chứ không dùng `:=`.",
+      "note": "File gốc không có đáp án và yêu cầu chọn 1 phương án. Có thể file gõ nhầm phương án A: câu tương tự ở Tổng hợp Đề 1 câu 36 ghi \"const a=integer;\" (sai cú pháp), khi đó chỉ B đúng.",
       "source_json": "giua_ki_20261.json"
     },
     {
@@ -1991,7 +1992,7 @@
       "number": 38,
       "source": "Compiler - cuối kì 20241.pdf · Trang 8",
       "page": 8,
-      "type": "single",
+      "type": "multi",
       "stem": "Trong các văn phạm sau, văn phạm nào là LL(k)?",
       "options": [
         {
@@ -2013,11 +2014,12 @@
       ],
       "source_answer": [],
       "answer": [
+        "a",
         "b"
       ],
       "answer_mismatch": false,
-      "explanation": "`S → 1S0 | ε` có `FIRST(1S0) = {1}` và `FOLLOW(S) = {0, $}` rời nhau nên là LL(1) (tức LL(k) với k=1). C và D đều đệ quy trái và nhập nhằng.",
-      "note": "Lưu ý: Về mặt toán học, phương án A (`S → Aa, A → BD, B → b|ε, D → d|ε`) cũng là LL(1) vì `FIRST(B)={b,ε}` rời `FOLLOW(B)={d,a}` và `FIRST(D)={d,ε}` rời `FOLLOW(D)={a}`; đáp án ngân hàng đề trường chọn B.",
+      "explanation": "Cả A và B đều là LL(1), nên là LL(k) với k=1. Ở A: `FIRST(B)={b,ε}` với `FOLLOW(B)={d,a}` và `FIRST(D)={d,ε}` với `FOLLOW(D)={a}` đều rời nhau. Ở B: `FIRST(1S0)={1}` rời với `FOLLOW(S)={0,$}`. C và D đều đệ quy trái nên không là LL(k).",
+      "note": "File gốc không có đáp án; đáp án suy luận, đã kiểm bằng script. Câu trùng ở Bộ 1 câu 8 (Cô Hương & Thầy Hải) cũng chọn A và B; Tổng hợp Đề 2 câu 8 chỉ ghi B.",
       "source_json": "cuoi_ki_20241.json"
     },
     {

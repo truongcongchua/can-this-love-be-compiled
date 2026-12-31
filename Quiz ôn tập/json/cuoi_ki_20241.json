@@ -364,11 +364,11 @@
       ],
       "source_answer": [],
       "answer": [
-        "b"
+        "c"
       ],
       "answer_mismatch": false,
-      "explanation": "Tính toán biểu thức hằng trong thời gian dịch thay vì thời gian thực hiện là định nghĩa của kỹ thuật Tính giá trị hằng (constant folding).",
-      "note": "Đề gốc gõ nhầm 'biểu thức con chung' thay vì 'biểu thức hằng' (một số nguồn chọn Tối ưu cục bộ / Tối ưu trong khối cơ bản nếu hiểu theo cụm 'biểu thức con chung')."
+      "explanation": "Loại biểu thức con chung là kỹ thuật tối ưu trong khối cơ bản (slide Bài 12 tr.12): biểu thức đã tính trong khối thì dùng lại kết quả, không tính lại.",
+      "note": "File gốc không có đáp án; chọn C theo đáp án gốc của câu trùng ở Tổng hợp Đề 3 câu 23. Đề diễn đạt chưa chặt: vế 'thay thế trong thời gian dịch' lại mô tả tính giá trị hằng (phương án B)."
     },
     {
       "id": "ck20241-q12",
@@ -696,11 +696,11 @@
       ],
       "source_answer": [],
       "answer": [
-        "c"
+        "d"
       ],
       "answer_mismatch": false,
-      "explanation": "Theo bài giảng IT3323, cả cây cú pháp/nhị phân, ký pháp hậu tố (Ba Lan sau) và mã kiểu Assembly/mã 3 địa chỉ đều có thể dùng làm biểu diễn trung gian.",
-      "note": ""
+      "explanation": "Slide Bài 11 (tr.4) nêu ba dạng ngôn ngữ trung gian: cây cú pháp, ký pháp Ba Lan sau (hậu tố) và mã ba địa chỉ. Trong các phương án chỉ có ký pháp hậu tố nằm trong danh sách này; mã Assembly phụ thuộc máy, còn cây nhị phân nói chung không phải là cây cú pháp.",
+      "note": "File gốc không có đáp án; chọn D theo đáp án gốc của câu tương tự ở Tổng hợp Đề 1 câu 18. Đề hỏi 'có thể là' nên vẫn có cách hiểu rộng hơn, chọn C."
     },
     {
       "id": "ck20241-q22",
@@ -1243,7 +1243,7 @@
       "number": 38,
       "source": "Compiler - cuối kì 20241.pdf · Trang 8",
       "page": 8,
-      "type": "single",
+      "type": "multi",
       "stem": "Trong các văn phạm sau, văn phạm nào là LL(k)?",
       "options": [
         {
@@ -1265,11 +1265,12 @@
       ],
       "source_answer": [],
       "answer": [
+        "a",
         "b"
       ],
       "answer_mismatch": false,
-      "explanation": "`S → 1S0 | ε` có `FIRST(1S0) = {1}` và `FOLLOW(S) = {0, $}` rời nhau nên là LL(1) (tức LL(k) với k=1). C và D đều đệ quy trái và nhập nhằng.",
-      "note": "Lưu ý: Về mặt toán học, phương án A (`S → Aa, A → BD, B → b|ε, D → d|ε`) cũng là LL(1) vì `FIRST(B)={b,ε}` rời `FOLLOW(B)={d,a}` và `FIRST(D)={d,ε}` rời `FOLLOW(D)={a}`; đáp án ngân hàng đề trường chọn B."
+      "explanation": "Cả A và B đều là LL(1), nên là LL(k) với k=1. Ở A: `FIRST(B)={b,ε}` với `FOLLOW(B)={d,a}` và `FIRST(D)={d,ε}` với `FOLLOW(D)={a}` đều rời nhau. Ở B: `FIRST(1S0)={1}` rời với `FOLLOW(S)={0,$}`. C và D đều đệ quy trái nên không là LL(k).",
+      "note": "File gốc không có đáp án; đáp án suy luận, đã kiểm bằng script. Câu trùng ở Bộ 1 câu 8 (Cô Hương & Thầy Hải) cũng chọn A và B; Tổng hợp Đề 2 câu 8 chỉ ghi B."
     },
     {
       "id": "ck20241-q39",
@@ -2321,11 +2322,11 @@
       ],
       "source_answer": [],
       "answer": [
-        "c"
+        "b"
       ],
       "answer_mismatch": false,
-      "explanation": "Có 10 loại từ tố (token): `program`, `ident`, `;`, `var`, `:`, `integer`, `begin`, `:=`, `end`, `.` và tổng cộng 23 lượt xuất hiện từ vị (lexeme): `program`, `ct1`, `;`, `var`, `y`, `:`, `integer`, `;`, `z`, `:`, `integer`, `;`, `begin`, `y`, `:=`, `readI`, `;`, `z`, `:=`, `y`, `;`, `end`, `.`.",
-      "note": "Lưu ý: Nếu đếm số từ vị phân biệt (không tính trùng lặp) thì là 13 từ vị (phương án B); đề trường thường dùng 23 (tổng số lexeme) hoặc 13 tùy quy ước."
+      "explanation": "Đếm theo loại phân biệt: 10 từ tố (`program`, `ident`, `;`, `var`, `:`, `integer`, `begin`, `:=`, `end`, `.`) và 13 từ vị (`program`, `ct1`, `;`, `var`, `y`, `:`, `integer`, `z`, `begin`, `:=`, `readI`, `end`, `.`). Con số 23 là tổng số lượt xuất hiện; nếu đếm theo lượt thì số từ tố cũng phải là 23, nên không ghép được với 10.",
+      "note": "File gốc không có đáp án; đáp án suy luận theo cách đếm loại phân biệt, khớp đáp án gốc của Tổng hợp Đề 2 câu 40."
     },
     {
       "id": "ck20241-q71",

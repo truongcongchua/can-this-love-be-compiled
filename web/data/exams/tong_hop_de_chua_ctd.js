@@ -709,10 +709,14 @@ DATA.addExam({
       "level": 2,
       "dedupKey": "cấu trúc dữ liệu nào là thích hợp nhất để lưu trữ bảng ký hiệu|danh sách liên kết|mảng|stack|tệp",
       "stem": "Cấu trúc dữ liệu nào là thích hợp nhất để lưu trữ bảng ký hiệu?",
-      "explanation": "Theo cấu trúc quản lý phạm vi lồng nhau (block-structured scope) được dạy trong môn IT3323 (Bài 10), bảng ký hiệu hoạt động theo cơ chế ngăn xếp (Stack): vào phạm vi mới thì đẩy lên, ra khỏi phạm vi thì loại bỏ.",
+      "explanation": "Slide Bài 10 (tr.15) nêu các cấu trúc dữ liệu cho bảng ký hiệu: danh sách liên kết (không sắp hoặc có sắp thứ tự), cây nhị phân tìm kiếm và bảng băm. Trong các phương án chỉ có danh sách liên kết thuộc danh sách này. Trình biên dịch KPL cũng lưu các đối tượng bằng danh sách liên kết (`ObjectNode`).",
       "ref": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 21",
       "section": "Đề 1 (trang 1–7)",
-      "note": "Ghi chú xanh trên ảnh: bài 10: bảng ký hiệu hđ như 1 stack.",
+      "note": "Trái đáp án gốc: file gốc chọn D (Stack), kèm ghi chú 'bài 10: bảng ký hiệu hđ như 1 stack'. Ghi chú đó nói về cách vào/ra các phạm vi lồng nhau, không phải cấu trúc lưu trữ nêu ở tr.15.",
+      "answerMismatch": true,
+      "sourceAnswer": [
+        "d"
+      ],
       "type": "single",
       "options": [
         {
@@ -732,8 +736,9 @@ DATA.addExam({
           "text": "Stack"
         }
       ],
+      "fixedOrder": true,
       "answer": [
-        "d"
+        "c"
       ]
     },
     {
@@ -2305,9 +2310,14 @@ DATA.addExam({
       "level": 1,
       "dedupKey": "khẳng định nào sau đây là đúng|bộ phân tích từ vựng không cần quan tâm |bộ phân tích từ vựng là đệ quy vì phải x|tập chính quy dùng để biểu diễn dạng của|ô tô mat hữu hạn của bộ phân tích từ vựn",
       "stem": "Khẳng định nào sau đây là đúng?",
-      "explanation": "Bộ phân tích từ vựng chỉ tách dòng ký tự thành dãy từ tố dựa trên biểu thức chính quy/FA và không cần quan tâm đến văn phạm phi ngữ cảnh của ngôn ngữ. A sai vì FA không đệ quy; C sai vì FA có thể có nhiều trạng thái kết thúc; D sai vì biểu thức chính quy (không phải tập chính quy) dùng để biểu diễn dạng từ tố.",
+      "explanation": "Dạng của các từ tố được mô tả bằng biểu thức chính quy, tức là mỗi loại từ tố ứng với một tập chính quy (D đúng). A sai vì ngoặc lồng nhau thuộc phân tích cú pháp; B sai vì từ tố cũng được mô tả bằng luật của ngôn ngữ (slide Bài 5 tr.3); C sai vì ôtômat có thể có nhiều trạng thái kết thúc.",
       "ref": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 22",
       "section": "Đề 2 (trang 9–12)",
+      "note": "Trái đáp án gốc: file gốc chọn B. Sửa thành D theo slide Bài 5 (tr.3, 6) và đáp án gốc của câu trùng ở Bộ 1 câu 22 (Cô Hương & Thầy Hải).",
+      "answerMismatch": true,
+      "sourceAnswer": [
+        "b"
+      ],
       "type": "single",
       "options": [
         {
@@ -2329,7 +2339,7 @@ DATA.addExam({
       ],
       "fixedOrder": true,
       "answer": [
-        "b"
+        "d"
       ]
     },
     {
@@ -2546,9 +2556,14 @@ DATA.addExam({
       "level": 4,
       "dedupKey": "cho văn phạm với các sản xuất s ab ba a as baa b b văn phạm này không là ll 1 vì|không phải những lý do nói trên|văn phạm nhập nhằng|văn phạm vi phạm điều kiện ll 1|văn phạm đệ quy phải",
       "stem": "Cho văn phạm với các sản xuất :\nS → aB ∣ bA ∣ ε\nA → aS ∣ bAA\nB → b\nVăn phạm này không là LL(1) vì:",
-      "explanation": "Văn phạm S → aB | bA | ε, A → aS | bAA, B → b là văn phạm nhập nhằng (ví dụ xâu 'bbabaa' có hai cây phân tích khác nhau: bb(aba)(a) và bb(a)(baa)), và mọi văn phạm nhập nhằng đều không thể là LL(1).",
+      "explanation": "`FOLLOW(S) = FOLLOW(A) = {a, b, $}`. Vì có `S → ε` mà `FIRST(aB)={a}` và `FIRST(bA)={b}` đều giao với `FOLLOW(S)`, văn phạm vi phạm trực tiếp điều kiện LL(1).",
       "ref": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 29",
       "section": "Đề 2 (trang 9–12)",
+      "note": "Trái đáp án gốc: file gốc chọn C (văn phạm nhập nhằng). C cũng là một lý do đúng, vì xâu \"bbabaa\" có 2 cây phân tích. Chọn B vì là lý do trực tiếp và khớp đáp án gốc của câu trùng ở Bộ 1 câu 29 và Bộ 2 câu 53 (Cô Hương & Thầy Hải).",
+      "answerMismatch": true,
+      "sourceAnswer": [
+        "c"
+      ],
       "type": "single",
       "options": [
         {
@@ -2568,10 +2583,10 @@ DATA.addExam({
           "text": "không phải những lý do nói trên"
         }
       ],
+      "fixedOrder": true,
       "answer": [
-        "c"
-      ],
-      "fixedOrder": true
+        "b"
+      ]
     },
     {
       "id": "th-d2-q30",

@@ -349,9 +349,9 @@ DATA.addExam({
       "level": 1,
       "dedupKey": "việc xác định các biểu thức con chung và thay thế trong thời gian dịch thay vì tính toán vào thời gi|phân tích dòng điều khiển|tính giá trị hằng|tối ưu cục bộ|tối ưu trong khối cơ bản",
       "stem": "Việc xác định các biểu thức con chung và thay thế trong thời gian dịch thay vì tính toán vào thời gian thực hiện được làm trong giai đoạn?",
-      "explanation": "Tính toán biểu thức hằng trong thời gian dịch thay vì thời gian thực hiện là định nghĩa của kỹ thuật Tính giá trị hằng (constant folding).",
+      "explanation": "Loại biểu thức con chung là kỹ thuật tối ưu trong khối cơ bản (slide Bài 12 tr.12): biểu thức đã tính trong khối thì dùng lại kết quả, không tính lại.",
       "ref": "Compiler - cuối kì 20241.pdf · Trang 2–3",
-      "note": "Đề gốc gõ nhầm 'biểu thức con chung' thay vì 'biểu thức hằng' (một số nguồn chọn Tối ưu cục bộ / Tối ưu trong khối cơ bản nếu hiểu theo cụm 'biểu thức con chung').",
+      "note": "File gốc không có đáp án; chọn C theo đáp án gốc của câu trùng ở Tổng hợp Đề 3 câu 23. Đề diễn đạt chưa chặt: vế 'thay thế trong thời gian dịch' lại mô tả tính giá trị hằng (phương án B).",
       "type": "single",
       "options": [
         {
@@ -371,8 +371,9 @@ DATA.addExam({
           "text": "Phân tích dòng điều khiển"
         }
       ],
+      "fixedOrder": true,
       "answer": [
-        "b"
+        "c"
       ]
     },
     {
@@ -686,8 +687,9 @@ DATA.addExam({
       "level": 1,
       "dedupKey": "mã nào dưới đây có thể là mã trung gian|các lựa chọn đều đúng|cây nhị phân|ký pháp balan sau hậu tố|mã assembly",
       "stem": "Mã nào dưới đây có thể là mã trung gian?",
-      "explanation": "Theo bài giảng IT3323, cả cây cú pháp/nhị phân, ký pháp hậu tố (Ba Lan sau) và mã kiểu Assembly/mã 3 địa chỉ đều có thể dùng làm biểu diễn trung gian.",
+      "explanation": "Slide Bài 11 (tr.4) nêu ba dạng ngôn ngữ trung gian: cây cú pháp, ký pháp Ba Lan sau (hậu tố) và mã ba địa chỉ. Trong các phương án chỉ có ký pháp hậu tố nằm trong danh sách này; mã Assembly phụ thuộc máy, còn cây nhị phân nói chung không phải là cây cú pháp.",
       "ref": "Compiler - cuối kì 20241.pdf · Trang 4–5",
+      "note": "File gốc không có đáp án; chọn D theo đáp án gốc của câu tương tự ở Tổng hợp Đề 1 câu 18. Đề hỏi 'có thể là' nên vẫn có cách hiểu rộng hơn, chọn C.",
       "type": "single",
       "options": [
         {
@@ -707,10 +709,10 @@ DATA.addExam({
           "text": "Ký pháp Balan sau (hậu tố)"
         }
       ],
+      "fixedOrder": true,
       "answer": [
-        "c"
-      ],
-      "fixedOrder": true
+        "d"
+      ]
     },
     {
       "id": "ck20241-q22",
@@ -1251,10 +1253,11 @@ DATA.addExam({
       "level": 3,
       "dedupKey": "trong các văn phạm sau văn phạm nào là ll k|s 00s s s1 s 1|s 1s0 s|s aa a bd b b b d d d|s aaa a aaa a a",
       "stem": "Trong các văn phạm sau, văn phạm nào là LL(k)?",
-      "explanation": "`S → 1S0 | ε` có `FIRST(1S0) = {1}` và `FOLLOW(S) = {0, $}` rời nhau nên là LL(1) (tức LL(k) với k=1). C và D đều đệ quy trái và nhập nhằng.",
+      "explanation": "Cả A và B đều là LL(1), nên là LL(k) với k=1. Ở A: `FIRST(B)={b,ε}` với `FOLLOW(B)={d,a}` và `FIRST(D)={d,ε}` với `FOLLOW(D)={a}` đều rời nhau. Ở B: `FIRST(1S0)={1}` rời với `FOLLOW(S)={0,$}`. C và D đều đệ quy trái nên không là LL(k).",
       "ref": "Compiler - cuối kì 20241.pdf · Trang 8",
-      "note": "Lưu ý: Về mặt toán học, phương án A (`S → Aa, A → BD, B → b|ε, D → d|ε`) cũng là LL(1) vì `FIRST(B)={b,ε}` rời `FOLLOW(B)={d,a}` và `FIRST(D)={d,ε}` rời `FOLLOW(D)={a}`; đáp án ngân hàng đề trường chọn B.",
-      "type": "single",
+      "note": "File gốc không có đáp án; đáp án suy luận, đã kiểm bằng script. Câu trùng ở Bộ 1 câu 8 (Cô Hương & Thầy Hải) cũng chọn A và B; Tổng hợp Đề 2 câu 8 chỉ ghi B.",
+      "type": "multi",
+      "partial": true,
       "options": [
         {
           "id": "a",
@@ -1275,6 +1278,7 @@ DATA.addExam({
       ],
       "fixedOrder": true,
       "answer": [
+        "a",
         "b"
       ]
     },
@@ -2320,9 +2324,9 @@ DATA.addExam({
       "level": 4,
       "dedupKey": "có bao nhiêu từ tố token và bao nhiêu từ vị lexeme trong đoạn chương trình dưới đây pascal program c|10 từ tố và 13 từ vị|10 từ tố và 23 từ vị|12 từ tố và 13 từ vị|không lựa chọn nào ở trên là đúng",
       "stem": "Có bao nhiêu từ tố (token) và bao nhiêu từ vị (lexeme) trong đoạn chương trình dưới đây:\n```pascal\nprogram ct1;\nvar y:integer; z:integer;\nbegin\n  y:= readI;\n  z:=y;\nend.\n```",
-      "explanation": "Có 10 loại từ tố (token): `program`, `ident`, `;`, `var`, `:`, `integer`, `begin`, `:=`, `end`, `.` và tổng cộng 23 lượt xuất hiện từ vị (lexeme): `program`, `ct1`, `;`, `var`, `y`, `:`, `integer`, `;`, `z`, `:`, `integer`, `;`, `begin`, `y`, `:=`, `readI`, `;`, `z`, `:=`, `y`, `;`, `end`, `.`.",
+      "explanation": "Đếm theo loại phân biệt: 10 từ tố (`program`, `ident`, `;`, `var`, `:`, `integer`, `begin`, `:=`, `end`, `.`) và 13 từ vị (`program`, `ct1`, `;`, `var`, `y`, `:`, `integer`, `z`, `begin`, `:=`, `readI`, `end`, `.`). Con số 23 là tổng số lượt xuất hiện; nếu đếm theo lượt thì số từ tố cũng phải là 23, nên không ghép được với 10.",
       "ref": "Compiler - cuối kì 20241.pdf · Trang 14",
-      "note": "Lưu ý: Nếu đếm số từ vị phân biệt (không tính trùng lặp) thì là 13 từ vị (phương án B); đề trường thường dùng 23 (tổng số lexeme) hoặc 13 tùy quy ước.",
+      "note": "File gốc không có đáp án; đáp án suy luận theo cách đếm loại phân biệt, khớp đáp án gốc của Tổng hợp Đề 2 câu 40.",
       "type": "single",
       "options": [
         {
@@ -2342,10 +2346,10 @@ DATA.addExam({
           "text": "Không lựa chọn nào ở trên là đúng"
         }
       ],
+      "fixedOrder": true,
       "answer": [
-        "c"
-      ],
-      "fixedOrder": true
+        "b"
+      ]
     }
   ]
 });

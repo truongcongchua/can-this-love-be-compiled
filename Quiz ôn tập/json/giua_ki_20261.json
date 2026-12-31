@@ -27,7 +27,7 @@
       "number": 2,
       "source": "Giua_ki_20261.txt · Câu 2",
       "page": null,
-      "type": "single",
+      "type": "multi",
       "stem": "Dòng nào dưới đây đúng cú pháp KPL ?",
       "options": [
         { "id": "a", "text": "`type a=integer;`" },
@@ -36,10 +36,10 @@
         { "id": "d", "text": "`const a:=1; b=-a;`" }
       ],
       "source_answer": [],
-      "answer": ["b"],
+      "answer": ["a", "b"],
       "answer_mismatch": false,
-      "explanation": "Khai báo biến `var a: integer;` đúng cú pháp KPL (`VarDecl ::= IDENT ':' Type ';'`). `c` sai vì khai báo hằng không chứa phép nhân `a*2`; `d` sai vì dùng `:=` thay vì `=`.",
-      "note": "Lưu ý: trong file txt gốc, phương án a ghi `type a=integer;` cũng đúng cú pháp KPL (`TypeDecl ::= IDENT '=' Type ';'`); ở đề gốc ngân hàng IT3323 phương án a thường là `const a=integer;` (sai), chỉ có b đúng."
+      "explanation": "A đúng: khai báo kiểu có dạng `TYPE IDENT = Type ;`. B đúng: khai báo biến có dạng `VAR IDENT : Type ;`. C sai vì hằng không nhận biểu thức `a*2`. D sai vì khai báo hằng dùng `=` chứ không dùng `:=`.",
+      "note": "File gốc không có đáp án và yêu cầu chọn 1 phương án. Có thể file gõ nhầm phương án A: câu tương tự ở Tổng hợp Đề 1 câu 36 ghi \"const a=integer;\" (sai cú pháp), khi đó chỉ B đúng."
     },
     {
       "id": "gk20261-q03",
@@ -55,10 +55,10 @@
         { "id": "d", "text": "Văn phạm không là LL(1) nhưng là LL(2)" }
       ],
       "source_answer": [],
-      "answer": ["c"],
+      "answer": ["d"],
       "answer_mismatch": false,
-      "explanation": "Văn phạm KPL được thiết kế (sau khi khử đệ quy trái và nhân tử trái) là văn phạm LL(1) để phân tích bằng phương pháp đệ quy trên xuống với 1 token nhìn trước (`lookAhead`).",
-      "note": ""
+      "explanation": "Văn phạm KPL không là LL(1): các sản xuất của `AssignSt` và `Factor` có nhiều nhánh cùng bắt đầu bằng `TK_IDENT`. Slide Bài 8 (tr.14, 19, 21) kết luận các sản xuất này, sau khi biến đổi thích hợp, thỏa điều kiện LL(2).",
+      "note": "File gốc không có đáp án; đáp án suy luận từ slide Bài 8. Lưu ý: xét chặt chẽ thì phần \"ELSE\" tùy chọn của lệnh IF còn gây nhập nhằng, nhưng slide không xét điểm này."
     },
     {
       "id": "gk20261-q04",
