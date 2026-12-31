@@ -180,6 +180,7 @@ DATA.add({
   }, {
     id: "ch5-q09", type: "single", level: 2, tags: ["otomat-huu-han", "ohd"],
     stem: "Xét ÔHĐ cửa một chiều ở trang 8 bắt đầu tại trạng thái `CLOSED`:\n- Từ `CLOSED`: gặp `FRONT` sang `OPEN`; gặp `REAR`, `BOTH`, `NEITHER` giữ `CLOSED`.\n- Từ `OPEN`: gặp `NEITHER` về `CLOSED`; gặp `FRONT`, `REAR`, `BOTH` giữ `OPEN`.\n\nNếu nhận lần lượt dãy tín hiệu `REAR → BOTH → FRONT → REAR → NEITHER`, chuỗi trạng thái sau mỗi tín hiệu (tính từ `CLOSED` ban đầu) là gì?",
+    images: ["ch05-cua"],
     options: [
       { id: "a", text: "`CLOSED → CLOSED → CLOSED → OPEN → OPEN → CLOSED`", why: "Đúng: `REAR` và `BOTH` không mở cửa; `FRONT` mở; khi đang `OPEN` gặp `REAR` vẫn giữ `OPEN` để không kẹp người đang đi qua; chỉ `NEITHER` mới đóng." },
       { id: "b", text: "`CLOSED → OPEN → OPEN → OPEN → CLOSED → CLOSED`", why: "Sai: khi đang đóng mà có người ở vùng sau (`REAR`), cửa tuyệt đối không mở vì sẽ đập vào họ." },
@@ -192,6 +193,7 @@ DATA.add({
   }, {
     id: "ch5-q10", type: "single", level: 2, tags: ["otomat-huu-han", "ohd"],
     stem: "Cho ÔHĐ ở trang 13 đoán nhận tập xâu trên `{a, b}` chứa 3 ký hiệu `a` liên tiếp (`Q = {q₀, q₁, q₂, q₃}`, `F = {q₃}`, mỗi `qᵢ` đếm số chữ `a` liên tiếp vừa gặp và `q₃` là trạng thái đã đạt đủ `aaa`). Khi đang ở **`q₂`** gặp `b`, và khi đang ở **`q₃`** gặp `b`, ÔHĐ lần lượt chuyển sang trạng thái nào?",
+    answerImages: ["ch05-aaa"],
     options: [
       { id: "a", text: "Từ `q₂` gặp `b` về `q₀`; từ `q₃` gặp `b` giữ nguyên `q₃`", why: "Đúng theo bảng chuyển `δ` trang 13: gặp `b` ở `q₂` làm đứt chuỗi 2 chữ `a` nên phải đếm lại từ `q₀`; còn ở `q₃` đã chứa đủ `aaa` rồi nên bất kể `a` hay `b` vẫn giữ `q₃`." },
       { id: "b", text: "Từ `q₂` gặp `b` về `q₀`; từ `q₃` gặp `b` cũng quay về `q₀`", why: "Sai ở `q₃`: xâu chỉ cần **chứa** 3 `a` liên tiếp chứ không phải kết thúc bằng 3 `a`, nên `q₃` là trạng thái hút." },
@@ -216,6 +218,7 @@ DATA.add({
   }, {
     id: "ch5-q12", type: "table", level: 2, mode: "text", tags: ["token-kpl"],
     stem: "Điền **loại token** chuẩn trong KPL (theo danh sách `TokenType` ở trang 19, viết đầy đủ tên hằng như `KW_...`, `TK_...`, `SB_...`) cho từng từ tố sau.",
+    lookup: ["ch05-token"],
     corner: "Từ tố",
     cols: ["Loại token"],
     rows: ["Begin", "x1", ":=", "(.", "!=", "'A'"],
@@ -232,6 +235,7 @@ DATA.add({
   }, {
     id: "ch5-q13", type: "single", level: 2, tags: ["trang-thai-vang", "ohd"],
     stem: "Trên ÔHĐ scanner KPL (tr.16) và đoạn mã giả ở trang 22:\n```\ncase 13:\n  readChar();\n  if (currentChar == EQ) state = 14; else state = 15;\ncase 14:\n  readChar(); return SB_LE;\ncase 15:\n  return SB_LT;\n```\nVì sao ở `case 14` (`SB_LE`, không tô vàng) phải gọi `readChar()` trước khi `return`, còn ở `case 15` (`SB_LT`, **trạng thái màu vàng**) lại **không** gọi `readChar()`?",
+    images: ["ch05-scanner"],
     options: [
       { id: "a", text: "Vì khi đến trạng thái màu vàng `15`, ký tự hiện hành `currentChar` đã đọc lố sang ký tự đầu của từ tố tiếp theo rồi; còn ở `14`, `currentChar` vẫn đang là dấu `=` của `<=`", why: "Đúng nguyên văn quy tắc trang 16 và cài đặt trang 22." },
       { id: "b", text: "Vì toán tử `<` dài 2 ký tự nên cần đọc thêm, còn `<=` dài 1 ký tự", why: "Ngược: `<=` dài 2 ký tự (`<` rồi `=`), `<` dài 1 ký tự." },
@@ -299,6 +303,7 @@ DATA.add({
   }, {
     id: "ch5-q18", type: "multi", level: 3, partial: true, tags: ["luat-tu-vung-kpl", "scanner"],
     stem: "Theo 7 luật từ vựng KPL (tr.15), chọn **tất cả** các đoạn đầu vào dưới đây bị scanner KPL báo **lỗi từ vựng**. **Không cần mở code:** 7 luật này là đủ để trả lời.",
+    lookup: ["ch05-luat"],
     options: [
       { id: "a", text: "`count_1`", why: "Báo `ERR_INVALIDSYMBOL` tại ký tự `_`: KPL chỉ cho phép chữ cái và chữ số trong định danh (`_` là `CHAR_UNKNOWN`)." },
       { id: "b", text: "`abcdefghijklmno` (15 ký tự)", why: "Hợp lệ (`TK_IDENT`): độ dài đúng bằng `MAX_IDENT_LEN = 15`, luật cho phép *không vượt quá 15*." },
@@ -450,9 +455,10 @@ DATA.add({
   {
     id: "ch5-q25", type: "scenario", level: 4, tags: ["code-scanner", "ohd"],
     stem: "Xét đoạn mã giả bỏ qua chú thích `case 37` và `case 38` trên **slide trang 24** (dưới đây) và đối chiếu với `skipComment()` của `1_Scanner`:\n```c\ncase 37:\n  readChar();\n  while (currentChar != times) { state = 37; readChar(); }\n  state = 38;\ncase 38:\n  readChar();\n  while (currentChar == times) { state = 38; currentChar = readChar(); }\n  If (currentChar == lpar) state = 39; else state = 40;\n```",
+    images: ["ch05-scanner"],
     parts: [{
       type: "multi",
-      stem: "(Mở slide Bài 5 trang 16 để xem sơ đồ.) Chọn **tất cả** các lỗi logic có trong đoạn mã giả trang 24 ở trên (so với sơ đồ ÔHĐ trang 16/24).",
+      stem: "Chọn **tất cả** các lỗi logic có trong đoạn mã giả trang 24 ở trên (so với sơ đồ ÔHĐ trang 16/24).",
       options: [
         { id: "a", text: "Vòng lặp ở `case 37` chỉ kiểm `currentChar != times` mà quên kiểm `currentChar != EOF` → lặp vô hạn nếu gặp chú thích không đóng", why: "Đúng: thiếu cạnh chuyển sang trạng thái lỗi `40` khi gặp `EOF`." },
         { id: "b", text: "Dòng cuối kiểm tra `currentChar == lpar` (`(`) thay vì `rpar` (`)`)", why: "Đúng: dấu đóng chú thích là `*)`, không phải `*(`." },
@@ -529,6 +535,7 @@ DATA.add({
   }, {
     id: "ch5-q27", type: "scenario", level: 4, tags: ["flex", "bo-sinh-pttv"],
     stem: "Xét bản đặc tả FLEX `scanner.l` cho KPL trình bày trên **slide trang 45–46**:\n```c\nIDENT     [a-zA-Z][a-zA-Z0-9]*\nCOMMENT   \\(\\*([^*]|(\\*+[^*)]))*\\*+\\)\n%%\n{COMMENT}   { yyloc(yytext, &x, &y); }\n...\n\"PROGRAM\"   { fprintf(yyout, \"%d-%d:%s\\n\", y, x, \"KW_PROGRAM\"); yyloc(...); }\n...\n```",
+    lookup: ["ch05-flex-1", "ch05-flex-2"],
     parts: [{
       type: "single",
       stem: "Nếu trong phần luật dịch có cả `{IDENT}` và `\"BEGIN\"` (cùng ở dưới `%%`), nhưng lập trình viên đặt luật `{IDENT}` **đứng trước** `\"BEGIN\"`, thì khi gặp từ khóa `BEGIN`, `yylex()` xuất ra loại token nào?",
@@ -806,6 +813,7 @@ DATA.add({
   }, {
     id: "ch5-tl2", type: "scenario", level: 3, essay: true, tags: ["token-kpl", "luat-tu-vung-kpl", "trang-thai-vang"],
     stem: "**Tự luận.** Cho đoạn chương trình KPL 4 dòng sau (ký tự đầu mỗi dòng ở cột 1):\n```\nProgram Demo;\nBegin (* note *\n  ok *) If a(.1.) <= -5 Then\n  c := 'Z'; If a < 0 Then End.\n```\n(1) Liệt kê đầy đủ dãy đầu ra theo định dạng `dòng-cột:LOẠI_TOKEN`.\n(2) So sánh đường đi trên ÔHĐ (tr.16) và thao tác `readChar()` khi scanner nhận ra `<=` (dòng 3) so với `<` (dòng 4).\nHãy tự làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
+    images: ["ch05-scanner"],
     parts: [{
       type: "single",
       stem: "Tổng số từ tố (token) xuất ra cho cả 4 dòng trên là bao nhiêu (không tính `TK_EOF`)?",
@@ -1047,6 +1055,7 @@ DATA.add({
   }, {
     id: "ch5-q44", type: "single", level: 2, tags: ["ohd"],
     stem: "ÔHĐ ở trang 13 có `F = {q3}` và hàm chuyển:\n```\n     a    b\nq0   q1   q0\nq1   q2   q0\nq2   q3   q0\nq3   q3   q3\n```\nĐọc hết xâu `abaa`, ôtômat ở đâu và xâu có được đoán nhận không?",
+    images: ["ch05-aaa"],
     options: [
       { id: "a", text: "Ở `q2`, không được đoán nhận", why: "Đúng: q0 → q1 → q0 → q1 → q2." },
       { id: "b", text: "Ở `q3`, được đoán nhận", why: "Xâu có ba chữ `a` nhưng không liên tiếp." },
@@ -1071,6 +1080,7 @@ DATA.add({
   }, {
     id: "ch5-q46", type: "table", level: 2, mode: "text", tags: ["luat-tu-vung-kpl"],
     stem: "Theo luật từ vựng KPL ở trang 15, hai cách viết sau có được coi là **như nhau** không? Gõ `CUNG` = như nhau, `KHAC` = khác nhau.",
+    lookup: ["ch05-luat"],
     corner: "Hai cách viết", cols: ["Kết quả"],
     rows: ["Begin và BEGIN", "Tong và TONG", "while và WhiLe", "a1 và A1"],
     answer: { "0|0": "CUNG", "1|0": "KHAC", "2|0": "CUNG", "3|0": "KHAC" },
