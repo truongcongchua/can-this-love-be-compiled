@@ -81,7 +81,7 @@
   const lookup = list => {
     const names = list.map(r => (typeof r === 'string' ? (window.FIGS || {})[r] || {} : r).caption).filter(Boolean);
     const body = h('div');
-    const d = h('details', { class: 'lookup', ontoggle: () => { if (d.open && !body.firstChild) body.append(figures(list)); } },
+    const d = h('details', { class: 'lookup', ontoggle: () => { if (d.open && !body.firstChild) { body.append(figures(list)); highlight(body); } } },
       h('summary', null, h('b', null, 'Tra cứu: '), h('span', { html: names.map(inline).join('; ') })), body);
     return d;
   };
