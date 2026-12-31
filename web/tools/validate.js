@@ -5,6 +5,7 @@ const root = path.join(__dirname, '..');
 global.window = global;
 const load = f => vm.runInThisContext(fs.readFileSync(path.join(root, f), 'utf8'), { filename: f });
 load('data/_registry.js');
+load('data/_figures.js');
 fs.readdirSync(path.join(root, 'data')).filter(f => /^(ch\d+|sample)\.js$/.test(f)).forEach(f => load('data/' + f));
 const examDir = path.join(root, 'data', 'exams');
 if (fs.existsSync(examDir)) {
@@ -15,12 +16,27 @@ const Engine = require(path.join(root, 'js/quiz-engine.js'));
 const errs = [], ids = new Set();
 const err = (id, m) => errs.push(id + ': ' + m);
 
+const usedFigs = new Set();
+function checkFigure(f, id) {
+  if (!f.caption) err(id, 'mục ảnh/tra cứu thiếu caption');
+  if (f.group) return f.group.forEach(k => { if (!FIGS[k]) err(id, 'group gọi khóa lạ ' + k); else usedFigs.add(k); });
+  if (f.code) return;
+  if (!f.src || !fs.existsSync(path.join(root, f.src))) err(id, 'không tìm thấy ảnh ' + f.src);
+  if (!f.alt) err(id, 'ảnh ' + f.src + ' thiếu alt');
+}
+Object.keys(FIGS).forEach(k => checkFigure(FIGS[k], 'FIGS.' + k));
+
 function check(q, id, nested) {
   if (!nested) {
     if (!q.id) err(id, 'thiếu id'); else if (ids.has(q.id)) err(id, 'id trùng'); else ids.add(q.id);
     if (![1, 2, 3, 4].includes(q.level)) err(id, 'level không hợp lệ');
   }
   if (!q.stem) err(id, 'thiếu stem');
+  ['images', 'lookup', 'answerImages'].forEach(k => (q[k] || []).forEach(r => {
+    if (typeof r !== 'string') return checkFigure(r, id);
+    if (!FIGS[r]) err(id, k + ' gọi mục "' + r + '" không có trong data/_figures.js'); else usedFigs.add(r);
+  }));
+  if (/\(?mở slide/i.test(q.stem || '')) err(id, 'đề bắt người học mở slide: đưa nội dung vào images hoặc lookup');
   if (q.adv !== undefined && (q.adv !== true || !(q.level >= 3))) err(id, 'adv phải là true và chỉ dùng cho câu mức 3–4');
   if (q.ext !== undefined && q.ext !== true && q.ext !== 'part') err(id, "ext phải là true hoặc 'part'");
   if (/mở rộng (một phần )?ngoài slide/i.test(q.stem || '')) err(id, 'ghi "mở rộng ngoài slide" bằng trường ext (nhãn đầu câu), không viết trong stem');
@@ -111,6 +127,8 @@ const mixedExam = Engine.mix({ bank: 'exam', quotas: { 1: 5, 2: 5, 3: 5, 4: 5 },
 assert(mixedExam.questions.length === 20 && mixedExam.questions.every(q => q.bank === 'exam'), 'mix chỉ đề cũ');
 const mixedFallback = Engine.mix({ bank: 'designed', chapters: [1], quotas: { 1: 0, 2: 0, 3: 0, 4: 50 }, deduplicate: true }, DATA.allQuestions());
 assert(mixedFallback.warnings.length > 0, 'mix cảnh báo khi thiếu mức 4');
+
+Object.keys(FIGS).forEach(k => { if (!usedFigs.has(k)) err('FIGS.' + k, 'không câu nào dùng'); });
 
 const n = DATA.allQuestions().length;
 const byType = {};
