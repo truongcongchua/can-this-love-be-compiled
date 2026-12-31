@@ -100,6 +100,7 @@ DATA.add({
   }, {
     id: "ch4-q04", type: "table", level: 1, mode: "text", tags: ["kpl-vao-ra", "kpl-bnf"],
     stem: "Phân loại 5 chương trình con vào/ra chuẩn của KPL (tr.15). Với cột **Loại**, gõ `HAM` (hàm) hoặc `TT` (thủ tục); với cột **Số tham số**, gõ `0` hoặc `1`.",
+    answerImages: ["kpl-vao-ra"],
     corner: "Tên chuẩn", cols: ["Loại (HAM/TT)", "Số tham số (0/1)"],
     rows: ["`READI`", "`READC`", "`WRITEI`", "`WRITEC`", "`WRITELN`"],
     answer: {
@@ -171,6 +172,7 @@ DATA.add({
   }, {
     id: "ch4-q09", type: "table", level: 2, mode: "text", tags: ["kpl-bnf"],
     stem: "Trong văn phạm BNF của KPL (tr.9–14), phân loại từng ký hiệu sau bằng cách gõ mã ngắn: `KW` (từ khoá), `TK` (từ tố định danh/hằng), `SB` (ký hiệu đặc biệt), `NT` (ký hiệu không kết thúc).",
+    lookup: ["kpl-bnf"],
     corner: "Ký hiệu trong BNF KPL", cols: ["Mã phân loại"],
     rows: ["`KW_ARRAY`", "`TK_NUMBER`", "`SB_LSEL`", "`<Block2>`", "`SB_ASSIGN`", "`<BasicType>`"],
     answer: {
@@ -182,6 +184,7 @@ DATA.add({
   }, {
     id: "ch4-q10", type: "order", level: 2, tags: ["kpl-bnf"],
     stem: "Theo BNF của `<Block>` trong KPL (tr.9–10, luật 02–10), sắp xếp 5 thành phần sau theo đúng **thứ tự xuất hiện bắt buộc** trong một khối chương trình.",
+    lookup: ["kpl-bnf"],
     items: [
       { id: "c", text: "Khai báo hằng (`KW_CONST ...`)" },
       { id: "t", text: "Khai báo kiểu (`KW_TYPE ...`)" },
@@ -195,6 +198,7 @@ DATA.add({
   }, {
     id: "ch4-q11", type: "single", level: 2, tags: ["kpl-bnf", "kpl-vao-ra", "kpl-ham", "epsilon"],
     stem: "Dựa vào văn phạm BNF và quy ước KPL (tr.10–16), phát biểu nào sau đây **SAI**?",
+    lookup: ["kpl-bnf", "kpl-vao-ra"],
     options: [
       { id: "a", text: "Khi gọi hàm không tham số như `READI` trong KPL, bắt buộc phải viết cặp ngoặc tròn rỗng: `a := READI();`", why: "Đúng là câu **SAI**: theo luật 65–66 `<Arguments> ::= SB_LPAR ... SB_RPAR | ε`, không có nhánh `()`. Trang 15 viết rõ `a := READI;`." },
       { id: "b", text: "KPL không có lệnh `return`; hàm trả kết quả bằng lệnh gán có tên hàm ở vế trái", why: "Phát biểu đúng (trang 16)." },
@@ -207,6 +211,7 @@ DATA.add({
   }, {
     id: "ch4-q12", type: "single", level: 2, tags: ["so-do-cu-phap", "so-do-cu-phap-bnf", "ebnf"],
     stem: "Từ sơ đồ cú pháp `identifier` ở trang 18 (đi qua một nút `letter`, sau đó là ngã rẽ có thể quay vòng qua `digit` hoặc `letter` rồi về lại trước ngã rẽ đó hoặc đi ra `Exit`), luật EBNF nào sau đây tương đương **đúng**?",
+    images: ["ch04-identifier"],
     options: [
       { id: "a", text: "`<identifier> ::= <letter> { <letter> | <digit> }`", why: "Đúng: bắt buộc `1` chữ cái đầu, theo sau là `0` hoặc nhiều ký tự bất kỳ thuộc `letter` hoặc `digit` (cho phép xen kẽ như `A1B2`)." },
       { id: "b", text: "`<identifier> ::= { <letter> | <digit> }`", why: "Sai: thiếu `<letter>` bắt buộc ở đầu nên cho phép xâu rỗng hoặc bắt đầu bằng chữ số (`1A`)." },
@@ -272,6 +277,7 @@ DATA.add({
   }, {
     id: "ch4-q17", type: "multi", level: 3, partial: true, tags: ["kpl-bnf", "kpl-vao-ra", "epsilon"],
     stem: "Dựa vào toàn bộ văn phạm BNF của KPL (tr.9–15), chọn **tất cả** các chương trình KPL **hợp lệ về cú pháp**. Trong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
+    lookup: ["kpl-bnf", "kpl-vao-ra"],
     options: [
       { id: "a", text: "`P1`:\n```\nPROGRAM P1;\nVAR n: INTEGER;\nBEGIN\n  n := READI;\n  CALL WRITEI(n)\nEND.\n```", why: "Hợp lệ: khai báo 1 biến ở `VAR`, gán biểu thức `READI` (không `()`), gọi thủ tục `WRITEI` bằng `CALL`." },
       { id: "b", text: "`P2`:\n```\nPROGRAM P2;\nBEGIN\nEND.\n```", why: "Hợp lệ: các phần `CONST`/`TYPE`/`VAR`/`SubDecls` đều tuỳ chọn (luật 03, 05, 07, 09/22) và `<Statement> ::= ε` (luật 55)." },
@@ -286,6 +292,7 @@ DATA.add({
   }, {
     id: "ch4-q18", type: "cloze", level: 3, tags: ["kpl-bnf", "kpl-ham", "kpl-vao-ra"],
     stem: "Hoàn thiện chương trình KPL mới `DemoMax` (tìm số lớn hơn trong hai số nguyên đọc từ bàn phím) sao cho đúng chuẩn BNF KPL (tr.10–16).",
+    lookup: ["kpl-bnf", "kpl-vao-ra"],
     code: `PROGRAM DemoMax;
 VAR a: INTEGER; b: INTEGER;
 FUNCTION max2(x: INTEGER{{b1}} y: {{b2}}): INTEGER;
@@ -355,7 +362,9 @@ END.`,
     stem: "Đối chiếu văn phạm BNF KPL (tr.9–14) với các sơ đồ cú pháp KPL (tr.20–25) như một người kiểm định tài liệu đặc tả.",
     parts: [{
       type: "multi",
-      stem: "(a) (Mở slide Bài 4 trang 9–15 và 20–25.) Chọn **tất cả** các lỗi / sai lệch **có thật** trên slide Bài 4:",
+      stem: "(a) Các hình dưới đây cắt từ slide Bài 4; văn phạm BNF đầy đủ ở khối Tra cứu. Chọn **tất cả** các lỗi / sai lệch **có thật** trên slide:",
+      images: ["kpl-luat-82-93", "kpl-sd-block", "kpl-sd-statement", "kpl-sd-expression", "kpl-vao-ra"],
+      lookup: ["kpl-bnf"],
       options: [
         { id: "a", text: "Sơ đồ `block` (tr.20) gõ sai nhãn `funcdcl` (khai báo hàm) thành `funcdol`", why: "Đúng: các nhánh khác đều có đuôi `dcl` (`constdcl`, `typedcl`, `vardcl`, `procdcl`), riêng nhánh hàm in là `funcdol`." },
         { id: "b", text: "Sơ đồ `proccall` (tr.23) vẽ thiếu đường đi tắt bỏ qua phần `( expression ... )`, mâu thuẫn với BNF luật 58, 66 và ví dụ `call WRITELN;` ở tr.15", why: "Đúng: theo hình vẽ tr.23, nhánh `proccall` bắt buộc phải đi qua `(`, ít nhất 1 `expression`, rồi `)`, nên không gọi được thủ tục 0 tham số." },
@@ -465,6 +474,7 @@ END.`,
   }, {
     id: "ch4-tl2", type: "scenario", level: 3, essay: true, tags: ["kpl-bnf", "kpl-vao-ra", "kpl-ham"],
     stem: "**Tự luận (gắn bài tập tr.16).** Cho bản nháp chương trình KPL viết sai sau (đọc 2 số nguyên và in tổng bằng hàm `sum`):\n```\nPROGRAM AddTwo;\nVAR a, b: INTEGER;\nCONST ZERO = 0;\nFUNCTION sum(x: INTEGER, y: INTEGER): INTEGER;\nBEGIN\n  return x + y\nEND;\nBEGIN\n  a := READI();\n  b := READI();\n  WRITEI(sum(a, b));\n  WRITELN\nEND.\n```\nHãy tìm mọi lỗi sai, sửa lại và viết trọn 2 chương trình KPL chuẩn (nhập/in trực tiếp và dùng hàm `sum`) ra giấy trước khi đối chiếu.",
+    lookup: ["kpl-bnf", "kpl-vao-ra"],
     parts: [{
       type: "multi",
       stem: "Chọn **tất cả** các lỗi cú pháp / quy ước KPL có mặt trong bản nháp trên:",
@@ -674,6 +684,7 @@ END.`,
   }, {
     id: "ch4-q31", type: "multi", level: 3, adv: true, partial: true, tags: ["nang-cao", "kpl-bnf", "epsilon"],
     stem: "Chỉ xét **cú pháp** theo BNF KPL (không xét kiểu hay khai báo). Những lệnh nào hợp lệ? Trong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
+    lookup: ["kpl-bnf"],
     options: [
       { id: "a", text: "`WHILE n > 0 DO BEGIN n := n - 1; ; END`", why: "Đúng: giữa hai dấu `;` và trước `END` là các lệnh rỗng (luật 47, 55)." },
       { id: "b", text: "`m(. i .)(. j + 1 .) := -k * 2`", why: "Đúng: luật 92 cho nhiều cặp `(. .)` nối tiếp; dấu `-` đứng ở đầu biểu thức (luật 76)." },
@@ -741,7 +752,8 @@ END.`,
       explanation: "Một yêu cầu có thể có nhiều bản BNF đúng. Kiểm mỗi bản bằng 1, 2 và 3 tên."
     }, {
       type: "single",
-      stem: "(b) (Mở slide Bài 4 trang 20.) Trên nhánh `vardcl` của sơ đồ `block` (tr.20), nút `( , )` phải nằm trên đường nào?",
+      stem: "(b) Trên nhánh `vardcl` của sơ đồ `block` (tr.20), nút `( , )` phải nằm trên đường nào?",
+      images: ["kpl-sd-block"],
       options: [
         { id: "a", text: "Từ ngay sau `IDENTIFIER` quay về ngay trước `IDENTIFIER`", why: "Đúng: vòng lặp chỉ bao lấy tên biến." },
         { id: "b", text: "Từ ngay sau `type` quay về ngay trước `IDENTIFIER`", why: "Sai: cho `a: INTEGER, b: CHAR;`, mỗi tên lại phải kèm kiểu." },
@@ -820,7 +832,8 @@ END.`,
     ref: "Bài 4 tr.6–8, 17–18"
   }, {
     id: "ch4-tl4", type: "scenario", level: 3, adv: true, essay: true, tags: ["nang-cao", "kpl-bnf", "mo-rong-kpl"],
-    stem: "**Tự luận.** Bản nháp sau đếm số âm trong 5 số nguyên nhập từ bàn phím, nhưng còn lỗi **cú pháp**:\n```\nPROGRAM DemAm;\nCONST N = 5;\nTYPE Day = ARRAY (. N .) OF INTEGER;\nVAR a: Day; i: INTEGER; d: INTEGER;\nFUNCTION laAm(x: INTEGER): INTEGER;\nBEGIN\n  IF (x < 0) THEN laAm := 1; ELSE laAm := 0\nEND;\nBEGIN\n  FOR i := 1 TO N DO a(. i .) := READI;\n  d := 0\n  FOR i := 1 TO N DO d := d + laAm(a[i]);\n  CALL WRITEI(d)\nEND.\n```\nHãy làm ra giấy **trước khi đọc các câu kiểm tra bên dưới**:\n1. Tìm mọi lỗi cú pháp, ghi số luật BNF bị vi phạm (mở slide Bài 4 trang 9–14 để tra số luật).\n2. Viết lại chương trình đúng.\n3. Muốn KPL chấp nhận `ARRAY (. N .)` thì sửa luật nào, và phép kiểm nào phải chuyển sang ngữ nghĩa?",
+    stem: "**Tự luận.** Bản nháp sau đếm số âm trong 5 số nguyên nhập từ bàn phím, nhưng còn lỗi **cú pháp**:\n```\nPROGRAM DemAm;\nCONST N = 5;\nTYPE Day = ARRAY (. N .) OF INTEGER;\nVAR a: Day; i: INTEGER; d: INTEGER;\nFUNCTION laAm(x: INTEGER): INTEGER;\nBEGIN\n  IF (x < 0) THEN laAm := 1; ELSE laAm := 0\nEND;\nBEGIN\n  FOR i := 1 TO N DO a(. i .) := READI;\n  d := 0\n  FOR i := 1 TO N DO d := d + laAm(a[i]);\n  CALL WRITEI(d)\nEND.\n```\nHãy làm ra giấy **trước khi đọc các câu kiểm tra bên dưới**:\n1. Tìm mọi lỗi cú pháp, ghi số luật BNF bị vi phạm (tra số luật ở khối Tra cứu bên dưới).\n2. Viết lại chương trình đúng.\n3. Muốn KPL chấp nhận `ARRAY (. N .)` thì sửa luật nào, và phép kiểm nào phải chuyển sang ngữ nghĩa?",
+    lookup: ["kpl-bnf", "kpl-vao-ra"],
     parts: [{
       type: "multi", partial: true,
       stem: "Những chỗ nào **có** lỗi cú pháp?",
