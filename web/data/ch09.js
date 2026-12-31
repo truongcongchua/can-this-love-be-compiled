@@ -196,6 +196,7 @@ void eat(TokenType tokenType) {
     id: "ch9-q09", type: "single", level: 2,
     tags: ["lookahead", "nhanh-follow", "epsilon"],
     stem: "Slide trang 5 phát biểu: \"Nếu là ký hiệu không kết thúc hoặc nút chữ nhật nhãn `A`, từ tố vừa đọc phải thuộc `FIRST(A)` ⇒ tiếp tục triển khai đích `A`\". Đối chiếu với `compileStatement` (trang 13) trên đoạn `BEGIN END` trong KPL, nhận xét nào sau đây **đúng**?",
+    lookup: ["ch09-statement"],
     options: [
       { id: "a", text: "Phát biểu trang 5 **viết thiếu trường hợp** `A ⇒* ε`: khi gặp `BEGIN END`, `lookAhead` là `KW_END` không thuộc `FIRST(Statement) \\ {ε}` mà thuộc `FOLLOW(Statement)`, nhưng gọi `compileStatement()` vẫn hoàn toàn hợp lệ", why: "Đúng: vì `<Statement> ::= ε`, khi `lookAhead` là `KW_END ∈ FOLLOW(Statement)`, `compileStatement()` khớp `case KW_END: break;`." },
       { id: "b", text: "Phát biểu trang 5 hoàn toàn đầy đủ vì `KW_END` nằm trong `FIRST(Statement)`", why: "Sai: `FIRST(Statement) = {TK_IDENT, KW_CALL, KW_BEGIN, KW_IF, KW_WHILE, KW_FOR, ε}`, không chứa `KW_END`." },
@@ -209,6 +210,7 @@ void eat(TokenType tokenType) {
     id: "ch9-q10", type: "single", level: 2,
     tags: ["so-do-cu-phap", "de-quy-xuong", "kpl-parser"],
     stem: "So sánh 3 thủ tục trên slide: `compileProgram` (trang 10), `compileBasicType` (trang 11) và `compileCondition` (trang 18). Vì sao `compileProgram` không cần `switch`/`default`, còn `compileBasicType` và phần giữa của `compileCondition` đều phải dùng `switch` có `default: error(...)`?",
+    lookup: ["ch09-program", "ch09-basictype", "ch09-condition"],
     options: [
       { id: "a", text: "`<Prog>` chỉ có **1 vế phải tuần tự**, còn `<BasicType>` (2 vế) và `<Condition2>` (6 toán tử so sánh) là các **điểm rẽ nhánh** nhiều vế phải không có `ε` nên cần `switch` kiểm `FIRST` và báo lỗi ở `default:`", why: "Đúng theo quy tắc ánh xạ trang 6: nút tuần tự viết nối tiếp (lỗi thiếu token do từng lệnh `eat` lo), còn điểm rẽ nhánh phải dùng `if`/`switch` dựa trên `lookAhead` và báo lỗi ở `default:`." },
       { id: "b", text: "Vì `compileProgram` là hàm đầu tiên nên không bao giờ gặp lỗi cú pháp", why: "Sai: `compileProgram` vẫn báo lỗi qua `eat(KW_PROGRAM)`, `eat(TK_IDENT)`, `eat(SB_SEMICOLON)`, `eat(SB_PERIOD)`." },
@@ -222,6 +224,7 @@ void eat(TokenType tokenType) {
     id: "ch9-q11", type: "single", level: 2,
     tags: ["nhanh-follow", "bao-loi-cu-phap", "epsilon"],
     stem: "Trong `compileStatement` (trang 13) hoặc `compileTerm2` (trang 16), điều gì xảy ra nếu lập trình viên **quên câu lệnh `break;`** ở cuối cụm các `case` thuộc tập `FOLLOW` ngay phía trên nhãn `default:`?",
+    lookup: ["ch09-statement", "ch09-term"],
     options: [
       { id: "a", text: "Trong C, luồng thực thi bị rơi thẳng xuống `default:` (fall-through), khiến mọi nhánh `ε` hợp lệ đều bị báo lỗi cú pháp oan", why: "Đúng: không có `break;`, các `case` của `FOLLOW` chạy nối tiếp vào `error(...)` trong `default:`." },
       { id: "b", text: "Các token trong tập `FOLLOW` bị `eat()` tiêu thụ mất một lần thừa", why: "Sai: cụm `case` `FOLLOW` không có `eat()`, nó rơi xuống `default:` và gọi `error(...)` thoát chương trình." },
@@ -235,6 +238,7 @@ void eat(TokenType tokenType) {
     id: "ch9-q12", type: "single", level: 2,
     tags: ["nhanh-follow", "follow", "kpl-parser"],
     stem: "Đối chiếu `compileTerm2` (trang 16, gồm 17 nhãn `case` trong tập `FOLLOW(Term2)`) với `compileExpression3` (luật `Expression3 → + Term Expression3 | - Term Expression3 | ε`, có 15 nhãn `FOLLOW`). **Hai token** nào có mặt trong `FOLLOW(Term2)` nhưng **không** có mặt trong `FOLLOW(Expression3)`?",
+    lookup: ["ch09-term"],
     options: [
       { id: "a", text: "`SB_PLUS` (`+`) và `SB_MINUS` (`-`)", why: "Đúng: trong `<Expression2> ::= <Term> <Expression3>`, sau `<Term>` là `<Expression3>` có `FIRST(Expression3) = {SB_PLUS, SB_MINUS, ε}`, nên `+` và `-` đi vào `FOLLOW(Term)` và `FOLLOW(Term2)`. Còn trong `Expression3`, `+` và `-` là hai nhánh `FIRST` chứ không thuộc `FOLLOW(Expression3)`." },
       { id: "b", text: "`SB_TIMES` (`*`) và `SB_SLASH` (`/`)", why: "Sai: `*` và `/` thuộc `FIRST(Term2)` và đi vào `FOLLOW(Factor)` / `FOLLOW(Arguments)` (19 token), không nằm trong `FOLLOW(Term2)`." },
@@ -248,6 +252,7 @@ void eat(TokenType tokenType) {
     id: "ch9-q13", type: "single", level: 2,
     tags: ["nhan-tu-trai-code", "lookahead", "kpl-parser"],
     stem: "Trong `compileFactor` (trang 14), vì sao ở nhánh `case TK_IDENT:`, hàm phải gọi `eat(TK_IDENT);` **trước** khi thực hiện lệnh `switch (lookAhead->tokenType)` kiểm tra `SB_LSEL` / `SB_LPAR`?",
+    lookup: ["ch09-factor"],
     options: [
       { id: "a", text: "Vì 3 nhánh bắt đầu bằng `TK_IDENT` là dạng `LL(2)`: phải tiêu thụ `TK_IDENT` trước để `lookAhead` chuyển sang token thứ 2 (`(.`, `(`, hoặc token theo sau) rồi mới phân biệt được bằng 1 lần `switch`", why: "Đúng: trước khi gọi `eat(TK_IDENT)`, `lookAhead` đang là `TK_IDENT`, chưa thể nhìn thấy `(.` hay `(`." },
       { id: "b", text: "Vì trong C không thể gọi `compileIndexes()` trước hàm `eat()`", why: "Sai: về mặt C hoàn toàn gọi được, nhưng nếu chưa `eat(TK_IDENT)` thì `lookAhead` vẫn là `TK_IDENT` nên không khớp `SB_LSEL`." },
@@ -261,6 +266,7 @@ void eat(TokenType tokenType) {
     id: "ch9-q14", type: "multi", level: 2, partial: true,
     tags: ["vong-lap-so-do", "de-quy-xuong", "nhanh-follow"],
     stem: "So sánh `compileTerm` viết theo **BNF đệ quy** (trang 16) với bản viết theo **chu trình sơ đồ dùng `while`** đã sửa đúng cú pháp C (trang 17). Chọn **tất cả** các nhận định đúng.",
+    lookup: ["ch09-term", "ch09-term-while"],
     options: [
       { id: "a", text: "Cả hai phiên bản đều đoán nhận đúng cùng một tập các biểu thức `<Term>` hợp lệ", why: "Đúng: vòng lặp `while (lookAhead == * || /)` khớp đúng chuỗi `Factor ( (* | /) Factor )*` như đệ quy phải `Term2`." },
       { id: "b", text: "Phiên bản `while` tránh được việc tạo thêm nhiều khung stack đệ quy khi biểu thức có nhiều phép nhân/chia liên tiếp", why: "Đúng: thay đệ quy đuôi `compileTerm2()` bằng vòng lặp tại chỗ." },
@@ -448,6 +454,7 @@ void compileProp(void) {
     id: "ch9-q21", type: "order", level: 3,
     tags: ["vet-goi-ham", "lookahead", "kpl-parser"],
     stem: "Sắp xếp **8 sự kiện** dưới đây theo đúng thứ tự thực thi khi gọi `compileTerm()` (phiên bản BNF trang 14–16) trên dòng token **mới** `a * 5 ;` (lúc bắt đầu, `lookAhead` đang trỏ vào `TK_IDENT(a)`).",
+    lookup: ["ch09-term", "ch09-factor"],
     items: [
       { id: "e1", text: "`compileTerm()` gọi `compileFactor()` (khi `lookAhead = a`)" },
       { id: "e2", text: "`compileFactor()` khớp `case TK_IDENT:` và gọi `eat(TK_IDENT)` (`lookAhead` sang `*`)" },
@@ -576,6 +583,7 @@ void compileProp(void) {
   }, {
     id: "ch9-q27", type: "scenario", level: 4,
     stem: "Quan sát sơ đồ `block` (trang 19) và đoạn code `compileBlock` rút gọn từ **slide trang 20**:\n```c\nvoid compileBlock(void) {\n  if (lookAhead->tokenType == KW_CONST) {\n    eat(KW_CONST);\n    while (lookAhead->tokenType == TK_IDENT) { eat(TK_IDENT); eat(SB_EQ); compileConstant(); eat(SB_SEMICOLON); }\n  else if (lookAhead->tokenType == KW_TYPE) {\n    eat(KW_TYPE);\n    while (lookAhead->tokenType == TK_IDENT) { eat(TK_IDENT); eat(SB_EQ); compileType(); eat(SB_SEMICOLON); }\n  else if (lookAhead->tokenType == KW_VAR) {\n    eat(KW_VAR);\n    while (lookAhead->tokenType == TK_IDENT) { eat(TK_IDENT); eat(SB_COLON); compileType(); eat(SB_SEMICOLON); }\n  while ((lookAhead->tokenType == KW_FUNCTION) || (lookAhead->tokenType == KW_PROCEDURE)) { ... }\n  else {\n    eat(KW_BEGIN);\n    compileStatement();\n    while (lookAhead->tokenType == SB_SEMICOLON) { eat(SB_SEMICOLON); compileStatement(); }\n    eat(KW_END);\n  }\n}\n```",
+    images: ["ch09-block"],
     parts: [{
       type: "multi",
       stem: "(1) Chọn **tất cả** các lỗi thật của đoạn code `compileBlock` trên slide trang 20 (bỏ qua phần `...` trong `FUNCTION`/`PROCEDURE`).",
@@ -618,6 +626,7 @@ void compileProp(void) {
   }, {
     id: "ch9-q28", type: "scenario", level: 4,
     stem: "Xét tương tác giữa `compileStatement` (trang 13) và `compileIfSt` (trong `2_Parser`, dòng 993–1007):\n```c\nvoid compileIfSt(void) {\n  eat(KW_IF); compileCondition(); eat(KW_THEN); compileStatement();\n  if (lookAhead->tokenType == KW_ELSE) compileElseSt();\n}\nvoid compileElseSt(void) { eat(KW_ELSE); compileStatement(); }\n```\nCho dòng lệnh KPL lồng nhau (đặt trong `BEGIN ... END`, có lệnh rỗng ngay sau `THEN` thứ hai):\n`IF c1 = 1 THEN IF c2 = 2 THEN ELSE x := 1;`",
+    lookup: ["ch09-statement"],
     parts: [{
       type: "single",
       stem: "(1) Khi `compileIfSt()` của lệnh `IF` **bên trong** (`IF c2 = 2 THEN ...`) gọi `compileStatement()` sau khi ăn `KW_THEN`, biến `lookAhead` đang là `KW_ELSE`. Điều gì xảy ra ngay trong `compileStatement()` đó?",
@@ -1490,6 +1499,7 @@ void compileVal(void) {
   }, {
     id: "ch9-q60", type: "single", level: 1, tags: ["khoi", "kpl"],
     stem: "Theo sơ đồ `block`, phần nào **bắt buộc** phải có trong mọi khối?",
+    images: ["ch09-block"],
     options: [
       { id: "a", text: "`BEGIN … END`", why: "Đúng: mọi đường đi trên sơ đồ đều qua phần này." },
       { id: "b", text: "Khai báo hằng `CONST`", why: "Có đường đi vòng qua." },
@@ -1502,6 +1512,7 @@ void compileVal(void) {
   }, {
     id: "ch9-q61", type: "order", level: 1, tags: ["khoi", "kpl"],
     stem: "Sắp xếp các phần của một khối KPL theo đúng thứ tự trên sơ đồ `block`.",
+    answerImages: ["ch09-block"],
     items: [
       { id: "s1", text: "`CONST`" },
       { id: "s2", text: "`TYPE`" },
