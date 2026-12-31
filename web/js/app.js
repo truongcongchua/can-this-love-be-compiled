@@ -141,13 +141,13 @@
         col('col-lg-7', h('div', { class: 'card' }, h('div', { class: 'card-body welcome' },
           h('div', null,
             h('h1', { class: 'mb-2' }, 'Chinh phục môn Xây dựng chương trình dịch'),
-            h('p', { class: 'text-secondary' }, 'Tổng hợp kiến thức theo bài, quiz từ dễ đến vận dụng cao, có đáp án và giải thích cho từng lựa chọn.'),
+            h('p', { class: 'text-secondary' }, 'Tổng hợp kiến thức theo chương, quiz từ dễ đến vận dụng cao, có đáp án và giải thích cho từng lựa chọn.'),
             h('div', { class: 'input-icon mb-3' }, h('span', { class: 'input-icon-addon' }, ico('magnifying-glass')), input),
             h('a', { class: 'btn btn-primary', href: '#/quick/mock' }, 'Bắt đầu thi thử')),
           treeArt()))),
         col('col-lg-5', h('div', { class: 'row row-cards row-deck' },
           col('col-6', statCard('book-open', chapters.length, 'Chương')),
-          col('col-6', statCard('list-checks', allQs.length, 'Câu (' + DATA.designedQuestions().length + ' bài · ' + DATA.examQuestions().length + ' đề cũ)')),
+          col('col-6', statCard('list-checks', allQs.length, 'Câu (' + DATA.designedQuestions().length + ' luyện theo chương · ' + DATA.examQuestions().length + ' đề cũ)')),
           col('col-6', statCard('check', seen.length, 'Câu đã làm')),
           col('col-6', statCard('target', accAll == null ? '–' : accAll + '%', 'Tỉ lệ đúng'))))),
       resumeCard(),
@@ -258,10 +258,10 @@
       card(h('div', { class: 'd-flex flex-wrap align-items-center justify-content-between gap-3' },
         h('div', null,
           h('h3', { class: 'mb-1' }, 'Kho đề cũ: ' + exams.length + ' bộ đề · ' + DATA.examQuestions().length + ' câu'),
-          h('div', { class: 'text-secondary' }, 'Luyện trọn vẹn từng đề theo đúng thứ tự gốc, hoặc chuyển sang Bộ trộn đề để gộp với ' + DATA.designedQuestions().length + ' câu tự thiết kế.')),
+          h('div', { class: 'text-secondary' }, 'Luyện trọn vẹn từng đề theo đúng thứ tự gốc, hoặc chuyển sang Bộ trộn đề để gộp với ' + DATA.designedQuestions().length + ' câu Luyện theo chương.')),
         h('div', { class: 'btn-list' },
           h('a', { class: 'btn btn-primary', href: '#/config' }, 'Mở bộ trộn đề'),
-          h('button', { type: 'button', class: 'btn', onclick: () => start(DATA.designedQuestions().slice(), 'practice', { title: 'Trọn bộ tự thiết kế (13 bài)' }) }, 'Luyện trọn bộ tự thiết kế')))),
+          h('button', { type: 'button', class: 'btn', onclick: () => start(DATA.designedQuestions().slice(), 'practice', { title: 'Luyện theo chương (cả 13 chương)' }) }, 'Luyện theo chương (cả 13 chương)')))),
       h('div', { class: 'row row-cards align-items-start' }, cards)));
   }
 
@@ -288,21 +288,21 @@
 
     const initBank = preChapter ? 'designed' : 'all';
     const bankItems = [
-      ['all', 'Cả hai (tự thiết kế + đề cũ · ' + allQs.length + ')'],
-      ['designed', 'Chỉ quiz tự thiết kế (' + DATA.designedQuestions().length + ')'],
+      ['all', 'Cả hai (luyện theo chương + đề cũ · ' + allQs.length + ')'],
+      ['designed', 'Chỉ luyện theo chương (' + DATA.designedQuestions().length + ')'],
       ['exam', 'Chỉ đề cũ / quiz ôn tập (' + DATA.examQuestions().length + ')']
     ];
     const ratioSelect = h('select', { class: 'form-select', name: 'ratio' },
       h('option', { value: 'free' }, 'Trộn tự do theo kho lọc'),
-      h('option', { value: '50-50' }, '50% tự thiết kế · 50% đề cũ'),
-      h('option', { value: '70-30' }, '70% tự thiết kế · 30% đề cũ'),
-      h('option', { value: '30-70' }, '30% tự thiết kế · 70% đề cũ'));
+      h('option', { value: '50-50' }, '50% luyện theo chương · 50% đề cũ'),
+      h('option', { value: '70-30' }, '70% luyện theo chương · 30% đề cũ'),
+      h('option', { value: '30-70' }, '30% luyện theo chương · 70% đề cũ'));
     const ratioWrap = h('label', { class: 'col-md-5 mt-3' }, h('span', { class: 'form-label' }, 'Tỉ lệ kết hợp nguồn'), ratioSelect);
 
     const tierSelect = h('select', { class: 'form-select', name: 'tier' },
       h('option', { value: 'all' }, 'Cơ bản và nâng cao'), h('option', { value: 'core' }, 'Chỉ cơ bản'), h('option', { value: 'adv' }, 'Chỉ nâng cao'));
     if (preChapter) tierSelect.value = 'core';
-    const tierWrap = h('label', { class: 'col-md-5 mt-3' }, h('span', { class: 'form-label' }, 'Phần câu hỏi (quiz tự thiết kế)'), tierSelect);
+    const tierWrap = h('label', { class: 'col-md-5 mt-3' }, h('span', { class: 'form-label' }, 'Phần câu hỏi (luyện theo chương)'), tierSelect);
 
     const bankCard = h('div', { class: 'card mb-3' },
       h('div', { class: 'card-header' }, h('h3', { class: 'card-title' }, '1. Nguồn câu hỏi')),
@@ -732,7 +732,7 @@
     };
     const tot = agg(), byBank = {}, byCh = {}, byLv = {}, byTy = {};
     all.forEach(q => { add({ t: tot }, 't', q); add(byBank, q.bank || 'designed', q); add(byCh, q.chapter, q); add(byLv, q.level, q); add(byTy, q.type, q); });
-    const bankLabel = { designed: 'Quiz tự thiết kế (13 bài)', exam: 'Đề cũ & Quiz ôn tập (5 bộ)' };
+    const bankLabel = { designed: 'Luyện theo chương (13 chương)', exam: 'Đề cũ & Quiz ôn tập (5 bộ)' };
     const acc = a => a.n ? pct(a.ok, a.n) + '%' : '–';
     const table = (title, keys, label, m, param) => tableCard(title, ['', 'Đã làm', 'Tiến độ', 'Tỉ lệ đúng', 'Đang sai'],
       keys.map(k => { const a = m[k] || agg(); return h('tr', null,
