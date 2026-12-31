@@ -129,11 +129,11 @@
       ],
       "source_answer": [],
       "answer": [
-        "c"
+        "d"
       ],
       "answer_mismatch": false,
-      "explanation": "Văn phạm KPL được thiết kế (sau khi khử đệ quy trái và nhân tử trái) là văn phạm LL(1) để phân tích bằng phương pháp đệ quy trên xuống với 1 token nhìn trước (`lookAhead`).",
-      "note": "",
+      "explanation": "Các luật của `AssignSt` và `Factor` vi phạm điều kiện LL(1) vì có nhiều vế phải cùng bắt đầu bằng `TK_IDENT` (Bài 8, trang 16). Sau khi biến đổi, chỉ cần nhìn trước 2 từ tố là chọn được luật, nên slide xếp vào LL(2) (Bài 8, trang 21 và 23).",
+      "note": "Slide chưa thống nhất: Bài 7 trang 17 xếp KPL vào nhóm LL(1). Câu 102 (đề quiz có dấu chấm đúng) xác nhận `Factor` vi phạm LL(1). Xét chặt theo BNF in ở Bài 4 thì văn phạm còn nhập nhằng (phương án B).",
       "source_json": "giua_ki_20261.json"
     },
     {
@@ -1085,11 +1085,11 @@
       ],
       "source_answer": [],
       "answer": [
-        "b"
+        "c"
       ],
       "answer_mismatch": false,
-      "explanation": "Tính toán biểu thức hằng trong thời gian dịch thay vì thời gian thực hiện là định nghĩa của kỹ thuật Tính giá trị hằng (constant folding).",
-      "note": "Đề gốc gõ nhầm 'biểu thức con chung' thay vì 'biểu thức hằng' (một số nguồn chọn Tối ưu cục bộ / Tối ưu trong khối cơ bản nếu hiểu theo cụm 'biểu thức con chung').",
+      "explanation": "Bài 12 trang 11 xếp việc loại bỏ biểu thức con chung vào tối ưu trong khối cơ bản.",
+      "note": "Độ tin cậy thấp. Cụm 'trong thời gian dịch thay vì thời gian thực hiện' lại là mô tả của tính giá trị hằng (phương án B), và câu tiếng Anh tương tự có đáp án là constant folding. Chọn C theo slide và để khớp câu 343 cùng nội dung.",
       "source_json": "cuoi_ki_20241.json"
     },
     {
@@ -1427,11 +1427,11 @@
       ],
       "source_answer": [],
       "answer": [
-        "c"
+        "d"
       ],
       "answer_mismatch": false,
-      "explanation": "Theo bài giảng IT3323, cả cây cú pháp/nhị phân, ký pháp hậu tố (Ba Lan sau) và mã kiểu Assembly/mã 3 địa chỉ đều có thể dùng làm biểu diễn trung gian.",
-      "note": "",
+      "explanation": "Bài 11 trang 4 nêu các dạng mã trung gian gồm cây cú pháp, ký pháp Ba Lan sau (hậu tố) và mã ba địa chỉ. Trong các phương án, chỉ ký pháp hậu tố được slide nêu đích danh.",
+      "note": "Slide chỉ nói mã ba địa chỉ tương tự Assembly, còn mã Assembly thuộc mã đích (Bài 2, trang 17). 'Cây nhị phân' đúng nếu hiểu là cây cú pháp của biểu thức. Câu 253 cùng nội dung cũng chọn hậu tố.",
       "source_json": "cuoi_ki_20241.json"
     },
     {
@@ -3101,11 +3101,11 @@
       ],
       "source_answer": [],
       "answer": [
-        "c"
+        "b"
       ],
       "answer_mismatch": false,
-      "explanation": "Có 10 loại từ tố (token): `program`, `ident`, `;`, `var`, `:`, `integer`, `begin`, `:=`, `end`, `.` và tổng cộng 23 lượt xuất hiện từ vị (lexeme): `program`, `ct1`, `;`, `var`, `y`, `:`, `integer`, `;`, `z`, `:`, `integer`, `;`, `begin`, `y`, `:=`, `readI`, `;`, `z`, `:=`, `y`, `;`, `end`, `.`.",
-      "note": "Lưu ý: Nếu đếm số từ vị phân biệt (không tính trùng lặp) thì là 13 từ vị (phương án B); đề trường thường dùng 23 (tổng số lexeme) hoặc 13 tùy quy ước.",
+      "explanation": "Đoạn mã có 10 loại từ tố: `program`, định danh, `;`, `var`, `:`, `integer`, `begin`, `:=`, `end`, `.`. Có 13 từ vị phân biệt: `program`, `ct1`, `;`, `var`, `y`, `:`, `integer`, `z`, `begin`, `:=`, `readI`, `end`, `.`.",
+      "note": "Đáp án theo cách đếm từ vị phân biệt, giống câu 320 (cùng đề, file gốc chọn B). Nếu đếm mọi lần xuất hiện thì được 23 từ vị (phương án C). Slide không quy định rõ cách đếm.",
       "source_json": "cuoi_ki_20241.json"
     },
     {
@@ -5812,11 +5812,11 @@
       ],
       "source_answer": [],
       "answer": [
-        "c"
+        "b"
       ],
       "answer_mismatch": false,
-      "explanation": "Có 10 loại từ tố (token): `program`, `ident`, `;`, `var`, `:`, `integer`, `begin`, `:=`, `end`, `.`. Đếm tất cả các lần xuất hiện từ vị (lexeme) trong đoạn mã: dòng 1 (3), dòng 2 (9), dòng 3 (1), dòng 4 (4), dòng 5 (4), dòng 6 (2) → tổng cộng 23 từ vị (nếu chỉ đếm các từ vị phân biệt thì là 13).",
-      "note": "File gốc không gạch chân đáp án nào; cuối câu có ghi chú: 'Các từ tố (Token): program ident ; var : integer begin := end .' (10) và 'Các từ vị (Lexeme): program ct1 ; var y : integer z begin := readI end .' (13 từ vị phân biệt, tổng lượt xuất hiện là 23).",
+      "explanation": "Đoạn mã có 10 loại từ tố: `program`, định danh, `;`, `var`, `:`, `integer`, `begin`, `:=`, `end`, `.`. Có 13 từ vị phân biệt: `program`, `ct1`, `;`, `var`, `y`, `:`, `integer`, `z`, `begin`, `:=`, `readI`, `end`, `.`.",
+      "note": "File gốc không gạch chân đáp án nào; cuối câu có ghi chú: 'Các từ tố (Token): program ident ; var : integer begin := end .' (10) và 'Các từ vị (Lexeme): program ct1 ; var y : integer z begin := readI end .' (13 từ vị phân biệt, tổng lượt xuất hiện là 23). Đáp án theo cách đếm từ vị phân biệt, giống câu 320 (cùng đề, file gốc chọn B). Nếu đếm mọi lần xuất hiện thì được 23 từ vị (phương án C). Slide không quy định rõ cách đếm.",
       "source_json": "trac_nghiem_co_huong_thay_hai.json"
     },
     {
@@ -9170,11 +9170,11 @@
         "d"
       ],
       "answer": [
-        "d"
+        "c"
       ],
-      "answer_mismatch": false,
-      "explanation": "Theo cấu trúc quản lý phạm vi lồng nhau (block-structured scope) được dạy trong môn IT3323 (Bài 10), bảng ký hiệu hoạt động theo cơ chế ngăn xếp (Stack): vào phạm vi mới thì đẩy lên, ra khỏi phạm vi thì loại bỏ.",
-      "note": "Ghi chú xanh trên ảnh: bài 10: bảng ký hiệu hđ như 1 stack.",
+      "answer_mismatch": true,
+      "explanation": "Bài 10 trang 15 nêu các cấu trúc dữ liệu cho bảng ký hiệu: danh sách liên kết, cây nhị phân tìm kiếm và bảng băm (thường dùng nhất). Trong các phương án chỉ có danh sách liên kết.",
+      "note": "Ghi chú xanh trên ảnh: bài 10: bảng ký hiệu hđ như 1 stack. Khác đáp án gạch chân (D). Stack mô tả cách vào và ra phạm vi, không nằm trong danh sách cấu trúc lưu trữ ở slide.",
       "source_json": "tong_hop_de_chua_ctd.json"
     },
     {
@@ -9429,11 +9429,11 @@
         "a"
       ],
       "answer": [
-        "a"
+        "b"
       ],
-      "answer_mismatch": false,
-      "explanation": "Trong KPL, chú thích bắt đầu bằng '(*' và phải kết thúc bằng '*)'. Chuỗi '(*1.)' không có '*)' kết thúc nên bộ phân tích từ vựng KPL báo lỗi ERR_ENDOFCOMMENT (lỗi từ vựng). Vì chuỗi không hợp lệ về mặt từ vựng nên đề chọn 0 (lưu ý: trước dấu '(*' bộ scanner quét được 5 từ tố là ac, :=, b, +, a rồi mới dừng do lỗi).",
-      "note": "Ghi chú tay trên ảnh: 'Lỗi' cạnh đáp án A) 0.",
+      "answer_mismatch": true,
+      "explanation": "Bộ phân tích từ vựng đọc được 5 từ tố `ac`, `:=`, `b`, `+`, `a`. Sau đó `(*` mở chú thích, nhưng `.)` không đóng được chú thích nên máy báo lỗi.",
+      "note": "Ghi chú tay trên ảnh: 'Lỗi' cạnh đáp án A) 0. Khác đáp án gạch chân (A). Chọn B để khớp câu 19: cùng dãy ký tự và không có phương án 0. Phương án 0 chỉ hợp lý nếu coi cả dãy là lỗi. Đừng nhầm với câu 244, ở đó cả dãy nằm trong chú thích nên có 0 từ tố.",
       "source_json": "tong_hop_de_chua_ctd.json"
     },
     {
@@ -10873,11 +10873,11 @@
         "b"
       ],
       "answer": [
-        "b"
+        "d"
       ],
-      "answer_mismatch": false,
-      "explanation": "Bộ phân tích từ vựng chỉ tách dòng ký tự thành dãy từ tố dựa trên biểu thức chính quy/FA và không cần quan tâm đến văn phạm phi ngữ cảnh của ngôn ngữ. A sai vì FA không đệ quy; C sai vì FA có thể có nhiều trạng thái kết thúc; D sai vì biểu thức chính quy (không phải tập chính quy) dùng để biểu diễn dạng từ tố.",
-      "note": "",
+      "answer_mismatch": true,
+      "explanation": "Các từ tố được mô tả bằng tập chính quy (Bài 3 trang 7, Bài 5 trang 11). A sai vì ôtômat hữu hạn không xử lý được ngoặc lồng nhau; C sai vì ôtômat có thể có nhiều trạng thái kết thúc.",
+      "note": "Khác đáp án gạch chân (B). B chỉ đúng nếu 'văn phạm' được hiểu là cú pháp câu lệnh. Câu 72 và 147 cùng nội dung cũng chọn D.",
       "source_json": "tong_hop_de_chua_ctd.json"
     },
     {
@@ -11132,11 +11132,11 @@
         "c"
       ],
       "answer": [
-        "c"
+        "b"
       ],
-      "answer_mismatch": false,
-      "explanation": "Văn phạm S → aB | bA | ε, A → aS | bAA, B → b là văn phạm nhập nhằng (ví dụ xâu 'bbabaa' có hai cây phân tích khác nhau: bb(aba)(a) và bb(a)(baa)), và mọi văn phạm nhập nhằng đều không thể là LL(1).",
-      "note": "",
+      "answer_mismatch": true,
+      "explanation": "FIRST(S) = {a, b, ε} và FOLLOW(S) = {a, b, $} có chung a và b, trong khi S sinh được ε. Vậy văn phạm vi phạm điều kiện LL(1) (Bài 8, trang 11).",
+      "note": "Khác đáp án gạch chân (C). C cũng đúng về lý thuyết: xâu `bbabaa` có hai cây phân tích. Chọn B vì đây là lý do trực tiếp, và để khớp câu 79, 154 cùng nội dung.",
       "source_json": "tong_hop_de_chua_ctd.json"
     },
     {
