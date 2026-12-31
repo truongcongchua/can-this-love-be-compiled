@@ -736,7 +736,7 @@ void compileItems(void) {
       explanation: "`FOLLOW(Fields2) = FOLLOW(Fields) = FOLLOW(SelList) = {KW_FROM}`; từ `Fields → Field Fields2` và `Fields2 → , Field Fields2`, `FOLLOW(Field2) = FOLLOW(Field) = (FIRST(Fields2)\\{ε}) ∪ FOLLOW(Fields2) = {SB_COMMA, KW_FROM}`."
     }, {
       type: "single",
-      stem: "(3) Đoạn code C nào cài đặt đúng `compileFields2()`, hàm ứng với luật `Fields2 → SB_COMMA Field Fields2 | ε`, theo cách BNF dùng `FOLLOW`?",
+      stem: "(3) Luật `Fields2 → SB_COMMA Field Fields2 | ε` được cài đặt bằng hàm `compileFields2()`. Đoạn code C nào đúng, nếu viết theo kiểu `compileTerm2()` ở slide trang 16 (dùng `switch`; gặp token thuộc `FOLLOW(Fields2)` thì chọn vế `ε`)?",
       options: [
         {
           id: "a",
