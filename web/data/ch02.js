@@ -65,6 +65,7 @@ DATA.add({
   {
     id: "ch2-q01", type: "single", level: 1, tags: ["cac-pha-bien-dich"],
     stem: "Theo sơ đồ các thành phần chính của trình biên dịch (tr.2–3), **đầu vào trực tiếp** của Bộ phân tích từ vựng và Bộ phân tích cú pháp lần lượt là gì?",
+    answerImages: ["ch02-thanh-phan"],
     options: [
       { id: "a", text: "Bộ phân tích từ vựng nhận từng **ký tự** của chương trình nguồn; Bộ phân tích cú pháp nhận dãy **từ tố (token)**", why: "Đúng theo chú thích \"xem xét từng ký tự\" và \"xem xét từng từ tố\" ở trang 2–3." },
       { id: "b", text: "Bộ phân tích từ vựng nhận dãy **từ tố (token)**; Bộ phân tích cú pháp nhận từng **ký tự**", why: "Sai: đã đảo ngược đầu vào của hai bộ phân tích." },
@@ -130,6 +131,7 @@ DATA.add({
   {
     id: "ch2-q06", type: "order", level: 2, tags: ["cac-pha-bien-dich"],
     stem: "Theo sơ đồ quá trình dịch một câu lệnh (tr.5), hãy sắp xếp **6 pha của trình biên dịch** theo đúng thứ tự thực hiện từ đầu vào mã nguồn đến đầu ra mã máy.",
+    answerImages: ["ch02-qua-trinh"],
     items: [
       { id: "p1", text: "Phân tích từ vựng" },
       { id: "p2", text: "Phân tích cú pháp" },
@@ -144,6 +146,7 @@ DATA.add({
   }, {
     id: "ch2-q07", type: "table", level: 2, mode: "text", tags: ["cac-pha-bien-dich"],
     stem: "Xét ví dụ dịch câu lệnh `Position := Initial + Rate * 60` ở trang 5. Ghép từng **kết quả đầu ra** dưới đây với đúng **pha** đã tạo ra nó. Gõ mã: `TV` = Phân tích từ vựng, `CP` = Phân tích cú pháp, `NN` = Phân tích ngữ nghĩa, `MG` = Sinh mã trung gian, `TU` = Tối ưu mã.",
+    answerImages: ["ch02-qua-trinh"],
     corner: "Kết quả trung gian trên sơ đồ tr.5", cols: ["Mã pha tạo ra"],
     rows: [
       "id1 := id2 + id3 * num",
@@ -158,6 +161,7 @@ DATA.add({
   }, {
     id: "ch2-q08", type: "table", level: 2, mode: "text", tags: ["tu-to-lexeme"],
     stem: "Dựa vào bảng các loại từ tố trong slide trang 7, hãy phân loại 5 **thể hiện (lexeme)** sau vào đúng **loại từ tố**. Gõ mã: `DD` = Định danh, `TK` = Từ khóa, `SO` = Số, `TT` = Toán tử, `PC` = Dấu phân cách.",
+    lookup: ["ch02-loai-tu-to"],
     corner: "Thể hiện (lexeme)", cols: ["Loại từ tố"],
     rows: ["chuongtrinh", "else", "-2.3E10", "==", ";"],
     answer: { "0|0": "DD", "1|0": "TK", "2|0": "SO", "3|0": "TT", "4|0": "PC" },
@@ -166,6 +170,7 @@ DATA.add({
   }, {
     id: "ch2-q09", type: "single", level: 2, tags: ["cay-cu-phap"],
     stem: "Quan sát cây phân tích cú pháp của câu lệnh `Position := Initial + Rate * 60` (tr.9–10, 13). Nhận định nào sau đây **đúng**?",
+    images: ["ch02-cay"],
     options: [
       { id: "a", text: "Xây dựng được cây có gốc `<assignment>` và các lá khớp dãy từ tố `id := id + id * num` chứng tỏ câu lệnh đúng về mặt cú pháp", why: "Đúng theo nguyên lý trang 9 và cây minh họa trang 10." },
       { id: "b", text: "Xây dựng được cây phân tích cú pháp chứng tỏ câu lệnh đã đúng cả về cú pháp lẫn ngữ nghĩa", why: "Sai: cây phân tích cú pháp chỉ kiểm chứng phần cú pháp; ngữ nghĩa được kiểm tra khi duyệt cây ở Pha 3." },
@@ -186,6 +191,7 @@ DATA.add({
   }, {
     id: "ch2-q11", type: "single", level: 2, tags: ["phan-tich-ngu-nghia"],
     stem: "Trong sơ đồ dịch câu lệnh `Position := Initial + Rate * 60` (tr.5), vì sao pha **Phân tích ngữ nghĩa** lại chèn thêm nút `inttoreal(60)` vào cây?",
+    images: ["ch02-qua-trinh"],
     options: [
       { id: "a", text: "Vì các biến được khai báo kiểu thực (`real`) còn `60` là hằng nguyên, nên cần ép kiểu `60` sang `real` để các phép toán nhất quán kiểu", why: "Đúng: pha ngữ nghĩa kiểm tra kiểu và bổ sung chuyển đổi kiểu trước khi sinh mã." },
       { id: "b", text: "Vì bộ phân tích từ vựng nhận nhầm `60` thành định danh nên pha ngữ nghĩa phải đổi lại", why: "Sai: bộ từ vựng đã nhận đúng `60` là `num`." },
@@ -198,6 +204,7 @@ DATA.add({
   }, {
     id: "ch2-q12", type: "multi", level: 2, partial: true, tags: ["toi-uu-ma-tong-quan", "ma-trung-gian-tong-quan"],
     stem: "Quan sát bước chuyển từ **Mã trung gian** sang **Mã sau tối ưu** ở trang 5:\n```\nMã trung gian (4 lệnh)            Sau tối ưu (2 lệnh)\ntemp1 := inttoreal(60)            temp1 := id3 * 60.0\ntemp2 := id3 * temp1              id1 := id2 + temp1\ntemp3 := id2 + temp2\nid1 := temp3\n```\nChọn **tất cả** các nhận định đúng về bước tối ưu này.",
+    answerImages: ["ch02-qua-trinh"],
     options: [
       { id: "a", text: "Đã tính trước phép chuyển đổi `inttoreal(60)` thành hằng số thực `60.0` lúc biên dịch", why: "Đúng: thay vì gọi `inttoreal(60)` khi chạy, hằng `60.0` được dùng trực tiếp." },
       { id: "b", text: "Đã loại bỏ biến tạm `temp3` dư thừa bằng cách gán trực tiếp kết quả phép cộng vào `id1`", why: "Đúng: hai lệnh `temp3 := id2 + temp2; id1 := temp3` được gộp gọn thành `id1 := id2 + temp1`." },
@@ -312,6 +319,7 @@ temp1 := id3 * {{b3}}
   }, {
     id: "ch2-q19", type: "scenario", level: 4, tags: ["sinh-ma-dich-tong-quan", "toi-uu-ma-tong-quan", "cac-pha-bien-dich"],
     stem: "Trên sơ đồ dịch câu lệnh ở trang 5, cột bên trái ghi đoạn mã của **Bộ sinh mã** (5 dòng lệnh Assembly cho `temp1 := id3 * 60.0; id1 := id2 + temp1`) như sau:\n```\n1) MOVF id3, R2\n2) MULF #60.0, R\n3) MOVF id2, R1\n4) ADDF R2, R1\n5) MOVF R1, id1\n```",
+    images: ["ch02-qua-trinh"],
     parts: [{
       type: "single",
       stem: "(a) Đoạn mã trên slide bị một lỗi in ở dòng nào, và sửa lại như thế nào mới khớp đúng với các dòng lệnh còn lại?",
@@ -733,7 +741,7 @@ temp1 := id3 * {{b3}}
     ref: "Bài 2 tr.7"
   }, {
     id: "ch2-q37", type: "order", level: 2, tags: ["cay-cu-phap", "bnf"],
-    stem: "Dùng tập luật ở trang 5 để đưa câu `id := id + num` về ký hiệu đầu. Sắp xếp các dạng thu được theo đúng thứ tự.",
+    stem: "Cho tập luật (Bài 2 tr.5):\n```\n<assignment> → id := <expression>\n<expression> → <expression> + <expression>\n             | <expression> * <expression>\n             | id | num\n```\nDùng tập luật này để đưa câu `id := id + num` về ký hiệu đầu. Sắp xếp các dạng thu được theo đúng thứ tự.",
     items: [
       { id: "s1", text: "`id := id + num`" },
       { id: "s2", text: "`id := <expression> + num`" },
@@ -746,7 +754,7 @@ temp1 := id3 * {{b3}}
     ref: "Bài 2 tr.5, 13"
   }, {
     id: "ch2-q38", type: "single", level: 2, tags: ["cay-cu-phap"],
-    stem: "Theo tập luật ở trang 5, cây phân tích cú pháp của `id := id * num` có bao nhiêu nút nhãn `<expression>`?",
+    stem: "Cho tập luật (Bài 2 tr.5):\n```\n<assignment> → id := <expression>\n<expression> → <expression> + <expression>\n             | <expression> * <expression>\n             | id | num\n```\nTheo tập luật này, cây phân tích cú pháp của `id := id * num` có bao nhiêu nút nhãn `<expression>`?",
     options: [
       { id: "a", text: "3", why: "Đúng: một nút cho cả phép nhân, hai nút cho hai toán hạng." },
       { id: "b", text: "1", why: "Mới đếm nút của cả phép nhân." },

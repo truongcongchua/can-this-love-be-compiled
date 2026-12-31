@@ -53,12 +53,12 @@ Phương án đúng có dấu ✔; chữ nghiêng là lời giải thích của 
 - 1 — *Bỏ sót các định danh ở vế phải.*
 - Giải thích chung: Bộ từ vựng đưa ra một từ tố cho **mỗi lần** gặp một thể hiện.
 
-**q37 · mức 2 · sắp xếp · tr.5, 13** — Dùng tập luật ở trang 5 để đưa câu `id := id + num` về ký hiệu đầu. Sắp xếp các dạng thu được theo đúng thứ tự.
+**q37 · mức 2 · sắp xếp · tr.5, 13** — (Đề chép đủ tập luật trang 5.) Dùng tập luật này để đưa câu `id := id + num` về ký hiệu đầu. Sắp xếp các dạng thu được theo đúng thứ tự.
 
 - Thứ tự đúng: `id := id + num` → `id := <expression> + num` → `id := <expression> + <expression>` → `id := <expression>` → `<assignment>`
 - Giải thích chung: Mỗi bước thay một vế phải bằng vế trái của luật. Về được `<assignment>` nên câu đúng cú pháp.
 
-**q38 · mức 2 · chọn 1 · tr.5, 10** — Theo tập luật ở trang 5, cây phân tích cú pháp của `id := id * num` có bao nhiêu nút nhãn `<expression>`?
+**q38 · mức 2 · chọn 1 · tr.5, 10** — (Đề chép đủ tập luật trang 5.) Theo tập luật này, cây phân tích cú pháp của `id := id * num` có bao nhiêu nút nhãn `<expression>`?
 
 - ✔ 3 — *Đúng: một nút cho cả phép nhân, hai nút cho hai toán hạng.*
 - 1 — *Mới đếm nút của cả phép nhân.*
