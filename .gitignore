@@ -13,4 +13,5 @@ Thumbs.db
 
 # Unrelated local assets
 E-learning-v1.0.0/
-web/images/
+web/images/*
+!web/images/ch[0-9][0-9]/
