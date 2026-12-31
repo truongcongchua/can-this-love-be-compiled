@@ -249,6 +249,7 @@ DATA.addExam({
       "stem": "Số biến trung gian cần dùng để sinh mã trung gian cho biểu thức q+r/3+s-t*5+u*v/w ít nhất là",
       "explanation": "Biểu thức q + r/3 + s - t*5 + u*v/w gồm 8 phép toán hai ngôi (+, /, +, -, *, +, *, /). Khi sinh mã ba địa chỉ (mỗi lệnh ứng với một phép toán và gán vào một biến tạm mới), cần 8 biến trung gian (t1..t8).",
       "ref": "Compiler - quiz.pdf · Trang 8",
+      "note": "Đề lỏng: kết quả 8 ứng với cách sinh mã dùng một biến trung gian mới cho mỗi phép toán. Nếu được dùng lại biến trung gian thì chỉ cần 2 biến.",
       "type": "single",
       "options": [
         {

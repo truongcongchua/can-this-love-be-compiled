@@ -2043,6 +2043,7 @@ DATA.addExam({
       "explanation": "Ba quy tắc xác định lệnh đầu (leader) của khối cơ bản gồm: (1) lệnh đầu chương trình/chương trình con, (2) lệnh là đích của lệnh goto, (3) lệnh ngay sau lệnh goto. 'Lệnh đầu của chu trình' không phải là một quy tắc định nghĩa lệnh đầu (tuy thực tế thường trùng với đích goto).",
       "ref": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 2 · Câu 14",
       "section": "Đề 2 (trang 9–12)",
+      "note": "Đề lỏng: lệnh đầu của chu trình thường là đích của một lệnh goto (lệnh quay lại đầu vòng lặp), khi đó nó vẫn đứng đầu khối được. Giữ đáp án gốc vì đây là phương án duy nhất không nằm trong 3 quy tắc xác định lệnh đầu khối.",
       "type": "single",
       "options": [
         {
@@ -3150,6 +3151,7 @@ DATA.addExam({
       "explanation": "Theo 3 quy tắc xác định lệnh đầu (leader) của khối cơ bản, 'Lệnh đầu của chu trình' không nằm trong định nghĩa quy tắc xác định lệnh đầu (khác với B, C, D).",
       "ref": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 6",
       "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
+      "note": "Đề lỏng: lệnh đầu của chu trình thường là đích của một lệnh goto (lệnh quay lại đầu vòng lặp), khi đó nó vẫn đứng đầu khối được. Giữ đáp án gốc vì đây là phương án duy nhất không nằm trong 3 quy tắc xác định lệnh đầu khối.",
       "type": "single",
       "options": [
         {
@@ -4075,7 +4077,6 @@ DATA.addExam({
       "explanation": "Linker (trình liên kết) là công cụ kết nối các module (tệp mã đối tượng) của chương trình thành chương trình thực thi.",
       "ref": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 33",
       "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
-      "note": "Trên ảnh trang 15 câu 33 không được tô highlight vàng đáp án.",
       "type": "single",
       "options": [
         {
@@ -4283,7 +4284,6 @@ DATA.addExam({
       "explanation": "Khi chuỗi khớp với keywords[i].string, hàm checkKeyword trả về keywords[i].tokenType.",
       "ref": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 3 · Câu 39",
       "section": "Đề 3 – Cuối kỳ 2015-2016 (trang 13–16)",
-      "note": "Trên ảnh trang 15 câu 39 không được tô highlight vàng đáp án.",
       "type": "single",
       "options": [
         {

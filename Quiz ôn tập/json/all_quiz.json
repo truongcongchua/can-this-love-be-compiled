@@ -3419,7 +3419,7 @@
       ],
       "answer_mismatch": false,
       "explanation": "Biểu thức q + r/3 + s - t*5 + u*v/w gồm 8 phép toán hai ngôi (+, /, +, -, *, +, *, /). Khi sinh mã ba địa chỉ (mỗi lệnh ứng với một phép toán và gán vào một biến tạm mới), cần 8 biến trung gian (t1..t8).",
-      "note": "",
+      "note": "Đề lỏng: kết quả 8 ứng với cách sinh mã dùng một biến trung gian mới cho mỗi phép toán. Nếu được dùng lại biến trung gian thì chỉ cần 2 biến.",
       "source_json": "compiler_quiz.json"
     },
     {
@@ -4858,7 +4858,7 @@
       ],
       "answer_mismatch": false,
       "explanation": "Theo 3 quy tắc xác định lệnh đầu (leader) của khối cơ sở: (1) lệnh đầu chương trình/chương trình con, (2) lệnh là đích đến của lệnh nhảy (goto có/không điều kiện), (3) lệnh ngay sau lệnh nhảy (goto có/không điều kiện). Do đó B, C, D đều là lệnh đầu khối; A không nằm trong quy tắc xác định lệnh đầu khối.",
-      "note": "Ghi chú trong file gốc sau đáp án A: '(Lệnh đầu luôn không có chu trình)'.",
+      "note": "Đề lỏng: lệnh đầu của chu trình thường là đích của một lệnh goto (lệnh quay lại đầu vòng lặp), khi đó nó vẫn đứng đầu khối được. Giữ đáp án gốc vì đây là phương án duy nhất không nằm trong 3 quy tắc xác định lệnh đầu khối. Ghi chú trong file gốc sau đáp án A: '(Lệnh đầu luôn không có chu trình)'.",
       "source_json": "trac_nghiem_co_huong_thay_hai.json"
     },
     {
@@ -10584,7 +10584,7 @@
       ],
       "answer_mismatch": false,
       "explanation": "Ba quy tắc xác định lệnh đầu (leader) của khối cơ bản gồm: (1) lệnh đầu chương trình/chương trình con, (2) lệnh là đích của lệnh goto, (3) lệnh ngay sau lệnh goto. 'Lệnh đầu của chu trình' không phải là một quy tắc định nghĩa lệnh đầu (tuy thực tế thường trùng với đích goto).",
-      "note": "",
+      "note": "Đề lỏng: lệnh đầu của chu trình thường là đích của một lệnh goto (lệnh quay lại đầu vòng lặp), khi đó nó vẫn đứng đầu khối được. Giữ đáp án gốc vì đây là phương án duy nhất không nằm trong 3 quy tắc xác định lệnh đầu khối.",
       "source_json": "tong_hop_de_chua_ctd.json"
     },
     {
@@ -11768,7 +11768,7 @@
       ],
       "answer_mismatch": false,
       "explanation": "Theo 3 quy tắc xác định lệnh đầu (leader) của khối cơ bản, 'Lệnh đầu của chu trình' không nằm trong định nghĩa quy tắc xác định lệnh đầu (khác với B, C, D).",
-      "note": "",
+      "note": "Đề lỏng: lệnh đầu của chu trình thường là đích của một lệnh goto (lệnh quay lại đầu vòng lặp), khi đó nó vẫn đứng đầu khối được. Giữ đáp án gốc vì đây là phương án duy nhất không nằm trong 3 quy tắc xác định lệnh đầu khối.",
       "source_json": "tong_hop_de_chua_ctd.json"
     },
     {
@@ -12759,13 +12759,15 @@
           "text": "là công cụ để soạn thảo chương trình"
         }
       ],
-      "source_answer": [],
+      "source_answer": [
+        "b"
+      ],
       "answer": [
         "b"
       ],
       "answer_mismatch": false,
       "explanation": "Linker (trình liên kết) là công cụ kết nối các module (tệp mã đối tượng) của chương trình thành chương trình thực thi.",
-      "note": "Trên ảnh trang 15 câu 33 không được tô highlight vàng đáp án.",
+      "note": "",
       "source_json": "tong_hop_de_chua_ctd.json"
     },
     {
@@ -12979,13 +12981,15 @@
           "text": "TK_CHAR"
         }
       ],
-      "source_answer": [],
+      "source_answer": [
+        "b"
+      ],
       "answer": [
         "b"
       ],
       "answer_mismatch": false,
       "explanation": "Khi chuỗi khớp với keywords[i].string, hàm checkKeyword trả về keywords[i].tokenType.",
-      "note": "Trên ảnh trang 15 câu 39 không được tô highlight vàng đáp án.",
+      "note": "",
       "source_json": "tong_hop_de_chua_ctd.json"
     },
     {

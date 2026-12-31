@@ -507,7 +507,7 @@
       ],
       "answer_mismatch": false,
       "explanation": "Theo 3 quy tắc xác định lệnh đầu (leader) của khối cơ sở: (1) lệnh đầu chương trình/chương trình con, (2) lệnh là đích đến của lệnh nhảy (goto có/không điều kiện), (3) lệnh ngay sau lệnh nhảy (goto có/không điều kiện). Do đó B, C, D đều là lệnh đầu khối; A không nằm trong quy tắc xác định lệnh đầu khối.",
-      "note": "Ghi chú trong file gốc sau đáp án A: '(Lệnh đầu luôn không có chu trình)'."
+      "note": "Đề lỏng: lệnh đầu của chu trình thường là đích của một lệnh goto (lệnh quay lại đầu vòng lặp), khi đó nó vẫn đứng đầu khối được. Giữ đáp án gốc vì đây là phương án duy nhất không nằm trong 3 quy tắc xác định lệnh đầu khối. Ghi chú trong file gốc sau đáp án A: '(Lệnh đầu luôn không có chu trình)'."
     },
     {
       "id": "tn-b1-q15",

@@ -2126,7 +2126,7 @@
       ],
       "answer_mismatch": false,
       "explanation": "Ba quy tắc xác định lệnh đầu (leader) của khối cơ bản gồm: (1) lệnh đầu chương trình/chương trình con, (2) lệnh là đích của lệnh goto, (3) lệnh ngay sau lệnh goto. 'Lệnh đầu của chu trình' không phải là một quy tắc định nghĩa lệnh đầu (tuy thực tế thường trùng với đích goto).",
-      "note": ""
+      "note": "Đề lỏng: lệnh đầu của chu trình thường là đích của một lệnh goto (lệnh quay lại đầu vòng lặp), khi đó nó vẫn đứng đầu khối được. Giữ đáp án gốc vì đây là phương án duy nhất không nằm trong 3 quy tắc xác định lệnh đầu khối."
     },
     {
       "id": "th-d2-q15",
@@ -3278,7 +3278,7 @@
       ],
       "answer_mismatch": false,
       "explanation": "Theo 3 quy tắc xác định lệnh đầu (leader) của khối cơ bản, 'Lệnh đầu của chu trình' không nằm trong định nghĩa quy tắc xác định lệnh đầu (khác với B, C, D).",
-      "note": ""
+      "note": "Đề lỏng: lệnh đầu của chu trình thường là đích của một lệnh goto (lệnh quay lại đầu vòng lặp), khi đó nó vẫn đứng đầu khối được. Giữ đáp án gốc vì đây là phương án duy nhất không nằm trong 3 quy tắc xác định lệnh đầu khối."
     },
     {
       "id": "th-d3-q07",
@@ -4242,13 +4242,15 @@
           "text": "là công cụ để soạn thảo chương trình"
         }
       ],
-      "source_answer": [],
+      "source_answer": [
+        "b"
+      ],
       "answer": [
         "b"
       ],
       "answer_mismatch": false,
       "explanation": "Linker (trình liên kết) là công cụ kết nối các module (tệp mã đối tượng) của chương trình thành chương trình thực thi.",
-      "note": "Trên ảnh trang 15 câu 33 không được tô highlight vàng đáp án."
+      "note": ""
     },
     {
       "id": "th-d3-q34",
@@ -4456,13 +4458,15 @@
           "text": "TK_CHAR"
         }
       ],
-      "source_answer": [],
+      "source_answer": [
+        "b"
+      ],
       "answer": [
         "b"
       ],
       "answer_mismatch": false,
       "explanation": "Khi chuỗi khớp với keywords[i].string, hàm checkKeyword trả về keywords[i].tokenType.",
-      "note": "Trên ảnh trang 15 câu 39 không được tô highlight vàng đáp án."
+      "note": ""
     },
     {
       "id": "th-d3-q40",
