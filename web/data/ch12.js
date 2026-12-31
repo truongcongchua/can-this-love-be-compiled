@@ -180,6 +180,7 @@ DATA.add({
   }, {
     id: "ch12-q09", type: "single", level: 2, tags: ["khoi-co-ban", "leader"],
     stem: "**Tính 1 bước (ví dụ slide).** Trong bảng phân chia khối cơ bản Quick Sort (tr.17), xét 3 dòng liên tiếp:\n```\n(12) if t5 > v goto (9)\n(13) if i >= j goto (23)\n(14) t6 = 4 * i\n```\nVì sao lệnh `(13)` tạo thành một khối cơ bản `B4` chỉ gồm **duy nhất 1 lệnh**?",
+    answerImages: ["ch12-khoi"],
     options: [
       { id: "a", text: "Vì `(13)` là leader theo quy tắc (iii) (đi sau lệnh nhảy `(12)`), và `(14)` cũng là leader theo quy tắc (iii) (đi sau lệnh nhảy `(13)`)", why: "Đúng: khối của `(13)` dừng ngay trước leader kế tiếp là `(14)`, nên `B4` chỉ có đúng lệnh `(13)`." },
       { id: "b", text: "Vì bản thân mọi lệnh `if ... goto` luôn đứng một mình thành một khối cơ bản", why: "Sai: ngay ở phía trên, `(8) if t3 < v goto (5)` nằm chung khối `B2` với `(5), (6), (7)`." },
@@ -192,6 +193,7 @@ DATA.add({
   }, {
     id: "ch12-q10", type: "cloze", level: 2, tags: ["truyen-hang", "ma-chet", "khoi-co-ban"],
     stem: "**Tính 1 bước (ví dụ slide).** Hoàn thành quá trình **truyền hằng** và loại mã chết trong khối cơ bản ở trang 13 (khi chưa biết `i` có được dùng ở khối sau hay không):",
+    answerImages: ["ch12-truyen-hang"],
     code: `// Trước tối ưu:
 // i = 4
 // t1 = i + 1
@@ -224,6 +226,7 @@ a[{{b3}}] = t2`,
   }, {
     id: "ch12-q12", type: "single", level: 2, tags: ["cfg", "khoi-co-ban"],
     stem: "**Tính 1 bước (ví dụ slide).** Quan sát đồ thị dòng điều khiển (CFG) của Quick Sort ở trang 18, tập các cung đi ra từ khối `B4` (`if i >= j goto B6`) và khối `B5` (kết thúc bằng `goto B2`) là gì?",
+    images: ["ch12-cfg"],
     options: [
       { id: "a", text: "`B4` có 2 cung `B4 → B5`, `B4 → B6`; `B5` chỉ có **1 cung** `B5 → B2`", why: "Đúng theo trang 18: `B4` là nhảy có điều kiện nên rẽ 2 hướng (`B6` nếu đúng, rơi xuống `B5` nếu sai); `B5` kết thúc bằng `goto B2` không điều kiện nên chỉ đi tới `B2`." },
       { id: "b", text: "`B4` có 2 cung `B4 → B5`, `B4 → B6`; `B5` có 2 cung `B5 → B2` và `B5 → B6`", why: "Sai: `B5` kết thúc bằng `goto B2` không điều kiện, không bao giờ rơi thẳng sang khối liền sau là `B6`." },
@@ -1019,6 +1022,7 @@ B2: t3 := a[t2]
   }, {
     id: "ch12-q49", type: "single", level: 1, tags: ["khoi-co-ban"],
     stem: "Mã ba địa chỉ của Quick Sort trên slide (30 lệnh) được chia thành bao nhiêu khối cơ bản?",
+    answerImages: ["ch12-khoi"],
     options: [
       { id: "a", text: "6 khối", why: "Đúng: từ `B1` tới `B6`." },
       { id: "b", text: "4 khối", why: "Thiếu hai khối sau lệnh `if i >= j`." },
