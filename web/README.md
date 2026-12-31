@@ -74,7 +74,7 @@ DATA.add({
   }]
 });
 ```
-Mỗi loại câu cần các trường riêng: `blanks` và `{{id}}` trong `code` cho `cloze`; `rows`, `cols`, `answer` dạng `"hàng|cột"` cho `table` (thêm `placeholder` cùng dạng khoá nếu muốn gợi ý mờ riêng cho từng ô); `items`, `answerOrder` cho `order`; `parts` cho `scenario`. Xem `web/data/sample.js` để có ví dụ của cả 6 loại.
+Mỗi loại câu cần các trường riêng: `blanks` và `{{id}}` trong `code` cho `cloze`; `rows`, `cols`, `answer` dạng `"hàng|cột"` cho `table` (thêm `placeholder` cùng dạng khoá nếu muốn gợi ý mờ riêng cho từng ô); `items`, `answerOrder` cho `order`; `parts` cho `scenario`. Câu nào (và ý con nào của `scenario`) cũng có thể gọi ảnh, bảng luật, mã của slide bằng khóa khai báo trong `web/data/_figures.js`: `images` hiện ngay dưới đề, `lookup` là khối tra cứu gập lại, `answerImages` hiện sau khi chấm. Ví dụ: `images: ["ch08-factor"]`. Xem `web/data/sample.js` để có ví dụ của cả 6 loại.
 
 ## Kiểm tra dữ liệu
 ```bash

@@ -60,6 +60,12 @@ Giới hạn: con số % phụ thuộc cách tách ý, nên danh sách ý phải
 - **Tự luận từng bước:** dùng loại `scenario` có sẵn với `essay: true`; các câu con là điểm kiểm tra, lời giải đầy đủ từng bước nằm trong `explanation`.
 - **Bài làm mẫu:** mỗi bài tự luận có thêm trường `solution`, là bài giải chép được vào bài thi: nêu định nghĩa hoặc công thức dùng, lập luận từng ý, kết luận; không nhắc số trang slide hay câu kiểm tra. Thang điểm, cách khác được chấp nhận, lỗi hay gặp và nguồn để ở `explanation`. `validate.js` kiểm việc này.
 - **Nội dung ngoài slide:** thêm trường `ext: true` (cả câu) hoặc `ext: "part"` (một phần; với `scenario` thì gắn thêm `ext: true` ở ý vượt slide nếu xác định được). Web hiện nhãn ở đầu câu. Không viết "mở rộng ngoài slide" trong `stem` (`validate.js` kiểm); phần giải thích vượt ở chỗ nào để trong `explanation`. Câu chỉ dùng ví dụ mới thì không gắn.
+- **Câu tự đủ dữ kiện:** câu dựa vào hình, bảng luật hoặc mã của slide thì phải dẫn đủ ngay trong câu; không viết "mở slide trang X" (`validate.js` kiểm). Khai báo mục một lần trong `web/data/_figures.js` rồi gọi bằng khóa:
+  - `images`: hiện ngay dưới đề, khi phải đọc hình mới làm được.
+  - `lookup`: khối "Tra cứu" gập lại, cho bảng luật, công thức, tập lệnh dùng để tra.
+  - `answerImages`: hiện sau khi chấm, cho câu nhớ mà hình lộ đáp án.
+  - Hình thì cắt từ slide, để ở `web/images/chNN/`, bỏ tiêu đề và chữ lộ đáp án. Mã, công thức và bảng luật thì chép thành chữ; chỗ slide in sai thì chép bản đúng và ghi ở `note`. `alt`, `caption`, `note` không được lộ đáp án của câu đang gọi.
+  - Mục mới phải có câu dùng. `validate.js` kiểm khóa, file ảnh, `alt`, `caption`.
 - Mọi câu có `explanation`; mọi đáp án của câu single/multi cấp ngoài có `why`; `ref` ghi số trang (`Bài N tr.X`).
 - Đáp án nhiễu là hiểu sai phổ biến, không vô lý; khi có thể, nêu hậu quả cụ thể của cách sai (vd "thiếu ε nên không sinh được `id`").
 
