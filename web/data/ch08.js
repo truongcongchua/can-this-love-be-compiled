@@ -77,6 +77,7 @@ DATA.add({
   {
     id: "ch8-q01", type: "single", level: 1, tags: ["phan-cap-ll-lr", "ll-k"],
     stem: "Theo sơ đồ phân cấp các lớp văn phạm phi ngữ cảnh (trang 2), quan hệ bao hàm nào sau đây **đúng**?",
+    images: ["ch08-phan-cap"],
     options: [
       { id: "a", text: "`LL(0) ⊂ LL(1) ⊂ LL(k)` và `LL(1) ⊂ LR(1)` (mọi văn phạm `LL(1)` đều là `LR(1)`)", why: "Đúng theo sơ đồ trang 2: `LL(0)` nằm trong `LL(1)`, `LL(1)` nằm trong `LL(k)`, và các vòng `LL` đều nằm bên trong vòng `LR` tương ứng." },
       { id: "b", text: "`LR(1) ⊂ LL(1)` (mọi văn phạm `LR(1)` đều là `LL(1)`)", why: "Ngược chiều bao hàm: `LR(1)` rộng hơn `LL(1)` (ví dụ văn phạm đệ quy trái có thể là `LR(1)` nhưng không bao giờ là `LL(1)`)." },
@@ -166,6 +167,7 @@ DATA.add({
   }, {
     id: "ch8-q08", type: "single", level: 2, tags: ["dinh-nghia-llk", "ll2"],
     stem: "Xét văn phạm `S → a b | a c` và cặp suy dẫn trái `S ⇒ a b` (`β₁ = a b`, `Z₁ = a b`) và `S ⇒ a c` (`β₂ = a c`, `Z₂ = a c`). Đối chiếu với định nghĩa `LL(k)` trang 8, kết luận nào **đúng**?",
+    lookup: ["ch08-llk"],
     options: [
       { id: "a", text: "Không phải `LL(1)` vì `FIRST₁(ab) = FIRST₁(ac) = {a}` trong khi `ab ≠ ac`; nhưng **là `LL(2)`** vì `FIRST₂(ab) = {ab} ≠ {ac} = FIRST₂(ac)`", why: "Đúng theo định nghĩa trang 8." },
       { id: "b", text: "Là `LL(1)` vì hai vế phải khác nhau (`ab ≠ ac`)", why: "Sai: hai vế phải khác nhau nhưng `FIRST₁` trùng nhau tại `a` nên vi phạm định nghĩa `LL(1)`." },
@@ -238,7 +240,8 @@ DATA.add({
     ref: "Bài 8 tr.14"
   }, {
     id: "ch8-q14", type: "single", level: 2, tags: ["so-do-cu-phap", "kpl-ll1"],
-    stem: "Xét các sơ đồ cú pháp KPL ở trang 16, viết lại bằng EBNF (`[x]`: có hoặc không; `{x}`: lặp 0 hay nhiều lần; `( x | y )` là nhóm chọn một; `(.` và `.)` là token):\n```\nconstant  = [ + | - ] ( IDENTIFIER | NUMBER ) | CHARCONST\ntype      = IDENTIFIER | basictype | ARRAY (. unsignedinteger .) OF type\nbasictype = INTEGER | CHAR\n```\nNhận xét nào sau đây **đúng**?",
+    stem: "Xét các sơ đồ cú pháp KPL dưới đây (ô chữ nhật nền nhạt là ký hiệu không kết thúc, các ô còn lại là token). Nhận xét nào sau đây **đúng**?",
+    images: ["ch08-constant"],
     options: [
       { id: "a", text: "Ở `constant`, đường rỗng bỏ qua `+`/`-` vẫn thỏa `LL(1)` vì phần đứng ngay sau lối rẽ là `{IDENTIFIER, NUMBER}` rời `{+, -}`; ở `type`, phải khai triển `basictype` thành `{INTEGER, CHAR}` mới kiểm được có rời với `{IDENTIFIER}` và `{ARRAY}` không", why: "Đúng theo hai điều kiện trang 15." },
       { id: "b", text: "`constant` không phải `LL(1)` vì có đường rỗng ở lối rẽ `+ / -`", why: "Sai: đường rỗng vẫn thỏa `LL(1)` vì tập ký hiệu theo sau `{IDENTIFIER, NUMBER}` rời với `{+, -}`." },
@@ -246,11 +249,12 @@ DATA.add({
       { id: "d", text: "`type` vi phạm `LL(1)` vì ở cuối có gọi đệ quy lại `type`", why: "Sai: `OF type` nằm ở cuối nhánh (đệ quy phải), không gây xung đột ở lối rẽ đầu." }
     ],
     answer: ["a"],
-    explanation: "Cả ba sơ đồ `constant`, `type`, `basictype` ở trang 16 đều thỏa `LL(1)`: lối rẽ đều phân biệt ở token đầu và đường rỗng `+ / - / ε` trong `constant` có tập theo sau rời `{+, -}`.",
+    explanation: "Cả ba sơ đồ `constant`, `type`, `basictype` ở trang 16 đều thỏa `LL(1)`: lối rẽ đều phân biệt ở token đầu và đường rỗng `+ / - / ε` trong `constant` có tập theo sau rời `{+, -}`.\n\nCác sơ đồ viết lại bằng EBNF (`[x]`: có hoặc không; `{x}`: lặp 0 hay nhiều lần; `( x | y )` là nhóm chọn một; `(.` và `.)` là token):\n```\nconstant  = [ + | - ] ( IDENTIFIER | NUMBER ) | CHARCONST\ntype      = IDENTIFIER | basictype | ARRAY (. unsignedinteger .) OF type\nbasictype = INTEGER | CHAR\n```",
     ref: "Bài 8 tr.15–16"
   }, {
     id: "ch8-q15", type: "table", level: 2, mode: "text", tags: ["so-do-cu-phap", "kpl-ll1", "ll2"],
-    stem: "Các sơ đồ cú pháp KPL ở trang 16–21, viết lại bằng EBNF (`[x]`: có hoặc không; `{x}`: lặp 0 hay nhiều lần; `( x | y )` là nhóm chọn một; `(.` và `.)` là token; `'('`, `')'` là token):\n```\nconstant  = [ + | - ] ( IDENTIFIER | NUMBER ) | CHARCONST\ntype      = IDENTIFIER | basictype | ARRAY (. unsignedinteger .) OF type\nbasictype = INTEGER | CHAR\nstatement (bản gốc, tr.17)\n          = ( variable | IDENTIFIER ) := expression\n          | CALL … | BEGIN … | IF … | WHILE … | FOR … | (rỗng)\nassignst (tr.19)\n          = IDENTIFIER (. expression .) { (. expression .) } := expression\n          | IDENTIFIER := expression\nfactor (tr.21)\n          = CHARCONST | IDENTIFIER (. expression .) { (. expression .) }\n          | NUMBER | IDENTIFIER\n          | IDENTIFIER '(' expression { , expression } ')' | '(' expression ')'\n```\n`variable` mở đầu bằng `IDENTIFIER`. Phân loại các sơ đồ bằng mã ngắn:\n`LL1` = thỏa `LL(1)` (ở lối rẽ chính được slide xét); `LL2` = không `LL(1)` nhưng thỏa `LL(2)`; `KLL1` = không `LL(1)` (cần biến đổi thêm mới kiểm được).",
+    stem: "Cho các sơ đồ cú pháp KPL dưới đây (ô chữ nhật nền nhạt là ký hiệu không kết thúc, các ô bo tròn là token). Biết `variable` mở đầu bằng `IDENTIFIER`.\n\nPhân loại các sơ đồ bằng mã ngắn:\n`LL1` = thỏa `LL(1)` (ở lối rẽ chính được slide xét); `LL2` = không `LL(1)` nhưng thỏa `LL(2)`; `KLL1` = không `LL(1)` (cần biến đổi thêm mới kiểm được).",
+    images: ["ch08-constant", "ch08-statement-goc", "ch08-assignst", "ch08-factor"],
     corner: "Sơ đồ trong slide", cols: ["Phân loại"],
     rows: [
       "constant (tr.16)",
@@ -260,7 +264,7 @@ DATA.add({
       "factor sau khi chuyển 6 nhánh tường minh (tr.21)"
     ],
     answer: { "0|0": "LL1", "1|0": "LL1", "2|0": "KLL1", "3|0": "LL2", "4|0": "LL2" },
-    explanation: "- `constant`, `type`, `basictype` (tr.16): thỏa `LL(1)`.\n- `statement` gốc (tr.17): `variable` cũng bắt đầu bằng `IDENTIFIER` nên đụng nhánh `IDENTIFIER` thứ 2 (`KLL1`).\n- `assignst` (tr.19): phân biệt bằng 2 token đầu `IDENTIFIER (.` vs `IDENTIFIER :=` (`LL2`).\n- `factor` 6 nhánh (tr.21): phân biệt bằng 2 token đầu (`LL2`).",
+    explanation: "- `constant`, `type`, `basictype` (tr.16): thỏa `LL(1)`.\n- `statement` gốc (tr.17): `variable` cũng bắt đầu bằng `IDENTIFIER` nên đụng nhánh `IDENTIFIER` thứ 2 (`KLL1`).\n- `assignst` (tr.19): phân biệt bằng 2 token đầu `IDENTIFIER (.` vs `IDENTIFIER :=` (`LL2`).\n- `factor` 6 nhánh (tr.21): phân biệt bằng 2 token đầu (`LL2`).\n\n**Viết lại các sơ đồ bằng EBNF để đối chiếu** (`[x]`: có hoặc không; `{x}`: lặp 0 hay nhiều lần; `( x | y )`: nhóm chọn một; `(.`, `.)`, `'('`, `')'` là token):\n```\nconstant  = [ + | - ] ( IDENTIFIER | NUMBER ) | CHARCONST\ntype      = IDENTIFIER | basictype | ARRAY (. unsignedinteger .) OF type\nbasictype = INTEGER | CHAR\nstatement (bản gốc, tr.17)\n          = ( variable | IDENTIFIER ) := expression\n          | CALL … | BEGIN … | IF … | WHILE … | FOR … | (rỗng)\nassignst (tr.19)\n          = IDENTIFIER (. expression .) { (. expression .) } := expression\n          | IDENTIFIER := expression\nfactor (tr.21)\n          = CHARCONST | IDENTIFIER (. expression .) { (. expression .) }\n          | NUMBER | IDENTIFIER\n          | IDENTIFIER '(' expression { , expression } ')' | '(' expression ')'\n```",
     ref: "Bài 8 tr.16–21"
   },
 
@@ -293,6 +297,7 @@ DATA.add({
   }, {
     id: "ch8-q18", type: "multi", level: 3, partial: true, tags: ["dinh-ly-ll1", "xung-dot-ll1"],
     stem: "Áp dụng Định lý `LL(1)` (trang 11), những văn phạm nào sau đây **không** phải `LL(1)`?",
+    lookup: ["ch08-dinh-ly"],
     options: [
       { id: "a", text: "`S → a b S | a c`", why: "Không `LL(1)`: vi phạm đk 1 vì `FIRST₁(abS) ∩ FIRST₁(ac) = {a}` (tiền tố chung)." },
       { id: "b", text: "`S → S + a | a`", why: "Không `LL(1)`: đệ quy trái trực tiếp làm `a ∈ FIRST₁(S+a) ∩ FIRST₁(a)` (vi phạm đk 1)." },
@@ -306,6 +311,7 @@ DATA.add({
   }, {
     id: "ch8-q19", type: "single", level: 3, tags: ["dinh-ly-ll1", "epsilon", "xung-dot-ll1"],
     stem: "Xét văn phạm sau (không có luật viết trực tiếp `A → ε`):\n```\nS → A b\nA → B C | b\nB → a | ε\nC → c | ε\n```\nÁp dụng Định lý `LL(1)` cho ký hiệu `A`, kết luận nào **đúng**?",
+    lookup: ["ch08-dinh-ly"],
     options: [
       { id: "a", text: "`A` thỏa điều kiện 1, nhưng **vi phạm điều kiện 2** vì `B C ⇒* ε` và `FIRST₁(b) ∩ FOLLOW₁(A) = {b} ≠ ∅`", why: "Đúng: `FIRST₁(BC) = {a, c, ε}` rời `FIRST₁(b) = {b}` (nên đk 1 thỏa), nhưng vì `BC ⇒* ε` nên phải kiểm đk 2 với `FOLLOW₁(A) = {b}`." },
       { id: "b", text: "`A` là `LL(1)` vì không có luật nào viết `A → ε` và `FIRST₁(BC) \\ {ε} = {a, c}` rời `{b}`", why: "Sai: điều kiện 2 xét `αᵢ ⇒* ε` (suy dẫn ra `ε` sau 0 hoặc nhiều bước), không đòi hỏi phải viết trực tiếp `A → ε`." },
@@ -318,6 +324,7 @@ DATA.add({
   }, {
     id: "ch8-q20", type: "table", level: 3, mode: "text", tags: ["dinh-ly-ll1", "xung-dot-ll1"],
     stem: "Cho văn phạm (ký hiệu đầu `S`):\n```\nS → A B | c D\nA → a A | ε\nB → b B | a | ε\nD → d B | d\n```\nKiểm tra từng tập sản xuất theo Định lý `LL(1)` và điền mã ngắn: `LL1` = thỏa `LL(1)`; `VP1` = chỉ vi phạm điều kiện 1; `VP2` = thỏa đk 1, vi phạm điều kiện 2.",
+    lookup: ["ch08-dinh-ly"],
     corner: "Vế trái", cols: ["Kết quả"],
     rows: ["S", "A", "B", "D"],
     answer: { "0|0": "LL1", "1|0": "VP2", "2|0": "LL1", "3|0": "VP1" },
@@ -391,6 +398,7 @@ Ref' → [ num ] | . id | {{b2}}
   {
     id: "ch8-q26", type: "scenario", level: 4, tags: ["dinh-ly-ll1", "follow", "xung-dot-ll1", "ll1-don-gian"],
     stem: "Xét văn phạm `G` với ký hiệu khởi đầu `S`:\n```\nS → A B\nA → a A | ε\nB → a b | b\n```",
+    lookup: ["ch08-dinh-ly"],
     parts: [{
       type: "single",
       stem: "`FOLLOW₁(A)` bằng bao nhiêu?",
@@ -441,6 +449,7 @@ Ref' → [ num ] | . id | {{b2}}
   }, {
     id: "ch8-q27", type: "scenario", level: 4, tags: ["dinh-nghia-llk", "nhap-nhang", "de-quy"],
     stem: "Trang 8 khẳng định: \"Mọi văn phạm `LL(k)` không nhập nhằng và không đệ quy trái\". Để kiểm tra chiều đảo, xét văn phạm `G`:\n```\nS → A b | B c\nA → a A | a\nB → a B | a\n```",
+    lookup: ["ch08-llk"],
     parts: [{
       type: "single",
       stem: "`G` có nhập nhằng hay có đệ quy trái không?",
@@ -491,6 +500,7 @@ Ref' → [ num ] | . id | {{b2}}
   }, {
     id: "ch8-q28", type: "scenario", level: 4, tags: ["so-do-cu-phap", "kpl-ll1", "ll2", "nhan-tu-trai"],
     stem: "Xét sơ đồ `factor` KPL sau biến đổi ở trang 21 (6 nhánh: `CHARCONST`, `IDENT (. expr .)`, `NUMBER`, `IDENT`, `IDENT ( expr , ... )`, `( expr )`). Trả lời 4 câu nhỏ sau. **Không cần mở code:** câu 3/4 hỏi về ý tưởng cài đặt hàm `compileFactor` trong bài thực hành Parser, có thể suy ra từ lý thuyết.\n\nTrong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C. Còn `(` và `)` là hai token khác, dùng cho lời gọi hàm và nhóm biểu thức.",
+    images: ["ch08-factor"],
     parts: [{
       type: "single",
       stem: "Vì sao sơ đồ `factor` 6 nhánh ở trang 21 **không phải `LL(1)`**, nhưng **là `LL(2)`**?",
@@ -556,6 +566,7 @@ Ref' → [ num ] | . id | {{b2}}
   }, {
     id: "ch8-q30", type: "scenario", level: 4, tags: ["so-do-cu-phap", "kpl-ll1", "xung-dot-ll1"],
     stem: "Phân tích kỹ sơ đồ `statement` sau biến đổi ở trang 18 (nhánh 1 gom thành `assignst`, cộng `proccall`, `groupst`, `ifst`, `whilest`, `forst`, `emptyst`) và đối chiếu với `2_Parser`. **Không cần mở code:** câu 4/4 hỏi về cách xử lý `ELSE` trong hàm phân tích lệnh `IF`, có thể suy ra từ lý thuyết.",
+    images: ["ch08-statement"],
     parts: [{
       type: "single",
       stem: "Tại **lối rẽ ngoài gồm 7 nhánh** của sơ đồ `statement`, vì sao trang 18 kết luận là `LL(1)`?",
@@ -610,6 +621,7 @@ Ref' → [ num ] | . id | {{b2}}
   {
     id: "ch8-tl1", type: "scenario", level: 3, essay: true, tags: ["first", "follow", "dinh-ly-ll1", "ll1-don-gian"],
     stem: "**Tự luận 1 (Chứng minh LL(1)).** Cho văn phạm `G` (ký hiệu đầu `S`):\n```\nS → a A B | b C\nA → c A | ε\nB → d | e\nC → c C | ε\n```\n(1) Tính `FIRST₁` và `FOLLOW₁` cho mọi ký hiệu không kết thúc. (2) Áp dụng Định lý trang 11 chứng minh `G` có phải văn phạm `LL(1)` không. (3) `G` có phải `LL(1)` đơn giản không? Vì sao?",
+    lookup: ["ch08-dinh-ly"],
     parts: [{
       type: "single",
       stem: "(1) Bộ tập `FOLLOW₁` nào sau đây **đúng** cho cả 4 ký hiệu `S`, `A`, `B`, `C`?",
@@ -650,6 +662,7 @@ Ref' → [ num ] | . id | {{b2}}
   }, {
     id: "ch8-tl2", type: "scenario", level: 3, essay: true, tags: ["dinh-ly-ll1", "follow", "xung-dot-ll1"],
     stem: "**Tự luận 2 (Tìm mọi chỗ vi phạm LL(1)).** Cho văn phạm `G` (ký hiệu đầu `S`):\n```\nS → A B C\nA → a A | ε\nB → b B | ε\nC → a | b | c\n```\n(1) Tính `FIRST₁`, `FOLLOW₁`. (2) Kiểm tra từng tập sản xuất theo Định lý `LL(1)` trang 11. (3) Chỉ ra tất cả vị trí vi phạm và các ô bị xung đột nếu dựng bảng `M`.",
+    lookup: ["ch08-dinh-ly"],
     parts: [{
       type: "single",
       stem: "(1) `FOLLOW₁(A)` và `FOLLOW₁(B)` lần lượt bằng bao nhiêu?",
@@ -730,6 +743,7 @@ Ref' → [ num ] | . id | {{b2}}
   }, {
     id: "ch8-tl4", type: "scenario", level: 4, essay: true, tags: ["kpl-ll1", "ll2", "nhan-tu-trai", "nhap-nhang"],
     stem: "**Tự luận 4 (Chuỗi biến đổi `AssignSt` từ gốc → `LL(2)` → `LL(1)` trong `2_Parser`).** Xét văn phạm gốc của lệnh gán trong KPL (rút gọn biểu thức thành `Expr → num`, dựa theo trang 14 và 19):\n```\nAssignSt  → Variable := Expr | FuncIdent := Expr\nVariable  → id | id (. Expr .)\nFuncIdent → id\n```\n(1) Chứng minh văn phạm gốc không `LL(1)` và thậm chí **nhập nhằng** (không `LL(k)` với mọi `k`). (2) Biến đổi thành dạng tường minh `AssignSt → id (. Expr .) := Expr | id := Expr` (tr.19) và chứng minh là `LL(2)`. (3) (Mở rộng đối chiếu `2_Parser`) Nhân tử trái đưa về `LL(1)` và liên hệ với hàm `compileAssignSt`.\n\nTrong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.\n\n**Không cần mở code:** `compileAssignSt` là hàm phân tích lệnh gán; ý (3) suy ra được từ văn phạm sau khi nhân tử trái.",
+    images: ["ch08-assignst"],
     parts: [{
       type: "single",
       stem: "(1) Vì sao văn phạm gốc `Variable := Expr | FuncIdent := Expr` thậm chí **không `LL(k)` với mọi `k`**?",
@@ -775,6 +789,7 @@ Ref' → [ num ] | . id | {{b2}}
   {
     id: "ch8-q31", type: "multi", level: 2, partial: true, tags: ["dinh-nghia-llk", "ll-k", "ll2"],
     stem: "Theo định nghĩa văn phạm `LL(k)` ở trang 8 (so `FIRST_k` của phần còn lại sau mỗi cặp suy dẫn trái), chọn **tất cả** các phát biểu đúng.",
+    lookup: ["ch08-llk"],
     options: [
       { id: "a", text: "Mọi văn phạm `LL(1)` đều là `LL(2)`", why: "Đúng: nếu `FIRST₂(Z₁) = FIRST₂(Z₂)` thì ký hiệu đầu của `Z₁`, `Z₂` cũng trùng nhau, tức `FIRST₁(Z₁) = FIRST₁(Z₂)`; văn phạm `LL(1)` khi đó đã buộc `β₁ = β₂`. Nhìn thêm ký hiệu không làm mất thông tin." },
       { id: "b", text: "Có văn phạm là `LL(2)` nhưng không là `LL(3)`", why: "Sai: nhìn thêm ký hiệu không làm mất thông tin (như khi so `LL(1)` với `LL(2)`), nên `LL(k) ⊆ LL(k+1)` với mọi `k`." },
@@ -824,6 +839,7 @@ Ref' → [ num ] | . id | {{b2}}
   }, {
     id: "ch8-q36", type: "scenario", level: 4, adv: true, ext: true, tags: ["strong-llk", "follow-k", "dinh-nghia-llk", "ll2"],
     stem: "Xét văn phạm `G` (ký hiệu đầu `S`):\n```\nS → p A q r | q A r q\nA → q | ε\n```\nKý hiệu `LA₂(A → α) = FIRST₂(α · FOLLOW₂(A))` (ghép từng cặp xâu, giữ tối đa 2 ký hiệu đầu).",
+    lookup: ["ch08-llk", "ch08-dinh-ly"],
     parts: [{
       type: "single",
       stem: "(a) `FOLLOW₂(A)` bằng bao nhiêu?",
@@ -924,6 +940,7 @@ Ref' → [ num ] | . id | {{b2}}
   }, {
     id: "ch8-tl5", type: "scenario", level: 4, adv: true, essay: true, tags: ["dinh-nghia-llk", "ll-k", "first-k", "nhan-tu-trai"],
     stem: "**Tự luận 5 (Bậc `k` phụ thuộc phần đứng sau).** Cho văn phạm `G` (ký hiệu đầu `S`):\n```\nS → a X | X c\nX → b | b c\n```\n(1) Chứng minh `G` không là `LL(1)`. (2) Bạn A viết: \"`FIRST₂(b) = {b}` khác `FIRST₂(bc) = {bc}` nên `G` là `LL(2)`\". Chỉ ra chỗ sai bằng một cặp suy dẫn trái theo định nghĩa trang 8. (3) Chứng minh `G` là `LL(3)`. (4) Viết văn phạm `LL(1)` cùng ngôn ngữ và kiểm bằng Định lý trang 11.\n\n**Thang điểm (10):** (1) 1,5; (2) 3; (3) 3; (4) 2,5.",
+    lookup: ["ch08-llk", "ch08-dinh-ly"],
     parts: [{
       type: "single",
       stem: "(2) Cặp suy dẫn trái nào chứng minh `G` không là `LL(2)`?",
@@ -1008,6 +1025,7 @@ Ref' → [ num ] | . id | {{b2}}
   }, {
     id: "ch8-q39", type: "order", level: 1, tags: ["phan-cap-lop"],
     stem: "Theo hình ở tr.2, sắp xếp các lớp văn phạm sau từ **hẹp nhất** đến **rộng nhất**.",
+    answerImages: ["ch08-phan-cap"],
     items: [
       { id: "s1", text: "LR(0)" },
       { id: "s2", text: "SLR" },
@@ -1209,6 +1227,7 @@ Ref' → [ num ] | . id | {{b2}}
   }, {
     id: "ch8-q56", type: "single", level: 2, tags: ["so-do-cu-phap", "kpl"],
     stem: "Đang ở lối rẽ của sơ đồ `type` (ba nhánh: `IDENTIFIER`, `basictype`, `ARRAY (. … .) OF type`) và gặp từ tố `CHAR`. Đi theo nhánh nào?",
+    images: ["ch08-constant"],
     options: [
       { id: "a", text: "`basictype`", why: "Đúng: `basictype` gồm `INTEGER` và `CHAR`." },
       { id: "b", text: "`IDENTIFIER`", why: "`CHAR` là từ khóa, không phải định danh." },
@@ -1221,6 +1240,7 @@ Ref' → [ num ] | . id | {{b2}}
   }, {
     id: "ch8-q57", type: "single", level: 2, tags: ["so-do-cu-phap", "ll2"],
     stem: "Sơ đồ `assignst` có hai nhánh cùng bắt đầu bằng `IDENTIFIER`. Với lệnh `a(.1.) := 5`, từ tố nào cho biết phải đi nhánh có chỉ số?",
+    images: ["ch08-assignst"],
     options: [
       { id: "a", text: "Từ tố thứ hai: `(.`", why: "Đúng: `(.` cho biết có chỉ số, `:=` thì không." },
       { id: "b", text: "Từ tố thứ nhất: `a`", why: "Cả hai nhánh đều bắt đầu bằng định danh." },
@@ -1233,6 +1253,7 @@ Ref' → [ num ] | . id | {{b2}}
   }, {
     id: "ch8-q58", type: "single", level: 1, tags: ["so-do-cu-phap", "ll2"],
     stem: "Sơ đồ `factor` đã biến đổi có 6 nhánh. Có bao nhiêu nhánh bắt đầu bằng `IDENTIFIER`?",
+    images: ["ch08-factor"],
     options: [
       { id: "a", text: "3", why: "Đúng: `IDENTIFIER (. … .)`, `IDENTIFIER`, `IDENTIFIER ( … )`." },
       { id: "b", text: "1", why: "Bỏ sót hai nhánh có phần theo sau định danh." },
