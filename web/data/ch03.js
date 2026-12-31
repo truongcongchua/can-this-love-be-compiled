@@ -264,6 +264,7 @@ DATA.add({
   }, {
     id: "ch3-q29", type: "table", level: 2, mode: "text", tags: ["khu-de-quy-trai"],
     stem: "Chuẩn bị khử đệ quy trái cho `A → Ax | Ay | c | d` theo công thức trang 23–24. Với mỗi luật, gõ `alpha` nếu luật có đệ quy trái (dạng A → Aα), `beta` nếu không; rồi điền **phần α hoặc β** tương ứng.",
+    lookup: ["ch03-khu-de-quy-trai"],
     corner: "Luật", cols: ["Nhóm", "Phần α / β"],
     rows: ["`A → Ax`", "`A → Ay`", "`A → c`", "`A → d`"],
     answer: { "0|0": "alpha", "0|1": "x", "1|0": "alpha", "1|1": "y", "2|0": "beta", "2|1": "c", "3|0": "beta", "3|1": "d" },
@@ -395,6 +396,7 @@ DATA.add({
   {
     id: "ch3-q21", type: "scenario", level: 4, tags: ["khu-de-quy-trai"],
     stem: "Một bạn chép lời giải khử đệ quy trái cho `E → E + T | T`, `T → T * F | F`, `F → ( E ) | id` như sau (giống trang 25 của slide):\n```\nE  → T E'\nE' → + T E' | T\nT  → F T'\nT' → * F T' | F\nF  → ( E ) | id\n```",
+    lookup: ["ch03-khu-de-quy-trai"],
     parts: [{
       type: "single",
       stem: "So với công thức ở trang 24, lời giải sai ở đâu?",
@@ -457,6 +459,7 @@ DATA.add({
   }, {
     id: "ch3-q23", type: "single", level: 4, tags: ["de-quy", "khu-de-quy-trai"],
     stem: "Cho văn phạm `S → Aa | b`, `A → Sc | d`. Phát biểu nào đúng?",
+    lookup: ["ch03-khu-de-quy-trai"],
     options: [
       { id: "a", text: "Có đệ quy trái **gián tiếp** (S ⇒ Aa ⇒ Sca). Áp công thức trang 24 cho từng luật riêng lẻ là không đủ; phải thế A vào S trước (S → Sca | da | b) rồi mới khử", why: "Đúng." },
       { id: "b", text: "Không có đệ quy trái, vì không luật nào có vế phải bắt đầu bằng chính vế trái", why: "Đó chỉ là đệ quy trái **trực tiếp**; định nghĩa dùng ⇒* nên S vẫn đệ quy trái." },
@@ -469,6 +472,7 @@ DATA.add({
   }, {
     id: "ch3-q24", type: "scenario", level: 4, tags: ["nhap-nhang", "khu-de-quy-trai"],
     stem: "Cho văn phạm `S → aS | Sa | a`.",
+    lookup: ["ch03-khu-de-quy-trai"],
     parts: [{
       type: "single",
       stem: "Xâu **ngắn nhất** có hai cây suy dẫn khác nhau là?",
@@ -547,6 +551,7 @@ DATA.add({
   }, {
     id: "ch3-q36", type: "multi", level: 2, tags: ["nhap-nhang", "khu-de-quy-trai", "nang-cao"],
     stem: "Chọn **tất cả** các phát biểu đúng.",
+    lookup: ["ch03-khu-de-quy-trai"],
     options: [
       { id: "a", text: "Khử đệ quy trái theo công thức trang 24 giữ nguyên ngôn ngữ của văn phạm", why: "Đúng: văn phạm mới sinh đúng tập xâu cũ." },
       { id: "b", text: "Hai văn phạm sinh cùng một ngôn ngữ có thể một văn phạm nhập nhằng, văn phạm kia không", why: "Đúng: `E → E + E | E * E | ( E ) | id` nhập nhằng, còn văn phạm E/T/F ở trang 21 không nhập nhằng, mà cả hai cùng ngôn ngữ." },
@@ -1016,6 +1021,7 @@ DATA.add({
   }, {
     id: "ch3-tl5", type: "scenario", level: 4, essay: true, tags: ["nhap-nhang", "khu-de-quy-trai"],
     stem: "**Tự luận.** Cho văn phạm `S → SS | a`. (1) Chứng minh G nhập nhằng. (2) Khử đệ quy trái. (3) Văn phạm mới còn nhập nhằng không? Hãy làm ra giấy trước, rồi trả lời các câu kiểm tra và đối chiếu lời giải.",
+    lookup: ["ch03-khu-de-quy-trai"],
     parts: [{
       type: "single",
       stem: "Xâu **ngắn nhất** có hai cây suy dẫn là?",
