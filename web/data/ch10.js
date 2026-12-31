@@ -162,6 +162,7 @@ DATA.add({
   }, {
     id: "ch10-q07", type: "single", level: 1, tags: ["kiem-tra-kieu"],
     stem: "Trong mô hình lý thuyết kiểm tra kiểu câu lệnh (tr.41), nếu câu lệnh `S` hợp lệ về kiểu và điều kiện của `if`/`while` hợp lệ thì kiểu của chúng lần lượt là gì?",
+    answerImages: ["ch10-tr41"],
     options: [
       { id: "a", text: "Kiểu của `S` là `void` (sai kiểu là `type_error`), kiểu điều kiện `if`/`while` phải là `boolean`", why: "Đúng theo bảng quy tắc ở trang 41." },
       { id: "b", text: "Kiểu của `S` là `int`, kiểu điều kiện `if`/`while` phải là `int`", why: "Sai: câu lệnh không trả về giá trị số nên dùng kiểu `void`; mô hình tr.41 đòi điều kiện kiểu `boolean`." },
@@ -189,6 +190,7 @@ DATA.add({
   }, {
     id: "ch10-q09", type: "single", level: 2, tags: ["bang-ky-hieu", "cau-truc-khoi"],
     stem: "Cho khung chương trình `sort` (tr.11, thân các chương trình con lược bớt):\n```pascal\nprogram sort;\n  var a : array (. 10 .) of integer; x : integer;\n  procedure readarray;\n    var i : integer; ...\n  procedure exchange(var i : integer; var j : integer); ...\n  procedure quicksort(m : integer; n : integer);\n    var k : integer; v : integer;\n    function partition(y : integer; z : integer) : integer;\n      var i : integer; j : integer; ...\n```\nTheo giải pháp nhiều bảng ký hiệu, mỗi bảng có con trỏ `header` trỏ tới bảng của phạm vi bao ngoài. Bảng ký hiệu của hàm `partition` (được khai báo bên trong `procedure quicksort`) lưu những định danh nào và con trỏ `header` của nó trỏ trực tiếp tới bảng nào?\n\nTrong KPL, `(.` và `.)` là hai token bao kích thước hoặc chỉ số mảng, như `[` và `]` trong C.",
+    answerImages: ["ch10-sort"],
     options: [
       { id: "a", text: "Lưu tham trị `y, z` và biến địa phương `i, j`; con trỏ trỏ tới bảng của `quicksort`", why: "Đúng theo sơ đồ trang 11–12." },
       { id: "b", text: "Lưu tham trị `y, z` và biến địa phương `i, j`; con trỏ trỏ thẳng tới bảng của chương trình chính `sort`", why: "Sai: `partition` lồng bên trong `quicksort`, nên phải trỏ tới `quicksort` trước khi qua `quicksort` để ra `sort`." },
@@ -243,6 +245,7 @@ DATA.add({
   }, {
     id: "ch10-q13", type: "multi", level: 2, partial: true, tags: ["thuoc-tinh-tong-hop-ke-thua", "dinh-nghia-tua-cu-phap"],
     stem: "Xét hai SDD ví dụ trên slide (tr.27 và tr.30): biểu thức số học (`E → E₁ + T`, `F → num`) và khai báo danh sách biến (`D → T L`, `L → L₁ , id`). Chọn **tất cả** các khẳng định đúng về phân loại thuộc tính.",
+    images: ["ch10-sdd-bt", "ch10-sdd-kb"],
     options: [
       { id: "a", text: "`E.val` và `T.type` đều là **thuộc tính tổng hợp**", why: "Đúng: chúng được tính hoàn toàn từ giá trị các nút con (`E₁.val`, `T.val`, lá `int`/`float`)." },
       { id: "b", text: "`L.in` trong `D → T L` (`L.in = T.type`) là **thuộc tính kế thừa** từ nút anh em `T`", why: "Đúng: giá trị `T.type` truyền ngang sang cho anh em `L`." },
@@ -256,6 +259,8 @@ DATA.add({
   }, {
     id: "ch10-q14", type: "single", level: 2, tags: ["cay-chu-giai", "thuoc-tinh-tong-hop-ke-thua"],
     stem: "Trên cây phân tích cú pháp có chú giải cho khai báo `float x, y, z` (theo SDD tr.30–31 với `D → T L`, `L → L₁ , id | id`), câu lệnh `addtype` nào gắn với nút `L` **thấp nhất** (ứng với `L → id`) và kiểu được truyền tới đó bằng cách nào?",
+    images: ["ch10-sdd-kb"],
+    answerImages: ["ch10-cay"],
     options: [
       { id: "a", text: "`addtype(id₁, float)`; kiểu `float` đi từ `T.type` sang `L.in` ở đỉnh rồi truyền xuống qua 2 tầng `L₁.in = L.in`", why: "Đúng theo cây chú giải trang 31: `id₃` nằm ở nút `L` trên cùng, `id₂` ở giữa, và `id₁` (`x`) ở nút `L` thấp nhất." },
       { id: "b", text: "`addtype(id₃, float)`; kiểu đi từ `id₁` tổng hợp ngược lên `T.type`", why: "Sai: `L.in` là thuộc tính kế thừa truyền **từ trên xuống**, không phải tổng hợp từ `id₁` lên." },
@@ -268,6 +273,7 @@ DATA.add({
   }, {
     id: "ch10-q15", type: "single", level: 2, tags: ["kiem-tra-kieu"],
     stem: "Theo quy tắc ngữ nghĩa trang 34 cho phép truy cập mảng `E → E₁[E₂]`, điều kiện nào phải thỏa và kiểu `E.type` thu được là gì?",
+    answerImages: ["ch10-tr34"],
     options: [
       { id: "a", text: "`E₂.type = int` và `E₁.type = array(s, t)` ⇒ `E.type := t` (ngược lại là `type_error`)", why: "Đúng: biểu thức chỉ số `E₂` phải là `int`, mảng `E₁` có phần tử kiểu `t`, kết quả là kiểu phần tử `t`." },
       { id: "b", text: "`E₁.type = int` và `E₂.type = array(s, t)` ⇒ `E.type := t`", why: "Sai: đảo ngược vai trò `E₁` (mảng) và `E₂` (chỉ số)." },
@@ -304,6 +310,7 @@ DATA.add({
   }, {
     id: "ch10-q18", type: "single", level: 2, tags: ["kpl-typecheck", "tham-tri-tham-bien"],
     stem: "Trong đoạn code kiểm tra số lượng tham số thực sự của `<Arguments>` (tr.47), con trỏ `node` duyệt lần lượt `paramList`. Hai kiểm tra `if (node == NULL) error(...);` (trước khi dịch mỗi đối số) và `if (node != NULL) error(...);` (sau khi kết thúc vòng lặp dấu `,`) lần lượt bắt lỗi gì?",
+    lookup: ["ch10-tr47"],
     options: [
       { id: "a", text: "`node == NULL` bắt lỗi **thừa** tham số thực sự (đối số nhiều hơn tham số hình thức); `node != NULL` bắt lỗi **thiếu** tham số thực sự", why: "Đúng: `node` đã chạy hết danh sách hình thức mà vẫn còn đối số thực sự ⇒ thừa; đọc hết đối số thực sự mà `node` chưa tới `NULL` ⇒ thiếu." },
       { id: "b", text: "`node == NULL` bắt lỗi **thiếu** tham số thực sự; `node != NULL` bắt lỗi **thừa** tham số thực sự", why: "Sai: đảo ngược ý nghĩa hai kiểm tra." },
@@ -386,6 +393,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q23", type: "multi", level: 3, partial: true, tags: ["tuong-duong-kieu", "bieu-thuc-kieu"],
     stem: "Áp dụng hàm `sequiv(s, t)` (tr.49), chọn **tất cả** các cặp biểu thức kiểu mà `sequiv` trả về **`true`**.",
+    lookup: ["ch10-sequiv"],
     options: [
       { id: "a", text: "`array(1..10, pointer(int))` và `array(1..10, pointer(int))`", why: "Đúng: cùng cấu tử `array`, cùng miền chỉ số `1..10`, kiểu phần tử đều là `pointer(int)` tương đương." },
       { id: "b", text: "`(int × char) → pointer(int)` và `(int × char) → pointer(int)`", why: "Đúng: miền xác định `int × char` khớp từng thành phần và miền giá trị `pointer(int)` tương đương." },
@@ -411,6 +419,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q25", type: "table", level: 3, mode: "text", tags: ["kiem-tra-kieu", "chuyen-doi-kieu"],
     stem: "Dùng mô hình kiểm tra kiểu & ép kiểu (tr.32, 34, 51) với các khai báo mới:\n```\np : array[10] of ↑ array[5] of int\nk : int\nc : char\n```\nXác định `.type` cho 4 biểu thức dưới đây bằng mã ngắn: `int`, `real`, `ptr_arr` (tức `pointer(array(1..5, int))`), `arr_int` (tức `array(1..5, int)`), `err` (tức `type_error`).",
+    lookup: ["ch10-tr32", "ch10-tr34", "ch10-tr51"],
     corner: "Biểu thức", cols: ["Kiểu (.type)"],
     rows: [
       "p[k]",
@@ -602,6 +611,7 @@ void checkFreshIdent(char *name) {
     }, {
       type: "single",
       stem: "(c) Vì sao các quy tắc `L₁.in = L.in` và `L.in = T.type` lại chỉ ra một chỗ **thiếu sót** trong phát biểu định nghĩa SDD ở slide trang 26?",
+      images: ["ch10-dntcp"],
       options: [
         { id: "a", text: "Slide tr.26 viết đối với thuộc tính kế thừa `b` của ký hiệu trong `α`, các `cᵢ` là thuộc tính của các ký hiệu trong **vế phải `α`** — bỏ sót trường hợp `cᵢ` là thuộc tính kế thừa của chính **ký hiệu vế trái `A`** (như `L.in` trong `L → L₁ , id`)", why: "Đúng: ở sản xuất `L → L₁ , id`, `L.in` thuộc vế trái `L`, không nằm trong vế phải `α`!" },
         { id: "b", text: "Slide tr.26 cấm dùng hàm `addtype` trong quy tắc ngữ nghĩa", why: "Sai: các quy tắc ngữ nghĩa có thể là lời gọi thủ tục có tác dụng phụ như `addtype` hay `Print`." },
@@ -615,6 +625,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q33", type: "scenario", level: 4, tags: ["kiem-tra-kieu", "dinh-nghia-tua-cu-phap"],
     stem: "Xét đoạn chương trình trong ngôn ngữ mô hình kiểm tra kiểu (theo quy tắc tr.34, 41, 44):\n```\nfun apply(a : int; b : char) : int { ... }\nx : int; c : char; p : array[10] of char;\n```",
+    lookup: ["ch10-tr34", "ch10-tr41", "ch10-tr44"],
     parts: [{
       type: "single",
       stem: "(a) Biểu thức kiểu của hàm `apply` được lưu trong bảng ký hiệu theo quy tắc tr.44 là gì?",
@@ -652,6 +663,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q34", type: "single", level: 4, tags: ["kpl-typecheck"],
     stem: "Xét nguyên văn hai hàm sau trích từ một bài nộp thực hành `5_Semantics_Part4`:\n```c\nType* compileTerm(void) {\n  // TODO: check type of Term2\n  Type* type;\n  type = compileFactor();\n  compileTerm2();\n  return type;\n}\nvoid compileTerm2(void) {\n  Type* type;\n  switch (lookAhead->tokenType) {\n  case SB_TIMES:\n    eat(SB_TIMES); type = compileFactor();\n    checkIntType(type); compileTerm2(); break;\n  case SB_SLASH:\n    eat(SB_SLASH); type = compileFactor();\n    checkIntType(type); compileTerm2(); break;\n  /* các case FOLLOW */\n  }\n}\n```\nTheo đặc tả tr.40, biểu thức sai nào sau đây **lọt qua** đoạn code trên mà không bị báo lỗi trong `compileTerm`?",
+    lookup: ["ch10-tr40"],
     options: [
       { id: "a", text: "`'A' * 2` — factor đầu là `CHAR`, `compileTerm2` chỉ kiểm `2` là `INT` rồi `compileTerm` trả về `CHAR` mà không báo lỗi", why: "Đúng: đặc tả tr.40 bắt buộc nếu có toán tử thì **factor đầu** cũng phải là `INTEGER` và biểu thức trả về `INTEGER`, nhưng code trên quên kiểm tra `type` đầu khi gặp `*` hoặc `/`!" },
       { id: "b", text: "`2 * 'A'` — `compileTerm2` không kiểm tra factor sau dấu `*`", why: "Sai: factor sau `*` là `'A'` vẫn bị `checkIntType(type)` bên trong `compileTerm2` bắt lỗi." },
@@ -701,6 +713,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q36", type: "single", level: 4, tags: ["tuong-duong-kieu", "bieu-thuc-kieu"],
     stem: "Xét hai kiểu bản ghi tự tham chiếu (dùng cho danh sách liên kết):\n```pascal\ntype Node1 = record val : int; next : pointer(Node1) end;\ntype Node2 = record val : int; next : pointer(Node2) end;\n```\nNếu mở rộng tên kiểu bằng cách thay thế trực tiếp `Node1`, `Node2` bằng phần thân của chúng rồi chạy đúng hàm đệ quy `sequiv(s, t)` trên slide trang 49 (không lưu vết các cặp đã thăm), điều gì xảy ra?",
+    lookup: ["ch10-sequiv"],
     options: [
       { id: "a", text: "Hàm `sequiv` rơi vào **đệ quy vô hạn** (không dừng), vì đồ thị biểu thức kiểu có chu trình `Node → pointer(Node)`", why: "Đúng: mỗi lần kiểm tra trường `next`, `sequiv` lại mở ra chính `Node1` và `Node2` mãi không bao giờ chạm tới đáy." },
       { id: "b", text: "Hàm `sequiv` dừng ngay và trả về `false` vì hai tên `Node1` và `Node2` khác nhau", why: "Sai: `sequiv` (tr.49) kiểm tra tương đương **cấu trúc** sau khi thay thế tên kiểu, không so sánh chuỗi tên `Node1` vs `Node2`." },
@@ -744,6 +757,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q40", type: "table", level: 3, adv: true, mode: "text", tags: ["chuyen-doi-kieu", "kiem-tra-kieu"],
     stem: "Cho `i, j, k : int`; `x, y : real`; `c : char`. Theo bảng tr.51, mỗi khi một phép toán có **đúng một** toán hạng `int` và một toán hạng `real`, trình biên dịch chèn **một** phép đổi `int → real` cho toán hạng `int` đó. Phép `*` ưu tiên hơn `+` và `-`; `+`, `-` kết hợp trái.\n\nĐiền **số phép đổi** được chèn, hoặc `err` nếu biểu thức có kiểu `type_error`.",
+    lookup: ["ch10-tr51"],
     corner: "Biểu thức", cols: ["Số phép đổi"],
     rows: ["i * j + x", "i + x * j - k", "(i + k) * (j + y)", "(x + i) * c"],
     answer: { "0|0": "1", "1|0": "3", "2|0": "2", "3|0": "err" },
@@ -752,6 +766,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q41", type: "table", level: 3, adv: true, ext: true, mode: "text", tags: ["tuong-duong-kieu", "bieu-thuc-kieu"],
     stem: "**Tương đương theo tên.** Cho các khai báo kiểu:\n```pascal\ntype T1 = array[10] of int;\n     T2 = array[10] of int;\n     T3 = T1;\n     N1 = array[5] of T1;\n     N2 = array[5] of T2;\n     R1 = record x : int; y : int end;\n     R2 = record u : int; v : int end;\n```\n- **Theo cấu trúc:** thay mọi tên kiểu bằng định nghĩa rồi so như `sequiv` (tr.49); tên trường là một phần của biểu thức kiểu bản ghi (tr.21).\n- **Theo tên:** hai biến cùng kiểu khi và chỉ khi được khai báo bằng **cùng một tên kiểu**; `T3 = T1` vẫn tạo ra một tên khác.\n\nHai biến có kiểu như ở mỗi hàng có tương đương không? Điền `CA` (theo cả hai cách), `CT` (chỉ theo cấu trúc) hoặc `KO` (không theo cách nào).",
+    lookup: ["ch10-sequiv"],
     corner: "Kiểu của hai biến", cols: ["Mã"],
     rows: ["T1 và T1", "T1 và T2", "T1 và T3", "R1 và R2", "N1 và N2"],
     answer: { "0|0": "CA", "1|0": "CT", "2|0": "CT", "3|0": "KO", "4|0": "CT" },
@@ -904,6 +919,7 @@ void checkFreshIdent(char *name) {
   {
     id: "ch10-tl1", type: "scenario", level: 3, essay: true, tags: ["bang-ky-hieu", "pham-vi-tinh-dong", "kpl-symtab"],
     stem: "**Tự luận 1 (Cây bảng ký hiệu & Phạm vi tĩnh/động).** Cho chương trình KPL mới:\n```pascal\nPROGRAM Calc;\nCONST base = 10;\nVAR a : INTEGER; b : INTEGER;\nFUNCTION Add(x : INTEGER) : INTEGER;\n  BEGIN Add := x + a + base END;\nPROCEDURE Compute(a : INTEGER; VAR res : INTEGER);\n  VAR tmp : INTEGER;\n  FUNCTION Step(y : INTEGER) : INTEGER;\n    VAR b : INTEGER;\n    BEGIN b := 2; Step := Add(y) + a + b END;\n  BEGIN tmp := Step(3); res := tmp END;\nBEGIN\n  a := 5; b := 1;\n  CALL Compute(20, b);\n  CALL WRITEI(b)\nEND.\n```\n(1) Vẽ hệ thống các bảng ký hiệu của `Calc` (ghi rõ tên bảng, `outer`, các đối tượng và loại của chúng theo mẫu tr.11–12).\n(2) Tính giá trị biến `b` được `WRITEI(b)` in ra dưới **phạm vi tĩnh** và dưới **phạm vi động**.",
+    lookup: ["ch10-sort"],
     parts: [{
       type: "single",
       stem: "(1) Con trỏ phạm vi bao ngoài (`outer`) của bảng ký hiệu `Step` trỏ trực tiếp tới bảng nào, và bảng `Step` chứa những định danh nào?",
@@ -972,6 +988,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-tl3", type: "scenario", level: 3, essay: true, tags: ["bieu-thuc-kieu", "kiem-tra-kieu"],
     stem: "**Tự luận 3 (Kiểm tra kiểu theo mô hình lý thuyết tr.24, 32, 34, 41, 44).** Cho chương trình mới trong ngôn ngữ mô hình:\n```\n1. a : array[10] of ↑int;\n2. i : int; c : char;\n3. fun get(p : ↑int; k : int) : int { ... }\n4. i := get(a[i], i mod 3);\n5. i := a[i]↑ + get(a, i);\n6. if a[i]↑ then i := 1\n```",
+    lookup: ["ch10-tr32", "ch10-tr34", "ch10-tr41", "ch10-tr44"],
     parts: [{
       type: "single",
       stem: "Biểu thức kiểu của `a` và hàm `get` lần lượt là gì?",
@@ -1251,6 +1268,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q57", type: "single", level: 2, tags: ["bieu-thuc-kieu"],
     stem: "Theo mô hình ở trang 32, khai báo `x : array[4] of ↑char` gán cho `x` biểu thức kiểu nào?",
+    lookup: ["ch10-tr32"],
     options: [
       { id: "a", text: "`array(1..4, pointer(char))`", why: "Đúng: phần tử của mảng là con trỏ tới `char`." },
       { id: "b", text: "`pointer(array(1..4, char))`", why: "Đây là con trỏ tới một mảng, đảo thứ tự hai cấu tử." },
@@ -1263,6 +1281,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q58", type: "single", level: 2, tags: ["bieu-thuc-kieu", "kiem-tra-kieu"],
     stem: "Trong mô hình kiểm tra kiểu của hàm, danh sách tham số `a : int; b : char` (sản xuất `D → D₁ ; D₂`) có `D.type` là gì?",
+    answerImages: ["ch10-tr44"],
     options: [
       { id: "a", text: "`int × char`", why: "Đúng: `D.type := D₁.type × D₂.type`." },
       { id: "b", text: "`char × int`", why: "Thứ tự trong tích theo đúng thứ tự khai báo." },
@@ -1275,6 +1294,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q59", type: "single", level: 2, tags: ["kiem-tra-kieu"],
     stem: "Theo mô hình ở trang 34, với `E → E₁ mod E₂`, `E₁.type = int` và `E₂.type = char` thì `E.type` là gì?",
+    answerImages: ["ch10-tr34"],
     options: [
       { id: "a", text: "`type_error`", why: "Đúng: quy tắc đòi cả hai toán hạng là `int`." },
       { id: "b", text: "`int`", why: "Chỉ đúng khi cả hai toán hạng là `int`." },
@@ -1287,6 +1307,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q60", type: "table", level: 1, mode: "text", tags: ["kiem-tra-kieu", "thuoc-tinh"],
     stem: "Theo mô hình ở trang 34, `E.type` lấy từ đâu trong mỗi sản xuất? Gõ `CHAR` = kiểu `char`, `INT` = kiểu `int`, `TRA` = tra trong bảng ký hiệu.",
+    answerImages: ["ch10-tr34"],
     corner: "Sản xuất", cols: ["`E.type`"],
     rows: ["`E → literal`", "`E → num`", "`E → id`"],
     answer: { "0|0": "CHAR", "1|0": "INT", "2|0": "TRA" },
@@ -1295,6 +1316,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q61", type: "single", level: 2, tags: ["kiem-tra-kieu", "bieu-thuc-kieu"],
     stem: "Theo mô hình ở trang 34, khi nào `E → E₁↑` **không** cho `type_error`, và `E.type` khi đó là gì?",
+    answerImages: ["ch10-tr34"],
     options: [
       { id: "a", text: "Khi `E₁.type = pointer(t)`; `E.type = t`", why: "Đúng: lấy kiểu của đối tượng được trỏ tới." },
       { id: "b", text: "Khi `E₁.type = pointer(t)`; `E.type = pointer(t)`", why: "Sau khi lấy giá trị qua con trỏ thì bỏ đi một lớp `pointer`." },
@@ -1307,6 +1329,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q62", type: "single", level: 2, tags: ["kiem-tra-kieu"],
     stem: "Với `S → if E then S₁`, biết `E.type = boolean` và `S₁.type = type_error`. `S.type` là gì?",
+    answerImages: ["ch10-tr41"],
     options: [
       { id: "a", text: "`type_error`", why: "Đúng: điều kiện hợp lệ nên `S.type := S₁.type`." },
       { id: "b", text: "`void`", why: "Chỉ khi `S₁` cũng đúng kiểu." },
@@ -1331,6 +1354,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q64", type: "single", level: 2, tags: ["sdd", "thuoc-tinh"],
     stem: "Theo định nghĩa tựa cú pháp tính `val` ở trang 27, với xâu vào `2 + 3 * 4`, nút `T` là con **trực tiếp** của nút áp dụng `E → E₁ + T` có `T.val` bằng bao nhiêu?",
+    lookup: ["ch10-sdd-bt"],
     options: [
       { id: "a", text: "12", why: "Đúng: nút này sinh ra `3 * 4`." },
       { id: "b", text: "14", why: "Đó là `E.val` ở nút cha." },
@@ -1411,6 +1435,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q71", type: "single", level: 1, tags: ["tuong-duong-kieu"],
     stem: "Trong hàm `sequiv(s, t)`, khi `s = pointer(s1)` và `t = pointer(t1)`, hàm trả về gì?",
+    answerImages: ["ch10-sequiv"],
     options: [
       { id: "a", text: "Kết quả của `sequiv(s1, t1)`", why: "Đúng: so sánh tiếp hai kiểu được trỏ tới." },
       { id: "b", text: "Luôn là `true`", why: "Hai con trỏ có thể trỏ tới hai kiểu khác nhau." },
@@ -1423,6 +1448,7 @@ void checkFreshIdent(char *name) {
   }, {
     id: "ch10-q72", type: "table", level: 1, mode: "text", tags: ["chuyen-doi-kieu"],
     stem: "Theo mô hình chuyển đổi kiểu ở trang 51, kiểu của mỗi biểu thức là gì? Gõ `INT` hoặc `REAL`.",
+    lookup: ["ch10-tr51"],
     corner: "Biểu thức", cols: ["Kiểu"],
     rows: ["`num`", "`num . num`", "Phép toán có hai toán hạng `int`", "Phép toán có hai toán hạng `real`"],
     answer: { "0|0": "INT", "1|0": "REAL", "2|0": "INT", "3|0": "REAL" },
