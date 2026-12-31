@@ -956,10 +956,14 @@ DATA.addExam({
       "level": 3,
       "dedupKey": "dãy ac b a 1 chứa bao nhiêu từ tố của kpl|0|5|6|8",
       "stem": "Dãy ac := b + a(*1.) chứa bao nhiêu từ tố của KPL?",
-      "explanation": "Trong KPL, chú thích bắt đầu bằng '(*' và phải kết thúc bằng '*)'. Chuỗi '(*1.)' không có '*)' kết thúc nên bộ phân tích từ vựng KPL báo lỗi ERR_ENDOFCOMMENT (lỗi từ vựng). Vì chuỗi không hợp lệ về mặt từ vựng nên đề chọn 0 (lưu ý: trước dấu '(*' bộ scanner quét được 5 từ tố là ac, :=, b, +, a rồi mới dừng do lỗi).",
+      "explanation": "Bộ phân tích từ vựng đọc được 5 từ tố: `ac`, `:=`, `b`, `+`, `a`. Sau đó `(*` mở chú thích, còn `.)` không đóng được chú thích, nên phần còn lại không tạo thêm từ tố nào và máy báo lỗi chú thích không kết thúc.",
       "ref": "tổng-hợp-đề-chữa-ctd(1).pdf · Đề 1 · Câu 28",
       "section": "Đề 1 (trang 1–7)",
-      "note": "Ghi chú tay trên ảnh: 'Lỗi' cạnh đáp án A) 0.",
+      "note": "Trái đáp án gốc: file gốc chọn A (0), kèm ghi chú tay 'Lỗi' cạnh phương án A. Phương án 0 chỉ hợp lý nếu coi cả dãy là lỗi. Chọn B vì 5 từ tố đã được nhận ra trước khi gặp lỗi, giống câu 19 đề Giữa kỳ 20261 (cùng dãy ký tự; file đó không có đáp án gốc).",
+      "answerMismatch": true,
+      "sourceAnswer": [
+        "a"
+      ],
       "type": "single",
       "options": [
         {
@@ -981,7 +985,7 @@ DATA.addExam({
       ],
       "fixedOrder": true,
       "answer": [
-        "a"
+        "b"
       ]
     },
     {
