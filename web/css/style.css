@@ -57,6 +57,9 @@ pre code,pre code[class*=language-]{background:none;padding:0;color:inherit;font
 .ordlist{list-style:none;padding:0;margin:.5rem 0}
 .ordlist li{display:flex;gap:.5rem;align-items:center;border:1px solid var(--tblr-border-color);border-radius:var(--tblr-border-radius);padding:.5rem .75rem;margin:.5rem 0}
 .ordlist .txt{flex:1;min-width:0}
+.ordlist.sortable li{cursor:grab;user-select:none;-webkit-user-select:none;background:var(--tblr-bg-surface)}
+.ordlist .grip{flex:none;padding:.35rem .25rem;color:var(--tblr-secondary);touch-action:none}
+.ordlist.sortable li.dragging{cursor:grabbing;position:relative;z-index:2;border-color:var(--select);box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .sub{border-top:1px solid var(--tblr-border-color);padding-top:1rem;margin-top:1rem}
 
 /* Chú thích nghĩa các hàm compile... */

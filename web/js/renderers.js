@@ -174,23 +174,87 @@
     const byId = Object.fromEntries(q.items.map(i => [i.id, i]));
     let order = Array.isArray(ctx.resp) ? ctx.resp.slice() : shuffle(q.items.map(i => i.id));
     let touched = Array.isArray(ctx.resp);
-    let locked = false;
+    let locked = false, dragging = false;
     const list = h('ol', { class: 'ordlist' });
     const extra = h('div', { class: 'meta text-secondary', hidden: true });
     function paint() {
-      list.replaceChildren(...order.map((id, i) => h('li', null,
-        h('span', { class: 'k' }, (i + 1) + '.'),
-        h('span', { class: 'txt', html: md(byId[id].text) }),
-        h('button', { type: 'button', class: 'btn btn-icon btn-sm', 'aria-label': 'Lên', disabled: locked || i === 0, onclick: () => move(i, -1) }, ico('caret-up')),
-        h('button', { type: 'button', class: 'btn btn-icon btn-sm', 'aria-label': 'Xuống', disabled: locked || i === order.length - 1, onclick: () => move(i, 1) }, ico('caret-down')))));
+      list.classList.toggle('sortable', !locked);
+      list.replaceChildren(...order.map((id, i) => {
+        const li = h('li', { 'data-id': id, tabindex: locked ? null : '0' },
+          locked ? null : h('span', { class: 'grip' }, ico('dots-six-vertical')),
+          h('span', { class: 'k' }, (i + 1) + '.'),
+          h('span', { class: 'txt', html: md(byId[id].text) }));
+        if (!locked) {
+          li.addEventListener('pointerdown', e => startDrag(e, li));
+          li.addEventListener('keydown', e => {
+            const d = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+            if (!d) return;
+            e.preventDefault();
+            const other = d < 0 ? li.previousElementSibling : li.nextElementSibling;
+            if (!other) return;
+            if (d < 0) li.after(other); else li.before(other);
+            commit();
+          });
+        }
+        return li;
+      }));
     }
-    function move(i, d) {
-      [order[i], order[i + d]] = [order[i + d], order[i]];
-      touched = true; paint(); ctx.onChange && ctx.onChange();
+    function renumber() {
+      Array.from(list.children).forEach((li, i) => { li.querySelector('.k').textContent = (i + 1) + '.'; });
+    }
+    function commit() {
+      order = Array.from(list.children).map(li => li.dataset.id);
+      renumber();
+      touched = true; ctx.onChange && ctx.onChange();
+    }
+    /* Chuột: nắm chỗ nào của dòng cũng được. Cảm ứng: chỉ nắm ở tay cầm, để vuốt trên chữ vẫn cuộn trang.
+       Chỉ dời các dòng xung quanh, không dời dòng đang kéo, vì gỡ nó khỏi DOM là mất luồng sự kiện con trỏ. */
+    function startDrag(e, li) {
+      if (locked || dragging || e.button !== 0 || (e.pointerType !== 'mouse' && !e.target.closest('.grip'))) return;
+      const grab = e.clientY - li.getBoundingClientRect().top, y0 = e.clientY;
+      let y = y0, ty = 0, moved = false, raf = 0;
+      dragging = true;
+      function place() {
+        const mid = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+        const top = y - grab, bottom = top + li.offsetHeight;
+        let o;
+        while ((o = li.nextElementSibling) && bottom > mid(o)) li.before(o);
+        while ((o = li.previousElementSibling) && top < mid(o)) li.after(o);
+        ty += top - li.getBoundingClientRect().top;
+        li.style.transform = 'translateY(' + ty + 'px)';
+        renumber();
+      }
+      function tick() {   // giữ con trỏ sát mép màn hình thì trang tự cuộn
+        const edge = 60, d = y < edge ? y - edge : Math.max(0, y - (innerHeight - edge));
+        if (d) { window.scrollBy({ top: Math.max(-15, Math.min(15, d / 3)), behavior: 'instant' }); place(); }
+        raf = requestAnimationFrame(tick);
+      }
+      function onMove(ev) {
+        if (ev.pointerId !== e.pointerId) return;
+        y = ev.clientY;
+        if (!moved) {
+          if (Math.abs(y - y0) < 4) return;
+          moved = true; li.classList.add('dragging'); raf = requestAnimationFrame(tick);
+        }
+        place();
+      }
+      function end(ev) {
+        if (ev.pointerId !== e.pointerId) return;
+        cancelAnimationFrame(raf);
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', end);
+        document.removeEventListener('pointercancel', end);
+        dragging = false;
+        li.classList.remove('dragging'); li.style.transform = '';
+        if (moved && !locked) commit();
+      }
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', end);
+      document.addEventListener('pointercancel', end);
     }
     paint();
     return {
-      el: h('div', null, h('div', { class: 'meta text-secondary' }, 'Dùng nút ', ico('caret-up', 'Lên'), ' ', ico('caret-down', 'Xuống'), ' để sắp xếp đúng thứ tự.'), list, extra),
+      el: h('div', null, h('div', { class: 'meta text-secondary' }, 'Kéo thả các dòng để sắp xếp đúng thứ tự (trên điện thoại: nắm ở ', ico('dots-six-vertical', 'tay cầm'), ').'), list, extra),
       get: () => touched ? order.slice() : null,
       press() {},
       reveal() {
