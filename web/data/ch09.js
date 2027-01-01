@@ -1486,7 +1486,8 @@ void compileVal(void) {
     ref: "Bài 9 tr.18"
   }, {
     id: "ch9-q59", type: "multi", level: 2, partial: true, tags: ["dieu-kien", "kpl"],
-    stem: "Đoạn nào đặt được giữa `IF` và `THEN` theo `compileCondition`?",
+    stem: "Hàm `compileCondition` (trang 18) phân tích điều kiện của lệnh `IF` theo các luật sau:\n```\n<IfSt>       ::= KW_IF <Condition> KW_THEN <Statement> <ElseSt>\n<Condition>  ::= <Expression> <Condition2>\n<Condition2> ::= SB_EQ  <Expression> | SB_NEQ <Expression>\n               | SB_LE  <Expression> | SB_LT  <Expression>\n               | SB_GE  <Expression> | SB_GT  <Expression>\n```\n`<Expression>` là biểu thức số học, không chứa phép so sánh; `a`, `b`, `c` là các biến.\n\nĐoạn nào đặt được giữa `IF` và `THEN`?",
+    lookup: ["ch09-condition"],
     options: [
       { id: "a", text: "`a = b`", why: "Đúng: hai biểu thức và một phép so sánh." },
       { id: "b", text: "`a + 1 >= 2`", why: "Đúng: vế trái là biểu thức `a + 1`." },
