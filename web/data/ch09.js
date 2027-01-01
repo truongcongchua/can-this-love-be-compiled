@@ -1430,11 +1430,11 @@ void compileVal(void) {
     ref: "Bài 9 tr.3, 14"
   }, {
     id: "ch9-q54", type: "table", level: 2, mode: "text", tags: ["nhan-tu-trai-code", "kpl"],
-    stem: "Trong `compileFactor`, sau khi `eat(TK_IDENT)`, hàm làm gì tiếp với mỗi từ tố xem trước? Gõ `CS` = gọi `compileIndexes`, `TS` = gọi `compileArguments`, `K` = không gọi gì.",
+    stem: "Hàm `compileFactor` (trang 14) phân tích một nhân tử. Các luật KPL có vế phải mở đầu bằng định danh (rút gọn, `SB_LSEL` là `(.`, `SB_LPAR` là `(`):\n```\n<Factor>    ::= TK_IDENT                (tên hằng)\n              | TK_IDENT <Indexes>      (biến, phần tử mảng)\n              | TK_IDENT <Arguments>    (lời gọi hàm)\n<Indexes>   ::= SB_LSEL <Expression> SB_RSEL <Indexes> | ε\n<Arguments> ::= SB_LPAR <Expression> <Arguments2> SB_RPAR | ε\n```\n`compileIndexes` phân tích `<Indexes>`, `compileArguments` phân tích `<Arguments>`. Hàm đã gọi `eat(TK_IDENT)` xong, nên `lookAhead` đang là từ tố **ngay sau** định danh.\n\nVới mỗi từ tố xem trước dưới đây, hàm làm gì tiếp? Gõ `CS` = gọi `compileIndexes`, `TS` = gọi `compileArguments`, `K` = không gọi gì.",
     corner: "Từ tố xem trước", cols: ["Việc làm tiếp"],
     rows: ["`(.`", "`(`", "`*`"],
     answer: { "0|0": "CS", "1|0": "TS", "2|0": "K" },
-    explanation: "`*` rơi vào `default: break`; định danh đứng một mình là hợp lệ.",
+    explanation: "- `(.` mở đầu `<Indexes>`, như `a(.1.)` ⇒ gọi `compileIndexes`.\n- `(` mở đầu `<Arguments>`, như `f(1)` ⇒ gọi `compileArguments`.\n- `*` không mở đầu phần nào, như `a * b`: nhân tử chỉ gồm `a`, nên rơi vào `default: break`. Dấu `*` để `compileTerm2` xử lý; định danh đứng một mình là hợp lệ.",
     ref: "Bài 9 tr.14"
   }, {
     id: "ch9-q55", type: "single", level: 1, tags: ["bieu-thuc", "kpl"],
