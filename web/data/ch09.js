@@ -1450,7 +1450,8 @@ void compileVal(void) {
     ref: "Bài 9 tr.15"
   }, {
     id: "ch9-q56", type: "single", level: 2, tags: ["bieu-thuc", "nhanh-rong"],
-    stem: "Phân tích số hạng `a * b / c` (sau đó là `;`) bằng bản BNF của `compileTerm`. `compileTerm2` được gọi bao nhiêu lần?",
+    stem: "Số hạng (`Term`) được viết bằng BNF như sau:\n```\nTerm  → Factor Term2\nTerm2 → * Factor Term2 | / Factor Term2 | ε\n```\nMỗi ký hiệu không kết thúc được cài đặt bằng một hàm: `compileTerm`, `compileTerm2`, `compileFactor`. Khi phân tích số hạng `a * b / c` (ngay sau đó là dấu `;`), hàm `compileTerm2` được gọi tất cả bao nhiêu lần, **tính cả lần chọn vế `ε`**?",
+    lookup: ["ch09-term"],
     options: [
       { id: "a", text: "3", why: "Đúng: sau `a`, sau `b`, sau `c`." },
       { id: "b", text: "1", why: "`compileTerm2` tự gọi lại mỗi khi gặp `*` hoặc `/`." },
