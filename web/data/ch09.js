@@ -1462,7 +1462,7 @@ void compileVal(void) {
     ref: "Bài 9 tr.16"
   }, {
     id: "ch9-q57", type: "single", level: 2, tags: ["bieu-thuc", "chu-trinh"],
-    stem: "Bản `compileTerm` dùng `while (gặp * hoặc /)` phân tích số hạng `a` trong biểu thức `a + b`. Thân vòng lặp chạy bao nhiêu lần?",
+    stem: "Slide Bài 9 có hai cách viết `compileTerm`: đệ quy qua `compileTerm2` (trang 16) và vòng lặp `while` (trang 17). Xét bản `while` (đã sửa lỗi cú pháp C của slide):\n```c\nvoid compileTerm(void) {\n  compileFactor();\n  while (lookAhead->tokenType == SB_TIMES || lookAhead->tokenType == SB_SLASH) {\n    if (lookAhead->tokenType == SB_TIMES) { eat(SB_TIMES); compileFactor(); }\n    else { eat(SB_SLASH); compileFactor(); }\n  }\n}\n```\nKhi hàm này phân tích số hạng `a` trong biểu thức `a + b`, thân vòng lặp chạy bao nhiêu lần?",
     options: [
       { id: "a", text: "0", why: "Đúng: điều kiện sai ngay lần kiểm đầu tiên." },
       { id: "b", text: "1", why: "`+` không phải `*` hay `/`." },
