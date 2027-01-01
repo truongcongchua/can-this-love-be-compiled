@@ -88,7 +88,7 @@ DATA.add({
   }, {
     id: "ch9-q02", type: "single", level: 1,
     tags: ["lookahead", "de-quy-xuong"],
-    stem: "Theo nguyên tắc hoạt động của bộ phân tích đệ quy trên xuống (trang 7), khi một thủ tục triển khai đích `A` thoát ra bình thường (không có lỗi), trạng thái của biến xem trước `lookAhead` như thế nào?",
+    stem: "Theo nguyên tắc hoạt động của bộ phân tích đệ quy trên xuống (slide Bài 9, trang 7), khi một thủ tục triển khai đích `A` thoát ra bình thường (không có lỗi), trạng thái của biến xem trước `lookAhead` như thế nào?",
     options: [
       { id: "a", text: "Đã có **một từ tố được đọc dôi ra** nằm trong `lookAhead` (là token ngay sau đoạn nguồn thuộc `A`)", why: "Đúng theo trang 7: bộ phân tích luôn đọc trước một từ tố, nên khi thoát khỏi thủ tục luôn có một từ tố đã được đọc dôi ra." },
       { id: "b", text: "Đầu đọc dừng đúng ở từ tố cuối cùng của đoạn `A`, hàm gọi phía ngoài phải tự gọi `scan()` trước khi đọc tiếp", why: "Sai: mỗi lần `eat()` khớp token kết thúc thì tự gọi `scan()` dịch sẵn sang token kế tiếp; hàm phía ngoài không gọi thêm `scan()`." },
@@ -96,7 +96,7 @@ DATA.add({
       { id: "d", text: "Biến `lookAhead` được gán về `NULL` sau khi kết thúc mỗi đích", why: "Sai: nếu gán `NULL`, hàm gọi tiếp theo sẽ mất token đang chờ và sập chương trình." }
     ],
     answer: ["a"],
-    explanation: "Bất biến quan trọng ở trang 7: bộ phân tích luôn đọc trước 1 từ tố vào `lookAhead`, vì vậy khi thoát khỏi thủ tục triển khai một đích luôn có 1 từ tố đã được đọc dôi ra sẵn sàng cho bước kế tiếp.",
+    explanation: "Slide Bài 9, trang 7 ghi: “Khi thoát khỏi thủ tục triển khai một đích, có một từ tố đã được đọc dôi ra”. Đây là bất biến quan trọng: bộ phân tích luôn đọc trước 1 từ tố vào `lookAhead`, vì vậy khi thoát khỏi thủ tục triển khai một đích luôn có 1 từ tố đã được đọc dôi ra sẵn sàng cho bước kế tiếp.",
     ref: "Bài 9 tr.7"
   }, {
     id: "ch9-q03", type: "table", level: 1, mode: "text",
@@ -237,7 +237,7 @@ void eat(TokenType tokenType) {
   }, {
     id: "ch9-q12", type: "single", level: 2,
     tags: ["nhanh-follow", "follow", "kpl-parser"],
-    stem: "Đối chiếu `compileTerm2` (trang 16, gồm 17 nhãn `case` trong tập `FOLLOW(Term2)`) với `compileExpression3` (luật `Expression3 → + Term Expression3 | - Term Expression3 | ε`, có 15 nhãn `FOLLOW`). **Hai token** nào có mặt trong `FOLLOW(Term2)` nhưng **không** có mặt trong `FOLLOW(Expression3)`?",
+    stem: "Đối chiếu `compileTerm2` (trang 16, gồm 17 nhãn `case` trong tập `FOLLOW(Term2)`) với `compileExpression3` (luật `Expression3 → + Term Expression3 | - Term Expression3 | ε`, có 15 nhãn `FOLLOW`). **Hai token** nào có mặt trong `FOLLOW(Term2)` nhưng **không** có mặt trong `FOLLOW(Expression3)`? (Không cần xem code của `compileExpression3`: hãy suy từ luật đã cho, kết hợp với `Expression2 → Term Expression3` và `Term → Factor Term2`.)",
     lookup: ["ch09-term"],
     options: [
       { id: "a", text: "`SB_PLUS` (`+`) và `SB_MINUS` (`-`)", why: "Đúng: trong `<Expression2> ::= <Term> <Expression3>`, sau `<Term>` là `<Expression3>` có `FIRST(Expression3) = {SB_PLUS, SB_MINUS, ε}`, nên `+` và `-` đi vào `FOLLOW(Term)` và `FOLLOW(Term2)`. Còn trong `Expression3`, `+` và `-` là hai nhánh `FIRST` chứ không thuộc `FOLLOW(Expression3)`." },
