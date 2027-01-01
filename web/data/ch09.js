@@ -1111,7 +1111,7 @@ void compileVal(void) {
         { id: "d", text: "`KW_ELSE`", why: "Sai: không có `ELSE` trong dòng lệnh." }
       ],
       answer: ["a"],
-      explanation: "Dấu `;` là ký hiệu kết thúc câu lệnh trong `<Statements2>`, nên `compileStatement()` luôn thoát với `lookAhead = ;`."
+      explanation: "Dấu `;` ngăn cách các lệnh và thuộc `<Statements2>`, nên `compileStatement()` không ăn nó: ở ví dụ này hàm thoát với `lookAhead = ;`. Tổng quát, `lookAhead` lúc thoát là token đứng ngay sau lệnh, thuộc `FOLLOW(Statement)` = {`;`, `END`, `ELSE`}; vd lệnh cuối ngay trước `END` thì thoát với `lookAhead = KW_END`."
     }, {
       type: "single",
       stem: "Điểm kiểm tra 2: Lệnh sai (i) `IF a = THEN x := 1;` phát sinh lỗi gì đầu tiên?",
