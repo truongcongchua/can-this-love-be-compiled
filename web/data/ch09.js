@@ -316,7 +316,7 @@ void compileParams2(void) {
   }, {
     id: "ch9-q16", type: "cloze", level: 3,
     tags: ["nhan-tu-trai-code", "kpl-parser"],
-    stem: "Hoàn thành hàm `compileAssignSt` (trích `2_Parser` dòng 967–975, chưa có trên slide Bài 9) và nhánh `case TK_IDENT:` trong `compileFactor` (dòng 1221–1232). Biết lệnh gán trong KPL có dạng `id (. expr .) ... := expr` hoặc `id := expr`.",
+    stem: "Văn phạm KPL của lệnh gán và nhân tử (rút gọn; `SB_LSEL` là `(.`, `SB_RSEL` là `.)`, `SB_LPAR` là `(`, `SB_RPAR` là `)`, `SB_ASSIGN` là `:=`):\n```\n<AssignSt>  ::= TK_IDENT <Indexes> SB_ASSIGN <Expression>\n<Factor>    ::= TK_IDENT                (tên hằng)\n              | TK_IDENT <Indexes>      (biến, phần tử mảng)\n              | TK_IDENT <Arguments>    (lời gọi hàm)\n              | ...                     (các vế không mở đầu bằng định danh)\n<Indexes>   ::= SB_LSEL <Expression> SB_RSEL <Indexes> | ε\n<Arguments> ::= SB_LPAR <Expression> <Arguments2> SB_RPAR | ε\n```\n`compileIndexes` phân tích `<Indexes>`, `compileArguments` phân tích `<Arguments>`, `compileExpression` phân tích `<Expression>`.\n\nDựa vào văn phạm, hãy hoàn thành hàm `compileAssignSt` (trích `2_Parser` dòng 967–975, chưa có trên slide Bài 9) và nhánh `case TK_IDENT:` trong `compileFactor` (dòng 1221–1232).",
     code: `void compileAssignSt(void) {
   eat(TK_IDENT);
   if (lookAhead->tokenType == {{b1}})
