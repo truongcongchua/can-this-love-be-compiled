@@ -1202,7 +1202,7 @@ Ref' → [ num ] | . id | {{b2}}
     ref: "Bài 8 tr.13"
   }, {
     id: "ch8-q54", type: "single", level: 2, tags: ["kpl", "dinh-ly-ll1"],
-    stem: "Trong bốn sản xuất của `Factor` (86: `UnsignedConstant`, 87: `Variable`, 88: `FunctionApplication`, 89: `SB_LPAR Expression SB_RPAR`), vế phải nào có FIRST **rời** với cả ba vế còn lại?",
+    stem: "Các luật KPL liên quan:\n```\n<UnsignedConstant>    ::= TK_NUMBER | TK_IDENT | TK_CHAR\n<Variable>            ::= TK_IDENT <Indexes>\n<FunctionApplication> ::= TK_IDENT <Arguments>\n```\nTrong bốn sản xuất của `Factor` (86: `UnsignedConstant`, 87: `Variable`, 88: `FunctionApplication`, 89: `SB_LPAR Expression SB_RPAR`), vế phải nào có FIRST **rời** với cả ba vế còn lại?",
     options: [
       { id: "a", text: "89", why: "Đúng: chỉ vế này bắt đầu bằng `SB_LPAR`." },
       { id: "b", text: "86", why: "Có `TK_IDENT` (tên hằng), trùng với 87 và 88." },
