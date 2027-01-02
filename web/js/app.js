@@ -292,10 +292,10 @@
       card(h('div', { class: 'd-flex flex-wrap align-items-center justify-content-between gap-3' },
         h('div', null,
           h('h3', { class: 'mb-1' }, 'Kho đề cũ: ' + exams.length + ' bộ đề · ' + DATA.examQuestions().length + ' câu'),
-          h('div', { class: 'text-secondary' }, 'Luyện trọn vẹn từng đề theo đúng thứ tự gốc, hoặc chuyển sang Bộ trộn đề để gộp với ' + DATA.designedQuestions().length + ' câu Luyện theo chương.')),
+          h('div', { class: 'text-secondary' }, 'Luyện trọn vẹn từng đề theo đúng thứ tự gốc, luyện câu đề cũ theo từng chương, hoặc chuyển sang Bộ trộn đề để gộp với ' + DATA.designedQuestions().length + ' câu Luyện theo chương.')),
         h('div', { class: 'btn-list' },
           h('a', { class: 'btn btn-primary', href: '#/config' }, 'Mở bộ trộn đề'),
-          h('button', { type: 'button', class: 'btn', onclick: () => start(DATA.designedQuestions().slice(), 'practice', { title: 'Luyện theo chương (cả 13 chương)' }) }, 'Luyện theo chương (cả 13 chương)')))),
+          h('a', { class: 'btn', href: '#/exams/chapters' }, 'Luyện đề cũ theo chương')))),
       h('div', { class: 'row row-cards align-items-start' }, cards)));
   }
 
