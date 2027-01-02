@@ -1293,7 +1293,7 @@ void checkFreshIdent(char *name) {
     ref: "Bài 10 tr.44"
   }, {
     id: "ch10-q59", type: "single", level: 2, tags: ["kiem-tra-kieu"],
-    stem: "Theo mô hình ở trang 34, với `E → E₁ mod E₂`, `E₁.type = int` và `E₂.type = char` thì `E.type` là gì?",
+    stem: "Mô hình kiểm tra kiểu ở trang 34 có quy tắc:\n```\nE → E₁ mod E₂   E.type := if E₁.type = int and E₂.type = int\n                          then int else type_error\n```\nVới `E → E₁ mod E₂`, `E₁.type = int` và `E₂.type = char` thì `E.type` là gì?",
     answerImages: ["ch10-tr34"],
     options: [
       { id: "a", text: "`type_error`", why: "Đúng: quy tắc đòi cả hai toán hạng là `int`." },
@@ -1315,7 +1315,7 @@ void checkFreshIdent(char *name) {
     ref: "Bài 10 tr.34"
   }, {
     id: "ch10-q61", type: "single", level: 2, tags: ["kiem-tra-kieu", "bieu-thuc-kieu"],
-    stem: "Theo mô hình ở trang 34, khi nào `E → E₁↑` **không** cho `type_error`, và `E.type` khi đó là gì?",
+    stem: "Trong mô hình kiểm tra kiểu ở trang 34, `pointer(t)` là kiểu con trỏ trỏ tới đối tượng kiểu `t`, còn `E₁↑` là đối tượng mà `E₁` trỏ tới. Quy tắc cho phép truy cập phần tử mảng, để đối chiếu cách viết:\n```\nE → E₁[E₂]   E.type := if E₂.type = int and E₁.type = array(s, t)\n                       then t else type_error\n```\nSuy ra tương tự: khi nào `E → E₁↑` **không** cho `type_error`, và `E.type` khi đó là gì?",
     answerImages: ["ch10-tr34"],
     options: [
       { id: "a", text: "Khi `E₁.type = pointer(t)`; `E.type = t`", why: "Đúng: lấy kiểu của đối tượng được trỏ tới." },
