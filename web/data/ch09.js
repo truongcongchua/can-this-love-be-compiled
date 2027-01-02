@@ -1373,15 +1373,15 @@ void compileVal(void) {
     ref: "Bài 9 tr.9"
   }, {
     id: "ch9-q49", type: "single", level: 2, tags: ["de-quy-xuong", "eat-scan"],
-    stem: "Luật `<Prog> ::= KW_PROGRAM Ident SB_SEMICOLON Block SB_PERIOD` được chuyển thành 5 lệnh trong `compileProgram`. Lệnh nào **không** phải lời gọi `eat`?",
+    stem: "Luật `<Prog> ::= KW_PROGRAM Ident SB_SEMICOLON Block SB_PERIOD` được chuyển thành 5 lệnh trong `compileProgram`. Ở đây `Ident` là từ tố `TK_IDENT` do bộ phân tích từ vựng trả về. Lệnh nào **không** phải lời gọi `eat`?",
     options: [
       { id: "a", text: "Lệnh thứ tư, ứng với `Block`", why: "Đúng: thành `compileBlock()`." },
       { id: "b", text: "Lệnh thứ nhất, ứng với `KW_PROGRAM`", why: "Ký hiệu kết thúc: `eat(KW_PROGRAM)`." },
-      { id: "c", text: "Lệnh thứ hai, ứng với `Ident`", why: "Trong code là `eat(TK_IDENT)`." },
+      { id: "c", text: "Lệnh thứ hai, ứng với `Ident`", why: "Ký hiệu kết thúc (từ tố `TK_IDENT`): `eat(TK_IDENT)`." },
       { id: "d", text: "Lệnh thứ năm, ứng với `SB_PERIOD`", why: "Ký hiệu kết thúc: `eat(SB_PERIOD)`." }
     ],
     answer: ["a"],
-    explanation: "`Block` là ký hiệu không kết thúc nên thành lời gọi `compileBlock()`; trong code, `Ident` được đối chiếu bằng `eat(TK_IDENT)`.",
+    explanation: "`Block` là ký hiệu không kết thúc (còn phải phân tích tiếp bằng luật khác) nên thành lời gọi `compileBlock()`. `Ident` tuy viết giống `Block` nhưng là ký hiệu kết thúc: bộ phân tích từ vựng đã gom cả tên thành một từ tố `TK_IDENT`, nên chỉ cần đối chiếu bằng `eat(TK_IDENT)`.",
     ref: "Bài 9 tr.6, 10"
   }, {
     id: "ch9-q50", type: "single", level: 2, tags: ["bao-loi-cu-phap", "re-nhanh"],

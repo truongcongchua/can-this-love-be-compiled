@@ -91,13 +91,13 @@ Phương án đúng có dấu ✔. Web tự xáo thứ tự phương án. Phần
 - `NULL`
 - *Giải thích:* Khớp nên `eat` gọi `scan()`, chuyển sang từ tố kế tiếp.
 
-**q49 · mức 2 · chọn 1 · tr.6, 10** — Luật `<Prog> ::= KW_PROGRAM Ident SB_SEMICOLON Block SB_PERIOD` được chuyển thành 5 lệnh trong `compileProgram`. Lệnh nào **không** phải lời gọi `eat`?
+**q49 · mức 2 · chọn 1 · tr.6, 10** — Luật `<Prog> ::= KW_PROGRAM Ident SB_SEMICOLON Block SB_PERIOD` được chuyển thành 5 lệnh trong `compileProgram`. Ở đây `Ident` là từ tố `TK_IDENT` do bộ phân tích từ vựng trả về. Lệnh nào **không** phải lời gọi `eat`?
 
 - ✔ Lệnh thứ tư, ứng với `Block`
 - Lệnh thứ nhất, ứng với `KW_PROGRAM`
 - Lệnh thứ hai, ứng với `Ident`
 - Lệnh thứ năm, ứng với `SB_PERIOD`
-- *Giải thích:* `Block` là ký hiệu không kết thúc nên thành lời gọi `compileBlock()`; trong code, `Ident` được đối chiếu bằng `eat(TK_IDENT)`.
+- *Giải thích:* `Block` là ký hiệu không kết thúc (còn phải phân tích tiếp bằng luật khác) nên thành lời gọi `compileBlock()`. `Ident` tuy viết giống `Block` nhưng là ký hiệu kết thúc: bộ phân tích từ vựng đã gom cả tên thành một từ tố `TK_IDENT`, nên chỉ cần đối chiếu bằng `eat(TK_IDENT)`.
 
 **q50 · mức 2 · chọn 1 · tr.11** — Gọi `compileBasicType()` khi `lookAhead` là `KW_ARRAY`. Điều gì xảy ra?
 
