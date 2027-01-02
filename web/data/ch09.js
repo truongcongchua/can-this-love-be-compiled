@@ -471,7 +471,8 @@ void compileProp(void) {
   }, {
     id: "ch9-q22", type: "table", level: 3, mode: "text",
     tags: ["bao-loi-cu-phap", "vet-goi-ham", "kpl-parser"],
-    stem: "Cho 4 đoạn lệnh KPL lỗi (đặt trong thân `BEGIN ... END.` của một chương trình hợp lệ). Dự đoán **mã lỗi đầu tiên** mà bộ phân tích đệ quy xuống chuẩn (`2_Parser`) phát ra. Gõ đúng mã ngắn:\n`MISS_RPAR` = `missingToken(SB_RPAR)` (thiếu `)`);\n`INV_FACTOR` = `error(ERR_INVALIDFACTOR)`;\n`INV_COMP` = `error(ERR_INVALIDCOMPARATOR)`;\n`INV_STMT` = `error(ERR_INVALIDSTATEMENT)`.\n\n**Không cần mở code:** hãy lần theo văn phạm KPL và xem hàm nào gặp token không hợp lệ đầu tiên.",
+    stem: "Cho 4 đoạn lệnh KPL lỗi (đặt trong thân `BEGIN ... END.` của một chương trình hợp lệ). Dự đoán **mã lỗi đầu tiên** mà bộ phân tích đệ quy xuống chuẩn (`2_Parser`) phát ra. Gõ đúng mã ngắn:\n`MISS_RPAR` = `missingToken(SB_RPAR)` (thiếu `)`);\n`INV_FACTOR` = `error(ERR_INVALIDFACTOR)`;\n`INV_COMP` = `error(ERR_INVALIDCOMPARATOR)`;\n`INV_STMT` = `error(ERR_INVALIDSTATEMENT)`.\n\nVăn phạm KPL (rút gọn phần liên quan; văn phạm đầy đủ ở mục tra cứu):\n```\n<Statements>  ::= <Statement> <Statements2>\n<Statements2> ::= SB_SEMICOLON <Statement> <Statements2> | ε\n<Statement>   ::= <AssignSt> | <CallSt> | <GroupSt> | <IfSt> | <WhileSt> | <ForSt> | ε\n<AssignSt>    ::= TK_IDENT <Indexes> SB_ASSIGN <Expression>\n<GroupSt>     ::= KW_BEGIN <Statements> KW_END\n<IfSt>        ::= KW_IF <Condition> KW_THEN <Statement> <ElseSt>\n<ElseSt>      ::= KW_ELSE <Statement> | ε\n<Condition>   ::= <Expression> <Condition2>\n<Condition2>  ::= SB_EQ <Expression> | SB_NEQ <Expression> | SB_LE <Expression>\n                | SB_LT <Expression> | SB_GE <Expression> | SB_GT <Expression>\n<Expression>  ::= SB_PLUS <Expression2> | SB_MINUS <Expression2> | <Expression2>\n<Expression2> ::= <Term> <Expression3>\n<Expression3> ::= SB_PLUS <Term> <Expression3> | SB_MINUS <Term> <Expression3> | ε\n<Term>        ::= <Factor> <Term2>\n<Term2>       ::= SB_TIMES <Factor> <Term2> | SB_SLASH <Factor> <Term2> | ε\n<Factor>      ::= TK_NUMBER | TK_CHAR | TK_IDENT | TK_IDENT <Indexes>\n                | TK_IDENT <Arguments> | SB_LPAR <Expression> SB_RPAR\n```\nQuy ước báo lỗi:\n- Mỗi ký hiệu không kết thúc là một hàm; `eat(T)` gặp token khác `T` thì gọi `missingToken(T)`.\n- Hàm có vế `ε` thoát êm khi `lookAhead` thuộc `FOLLOW` của ký hiệu đó.\n- Không chọn được vế nào thì hàm gọi `error` với mã của riêng nó: `<Statement>` là `ERR_INVALIDSTATEMENT`, `<Condition2>` là `ERR_INVALIDCOMPARATOR`, `<Factor>` là `ERR_INVALIDFACTOR`.\n\n**Không cần mở code:** hãy lần theo văn phạm trên và xem hàm nào gặp token không hợp lệ đầu tiên.",
+    lookup: ["kpl-bnf"],
     corner: "Đoạn lệnh KPL lỗi", cols: ["Mã lỗi đầu tiên"],
     rows: [
       "`x := (a + 1 ;`",
@@ -542,7 +543,8 @@ void compileProp(void) {
   /* ======================= MỨC 4 – VẬN DỤNG CAO (5) ======================= */
   {
     id: "ch9-q26", type: "scenario", level: 4,
-    stem: "Xét hàm `compileTerm` dùng vòng lặp trên **slide trang 17**:\n```c\nvoid compileTerm(void) {\n  compileFactor();\n  while (lookAhead->tokenType == SB_TIMES || lookAhead->tokenType == SB_SLASH) )\n    switch (lookAhead->tokenType) {\n  if (lookAhead->tokenType == SB_TIMES)\n    { eat(SB_TIMES); compileFactor(); }\n  else\n    { eat(SB_SLASH); compileFactor(); }\n}\n```\nSo sánh đoạn code này với bản BNF đệ quy chuẩn (`compileTerm` + `compileTerm2`) trên **slide trang 16**.",
+    stem: "Xét hàm `compileTerm` dùng vòng lặp trên **slide trang 17**:\n```c\nvoid compileTerm(void) {\n  compileFactor();\n  while (lookAhead->tokenType == SB_TIMES || lookAhead->tokenType == SB_SLASH) )\n    switch (lookAhead->tokenType) {\n  if (lookAhead->tokenType == SB_TIMES)\n    { eat(SB_TIMES); compileFactor(); }\n  else\n    { eat(SB_SLASH); compileFactor(); }\n}\n```\nSo sánh đoạn code này với bản BNF đệ quy chuẩn (`compileTerm` + `compileTerm2`) trên **slide trang 16** (code ở mục tra cứu). Các luật liên quan:\n```\n<Statements>  ::= <Statement> <Statements2>\n<Statements2> ::= SB_SEMICOLON <Statement> <Statements2> | ε\n<AssignSt>    ::= TK_IDENT <Indexes> SB_ASSIGN <Expression>\n<Expression>  ::= SB_PLUS <Expression2> | SB_MINUS <Expression2> | <Expression2>\n<Expression2> ::= <Term> <Expression3>\n<Expression3> ::= SB_PLUS <Term> <Expression3> | SB_MINUS <Term> <Expression3> | ε\n<Term>        ::= <Factor> <Term2>\n<Term2>       ::= SB_TIMES <Factor> <Term2> | SB_SLASH <Factor> <Term2> | ε\n```\nTrong bản BNF của bài thực hành, `compileExpression3` viết cùng kiểu với `compileTerm2`: nhánh `+`, nhánh `-`, các `case` thuộc `FOLLOW(Expression3)` chỉ `break;`, còn `default` gọi `error(ERR_INVALIDEXPRESSION, ...)`. Hàm `compileStatements2`:\n```c\nvoid compileStatements2(void) {\n  switch (lookAhead->tokenType) {\n  case SB_SEMICOLON:\n    eat(SB_SEMICOLON); compileStatement(); compileStatements2();\n    break;\n  case KW_END: break;\n  default: eat(SB_SEMICOLON);\n  }\n}\n```",
+    lookup: ["ch09-term"],
     parts: [{
       type: "single",
       stem: "(1) Đoạn code trên slide trang 17 mắc những lỗi cú pháp C nào khiến nó **không biên dịch được**?",
@@ -1100,7 +1102,8 @@ void compileVal(void) {
   }, {
     id: "ch9-tl3", type: "scenario", level: 3, essay: true,
     tags: ["vet-goi-ham", "bao-loi-cu-phap", "lookahead", "kpl-parser"],
-    stem: "**[Tự luận 3]** Dùng bộ phân tích KPL chuẩn (`2_Parser`: `compileStatement`, `compileIfSt`, `compileCondition`, `compileExpression`, `compileTerm`, `compileFactor`, mỗi hàm BNF dùng `FOLLOW`):\n1. Lần vết chi tiết quá trình `compileStatement()` phân tích lệnh hợp lệ `IF a = 1 THEN x := b * 2;` (ghi rõ hàm thực thi, hành động `eat` / `case FOLLOW`, và `lookAhead` sau khi thoát).\n2. Chẩn đoán chính xác lỗi đầu tiên (gọi `missingToken(...)` hay `error(...)`, trong hàm nào, tại `lookAhead` nào) của 2 lệnh sai:\n   - (i) `IF a = THEN x := 1;`\n   - (ii) `IF a = 1 x := 1;`\n\n**Không cần mở code.** Quy ước báo lỗi của `2_Parser`:\n- `eat(T)` gặp token khác `T` thì gọi `missingToken(T)`.\n- Hàm BNF có nhánh `ε` chỉ thoát êm khi `lookAhead` thuộc `FOLLOW` của ký hiệu đó. Token không khớp nhánh nào thì vào `default: error(...)`.\n- Mã lỗi ở `default`: `compileFactor` là `ERR_INVALIDFACTOR`, `compileTerm2` là `ERR_INVALIDTERM`, `compileExpression3` là `ERR_INVALIDEXPRESSION`, `compileCondition2` là `ERR_INVALIDCOMPARATOR`.",
+    stem: "**[Tự luận 3]** Dùng bộ phân tích KPL chuẩn (`2_Parser`: `compileStatement`, `compileIfSt`, `compileCondition`, `compileExpression`, `compileTerm`, `compileFactor`, mỗi hàm BNF dùng `FOLLOW`):\n1. Lần vết chi tiết quá trình `compileStatement()` phân tích lệnh hợp lệ `IF a = 1 THEN x := b * 2;` (ghi rõ hàm thực thi, hành động `eat` / `case FOLLOW`, và `lookAhead` sau khi thoát).\n2. Chẩn đoán chính xác lỗi đầu tiên (gọi `missingToken(...)` hay `error(...)`, trong hàm nào, tại `lookAhead` nào) của 2 lệnh sai:\n   - (i) `IF a = THEN x := 1;`\n   - (ii) `IF a = 1 x := 1;`\n\nVăn phạm KPL (rút gọn phần liên quan; văn phạm đầy đủ ở mục tra cứu):\n```\n<Statements>  ::= <Statement> <Statements2>\n<Statements2> ::= SB_SEMICOLON <Statement> <Statements2> | ε\n<Statement>   ::= <AssignSt> | <CallSt> | <GroupSt> | <IfSt> | <WhileSt> | <ForSt> | ε\n<AssignSt>    ::= TK_IDENT <Indexes> SB_ASSIGN <Expression>\n<GroupSt>     ::= KW_BEGIN <Statements> KW_END\n<IfSt>        ::= KW_IF <Condition> KW_THEN <Statement> <ElseSt>\n<ElseSt>      ::= KW_ELSE <Statement> | ε\n<Condition>   ::= <Expression> <Condition2>\n<Condition2>  ::= SB_EQ <Expression> | SB_NEQ <Expression> | SB_LE <Expression>\n                | SB_LT <Expression> | SB_GE <Expression> | SB_GT <Expression>\n<Expression>  ::= SB_PLUS <Expression2> | SB_MINUS <Expression2> | <Expression2>\n<Expression2> ::= <Term> <Expression3>\n<Expression3> ::= SB_PLUS <Term> <Expression3> | SB_MINUS <Term> <Expression3> | ε\n<Term>        ::= <Factor> <Term2>\n<Term2>       ::= SB_TIMES <Factor> <Term2> | SB_SLASH <Factor> <Term2> | ε\n<Factor>      ::= TK_NUMBER | TK_CHAR | TK_IDENT | TK_IDENT <Indexes>\n                | TK_IDENT <Arguments> | SB_LPAR <Expression> SB_RPAR\n```\n\n**Không cần mở code.** Quy ước báo lỗi của `2_Parser`:\n- `eat(T)` gặp token khác `T` thì gọi `missingToken(T)`.\n- Hàm BNF có nhánh `ε` chỉ thoát êm khi `lookAhead` thuộc `FOLLOW` của ký hiệu đó. Token không khớp nhánh nào thì vào `default: error(...)`.\n- Mã lỗi ở `default`: `compileFactor` là `ERR_INVALIDFACTOR`, `compileTerm2` là `ERR_INVALIDTERM`, `compileExpression3` là `ERR_INVALIDEXPRESSION`, `compileCondition2` là `ERR_INVALIDCOMPARATOR`.",
+    lookup: ["kpl-bnf"],
     parts: [{
       type: "single",
       stem: "Điểm kiểm tra 1: Khi `compileStatement()` phân tích xong `IF a = 1 THEN x := b * 2;` và trả về, biến `lookAhead` đang giữ token nào?",
@@ -1382,7 +1385,7 @@ void compileVal(void) {
     ref: "Bài 9 tr.6, 10"
   }, {
     id: "ch9-q50", type: "single", level: 2, tags: ["bao-loi-cu-phap", "re-nhanh"],
-    stem: "Gọi `compileBasicType()` khi `lookAhead` là `KW_ARRAY`. Điều gì xảy ra?",
+    stem: "Các luật KPL liên quan:\n```\n<Type>      ::= KW_INTEGER | KW_CHAR | TK_IDENT\n              | KW_ARRAY SB_LSEL TK_NUMBER SB_RSEL KW_OF <Type>\n<BasicType> ::= KW_INTEGER | KW_CHAR\n```\n`compileType` phân tích `<Type>`, `compileBasicType` phân tích `<BasicType>`. Trong `compileBasicType`, mỗi vế phải là một `case` của `switch (lookAhead->tokenType)`; chọn được vế rồi mới gọi `eat`. Hàm `eat(T)` báo thiếu từ tố `T` nếu `lookAhead` khác `T`.\n\nGọi `compileBasicType()` khi `lookAhead` là `KW_ARRAY`. Điều gì xảy ra?",
     options: [
       { id: "a", text: "Báo lỗi `ERR_INVALIDBASICTYPE`", why: "Đúng: rơi vào nhánh `default`." },
       { id: "b", text: "Gọi `compileType()` để phân tích kiểu mảng", why: "Kiểu mảng do `compileType` xử lý; `compileBasicType` không gọi ngược lại." },
@@ -1394,7 +1397,7 @@ void compileVal(void) {
     ref: "Bài 9 tr.11"
   }, {
     id: "ch9-q51", type: "single", level: 2, tags: ["nhanh-rong", "kpl"],
-    stem: "Gọi `compileGroupSt()` để phân tích đoạn `BEGIN ; END`. Trong lúc đó, `compileStatement` được gọi bao nhiêu lần?",
+    stem: "Các luật KPL liên quan:\n```\n<GroupSt>     ::= KW_BEGIN <Statements> KW_END\n<Statements>  ::= <Statement> <Statements2>\n<Statements2> ::= SB_SEMICOLON <Statement> <Statements2> | ε\n<Statement>   ::= <AssignSt> | <CallSt> | <GroupSt> | <IfSt> | <WhileSt> | <ForSt> | ε\n```\nMỗi ký hiệu không kết thúc được cài đặt bằng một hàm, vd `compileStatement` phân tích `<Statement>`. Lời gọi chọn vế `ε` vẫn tính là một lần gọi.\n\nGọi `compileGroupSt()` để phân tích đoạn `BEGIN ; END`. Trong lúc đó, `compileStatement` được gọi bao nhiêu lần?",
     options: [
       { id: "a", text: "2", why: "Đúng: trước và sau `;`." },
       { id: "b", text: "0", why: "Lệnh rỗng vẫn cần một lần gọi `compileStatement`." },
@@ -1406,7 +1409,8 @@ void compileVal(void) {
     ref: "Bài 9 tr.12–13, 20"
   }, {
     id: "ch9-q52", type: "single", level: 2, tags: ["de-quy-xuong", "eat-scan"],
-    stem: "Trong thân `compileStatement` không có lời gọi `eat` nào. Vì sao?",
+    stem: "Hàm `compileStatement` (trang 13) phân tích `<Statement>`. Các luật KPL liên quan (chỉ ghi luật chi tiết của hai loại lệnh làm ví dụ):\n```\n<Statement> ::= <AssignSt> | <CallSt> | <GroupSt> | <IfSt> | <WhileSt> | <ForSt> | ε\n<CallSt>    ::= KW_CALL TK_IDENT <Arguments>\n<WhileSt>   ::= KW_WHILE <Condition> KW_DO <Statement>\n```\nMỗi ký hiệu không kết thúc được cài đặt bằng một hàm.\n\nTrong thân `compileStatement` không có lời gọi `eat` nào. Vì sao?",
+    lookup: ["ch09-statement"],
     options: [
       { id: "a", text: "Vì hàm chỉ chọn nhánh, còn đọc từ tố là việc của thủ tục được gọi", why: "Đúng: vd `compileWhileSt` tự gọi `eat(KW_WHILE)`." },
       { id: "b", text: "Vì lệnh không chứa ký hiệu kết thúc nào", why: "Lệnh có ký hiệu kết thúc, nhưng nằm trong luật của từng loại lệnh." },
@@ -1475,7 +1479,7 @@ void compileVal(void) {
     ref: "Bài 9 tr.17"
   }, {
     id: "ch9-q58", type: "order", level: 2, tags: ["dieu-kien", "kpl"],
-    stem: "Sắp xếp các bước của `compileCondition` khi phân tích `a < b`.",
+    stem: "Hàm `compileCondition` (trang 18) phân tích điều kiện theo các luật:\n```\n<Condition>  ::= <Expression> <Condition2>\n<Condition2> ::= SB_EQ  <Expression> | SB_NEQ <Expression>\n               | SB_LE  <Expression> | SB_LT  <Expression>\n               | SB_GE  <Expression> | SB_GT  <Expression>\n```\n`compileExpression` phân tích `<Expression>`; `SB_LT` là `<`. Phần `<Condition2>` được viết gộp ngay trong `compileCondition` bằng một `switch (lookAhead->tokenType)`.\n\nSắp xếp các bước của `compileCondition` khi phân tích `a < b`.",
     items: [
       { id: "s1", text: "Gọi `compileExpression()` cho `a`" },
       { id: "s2", text: "Chọn nhánh `case SB_LT`" },
