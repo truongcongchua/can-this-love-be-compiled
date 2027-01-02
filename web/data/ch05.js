@@ -520,7 +520,7 @@ DATA.add({
       explanation: "Các trạng thái **không tô vàng** (`SB_ASSIGN`, `SB_LE`, `SB_GE`, `SB_NEQ`, `SB_LSEL`, `SB_RSEL`) kết thúc đúng tại ký tự thứ 2, nên bắt buộc phải `readChar()` để vượt qua ký tự thứ 2 đó."
     }, {
       type: "single",
-      stem: "Trong hàm `readConstChar()` của `1_Scanner` (dòng 288–329, hỗ trợ biểu diễn ký tự nháy đơn bằng 4 dấu nháy liên tiếp `''''`), kết quả lần lượt cho 3 đầu vào **`''`**, **`''''`**, và **`'''`** là gì?",
+      stem: "Hàm `readConstChar()` của `1_Scanner` (dòng 288–329, rút gọn) được gọi khi `currentChar` là dấu nháy mở. `LOI` là báo `ERR_INVALIDCHARCONSTANT` rồi thoát hàm:\n```c\nToken *readConstChar(void) {\n  Token *token = makeToken(TK_CHAR, lineNo, colNo);\n  readChar();\n  if (currentChar == EOF || currentChar == '\\n' || currentChar == '\\r') LOI;\n  if (currentChar == '\\'') {\n    readChar();\n    if (currentChar != '\\'') LOI;\n    token->string[0] = '\\'';\n    readChar();\n  } else {\n    token->string[0] = (char)currentChar;\n    readChar();\n  }\n  token->string[1] = '\\0';\n  if (currentChar != '\\'') LOI;\n  readChar();\n  return token;\n}\n```\nMỗi đầu vào dưới đây chỉ có đúng các ký tự đã cho, sau đó hết tệp. Kết quả lần lượt cho 3 đầu vào **`''`**, **`''''`**, và **`'''`** là gì?",
       options: [
         { id: "a", text: "`''` → `ERR_INVALIDCHARCONSTANT`; `''''` → `TK_CHAR(''')`; `'''` → `ERR_INVALIDCHARCONSTANT`", why: "Đúng: `''` (2 nháy) sau nháy thứ 2 gặp `EOF`; `''''` (4 nháy) khớp 2 nháy giữa thành ký tự `'` rồi nháy thứ 4 đóng lại; `'''` (3 nháy) thiếu nháy đóng ở cuối." },
         { id: "b", text: "`''` → `TK_CHAR('')`; `''''` → `TK_CHAR(''')`; `'''` → `ERR_INVALIDCHARCONSTANT`", why: "KPL không có hằng ký tự rỗng (`''`)." },
