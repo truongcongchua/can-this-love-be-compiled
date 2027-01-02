@@ -131,7 +131,7 @@ Phương án đúng có dấu ✔. Web tự xáo thứ tự phương án. Phần
 - Quay lui
 - *Giải thích:* Không lặp vô hạn, vì `(` đã được đọc trước khi gọi `compileExpression`.
 
-**q54 · mức 2 · điền bảng · tr.14** — Trong `compileFactor`, sau khi `eat(TK_IDENT)`, hàm làm gì tiếp với mỗi từ tố xem trước? Gõ `CS` = gọi `compileIndexes`, `TS` = gọi `compileArguments`, `K` = không gọi gì.
+**q54 · mức 2 · điền bảng · tr.14–16** — Trong `compileFactor`, sau khi `eat(TK_IDENT)`, hàm làm gì tiếp với mỗi từ tố xem trước? Đề cho luật `<Term>`, `<Term2>`, `<Factor>`, `<Indexes>`, `<Arguments>` và quy ước: chỉ gọi thủ tục con khi `lookAhead` mở đầu được vế khác rỗng, không gọi để chọn `ε` (thiếu quy ước này thì ô `*` không xác định duy nhất). Gõ `CS` = gọi `compileIndexes`, `TS` = gọi `compileArguments`, `K` = không gọi gì.
 
 - `(.` → `CS`
 - `(` → `TS`
