@@ -211,9 +211,11 @@
     exportPayload = { questions: list.slice(), meta: { title, minutes: examMinutes(list) }, warnings: [], from: 'exams', back };
     location.hash = '#/export';
   }
-  const examTabs = tab => h('nav', { class: 'tabs nav nav-tabs mb-3', 'aria-label': 'Cách luyện đề cũ' },
-    [['sets', 'Theo bộ đề', '#/exams'], ['chapters', 'Theo chương', '#/exams/chapters']].map(([k, label, href]) =>
-      h('a', { href, class: 'nav-link' + (k === tab ? ' active' : ''), 'aria-current': k === tab ? 'page' : null }, label)));
+  const examTabs = tab => h('nav', { class: 'exam-tabs mb-3', 'aria-label': 'Cách luyện đề cũ' },
+    [['sets', 'exam', 'Theo bộ đề', 'Làm trọn từng đề, ' + DATA.examList().length + ' bộ', '#/exams'],
+      ['chapters', 'book-open', 'Theo chương', 'Chọn 1 trong 13 chương để ôn', '#/exams/chapters']].map(([k, icon, label, desc, href]) =>
+      h('a', { href, class: 'exam-tab' + (k === tab ? ' active' : ''), 'aria-current': k === tab ? 'page' : null },
+        ico(icon), h('span', null, h('strong', null, label), h('small', null, desc)))));
 
   /* Đề cũ theo chương: gom câu của mọi bộ đề; câu lặp giữa các đề (cùng dedupKey) chỉ giữ một bản */
   function examChaptersPage() {
@@ -292,10 +294,8 @@
       card(h('div', { class: 'd-flex flex-wrap align-items-center justify-content-between gap-3' },
         h('div', null,
           h('h3', { class: 'mb-1' }, 'Kho đề cũ: ' + exams.length + ' bộ đề · ' + DATA.examQuestions().length + ' câu'),
-          h('div', { class: 'text-secondary' }, 'Luyện trọn vẹn từng đề theo đúng thứ tự gốc, luyện câu đề cũ theo từng chương, hoặc chuyển sang Bộ trộn đề để gộp với ' + DATA.designedQuestions().length + ' câu Luyện theo chương.')),
-        h('div', { class: 'btn-list' },
-          h('a', { class: 'btn btn-primary', href: '#/config' }, 'Mở bộ trộn đề'),
-          h('a', { class: 'btn', href: '#/exams/chapters' }, 'Luyện đề cũ theo chương')))),
+          h('div', { class: 'text-secondary' }, 'Luyện trọn vẹn từng đề theo đúng thứ tự gốc, hoặc chuyển sang Bộ trộn đề để gộp với ' + DATA.designedQuestions().length + ' câu Luyện theo chương.')),
+        h('a', { class: 'btn', href: '#/config' }, 'Mở bộ trộn đề'))),
       h('div', { class: 'row row-cards align-items-start' }, cards)));
   }
 

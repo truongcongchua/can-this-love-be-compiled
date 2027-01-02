@@ -21,6 +21,17 @@ h1,h2,h3{text-wrap:balance}
 .tree-art text{font:500 16px ui-monospace,Consolas,monospace;fill:var(--tblr-body-color);text-anchor:middle;dominant-baseline:central}
 .tree-art .src{font-size:15px;fill:var(--tblr-secondary)}
 
+/* Đề cũ: hai cách luyện, làm thành hai ô lớn để dễ thấy */
+.exam-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.exam-tab{display:flex;align-items:center;gap:.9rem;padding:.9rem 1.1rem;border:2px solid var(--control-border);border-radius:var(--tblr-border-radius-lg);background:var(--tblr-bg-surface);color:var(--tblr-body-color)}
+.exam-tab .ph{font-size:1.75rem;color:var(--tblr-primary-text)}
+.exam-tab strong{display:block;font-size:1.05rem}
+.exam-tab small{display:block;color:var(--tblr-secondary)}
+.exam-tab:hover{text-decoration:none;color:var(--tblr-body-color);border-color:var(--tblr-primary-text)}
+.exam-tab.active{background:var(--tblr-primary);border-color:var(--tblr-primary);color:#fff}
+.exam-tab.active :is(.ph,small){color:inherit}
+@media (max-width:575px){.exam-tab{padding:.75rem;gap:.6rem}.exam-tab .ph{font-size:1.4rem}}
+
 /* Kiến thức */
 .toc{position:sticky;top:5rem;margin:0}
 .alert.pit,.alert.fb{display:block;color:var(--tblr-body-color)}
