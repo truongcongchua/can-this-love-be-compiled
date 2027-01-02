@@ -104,15 +104,15 @@ DATA.add({
     stem: "Ghép 6 thành phần trong tập luật BNF / sơ đồ cú pháp (trang 6) với cấu trúc lệnh C tương ứng. Gõ đúng mã ngắn:\n`PROC` = một thủ tục (`compileXxx`); `SEQ` = các câu lệnh tuần tự kế tiếp; `BRANCH` = câu lệnh lựa chọn (`if`, `switch`); `LOOP` = câu lệnh lặp (`while`, `do–while`); `EAT` = đoạn đối chiếu từ tố (`eat`); `CALL` = lời gọi tới thủ tục tương ứng.",
     corner: "Thành phần sơ đồ / BNF", cols: ["Cấu trúc C"],
     rows: [
-      "Một ký hiệu không kết thúc / một sơ đồ cú pháp",
+      "Ký hiệu không kết thúc ở vế trái của luật (cả một sơ đồ cú pháp)",
       "Các nút xuất hiện tuần tự trên một đường",
       "Các điểm rẽ nhánh (nhiều lựa chọn)",
       "Chu trình lặp trên sơ đồ",
       "Ký hiệu kết thúc (nút tròn)",
-      "Ký hiệu không kết thúc (nút chữ nhật)"
+      "Ký hiệu không kết thúc nằm trong vế phải (nút chữ nhật bên trong sơ đồ)"
     ],
     answer: { "0|0": "PROC", "1|0": "SEQ", "2|0": "BRANCH", "3|0": "LOOP", "4|0": "EAT", "5|0": "CALL" },
-    explanation: "Đúng 6 quy tắc chuyển đổi ở trang 6: sơ đồ/ký hiệu không kết thúc → thủ tục (`PROC`); nút tuần tự → lệnh kế tiếp (`SEQ`); rẽ nhánh → `if`/`switch` (`BRANCH`); chu trình → vòng lặp (`LOOP`); nút tròn kết thúc → đối chiếu từ tố (`EAT`); nút chữ nhật không kết thúc → gọi thủ tục (`CALL`).",
+    explanation: "Đúng 6 quy tắc chuyển đổi ở trang 6: sơ đồ/ký hiệu không kết thúc → thủ tục (`PROC`); nút tuần tự → lệnh kế tiếp (`SEQ`); rẽ nhánh → `if`/`switch` (`BRANCH`); chu trình → vòng lặp (`LOOP`); nút tròn kết thúc → đối chiếu từ tố (`EAT`); nút chữ nhật không kết thúc → gọi thủ tục (`CALL`).\n\n**Phân biệt `PROC` và `CALL`:** vế trái là chỗ **định nghĩa** hàm, trong vế phải là chỗ **gọi** hàm. Ví dụ `<WhileSt> ::= KW_WHILE <Condition> KW_DO <Statement>`:\n```c\nvoid compileWhileSt(void) {  // <WhileSt> ở vế trái: PROC\n  eat(KW_WHILE);             // EAT\n  compileCondition();        // <Condition> trong vế phải: CALL\n  eat(KW_DO);                // EAT\n  compileStatement();        // <Statement> trong vế phải: CALL\n}\n```",
     ref: "Bài 9 tr.6"
   }, {
     id: "ch9-q04", type: "single", level: 1,
