@@ -109,6 +109,14 @@ DATA.allQuestions().forEach(q => {
   if (Engine.grade(q, null).score !== 0) err(q.id, 'không trả lời mà vẫn có điểm');
 });
 
+/* Đề cũ: mỗi câu phải thuộc một chương có thật; câu lặp giữa các đề phải cùng chương */
+const keyChapter = {};
+DATA.examQuestions().forEach(q => {
+  if (!DATA.chapters[q.chapter]) err(q.id, 'chương không tồn tại: ' + q.chapter);
+  const first = keyChapter[q.dedupKey] = keyChapter[q.dedupKey] || q;
+  if (first.chapter !== q.chapter) err(q.id, 'khác chương với câu trùng ' + first.id);
+});
+
 /* Một vài test chấm điểm cụ thể */
 const assert = (c, m) => { if (!c) errs.push('TEST: ' + m); };
 assert(Engine.normSet('{+, eps}') === Engine.normSet('ε,+'), 'normSet ε');
