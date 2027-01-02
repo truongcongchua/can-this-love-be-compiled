@@ -916,7 +916,7 @@ END.`,
     ref: "Bài 4 tr.12"
   }, {
     id: "ch4-q38", type: "table", level: 2, mode: "text", tags: ["kpl-bnf", "epsilon"],
-    stem: "Ký hiệu nào của văn phạm KPL có một luật với vế phải là `ε`? Gõ `CO` hoặc `KHONG`.",
+    stem: "Một phần cú pháp KPL viết bằng **EBNF** (`[ X ]`: có hoặc không; `{ X }`: lặp 0 hay nhiều lần; dấu trong nháy đơn là từ tố):\n```\nProcDecl  = PROCEDURE ident [ '(' Param { ';' Param } ')' ] ';' Block ';'\nIfSt      = IF Condition THEN Statement [ ELSE Statement ]\nStatement = [ AssignSt | CallSt | GroupSt | IfSt | WhileSt | ForSt ]\nCondition = Expression ( '=' | '!=' | '<' | '<=' | '>' | '>=' ) Expression\nVarDecl   = ident ':' Type ';'\n```\nKhi viết lại bằng **BNF**, `<Params>` là phần tham số kể cả cặp ngoặc, `<ElseSt>` là phần `ELSE` của lệnh `IF`; ba ký hiệu còn lại giữ nguyên tên.\n\nKý hiệu nào của văn phạm KPL (bản BNF) có một luật với vế phải là `ε`? Gõ `CO` hoặc `KHONG`.",
     corner: "Ký hiệu", cols: ["Có luật ε?"],
     rows: ["<Params>", "<ElseSt>", "<Statement>", "<Condition>", "<VarDecl>"],
     answer: { "0|0": "CO", "1|0": "CO", "2|0": "CO", "3|0": "KHONG", "4|0": "KHONG" },
@@ -969,7 +969,7 @@ END.`,
     ref: "Bài 4 tr.6, 17"
   }, {
     id: "ch4-q43", type: "single", level: 2, tags: ["kpl-bnf"],
-    stem: "Dòng đầu thủ tục nào đúng cú pháp KPL?",
+    stem: "Các luật KPL liên quan (`SB_LPAR` là `(`, `SB_RPAR` là `)`, `SB_COLON` là `:`, `SB_SEMICOLON` là `;`):\n```\n<ProcDecl>  ::= KW_PROCEDURE TK_IDENT <Params> SB_SEMICOLON <Block> SB_SEMICOLON\n<Params>    ::= SB_LPAR <Param> <Params2> SB_RPAR | ε\n<Params2>   ::= SB_SEMICOLON <Param> <Params2> | ε\n<Param>     ::= TK_IDENT SB_COLON <BasicType>\n              | KW_VAR TK_IDENT SB_COLON <BasicType>\n<BasicType> ::= KW_INTEGER | KW_CHAR\n```\nDòng đầu thủ tục nào đúng cú pháp KPL?",
     options: [
       { id: "a", text: "`PROCEDURE P(VAR X : INTEGER; Y : CHAR);`", why: "Đúng: hai tham số cách nhau bởi `;`, tham số đầu là tham biến." },
       { id: "b", text: "`PROCEDURE P(X : INTEGER, Y : CHAR);`", why: "Tham số hình thức cách nhau bởi `;`; dấu `,` dùng khi gọi." },
