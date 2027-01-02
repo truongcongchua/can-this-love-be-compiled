@@ -155,7 +155,7 @@
         secHead('Các chương', h('a', { href: '#/config' }, 'Làm quiz tuỳ chọn')), grid, none),
       h('section', null, secHead('Luyện tập nhanh'),
         h('div', { class: 'row row-cards' },
-          qcard('#/exams', 'exam', 'Đề cũ & Quiz ôn tập', DATA.examList().length + ' bộ đề (' + DATA.examQuestions().length + ' câu) · làm trọn đề.'),
+          qcard('#/exams', 'exam', 'Đề cũ & Quiz ôn tập', DATA.examList().length + ' bộ đề (' + DATA.examQuestions().length + ' câu) · làm trọn đề hoặc theo chương.'),
           qcard('#/config', 'shuffle', 'Bộ trộn & Xuất đề', 'Chọn nguồn, phân phối mức độ, xuất PDF/MD/JSON.'),
           qcard('#/quick/mock', 'clock', 'Thi thử nhanh', '40 câu chuẩn phân phối mức độ, chấm cuối bài.'),
           qcard('#/quick/wrong', 'arrow-counter-clockwise', 'Ôn câu sai', wrong ? wrong + ' câu bạn đã làm sai.' : 'Chưa có câu sai nào.'))))));
@@ -203,6 +203,45 @@
   }
 
   /* ---------- Đề cũ & Quiz ôn tập (luyện trọn vẹn từng bộ đề) ---------- */
+  const examMinutes = list => Math.max(20, Math.round(list.length * 1.5));
+  function startExam(list, mode, title, examSet) {
+    start(list.slice(), mode, { title, examSet, timeLimit: mode === 'test' ? examMinutes(list) * 60000 : 0 });
+  }
+  function exportExam(list, title, back) {
+    exportPayload = { questions: list.slice(), meta: { title, minutes: examMinutes(list) }, warnings: [], from: 'exams', back };
+    location.hash = '#/export';
+  }
+  const examTabs = tab => h('nav', { class: 'tabs nav nav-tabs mb-3', 'aria-label': 'Cách luyện đề cũ' },
+    [['sets', 'Theo bộ đề', '#/exams'], ['chapters', 'Theo chương', '#/exams/chapters']].map(([k, label, href]) =>
+      h('a', { href, class: 'nav-link' + (k === tab ? ' active' : ''), 'aria-current': k === tab ? 'page' : null }, label)));
+
+  /* Đề cũ theo chương: gom câu của mọi bộ đề; câu lặp giữa các đề (cùng dedupKey) chỉ giữ một bản */
+  function examChaptersPage() {
+    const cards = DATA.list().map(c => {
+      const all = DATA.examQuestions().filter(q => q.chapter === c.id);
+      if (!all.length) return null;
+      const groups = new Map();
+      all.forEach(q => { const k = q.dedupKey || q.id; groups.has(k) ? groups.get(k).push(q) : groups.set(k, [q]); });
+      const qs = [...groups.values()].map(g => g[0]);
+      // Đã làm bản nào của câu lặp cũng tính là đã làm; bản nào còn sai thì tính là sai
+      const stats = [...groups.values()].map(g => g.map(q => Store.stat(q.id)).filter(Boolean)).filter(a => a.length);
+      const p = { done: stats.length, total: qs.length, acc: stats.length ? pct(stats.filter(a => !a.some(s => s.wrong)).length, stats.length) : null };
+      const title = 'Đề cũ · Chương ' + c.id + ': ' + c.title;
+      return h('div', { class: 'col-sm-6 col-lg-4' }, h('div', { class: 'card h-100' }, h('div', { class: 'card-body d-flex flex-column gap-2' },
+        chHead(c),
+        h('h2', { class: 'card-title mb-auto' }, c.title),
+        h('div', { class: 'text-secondary small' }, qs.length + ' câu khác nhau' + (all.length > qs.length ? ' (gộp từ ' + all.length + ' câu trong các đề)' : '')),
+        chBar(c, p),
+        h('div', { class: 'btn-list mt-2' },
+          h('button', { type: 'button', class: 'btn btn-primary', 'aria-label': 'Luyện tập đề cũ chương ' + c.id, onclick: () => startExam(qs, 'practice', title, 'chapters') }, 'Luyện tập'),
+          h('button', { type: 'button', class: 'btn', 'aria-label': 'Thi thử đề cũ chương ' + c.id, onclick: () => startExam(qs, 'test', title, 'chapters') }, 'Thi thử'),
+          h('button', { type: 'button', class: 'btn', 'aria-label': 'Xuất đề cũ chương ' + c.id, onclick: () => exportExam(qs, title, '#/exams/chapters') }, 'Xuất đề')))));
+    }).filter(Boolean);
+    show(page('Đề cũ & Quiz ôn tập', 'Đề cũ', examTabs('chapters'),
+      h('p', { class: 'text-secondary' }, 'Câu hỏi của ' + DATA.examList().length + ' bộ đề cũ, xếp lại theo 13 chương. Đề gốc không ghi chương; việc xếp chương do AI đối chiếu với nội dung slide, không phải phân loại chính thức của môn học.'),
+      h('div', { class: 'row row-cards' }, cards)));
+  }
+
   function examsPage() {
     const exams = DATA.examList();
     const cards = exams.map(ex => {
@@ -220,13 +259,8 @@
         seenSec.get(q.section).push(q);
       });
 
-      const runExam = (list, mode, title) => {
-        start(list.slice(), mode, { title, examSet: ex.id, timeLimit: mode === 'test' ? Math.max(20, Math.round(list.length * 1.5)) * 60000 : 0 });
-      };
-      const expExam = (list, title) => {
-        exportPayload = { questions: list.slice(), meta: { title, minutes: Math.max(20, Math.round(list.length * 1.5)) }, warnings: [], from: 'exams' };
-        location.hash = '#/export';
-      };
+      const runExam = (list, mode, title) => startExam(list, mode, title, ex.id);
+      const expExam = (list, title) => exportExam(list, title, '#/exams');
 
       const secBox = sections.length > 1 ? h('div', { class: 'mt-3 pt-2 border-top' },
         h('div', { class: 'text-secondary small fw-medium mb-2' }, 'Hoặc làm riêng từng đề con:'),
@@ -254,7 +288,7 @@
           secBox)));
     });
 
-    show(page('Đề cũ & Quiz ôn tập', 'Đề cũ',
+    show(page('Đề cũ & Quiz ôn tập', 'Đề cũ', examTabs('sets'),
       card(h('div', { class: 'd-flex flex-wrap align-items-center justify-content-between gap-3' },
         h('div', null,
           h('h3', { class: 'mb-1' }, 'Kho đề cũ: ' + exams.length + ' bộ đề · ' + DATA.examQuestions().length + ' câu'),
@@ -481,7 +515,7 @@
     btnBlank.onclick = () => { if (withAnswers) { withAnswers = false; paint(); } };
     btnKey.onclick = () => { if (!withAnswers) { withAnswers = true; paint(); } };
     const slug = (meta.title || 'de-it3323').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'de-it3323';
-    const backHref = exportPayload.from === 'exams' ? '#/exams' : '#/config';
+    const backHref = exportPayload.from === 'exams' ? exportPayload.back || '#/exams' : '#/config';
     const backLabel = exportPayload.from === 'exams' ? 'Về Đề cũ' : 'Trộn đề khác';
 
     const toolbar = h('div', { class: 'card mb-3 d-print-none' }, h('div', { class: 'card-body' },
@@ -652,7 +686,7 @@
       else if (e.key === 'b' || e.key === 'B') { Store.toggleBookmark(s.questions[s.idx].id); paintActions(); }
     }
     document.addEventListener('keydown', onKey);
-    const examBar = s.examSet ? h('div', { class: 'btn-list mb-3' }, h('a', { class: 'btn', href: '#/exams' }, withIco('arrow-left', 'Về danh sách đề cũ'))) : null;
+    const examBar = s.examSet ? h('div', { class: 'btn-list mb-3' }, h('a', { class: 'btn', href: s.examSet === 'chapters' ? '#/exams/chapters' : '#/exams' }, withIco('arrow-left', 'Về danh sách đề cũ'))) : null;
     const quizCrumb = s.chapter ? chapterCrumb(s, 'Quiz')
       : s.examSet ? h('span', null, h('a', { href: '#/exams' }, 'Đề cũ'), ' / Làm bài')
       : s.isMock ? 'Thi thử' : 'Trộn đề';
@@ -869,7 +903,7 @@
     switch (name || '') {
       case '': return home();
       case 'notes': return notes(+arg);
-      case 'exams': return examsPage();
+      case 'exams': return arg === 'chapters' ? examChaptersPage() : examsPage();
       case 'config': return config(arg ? +arg : null);
       case 'export': return exportPage();
       case 'quick': return quick(arg);
